@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recurrencias · Matemáticas discretas · Matemáticas discretas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="recurrencias">
+<header class="topbar"><a class="brand" href="index.html">Matemáticas <b>discretas</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 14</span><h1>Relaciones de recurrencia</h1><p class="lede">¿De cuántas maneras se sube la escalera de la estación Mirador? ¿Cuántos movimientos pide Hanói con 20 discos? ¿Cuánto tarda un algoritmo que parte el problema en mitades? Cuando el conteo de hoy depende del de ayer, aparece una recurrencia, y este capítulo enseña a resolverla: con las raíces de un polinomio y, para divide y vencerás, con el teorema maestro.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Modelar con recurrencias: Fibonacci, conejos y escaleras</h2><div class="prose"><p>La estación Mirador de la Línea 1 tiene una escalera de 10 escalones. Un niño la sube de a uno o de a dos escalones, como le dé la gana. ¿De cuántas maneras distintas puede subirla? Enumerarlas es tedioso, pero hay un atajo: mirar el <b>primer</b> paso. Si sube uno, le quedan 9 escalones; si sube dos, le quedan 8. Así que las maneras de subir 10 son las de subir 9 más las de subir 8.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como heredar una receta: no hace falta escribirla de cero para cada generación, basta con decir qué cambia respecto de la anterior. Una recurrencia describe cada término por su relación con los anteriores, y con eso, más el punto de partida, la sucesión queda completamente determinada.</p></div><div class="prose"><p>Si <span class="math">E_n</span> es el número de maneras de subir <span class="math">n</span> escalones, el argumento da <span class="math">E_n = E_{n-1} + E_{n-2}</span> para <span class="math">n \ge 2</span>, con <span class="math">E_0 = 1</span> (subir cero escalones: una manera, no hacer nada) y <span class="math">E_1 = 1</span>. Los valores son <span class="math">1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89</span>: la escalera de 10 escalones se sube de <span class="math">E_{10} = 89</span> maneras.</p></div><div class="enunciado enunciado-definicion" id="c4-def-recurrencia"><p class="enunciado-t"><b>Definición 4.1</b> <span class="nombre">(relación de recurrencia)</span></p><p>Una <b>relación de recurrencia</b> (<i>recurrence relation</i>) para una sucesión <span class="math">(a_n)</span> es una ecuación que expresa <span class="math">a_n</span> en función de términos anteriores, válida para todo <span class="math">n</span> a partir de cierto valor. Las <b>condiciones iniciales</b> (<i>initial conditions</i>) son los valores de los primeros términos. Una <b>solución</b> es una sucesión que cumple la ecuación; una <b>fórmula cerrada</b> (<i>closed form</i>) la da como función explícita de <span class="math">n</span>.</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 340" style="min-width:640px" role="img" aria-label="Las cinco maneras de subir 4 escalones de a uno o de a dos, separadas por el primer paso: tres empiezan con un paso de 1 y dos con un paso de 2; abajo, la sucesión de maneras hasta 89 para 10 escalones">
+<rect x="15" y="15" width="440" height="210" rx="12" class="c-red" style="fill-opacity:.25"/>
+<text x="30" y="38" class="t t-xs t-b k-red">EMPIEZAN CON 1: QUEDAN 3 ESCALONES (E₃ = 3)</text>
+<rect x="40" y="162" width="26" height="18" rx="0" class="caja"/>
+<rect x="66" y="144" width="26" height="36" rx="0" class="caja"/>
+<rect x="92" y="126" width="26" height="54" rx="0" class="caja"/>
+<rect x="118" y="108" width="26" height="72" rx="0" class="caja"/>
+<path d="M32 180 L53 156 L79 138 L105 120 L131 102" class="ln" style="stroke:var(--c-red);stroke-width:2.4;fill:none"/>
+<circle cx="53" cy="156" r="4" class="c-fis"/>
+<circle cx="79" cy="138" r="4" class="c-fis"/>
+<circle cx="105" cy="120" r="4" class="c-fis"/>
+<circle cx="131" cy="102" r="4" class="c-fis"/>
+<text x="92" y="198" class="t t-s t-b t-mono" text-anchor="middle">1-1-1-1</text>
+<rect x="180" y="162" width="26" height="18" rx="0" class="caja"/>
+<rect x="206" y="144" width="26" height="36" rx="0" class="caja"/>
+<rect x="232" y="126" width="26" height="54" rx="0" class="caja"/>
+<rect x="258" y="108" width="26" height="72" rx="0" class="caja"/>
+<path d="M172 180 L193 156 L219 138 L271 102" class="ln" style="stroke:var(--c-red);stroke-width:2.4;fill:none"/>
+<circle cx="193" cy="156" r="4" class="c-fis"/>
+<circle cx="219" cy="138" r="4" class="c-fis"/>
+<circle cx="271" cy="102" r="4" class="c-fis"/>
+<text x="232" y="198" class="t t-s t-b t-mono" text-anchor="middle">1-1-2</text>
+<rect x="320" y="162" width="26" height="18" rx="0" class="caja"/>
+<rect x="346" y="144" width="26" height="36" rx="0" class="caja"/>
+<rect x="372" y="126" width="26" height="54" rx="0" class="caja"/>
+<rect x="398" y="108" width="26" height="72" rx="0" class="caja"/>
+<path d="M312 180 L333 156 L385 120 L411 102" class="ln" style="stroke:var(--c-red);stroke-width:2.4;fill:none"/>
+<circle cx="333" cy="156" r="4" class="c-fis"/>
+<circle cx="385" cy="120" r="4" class="c-fis"/>
+<circle cx="411" cy="102" r="4" class="c-fis"/>
+<text x="372" y="198" class="t t-s t-b t-mono" text-anchor="middle">1-2-1</text>
+<rect x="470" y="15" width="295" height="210" rx="12" class="c-tra" style="fill-opacity:.25"/>
+<text x="485" y="38" class="t t-xs t-b k-tra">EMPIEZAN CON 2: QUEDAN 2 (E₂ = 2)</text>
+<rect x="495" y="162" width="26" height="18" rx="0" class="caja"/>
+<rect x="521" y="144" width="26" height="36" rx="0" class="caja"/>
+<rect x="547" y="126" width="26" height="54" rx="0" class="caja"/>
+<rect x="573" y="108" width="26" height="72" rx="0" class="caja"/>
+<path d="M487 180 L534 138 L560 120 L586 102" class="ln" style="stroke:var(--c-tra);stroke-width:2.4;fill:none"/>
+<circle cx="534" cy="138" r="4" class="c-fis"/>
+<circle cx="560" cy="120" r="4" class="c-fis"/>
+<circle cx="586" cy="102" r="4" class="c-fis"/>
+<text x="547" y="198" class="t t-s t-b t-mono" text-anchor="middle">2-1-1</text>
+<rect x="635" y="162" width="26" height="18" rx="0" class="caja"/>
+<rect x="661" y="144" width="26" height="36" rx="0" class="caja"/>
+<rect x="687" y="126" width="26" height="54" rx="0" class="caja"/>
+<rect x="713" y="108" width="26" height="72" rx="0" class="caja"/>
+<path d="M627 180 L674 138 L726 102" class="ln" style="stroke:var(--c-tra);stroke-width:2.4;fill:none"/>
+<circle cx="674" cy="138" r="4" class="c-fis"/>
+<circle cx="726" cy="102" r="4" class="c-fis"/>
+<text x="687" y="198" class="t t-s t-b t-mono" text-anchor="middle">2-2</text>
+<text x="390" y="252" class="t t-b" text-anchor="middle">E₄ = E₃ + E₂ = 3 + 2 = 5</text>
+<rect x="40" y="272" width="54" height="30" rx="6" class="c-red"/>
+<text x="67" y="292" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="67" y="320" class="t t-xs t-m" text-anchor="middle">E₀</text>
+<rect x="106" y="272" width="54" height="30" rx="6" class="c-red"/>
+<text x="133" y="292" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="133" y="320" class="t t-xs t-m" text-anchor="middle">E₁</text>
+<rect x="172" y="272" width="54" height="30" rx="6" class="c-red"/>
+<text x="199" y="292" class="t t-s t-b" text-anchor="middle">2</text>
+<text x="199" y="320" class="t t-xs t-m" text-anchor="middle">E₂</text>
+<rect x="238" y="272" width="54" height="30" rx="6" class="c-red"/>
+<text x="265" y="292" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="265" y="320" class="t t-xs t-m" text-anchor="middle">E₃</text>
+<rect x="304" y="272" width="54" height="30" rx="6" class="c-red"/>
+<text x="331" y="292" class="t t-s t-b" text-anchor="middle">5</text>
+<text x="331" y="320" class="t t-xs t-m" text-anchor="middle">E₄</text>
+<rect x="370" y="272" width="54" height="30" rx="6" class="c-red"/>
+<text x="397" y="292" class="t t-s t-b" text-anchor="middle">8</text>
+<text x="397" y="320" class="t t-xs t-m" text-anchor="middle">E₅</text>
+<rect x="436" y="272" width="54" height="30" rx="6" class="c-red"/>
+<text x="463" y="292" class="t t-s t-b" text-anchor="middle">13</text>
+<text x="463" y="320" class="t t-xs t-m" text-anchor="middle">E₆</text>
+<rect x="502" y="272" width="54" height="30" rx="6" class="c-red"/>
+<text x="529" y="292" class="t t-s t-b" text-anchor="middle">21</text>
+<text x="529" y="320" class="t t-xs t-m" text-anchor="middle">E₇</text>
+<rect x="568" y="272" width="54" height="30" rx="6" class="c-red"/>
+<text x="595" y="292" class="t t-s t-b" text-anchor="middle">34</text>
+<text x="595" y="320" class="t t-xs t-m" text-anchor="middle">E₈</text>
+<rect x="634" y="272" width="54" height="30" rx="6" class="c-red"/>
+<text x="661" y="292" class="t t-s t-b" text-anchor="middle">55</text>
+<text x="661" y="320" class="t t-xs t-m" text-anchor="middle">E₉</text>
+<rect x="700" y="272" width="54" height="30" rx="6" class="c-fis"/>
+<text x="727" y="292" class="t t-s t-b" text-anchor="middle">89</text>
+<text x="727" y="320" class="t t-xs t-m" text-anchor="middle">E₁₀</text>
+</svg></div><figcaption><b>Las maneras de subir 4 escalones, según el primer paso.</b> A la izquierda, las tres maneras que empiezan con un paso de 1 (y siguen con alguna de las 3 maneras de subir los 3 escalones restantes): 1-1-1-1, 1-1-2 y 1-2-1. A la derecha, las dos que empiezan con un paso de 2 (y siguen con alguna de las 2 maneras de subir 2): 2-1-1 y 2-2. En total <span class="math">E_4 = E_3 + E_2 = 3 + 2 = 5</span>. Abajo, la sucesión 1, 1, 2, 3, 5, 8, 13, …, 89 hasta los 10 escalones de la estación Mirador.</figcaption></figure><div class="prose"><p>La misma sucesión apareció en 1202, en el <i>Liber Abaci</i> de Leonardo de Pisa, llamado Fibonacci, con un problema de conejos: una pareja recién nacida madura en un mes y desde entonces produce una pareja nueva cada mes, que hace lo mismo. Las parejas del mes <span class="math">n</span> son las del mes anterior (los conejos no mueren) más las recién nacidas, que son tantas como las parejas maduras, es decir, las que ya existían hace dos meses. Es la recurrencia de Fibonacci, <span class="math">F_n = F_{n-1} + F_{n-2}</span>, con <span class="math">F_0 = 0</span> y <span class="math">F_1 = 1</span>; la escalera es la misma sucesión corrida un lugar: <span class="math">E_n = F_{n+1}</span>.</p><p>Otras recurrencias ya aparecieron en el curso: los movimientos de Hanói, <span class="math">H_n = 2H_{n-1} + 1</span>; los desarreglos, <span class="math">D_n = (n-1)(D_{n-1} + D_{n-2})</span>; los números de Stirling, en dos índices. Y otras más modelan situaciones de la ciudad:</p><ul><li><b>Cadenas sin dos unos seguidos.</b> Un semáforo registra cada minuto un 1 si hubo una falla y un 0 si no; una regla de calidad prohíbe dos fallas seguidas. Si <span class="math">c_n</span> cuenta las cadenas válidas de largo <span class="math">n</span>, mirando el primer símbolo: si es 0, sigue cualquier cadena válida de largo <span class="math">n-1</span>; si es 1, el siguiente es 0 y sigue una de largo <span class="math">n - 2</span>. Otra vez <span class="math">c_n = c_{n-1} + c_{n-2}</span>, con <span class="math">c_1 = 2</span> y <span class="math">c_2 = 3</span>: <span class="math">c_n = F_{n+2}</span>.</li><li><b>Un saldo con interés y cuota fija.</b> Si un préstamo tiene saldo <span class="math">s_n</span> después de <span class="math">n</span> meses, interés mensual <span class="math">i</span> y cuota <span class="math">c</span>, entonces <span class="math">s_n = (1+i)s_{n-1} - c</span>. Es una recurrencia «no homogénea», por el término <span class="math">-c</span>, como la de Hanói.</li><li><b>Divide y vencerás.</b> Un algoritmo que parte un problema de tamaño <span class="math">n</span> en dos mitades, resuelve cada una y junta los resultados con <span class="math">n</span> operaciones, tarda <span class="math">T(n) = 2T(n/2) + n</span>. Es la recurrencia de la última sección.</li></ul></div></section>
+<section><h2>Recurrencias lineales homogéneas y la ecuación característica</h2><div class="prose"><p>Calcular <span class="math">F_{100}</span> con la recurrencia exige calcular los 99 anteriores. Una fórmula cerrada da el valor de una vez, y además dice cómo crece la sucesión. Para la familia más importante de recurrencias hay un método general.</p></div><div class="enunciado enunciado-definicion" id="c4-def-lineal"><p class="enunciado-t"><b>Definición 4.2</b> <span class="nombre">(recurrencia lineal homogénea con coeficientes constantes)</span></p><p>Una recurrencia de la forma</p><div class="math-display">a_n = c_1 a_{n-1} + c_2 a_{n-2} + \dots + c_k a_{n-k}, \qquad n \ge k,</div><p>con <span class="math">c_1, \dots, c_k</span> números fijos y <span class="math">c_k \ne 0</span>, es <b>lineal</b>, <b>homogénea</b> (no hay términos que no dependan de la sucesión) y <b>de orden</b> <span class="math">k</span>. Su <b>polinomio característico</b> (<i>characteristic polynomial</i>) es <span class="math">x^k - c_1x^{k-1} - \dots - c_k</span>, y la ecuación que lo iguala a cero es la <b>ecuación característica</b>.</p></div><div class="prose"><p>La idea es buscar soluciones de la forma más simple que se pueda: una potencia, <span class="math">a_n = r^n</span> con <span class="math">r \ne 0</span>. Sustituyendo en una recurrencia de orden 2, <span class="math">r^n = c_1 r^{n-1} + c_2 r^{n-2}</span>, y dividiendo por <span class="math">r^{n-2}</span>, queda <span class="math">r^2 = c_1 r + c_2</span>: <b><span class="math">r^n</span> es solución si y solo si <span class="math">r</span> es raíz del polinomio característico</b>. Además, las soluciones se pueden sumar y multiplicar por constantes.</p></div><div class="enunciado enunciado-lema" id="c4-lineal"><p class="enunciado-t"><b>Lema 4.3</b> <span class="nombre">(las soluciones forman un espacio vectorial)</span></p><p>Si <span class="math">(u_n)</span> y <span class="math">(v_n)</span> cumplen una recurrencia lineal homogénea, también la cumple <span class="math">(\alpha u_n + \beta v_n)</span> para todos <span class="math">\alpha, \beta</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c4-lineal">Lema 4.3</a></summary><p><span class="math">\alpha u_n + \beta v_n = \alpha \sum_i c_i u_{n-i} + \beta \sum_i c_i v_{n-i} = \sum_i c_i (\alpha u_{n-i} + \beta v_{n-i})</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c4-raices-distintas"><p class="enunciado-t"><b>Teorema 4.4</b> <span class="nombre">(raíces distintas)</span></p><p>Sea <span class="math">a_n = c_1 a_{n-1} + c_2 a_{n-2}</span> con <span class="math">c_2 \ne 0</span>, y supongamos que <span class="math">x^2 - c_1 x - c_2</span> tiene dos raíces distintas <span class="math">r_1 \ne r_2</span>. Entonces una sucesión cumple la recurrencia si y solo si</p><div class="math-display" id="eq:c4-general">a_n = \alpha\, r_1^n + \beta\, r_2^n \quad \text{para todo } n \ge 0\tag{4.1}</div><p>para algunas constantes <span class="math">\alpha, \beta</span>, que quedan determinadas por <span class="math">a_0</span> y <span class="math">a_1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c4-raices-distintas">Teorema 4.4</a></summary><p>Si <span class="math">a_n</span> tiene la forma <a class="ref" href="#eq:c4-general">(4.1)</a>, cumple la recurrencia por el lema, porque <span class="math">r_1^n</span> y <span class="math">r_2^n</span> la cumplen. Recíprocamente, sea <span class="math">(a_n)</span> una solución. Buscamos <span class="math">\alpha, \beta</span> con</p><div class="math-display">\alpha + \beta = a_0, \qquad \alpha r_1 + \beta r_2 = a_1.</div><p>El determinante del sistema es <span class="math">r_2 - r_1 \ne 0</span>, así que tiene una única solución: <span class="math">\alpha = (a_1 - a_0 r_2)/(r_1 - r_2)</span> y <span class="math">\beta = (a_0 r_1 - a_1)/(r_1 - r_2)</span>. Con esas constantes, <span class="math">b_n = \alpha r_1^n + \beta r_2^n</span> es una solución que coincide con <span class="math">(a_n)</span> en <span class="math">n = 0</span> y <span class="math">n = 1</span>. Por inducción fuerte, coinciden en todo <span class="math">n</span>: si coinciden en <span class="math">n-1</span> y en <span class="math">n-2</span>, la recurrencia da el mismo valor para <span class="math">a_n</span> y para <span class="math">b_n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c4-ej-binet"><p class="enunciado-t"><b>Ejemplo 4.5</b> <span class="nombre">(la fórmula de Binet para Fibonacci)</span></p><p>Para <span class="math">F_n = F_{n-1} + F_{n-2}</span> el polinomio es <span class="math">x^2 - x - 1</span>, con raíces <span class="math">\varphi = \frac{1 + \sqrt 5}{2} \approx 1{,}618</span> (la <b>razón áurea</b>, <i>golden ratio</i>) y <span class="math">\psi = \frac{1 - \sqrt 5}{2} \approx -0{,}618</span>. Las condiciones <span class="math">F_0 = 0</span> y <span class="math">F_1 = 1</span> dan <span class="math">\alpha + \beta = 0</span> y <span class="math">\alpha\varphi + \beta\psi = 1</span>, así que <span class="math">\alpha = 1/\sqrt5 = -\beta</span>:</p><div class="math-display">F_n = \frac{\varphi^n - \psi^n}{\sqrt 5}.</div><p>Es la <b>fórmula de Binet</b> (1843), que ya conocían de Moivre y Euler. Como <span class="math">|\psi| &lt; 1</span>, el término <span class="math">\psi^n/\sqrt5</span> es menor que <span class="math">1/2</span> en valor absoluto, y <span class="math">F_n</span> es el entero más cercano a <span class="math">\varphi^n/\sqrt5</span>: la sucesión crece como una potencia de <span class="math">1{,}618</span>. Para la escalera, <span class="math">E_{10} = F_{11} = \text{redondeo}(\varphi^{11}/\sqrt5) = \text{redondeo}(88{,}998) = 89</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c4-ej-distintas"><p class="enunciado-t"><b>Ejemplo 4.6</b> <span class="nombre">(dos raíces enteras)</span></p><p>Para <span class="math">a_n = a_{n-1} + 6a_{n-2}</span> con <span class="math">a_0 = 1</span> y <span class="math">a_1 = 8</span>: el polinomio <span class="math">x^2 - x - 6 = (x - 3)(x + 2)</span> tiene raíces <span class="math">3</span> y <span class="math">-2</span>. De <span class="math">\alpha + \beta = 1</span> y <span class="math">3\alpha - 2\beta = 8</span> sale <span class="math">\alpha = 2</span>, <span class="math">\beta = -1</span>: <span class="math">a_n = 2 \cdot 3^n - (-2)^n</span>. Comprobación: <span class="math">a_2 = 8 + 6 = 14</span> y <span class="math">2 \cdot 9 - 4 = 14</span>.</p></div><figure class="fig fig-flujo" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 400" style="min-width:660px" role="img" aria-label="El método de la ecuación característica en cinco pasos, con Fibonacci como ejemplo: la recurrencia, el polinomio x al cuadrado menos x menos 1, sus raíces phi y psi, la forma general y las constantes, que dan la fórmula de Binet">
+<defs><marker id="c4d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="30" y="26" class="t t-xs t-b k-tra">EL MÉTODO</text>
+<text x="430" y="26" class="t t-xs t-b k-tra">CON FIBONACCI</text>
+<rect x="20" y="38" width="380" height="56" rx="10" class="c-red"/>
+<text x="34" y="60" class="t t-s t-b">① la recurrencia</text>
+<text x="34" y="80" class="t t-s t-mono">aₙ = c₁aₙ₋₁ + c₂aₙ₋₂</text>
+<rect x="420" y="38" width="365" height="56" rx="10" class="caja"/>
+<text x="434" y="71" class="t t-s t-mono">Fₙ = Fₙ₋₁ + Fₙ₋₂,  F₀ = 0, F₁ = 1</text>
+<path d="M402 66L416 66" class="ln" marker-end="url(#c4d2-m)"/>
+<path d="M210 96L210 108" class="ln" marker-end="url(#c4d2-m)"/>
+<rect x="20" y="110" width="380" height="56" rx="10" class="c-red"/>
+<text x="34" y="132" class="t t-s t-b">② el polinomio característico</text>
+<text x="34" y="152" class="t t-s t-mono">x² − c₁x − c₂</text>
+<rect x="420" y="110" width="365" height="56" rx="10" class="caja"/>
+<text x="434" y="143" class="t t-s t-mono">x² − x − 1</text>
+<path d="M402 138L416 138" class="ln" marker-end="url(#c4d2-m)"/>
+<path d="M210 168L210 180" class="ln" marker-end="url(#c4d2-m)"/>
+<rect x="20" y="182" width="380" height="56" rx="10" class="c-red"/>
+<text x="34" y="204" class="t t-s t-b">③ sus raíces</text>
+<text x="34" y="224" class="t t-s t-mono">r₁, r₂ (¿distintas, doble, complejas?)</text>
+<rect x="420" y="182" width="365" height="56" rx="10" class="caja"/>
+<text x="434" y="215" class="t t-s t-mono">φ = (1 + √5)/2 ≈ 1,618 · ψ = (1 − √5)/2 ≈ −0,618</text>
+<path d="M402 210L416 210" class="ln" marker-end="url(#c4d2-m)"/>
+<path d="M210 240L210 252" class="ln" marker-end="url(#c4d2-m)"/>
+<rect x="20" y="254" width="380" height="56" rx="10" class="c-red"/>
+<text x="34" y="276" class="t t-s t-b">④ la forma general</text>
+<text x="34" y="296" class="t t-s t-mono">α r₁ⁿ + β r₂ⁿ  ·  (α + βn) rⁿ  ·  ρⁿ(α cos nθ + β sen nθ)</text>
+<rect x="420" y="254" width="365" height="56" rx="10" class="caja"/>
+<text x="434" y="287" class="t t-s t-mono">Fₙ = α φⁿ + β ψⁿ</text>
+<path d="M402 282L416 282" class="ln" marker-end="url(#c4d2-m)"/>
+<path d="M210 312L210 324" class="ln" marker-end="url(#c4d2-m)"/>
+<rect x="20" y="326" width="380" height="56" rx="10" class="c-red"/>
+<text x="34" y="348" class="t t-s t-b">⑤ las constantes</text>
+<text x="34" y="368" class="t t-s t-mono">con a₀ y a₁: un sistema de 2 × 2</text>
+<rect x="420" y="326" width="365" height="56" rx="10" class="c-enl"/>
+<text x="434" y="359" class="t t-s t-mono">α + β = 0, αφ + βψ = 1 → Fₙ = (φⁿ − ψⁿ)/√5</text>
+<path d="M402 354L416 354" class="ln" marker-end="url(#c4d2-m)"/>
+</svg></div><figcaption><b>El método de la ecuación característica, paso a paso.</b> En la columna izquierda, los cinco pasos: ① escribir la recurrencia; ② formar el polinomio característico; ③ hallar sus raíces; ④ escribir la forma general según el tipo de raíces (distintas, repetidas o complejas); ⑤ despejar las constantes con las condiciones iniciales. En la columna derecha, cada paso hecho con Fibonacci, hasta la fórmula de Binet.</figcaption></figure><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Escribe una recurrencia y sus condiciones iniciales: mira los términos y la fórmula cerrada lado a lado</h3></div><p class="hint">Elige los coeficientes <span class="math">c_1</span> y <span class="math">c_2</span> de <span class="math">a_n = c_1 a_{n-1} + c_2 a_{n-2} + d</span>, las condiciones iniciales y, si quieres, un término constante <span class="math">d</span>. El laboratorio calcula las raíces, escribe la fórmula cerrada y compara, término a término, lo que da la recurrencia con lo que da la fórmula. Prueba los ejemplos de la lista: raíces distintas, una raíz doble y raíces complejas.</p><style>
+[id="04-lab-1"] .d4l1-t{font:500 .82rem var(--f-mono);border-collapse:collapse;width:100%}
+[id="04-lab-1"] .d4l1-t td,[id="04-lab-1"] .d4l1-t th{padding:3px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+[id="04-lab-1"] .d4l1-t th{color:var(--muted);font-weight:600}
+</style>
+<div class="opciones">
+  <label>Ejemplo
+    <select id="d4l1-ej">
+      <option value="1,1,0,1,0">Fibonacci: aₙ = aₙ₋₁ + aₙ₋₂</option>
+      <option value="1,1,1,1,0">Escalera: E₀ = E₁ = 1</option>
+      <option value="1,6,1,8,0">Raíces distintas 3 y −2</option>
+      <option value="4,-4,1,4,0">Raíz doble 2</option>
+      <option value="1,-1,0,1,0">Raíces complejas: período 6</option>
+      <option value="2,-2,1,2,0">Raíces complejas 1 ± i: espiral</option>
+      <option value="2,0,0,1,1">Hanói: aₙ = 2aₙ₋₁ + 1</option>
+      <option value="1,1,0,1,1">No homogénea: Fibonacci + 1</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">c₁ <output id="d4l1-c1-o"></output><input id="d4l1-c1" type="range" min="-3" max="4" step="0.5" value="1"></label>
+  <label class="ctl">c₂ <output id="d4l1-c2-o"></output><input id="d4l1-c2" type="range" min="-4" max="6" step="0.5" value="1"></label>
+  <label class="ctl">a₀ <output id="d4l1-a0-o"></output><input id="d4l1-a0" type="range" min="-5" max="8" step="1" value="0"></label>
+  <label class="ctl">a₁ <output id="d4l1-a1-o"></output><input id="d4l1-a1" type="range" min="-5" max="8" step="1" value="1"></label>
+  <label class="ctl">término constante d <output id="d4l1-d-o"></output><input id="d4l1-d" type="range" min="-3" max="3" step="1" value="0"></label>
+</div>
+<div class="readout" id="d4l1-out" aria-live="polite"></div>
+<canvas id="d4l1-cv" role="img" aria-label="Los términos de la sucesión como barras, en escala logarítmica con signo, y encima los valores de la fórmula cerrada como puntos"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>aₙ por la recurrencia (barra)</span><span><i style="background:var(--warm)"></i>aₙ por la fórmula cerrada (punto)</span><span>escala logarítmica con signo</span></div>
+<div class="tbl"><table class="d4l1-t" id="d4l1-tab"></table></div></div></section>
+<section><h2>Raíces repetidas y raíces complejas</h2><div class="prose"><p>Si el polinomio característico tiene una raíz doble <span class="math">r</span>, el método anterior da una sola potencia, <span class="math">r^n</span>, y hace falta una segunda solución para ajustar las dos condiciones iniciales. La sorpresa es que <span class="math">n r^n</span> también sirve.</p></div><div class="enunciado enunciado-teorema" id="c4-raiz-doble"><p class="enunciado-t"><b>Teorema 4.7</b> <span class="nombre">(raíz doble)</span></p><p>Si <span class="math">x^2 - c_1 x - c_2</span> tiene una raíz doble <span class="math">r \ne 0</span>, las soluciones de <span class="math">a_n = c_1 a_{n-1} + c_2 a_{n-2}</span> son exactamente <span class="math">a_n = (\alpha + \beta n)\, r^n</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c4-raiz-doble">Teorema 4.7</a></summary><p>Que <span class="math">r</span> sea raíz doble significa <span class="math">x^2 - c_1x - c_2 = (x - r)^2</span>, es decir, <span class="math">c_1 = 2r</span> y <span class="math">c_2 = -r^2</span>. Comprobamos que <span class="math">n r^n</span> es solución:</p><div class="math-display">c_1 (n-1) r^{n-1} + c_2 (n-2) r^{n-2} = 2(n-1) r^n - (n-2) r^n = n r^n.</div><p>Por el lema, toda <span class="math">(\alpha + \beta n) r^n</span> es solución. Para ajustar <span class="math">a_0</span> y <span class="math">a_1</span> hay que resolver <span class="math">\alpha = a_0</span> y <span class="math">(\alpha + \beta) r = a_1</span>, que tiene solución única porque <span class="math">r \ne 0</span>; y, como en el teorema anterior, dos soluciones que coinciden en <span class="math">n = 0, 1</span> coinciden siempre. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por ejemplo, <span class="math">a_n = 4a_{n-1} - 4a_{n-2}</span> con <span class="math">a_0 = 1</span> y <span class="math">a_1 = 4</span> tiene polinomio <span class="math">(x - 2)^2</span>, y de <span class="math">\alpha = 1</span>, <span class="math">2(1 + \beta) = 4</span> sale <span class="math">a_n = (n + 1)\,2^n</span>. El factor <span class="math">n</span> hace que crezca un poco más rápido que <span class="math">2^n</span>.</p><p>Si las raíces son <b>complejas</b>, la fórmula <a class="ref" href="#eq:c4-general">(4.1)</a> sigue valiendo (la demostración no usó que fueran reales), pero conviene escribirla sin números imaginarios. Si los coeficientes son reales, las raíces complejas vienen en pares conjugados <span class="math">\rho e^{\pm i\theta} = \rho(\cos\theta \pm i \sin\theta)</span>, y por la fórmula de De Moivre, <span class="math">(\rho e^{i\theta})^n = \rho^n(\cos n\theta + i\sin n\theta)</span>.</p></div><div class="enunciado enunciado-teorema" id="c4-complejas"><p class="enunciado-t"><b>Teorema 4.8</b> <span class="nombre">(raíces complejas)</span></p><p>Si <span class="math">c_1, c_2</span> son reales y las raíces de <span class="math">x^2 - c_1x - c_2</span> son <span class="math">\rho e^{\pm i\theta}</span> con <span class="math">\rho &gt; 0</span> y <span class="math">0 &lt; \theta &lt; \pi</span>, las soluciones reales de la recurrencia son exactamente</p><div class="math-display">a_n = \rho^n\big(\alpha \cos n\theta + \beta \sin n\theta\big), \qquad \alpha, \beta \in \mathbb{R}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c4-complejas">Teorema 4.8</a></summary><p><span class="math">z_n = (\rho e^{i\theta})^n</span> es una solución compleja. Como los coeficientes <span class="math">c_1, c_2</span> son reales, la parte real y la parte imaginaria de una solución compleja también son soluciones (se separa la igualdad <span class="math">z_n = c_1 z_{n-1} + c_2 z_{n-2}</span> en sus partes real e imaginaria). Así que <span class="math">\rho^n \cos n\theta</span> y <span class="math">\rho^n \sin n\theta</span> son soluciones, y por el lema también sus combinaciones. Para ajustar las condiciones iniciales hay que resolver <span class="math">\alpha = a_0</span> y <span class="math">\rho(\alpha\cos\theta + \beta\sin\theta) = a_1</span>, posible porque <span class="math">\sin\theta \ne 0</span>; y la unicidad es la de siempre. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El caso más vistoso es <span class="math">a_n = a_{n-1} - a_{n-2}</span>: el polinomio <span class="math">x^2 - x + 1</span> tiene raíces <span class="math">e^{\pm i\pi/3}</span>, con <span class="math">\rho = 1</span> y <span class="math">\theta = 60°</span>. Con <span class="math">a_0 = 0</span> y <span class="math">a_1 = 1</span>, la sucesión es <span class="math">0, 1, 1, 0, -1, -1, 0, 1, 1, \dots</span>, periódica de período 6, y su fórmula es <span class="math">a_n = \frac{2}{\sqrt3}\sin\frac{n\pi}{3}</span>. El módulo <span class="math">\rho</span> dice si la oscilación crece (<span class="math">\rho &gt; 1</span>), se apaga (<span class="math">\rho &lt; 1</span>) o se repite (<span class="math">\rho = 1</span>).</p></div><figure class="fig fig-comparacion" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 800 300" style="min-width:660px" role="img" aria-label="Tres comportamientos: con raíces 3 y menos 2 la sucesión crece como 3 a la n; con raíz doble 2 la sucesión n más 1 por 2 a la n se separa de 2 a la n; con raíces complejas de módulo 1 la sucesión repite 0, 1, 1, 0, menos 1, menos 1">
+<rect x="15" y="15" width="250" height="270" rx="12" class="caja"/>
+<text x="29" y="38" class="t t-xs t-b k-tra">RAÍCES DISTINTAS (ESCALA LOG)</text>
+<path d="M45 245L245 245" class="ln"/>
+<path d="M45 245L45 70" class="ln"/>
+<path d="M53.0 239.0 L76.0 203.2 L99.0 193.5 L122.0 167.9 L145.0 153.2 L168.0 131.3 L191.0 114.3 L214.0 94.1 L237.0 76.0" class="ln" style="stroke:var(--c-red);stroke-width:1.6;fill:none"/>
+<circle cx="53" cy="239" r="3.2" class="caja" style="fill:var(--c-red);stroke:none"/>
+<circle cx="76" cy="203.179" r="3.2" class="caja" style="fill:var(--c-red);stroke:none"/>
+<circle cx="99" cy="193.539" r="3.2" class="caja" style="fill:var(--c-red);stroke:none"/>
+<circle cx="122" cy="167.905" r="3.2" class="caja" style="fill:var(--c-red);stroke:none"/>
+<circle cx="145" cy="153.152" r="3.2" class="caja" style="fill:var(--c-red);stroke:none"/>
+<circle cx="168" cy="131.337" r="3.2" class="caja" style="fill:var(--c-red);stroke:none"/>
+<circle cx="191" cy="114.284" r="3.2" class="caja" style="fill:var(--c-red);stroke:none"/>
+<circle cx="214" cy="94.0886" r="3.2" class="caja" style="fill:var(--c-red);stroke:none"/>
+<circle cx="237" cy="76" r="3.2" class="caja" style="fill:var(--c-red);stroke:none"/>
+<path d="M53.0 239.0 L76.0 220.1 L99.0 201.2 L122.0 182.2 L145.0 163.3 L168.0 144.4 L191.0 125.5 L214.0 106.5 L237.0 87.6" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none"/>
+<circle cx="53" cy="239" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="76" cy="220.075" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="99" cy="201.15" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="122" cy="182.225" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="145" cy="163.3" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="168" cy="144.376" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="191" cy="125.451" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="214" cy="106.526" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="237" cy="87.6009" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<text x="145" y="263" class="t t-xs t-m" text-anchor="middle">n = 0, 1, 2, …</text>
+<text x="29" y="58" class="t t-s t-b" style="fill:var(--c-red)">2·3ⁿ − (−2)ⁿ</text>
+<text x="29" y="73" class="t t-s t-b" style="fill:var(--muted)">3ⁿ</text>
+<rect x="275" y="15" width="250" height="270" rx="12" class="caja"/>
+<text x="289" y="38" class="t t-xs t-b k-tra">RAÍZ DOBLE (ESCALA LOG)</text>
+<path d="M305 245L505 245" class="ln"/>
+<path d="M305 245L305 70" class="ln"/>
+<path d="M313.0 239.0 L336.0 209.8 L359.0 186.7 L382.0 166.0 L405.0 146.7 L428.0 128.3 L451.0 110.5 L474.0 93.1 L497.0 76.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.6;fill:none"/>
+<circle cx="313" cy="239" r="3.2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<circle cx="336" cy="209.814" r="3.2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<circle cx="359" cy="186.686" r="3.2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<circle cx="382" cy="166.036" r="3.2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<circle cx="405" cy="146.746" r="3.2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<circle cx="428" cy="128.314" r="3.2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<circle cx="451" cy="110.476" r="3.2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<circle cx="474" cy="93.0724" r="3.2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<circle cx="497" cy="76" r="3.2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<path d="M313.0 239.0 L336.0 224.4 L359.0 209.8 L382.0 195.2 L405.0 180.6 L428.0 166.0 L451.0 151.4 L474.0 136.9 L497.0 122.3" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none"/>
+<circle cx="313" cy="239" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="336" cy="224.407" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="359" cy="209.814" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="382" cy="195.222" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="405" cy="180.629" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="428" cy="166.036" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="451" cy="151.443" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="474" cy="136.851" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<circle cx="497" cy="122.258" r="3.2" class="caja" style="fill:var(--muted);stroke:none"/>
+<text x="405" y="263" class="t t-xs t-m" text-anchor="middle">n = 0, 1, 2, …</text>
+<text x="289" y="58" class="t t-s t-b" style="fill:var(--c-tra)">(n + 1)·2ⁿ</text>
+<text x="289" y="73" class="t t-s t-b" style="fill:var(--muted)">2ⁿ</text>
+<rect x="535" y="15" width="250" height="270" rx="12" class="caja"/>
+<text x="549" y="38" class="t t-xs t-b k-tra">RAÍCES COMPLEJAS, ρ = 1</text>
+<path d="M565 245L765 245" class="ln"/>
+<path d="M565 245L565 70" class="ln"/>
+<path d="M573.0 157.5 L588.3 76.0 L603.7 76.0 L619.0 157.5 L634.3 239.0 L649.7 239.0 L665.0 157.5 L680.3 76.0 L695.7 76.0 L711.0 157.5 L726.3 239.0 L741.7 239.0 L757.0 157.5" class="ln" style="stroke:var(--c-enl);stroke-width:1.6;fill:none"/>
+<circle cx="573" cy="157.5" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<circle cx="588.333" cy="76" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<circle cx="603.667" cy="76" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<circle cx="619" cy="157.5" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<circle cx="634.333" cy="239" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<circle cx="649.667" cy="239" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<circle cx="665" cy="157.5" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<circle cx="680.333" cy="76" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<circle cx="695.667" cy="76" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<circle cx="711" cy="157.5" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<circle cx="726.333" cy="239" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<circle cx="741.667" cy="239" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<circle cx="757" cy="157.5" r="3.2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<path d="M565 157.5L765 157.5" class="ln" style="stroke-dasharray:3 3"/>
+<text x="665" y="263" class="t t-xs t-m" text-anchor="middle">n = 0, 1, 2, …</text>
+<text x="549" y="58" class="t t-s t-b" style="fill:var(--c-enl)">0, 1, 1, 0, −1, −1, …</text>
+</svg></div><figcaption><b>Tres tipos de raíces, tres comportamientos.</b> Tres gráficas de los primeros términos. A la izquierda, raíces distintas: <span class="math">2 \cdot 3^n - (-2)^n</span> crece como <span class="math">3^n</span>, la raíz de mayor módulo, con un leve vaivén que pone la raíz <span class="math">-2</span>. En el centro, raíz doble: <span class="math">(n+1)2^n</span> comparada con <span class="math">2^n</span>; el factor <span class="math">n</span> separa las curvas. A la derecha, raíces complejas de módulo 1: la sucesión de período 6, que sube y baja sin crecer ni apagarse.</figcaption></figure><div class="prose"><p>Todo esto se extiende a cualquier orden <span class="math">k</span>: si el polinomio característico tiene las raíces <span class="math">r_1, \dots, r_s</span> con multiplicidades <span class="math">m_1, \dots, m_s</span>, las soluciones son las sumas de términos <span class="math">n^j r_i^n</span> con <span class="math">0 \le j &lt; m_i</span>, multiplicados por constantes. La demostración usa álgebra lineal (el sistema para las constantes tiene un determinante de tipo Vandermonde distinto de cero) o las funciones generadoras del capítulo siguiente, que dan una segunda manera de llegar a las mismas fórmulas.</p></div></section>
+<section><h2>Recurrencias no homogéneas: la solución particular</h2><div class="prose"><p>La recurrencia de Hanói, <span class="math">H_n = 2H_{n-1} + 1</span>, tiene un término, el <span class="math">+1</span>, que no depende de la sucesión. Se dice <b>no homogénea</b> (<i>non-homogeneous</i>), y su <b>parte homogénea</b> es la que resulta de borrar ese término: <span class="math">H_n = 2H_{n-1}</span>.</p></div><div class="enunciado enunciado-teorema" id="c4-no-homogenea"><p class="enunciado-t"><b>Teorema 4.9</b> <span class="nombre">(solución general de una recurrencia no homogénea)</span></p><p>Sea <span class="math">a_n = c_1 a_{n-1} + \dots + c_k a_{n-k} + F(n)</span> y sea <span class="math">(p_n)</span> una solución cualquiera, llamada <b>solución particular</b> (<i>particular solution</i>). Entonces toda solución es de la forma <span class="math">a_n = p_n + h_n</span>, donde <span class="math">(h_n)</span> es una solución de la parte homogénea.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c4-no-homogenea">Teorema 4.9</a></summary><p>Si <span class="math">(a_n)</span> es una solución, la diferencia <span class="math">h_n = a_n - p_n</span> cumple <span class="math">h_n = \sum_i c_i a_{n-i} + F(n) - \sum_i c_i p_{n-i} - F(n) = \sum_i c_i h_{n-i}</span>: es solución de la homogénea. Recíprocamente, si <span class="math">(h_n)</span> es solución de la homogénea, <span class="math">p_n + h_n</span> cumple la recurrencia completa, por la misma cuenta al revés. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El método, entonces, es: resolver la parte homogénea, encontrar <b>una</b> solución particular y ajustar las constantes con las condiciones iniciales al final. Para la particular se prueba una forma parecida a <span class="math">F(n)</span>, con coeficientes por determinar:</p><div class="tbl"><table><thead><tr><th>Si <span class="math">F(n)</span> es…</th><th>se prueba como solución particular…</th></tr></thead><tbody><tr><td>una constante <span class="math">d</span></td><td>una constante <span class="math">A</span></td></tr><tr><td>un polinomio de grado <span class="math">t</span></td><td>un polinomio de grado <span class="math">t</span></td></tr><tr><td><span class="math">d \cdot s^n</span></td><td><span class="math">A s^n</span></td></tr><tr><td>(polinomio de grado <span class="math">t</span>) <span class="math">\cdot\, s^n</span></td><td>(polinomio de grado <span class="math">t</span>) <span class="math">\cdot\, s^n</span></td></tr></tbody></table></div><p>con una regla de corrección: si <span class="math">s</span> (o <span class="math">1</span>, para los polinomios) es raíz del polinomio característico con multiplicidad <span class="math">m</span>, la forma propuesta se multiplica por <span class="math">n^m</span>. Es la <b>resonancia</b> (<i>resonance</i>): si <span class="math">F(n)</span> ya es solución de la homogénea, no puede ser la particular.</p></div><div class="enunciado enunciado-ejemplo" id="c4-ej-hanoi"><p class="enunciado-t"><b>Ejemplo 4.10</b> <span class="nombre">(Hanói otra vez)</span></p><p><span class="math">H_n = 2H_{n-1} + 1</span>, <span class="math">H_0 = 0</span>. Homogénea: <span class="math">h_n = \alpha 2^n</span>. Particular: probamos una constante <span class="math">A</span>: <span class="math">A = 2A + 1</span>, así que <span class="math">A = -1</span>. General: <span class="math">H_n = \alpha 2^n - 1</span>, y <span class="math">H_0 = 0</span> da <span class="math">\alpha = 1</span>: <span class="math">H_n = 2^n - 1</span>, la fórmula del capítulo 1, ahora deducida en lugar de adivinada.</p></div><div class="enunciado enunciado-ejemplo" id="c4-ej-gauss"><p class="enunciado-t"><b>Ejemplo 4.11</b> <span class="nombre">(la suma de Gauss como recurrencia)</span></p><p><span class="math">S_n = S_{n-1} + n</span>, <span class="math">S_0 = 0</span>. La homogénea <span class="math">S_n = S_{n-1}</span> tiene raíz <span class="math">1</span>, y <span class="math">F(n) = n</span> es un polinomio de grado 1: como <span class="math">1</span> es raíz simple, se prueba <span class="math">p_n = n(An + B)</span>. Sustituyendo, <span class="math">An^2 + Bn = A(n-1)^2 + B(n-1) + n</span>, es decir, <span class="math">0 = -2An + A - B + n</span> para todo <span class="math">n</span>: <span class="math">A = B = 1/2</span>. Con <span class="math">S_0 = 0</span> la parte homogénea es cero, y <span class="math">S_n = n(n+1)/2</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c4-ej-resonancia"><p class="enunciado-t"><b>Ejemplo 4.12</b> <span class="nombre">(resonancia)</span></p><p><span class="math">a_n = 2a_{n-1} + 2^n</span>, <span class="math">a_0 = 1</span>. Probar <span class="math">A 2^n</span> falla (<span class="math">A 2^n = A 2^n + 2^n</span> es imposible), porque <span class="math">2</span> es raíz de <span class="math">x - 2</span>. Se prueba <span class="math">A n 2^n</span>: <span class="math">An2^n = 2A(n-1)2^{n-1} + 2^n</span> da <span class="math">A = 1</span>. La general es <span class="math">a_n = \alpha 2^n + n 2^n</span>, y con <span class="math">a_0 = 1</span>, <span class="math">a_n = (n+1)2^n</span>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Resolver recurrencias con SymPy</h3></div><p>SymPy tiene una función, <code>rsolve</code>, que aplica los métodos de este capítulo. Vas a resolver con ella los ejemplos y a comparar con las fórmulas. Entra a la carpeta <code>discretas</code> y activa el entorno, como en el capítulo 1.</p><ol class="steps"><li><span>Guarda este programa como <code>recurrencias.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Recurrencias lineales resueltas con SymPy (rsolve) y comprobadas término a término.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python recurrencias.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import Function, rsolve, simplify, symbols, sqrt, nsimplify</span>
+<span class="ln"></span>
+<span class="ln">n = symbols("n", integer=True, nonnegative=True)</span>
+<span class="ln">a = Function("a")</span>
+<span class="ln"></span>
+<span class="ln">casos = {</span>
+<span class="ln">    "Fibonacci": (a(n) - a(n - 1) - a(n - 2), {a(0): 0, a(1): 1}),</span>
+<span class="ln">    "Raíces 3 y -2": (a(n) - a(n - 1) - 6 * a(n - 2), {a(0): 1, a(1): 8}),</span>
+<span class="ln">    "Raíz doble 2": (a(n) - 4 * a(n - 1) + 4 * a(n - 2), {a(0): 1, a(1): 4}),</span>
+<span class="ln">    "Período 6": (a(n) - a(n - 1) + a(n - 2), {a(0): 0, a(1): 1}),</span>
+<span class="ln">    "Hanói": (a(n) - 2 * a(n - 1) - 1, {a(0): 0}),</span>
+<span class="ln">    "Gauss": (a(n) - a(n - 1) - n, {a(0): 0}),</span>
+<span class="ln">    "Resonancia": (a(n) - 2 * a(n - 1) - 2**n, {a(0): 1}),</span>
+<span class="ln">}</span>
+<span class="ln">for nombre, (ecuacion, iniciales) in casos.items():</span>
+<span class="ln">    formula = simplify(rsolve(ecuacion, a(n), iniciales))</span>
+<span class="ln">    valores = [nsimplify(simplify(formula.subs(n, k))) for k in range(10)]</span>
+<span class="ln">    print(f"{nombre:14} a(n) = {formula}")</span>
+<span class="ln">    print(f"{'':14} primeros: {valores}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 23 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python recurrencias.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 recurrencias.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> para Fibonacci, SymPy devuelve la fórmula de Binet con <span class="math">\sqrt5</span>, y aun así los diez primeros valores son enteros: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34. Las otras fórmulas son las del capítulo, a veces escritas de otra manera: <span class="math">2 \cdot 3^n - (-2)^n</span>, <span class="math">(n+1)2^n</span>, <span class="math">2^n - 1</span> y <span class="math">n(n+1)/2</span>. Para el período 6, SymPy escribe la solución con potencias de números complejos (o con senos y cosenos, según la versión), pero los valores son <span class="math">0, 1, 1, 0, -1, -1, 0, \dots</span>: la parte imaginaria se cancela, como dice el teorema de las raíces complejas.</p></div></section>
+<section><h2>Divide y vencerás y el teorema maestro, demostrado</h2><div class="prose"><p>La estrategia de <b>divide y vencerás</b> (<i>divide and conquer</i>) resuelve un problema de tamaño <span class="math">n</span> partiéndolo en <span class="math">a</span> subproblemas de tamaño <span class="math">n/b</span>, resolviéndolos con la misma estrategia y combinando las respuestas con un trabajo <span class="math">f(n)</span>. Su costo cumple</p><div class="math-display" id="eq:c4-dyv">T(n) = a\,T(n/b) + f(n).\tag{4.2}</div><p>Buscar una placa en una lista ordenada de un millón, mirando la del medio y descartando la mitad que no sirve, es <span class="math">T(n) = T(n/2) + 1</span>. Ordenar una lista partiéndola en dos mitades, ordenándolas y mezclándolas es <span class="math">T(n) = 2T(n/2) + n</span>. Estas recurrencias no son lineales con coeficientes constantes en <span class="math">n</span>, pero tienen su propio teorema. Para enunciarlo hace falta comparar el crecimiento de funciones.</p></div><div class="enunciado enunciado-definicion" id="c4-def-theta"><p class="enunciado-t"><b>Definición 4.13</b> <span class="nombre">(notación asintótica)</span></p><p>Para funciones positivas <span class="math">f</span> y <span class="math">g</span>, se escribe <span class="math">f(n) = O(g(n))</span> (<b>O grande</b>, <i>big O</i>) si existen <span class="math">C &gt; 0</span> y <span class="math">n_0</span> con <span class="math">f(n) \le C\,g(n)</span> para todo <span class="math">n \ge n_0</span>; <span class="math">f(n) = \Omega(g(n))</span> si <span class="math">g(n) = O(f(n))</span>; y <span class="math">f(n) = \Theta(g(n))</span> si valen las dos: <span class="math">f</span> y <span class="math">g</span> crecen al mismo ritmo, salvo constantes.</p></div><div class="enunciado enunciado-lema" id="c4-potencias"><p class="enunciado-t"><b>Lema 4.14</b> <span class="nombre">(intercambio de bases)</span></p><p>Para <span class="math">a, b &gt; 0</span>, <span class="math">b \ne 1</span> y <span class="math">n &gt; 0</span>: <span class="math">a^{\log_b n} = n^{\log_b a}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c4-potencias">Lema 4.14</a></summary><p>Los dos lados son positivos y sus logaritmos en base <span class="math">b</span> son iguales: <span class="math">\log_b n \cdot \log_b a</span> en ambos casos. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c4-maestro"><p class="enunciado-t"><b>Teorema 4.15</b> <span class="nombre">(teorema maestro)</span></p><p>Sean <span class="math">a \ge 1</span>, <span class="math">b \ge 2</span> enteros, <span class="math">c &gt; 0</span> y <span class="math">d \ge 0</span> reales, y sea <span class="math">T</span> definida en las potencias de <span class="math">b</span> por <span class="math">T(1) = t_0 &gt; 0</span> y <span class="math">T(n) = a\,T(n/b) + c\,n^d</span> para <span class="math">n \ge b</span>. Entonces</p><div class="math-display">T(n) = \begin{cases} \Theta(n^d) &amp; \text{si } a &lt; b^d, \\ \Theta(n^d \log n) &amp; \text{si } a = b^d, \\ \Theta(n^{\log_b a}) &amp; \text{si } a &gt; b^d. \end{cases}</div></div><div class="prose"><p>La idea de la demostración es desplegar la recurrencia en un árbol: en el nivel <span class="math">j</span> hay <span class="math">a^j</span> subproblemas de tamaño <span class="math">n/b^j</span>, y el trabajo total del nivel es una progresión geométrica de razón <span class="math">a/b^d</span>. Qué término de la progresión domina decide el caso.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c4-maestro">Teorema 4.15</a></summary><p>Sea <span class="math">n = b^k</span>. Aplicando la recurrencia <span class="math">k</span> veces (formalmente, por inducción sobre <span class="math">j</span>),</p><div class="math-display">T(n) = a^j\,T\!\Big(\frac{n}{b^j}\Big) + c\sum_{i=0}^{j-1} a^i \Big(\frac{n}{b^i}\Big)^{d},</div><p>y con <span class="math">j = k</span>, usando <span class="math">n/b^k = 1</span> y el lema (<span class="math">a^k = a^{\log_b n} = n^{\log_b a}</span>),</p><div class="math-display" id="eq:c4-desplegada">T(n) = t_0\, n^{\log_b a} + c\, n^d \sum_{i=0}^{k-1} r^i, \qquad r = \frac{a}{b^d}.\tag{4.3}</div><p>El primer término es el trabajo de las <span class="math">n^{\log_b a}</span> hojas del árbol; el segundo, el de los niveles internos. Distinguimos según <span class="math">r</span>.</p><p><b>Caso <span class="math">a &lt; b^d</span>, es decir, <span class="math">r &lt; 1</span>.</b> La suma geométrica cumple <span class="math">1 \le \sum_{i&lt;k} r^i &lt; \frac{1}{1-r}</span>, así que el segundo término está entre <span class="math">c\,n^d</span> y <span class="math">\frac{c}{1-r}n^d</span>. Como <span class="math">r &lt; 1</span> equivale a <span class="math">\log_b a &lt; d</span>, el primer término es a lo sumo <span class="math">t_0 n^d</span>. En total, <span class="math">c\,n^d \le T(n) \le \big(t_0 + \frac{c}{1-r}\big) n^d</span>: <span class="math">T(n) = \Theta(n^d)</span>.</p><p><b>Caso <span class="math">a = b^d</span>, es decir, <span class="math">r = 1</span>.</b> La suma vale <span class="math">k = \log_b n</span> y <span class="math">\log_b a = d</span>, así que <span class="math">T(n) = t_0 n^d + c\,n^d \log_b n = \Theta(n^d \log n)</span>.</p><p><b>Caso <span class="math">a &gt; b^d</span>, es decir, <span class="math">r &gt; 1</span>.</b> La suma vale <span class="math">\frac{r^k - 1}{r - 1} &lt; \frac{r^k}{r-1}</span>, y <span class="math">r^k = a^k / b^{dk} = n^{\log_b a}/n^d</span>. El segundo término es entonces menor que <span class="math">\frac{c}{r-1}n^{\log_b a}</span>, y el primero es <span class="math">t_0 n^{\log_b a}</span>. En total, <span class="math">t_0 n^{\log_b a} \le T(n) \le \big(t_0 + \frac{c}{r-1}\big) n^{\log_b a}</span>: <span class="math">T(n) = \Theta(n^{\log_b a})</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 420" style="min-width:660px" role="img" aria-label="El árbol de recursión de T de n igual a a T de n sobre b más c n a la d: en el nivel j hay a a la j subproblemas y el trabajo del nivel es c n a la d por r a la j; si r es menor que 1 domina la raíz, si es 1 todos los niveles pesan igual y si es mayor que 1 dominan las hojas">
+<text x="20" y="26" class="t t-xs t-b k-tra">a = 2, b = 2: EL NIVEL j TIENE 2ʲ SUBPROBLEMAS DE TAMAÑO n/2ʲ</text>
+<rect x="258" y="40" width="44" height="24" rx="6" class="c-red"/>
+<text x="280" y="56" class="t t-xs t-b t-mono" text-anchor="middle">n</text>
+<text x="560" y="56" class="t t-s t-mono">nivel 0: c·nᵈ</text>
+<path d="M280 65L160 91" class="ln"/>
+<rect x="138" y="92" width="44" height="24" rx="6" class="c-red"/>
+<text x="160" y="108" class="t t-xs t-b t-mono" text-anchor="middle">n/2</text>
+<path d="M280 65L400 91" class="ln"/>
+<rect x="378" y="92" width="44" height="24" rx="6" class="c-red"/>
+<text x="400" y="108" class="t t-xs t-b t-mono" text-anchor="middle">n/2</text>
+<text x="560" y="108" class="t t-s t-mono">nivel 1: c·nᵈ·r¹</text>
+<path d="M160 117L100 143" class="ln"/>
+<rect x="78" y="144" width="44" height="24" rx="6" class="c-red"/>
+<text x="100" y="160" class="t t-xs t-b t-mono" text-anchor="middle">n/4</text>
+<path d="M160 117L220 143" class="ln"/>
+<rect x="198" y="144" width="44" height="24" rx="6" class="c-red"/>
+<text x="220" y="160" class="t t-xs t-b t-mono" text-anchor="middle">n/4</text>
+<path d="M400 117L340 143" class="ln"/>
+<rect x="318" y="144" width="44" height="24" rx="6" class="c-red"/>
+<text x="340" y="160" class="t t-xs t-b t-mono" text-anchor="middle">n/4</text>
+<path d="M400 117L460 143" class="ln"/>
+<rect x="438" y="144" width="44" height="24" rx="6" class="c-red"/>
+<text x="460" y="160" class="t t-xs t-b t-mono" text-anchor="middle">n/4</text>
+<text x="560" y="160" class="t t-s t-mono">nivel 2: c·nᵈ·r²</text>
+<path d="M100 169L70 195" class="ln"/>
+<rect x="48" y="196" width="44" height="24" rx="6" class="c-red"/>
+<text x="70" y="212" class="t t-xs t-b t-mono" text-anchor="middle">n/8</text>
+<path d="M100 169L130 195" class="ln"/>
+<rect x="108" y="196" width="44" height="24" rx="6" class="c-red"/>
+<text x="130" y="212" class="t t-xs t-b t-mono" text-anchor="middle">n/8</text>
+<path d="M220 169L190 195" class="ln"/>
+<rect x="168" y="196" width="44" height="24" rx="6" class="c-red"/>
+<text x="190" y="212" class="t t-xs t-b t-mono" text-anchor="middle">n/8</text>
+<path d="M220 169L250 195" class="ln"/>
+<rect x="228" y="196" width="44" height="24" rx="6" class="c-red"/>
+<text x="250" y="212" class="t t-xs t-b t-mono" text-anchor="middle">n/8</text>
+<path d="M340 169L310 195" class="ln"/>
+<rect x="288" y="196" width="44" height="24" rx="6" class="c-red"/>
+<text x="310" y="212" class="t t-xs t-b t-mono" text-anchor="middle">n/8</text>
+<path d="M340 169L370 195" class="ln"/>
+<rect x="348" y="196" width="44" height="24" rx="6" class="c-red"/>
+<text x="370" y="212" class="t t-xs t-b t-mono" text-anchor="middle">n/8</text>
+<path d="M460 169L430 195" class="ln"/>
+<rect x="408" y="196" width="44" height="24" rx="6" class="c-red"/>
+<text x="430" y="212" class="t t-xs t-b t-mono" text-anchor="middle">n/8</text>
+<path d="M460 169L490 195" class="ln"/>
+<rect x="468" y="196" width="44" height="24" rx="6" class="c-red"/>
+<text x="490" y="212" class="t t-xs t-b t-mono" text-anchor="middle">n/8</text>
+<text x="560" y="212" class="t t-s t-mono">nivel 3: c·nᵈ·r³</text>
+<text x="280" y="248" class="t t-s t-m" text-anchor="middle">⋮  hasta las hojas: a^(log_b n) = n^(log_b a) subproblemas de tamaño 1</text>
+<rect x="20" y="266" width="245" height="145" rx="12" class="caja"/>
+<text x="34" y="288" class="t t-s t-b t-mono">r = a/bᵈ &lt; 1</text>
+<rect x="34" y="298" width="130" height="11" rx="2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<rect x="34" y="313" width="78" height="11" rx="2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<rect x="34" y="328" width="46.8" height="11" rx="2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<rect x="34" y="343" width="28.6" height="11" rx="2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<rect x="34" y="358" width="16.9" height="11" rx="2" class="caja" style="fill:var(--c-enl);stroke:none"/>
+<text x="180" y="312" class="t t-xs t-m">domina</text>
+<text x="180" y="326" class="t t-xs t-m">la</text>
+<text x="180" y="340" class="t t-xs t-m">raíz</text>
+<text x="142" y="400" class="t t-b t-mono" text-anchor="middle">Θ(nᵈ)</text>
+<rect x="280" y="266" width="245" height="145" rx="12" class="caja"/>
+<text x="294" y="288" class="t t-s t-b t-mono">r = 1</text>
+<rect x="294" y="298" width="78" height="11" rx="2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<rect x="294" y="313" width="78" height="11" rx="2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<rect x="294" y="328" width="78" height="11" rx="2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<rect x="294" y="343" width="78" height="11" rx="2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<rect x="294" y="358" width="78" height="11" rx="2" class="caja" style="fill:var(--c-tra);stroke:none"/>
+<text x="440" y="312" class="t t-xs t-m">todos</text>
+<text x="440" y="326" class="t t-xs t-m">los</text>
+<text x="440" y="340" class="t t-xs t-m">niveles</text>
+<text x="440" y="354" class="t t-xs t-m">igual</text>
+<text x="402" y="400" class="t t-b t-mono" text-anchor="middle">Θ(nᵈ log n)</text>
+<rect x="540" y="266" width="245" height="145" rx="12" class="caja"/>
+<text x="554" y="288" class="t t-s t-b t-mono">r &gt; 1</text>
+<rect x="554" y="298" width="16.9" height="11" rx="2" class="caja" style="fill:var(--c-apl);stroke:none"/>
+<rect x="554" y="313" width="28.6" height="11" rx="2" class="caja" style="fill:var(--c-apl);stroke:none"/>
+<rect x="554" y="328" width="46.8" height="11" rx="2" class="caja" style="fill:var(--c-apl);stroke:none"/>
+<rect x="554" y="343" width="78" height="11" rx="2" class="caja" style="fill:var(--c-apl);stroke:none"/>
+<rect x="554" y="358" width="130" height="11" rx="2" class="caja" style="fill:var(--c-apl);stroke:none"/>
+<text x="700" y="312" class="t t-xs t-m">dominan</text>
+<text x="700" y="326" class="t t-xs t-m">las</text>
+<text x="700" y="340" class="t t-xs t-m">hojas</text>
+<text x="662" y="400" class="t t-b t-mono" text-anchor="middle">Θ(n^(log_b a))</text>
+</svg></div><figcaption><b>El árbol de recursión de <span class="math">T(n) = aT(n/b) + cn^d</span>.</b> Arriba, el árbol con <span class="math">a = 2</span> y <span class="math">b = 2</span>: en el nivel <span class="math">j</span> hay <span class="math">2^j</span> subproblemas de tamaño <span class="math">n/2^j</span>, y a la derecha, el trabajo de cada nivel, <span class="math">c\,n^d r^j</span> con <span class="math">r = a/b^d</span>. Abajo, las tres formas de la columna de trabajos: si <span class="math">r &lt; 1</span>, los niveles se achican y domina la raíz, <span class="math">\Theta(n^d)</span>; si <span class="math">r = 1</span>, todos los niveles pesan lo mismo y hay <span class="math">\log_b n</span> niveles, <span class="math">\Theta(n^d \log n)</span>; si <span class="math">r &gt; 1</span>, los niveles crecen y dominan las hojas, que son <span class="math">n^{\log_b a}</span>, <span class="math">\Theta(n^{\log_b a})</span>.</figcaption></figure><div class="prose"><p>Con el teorema se leen los costos de los ejemplos sin hacer cuentas:</p><ul><li><b>Búsqueda binaria</b>, <span class="math">T(n) = T(n/2) + 1</span>: <span class="math">a = 1</span>, <span class="math">b = 2</span>, <span class="math">d = 0</span>, y <span class="math">a = b^d</span>. <span class="math">T(n) = \Theta(\log n)</span>: un millón de placas se busca en unas 20 comparaciones.</li><li><b>Ordenamiento por mezcla</b> (<i>merge sort</i>), <span class="math">T(n) = 2T(n/2) + n</span>: <span class="math">a = 2 = b^d</span>. <span class="math">T(n) = \Theta(n \log n)</span>.</li><li><b>Multiplicación de Karatsuba</b>, <span class="math">T(n) = 3T(n/2) + n</span>: <span class="math">a = 3 &gt; 2</span>. <span class="math">T(n) = \Theta(n^{\log_2 3}) \approx \Theta(n^{1{,}585})</span>, menos que los <span class="math">n^2</span> pasos de la multiplicación de la escuela.</li><li><b>Multiplicación de matrices de Strassen</b>, <span class="math">T(n) = 7T(n/2) + n^2</span>: <span class="math">a = 7 &gt; 4</span>. <span class="math">T(n) = \Theta(n^{\log_2 7}) \approx \Theta(n^{2{,}807})</span>.</li></ul><p>El teorema vale también cuando <span class="math">n</span> no es una potencia de <span class="math">b</span> y los subproblemas tienen tamaños <span class="math">\lfloor n/b \rfloor</span> o <span class="math">\lceil n/b \rceil</span>, y cuando <span class="math">f(n)</span> es solo <span class="math">\Theta(n^d)</span> en lugar de exactamente <span class="math">c\,n^d</span>: se acota <span class="math">T</span> entre dos recurrencias del tipo demostrado y se usa que <span class="math">T</span> es creciente. La versión general, con <span class="math">f(n)</span> cualquiera, tiene un tercer caso con una condición extra de regularidad, y la generalización de Akra y Bazzi (1998) permite subproblemas de tamaños distintos. El nombre de «teorema maestro» se popularizó con el libro de Cormen, Leiserson, Rivest y Stein; la forma general se debe a Bentley, Haken y Saxe (1980). Hay recurrencias que quedan fuera, como <span class="math">T(n) = 2T(n/2) + n\log n</span>, cuyo <span class="math">f(n)</span> no es una potencia de <span class="math">n</span>: el árbol de recursión sigue funcionando y da <span class="math">\Theta(n \log^2 n)</span>.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El árbol de recursión de T(n) = aT(n/b) + f(n): mueve a, b y f y mira qué nivel domina</h3></div><p class="hint">Mueve <span class="math">a</span> (cuántos subproblemas), <span class="math">b</span> (en cuánto se divide el tamaño) y el exponente <span class="math">d</span> de <span class="math">f(n) = n^d</span>. Cada fila es un nivel del árbol: a la izquierda, cuántos subproblemas tiene; a la derecha, una barra con su trabajo total. Mira cuándo pesa más la raíz, cuándo pesan todos igual y cuándo pesan más las hojas, y compara con el caso del teorema.</p><div class="ctls">
+  <label class="ctl">a: subproblemas <output id="d4l2-a-o"></output><input id="d4l2-a" type="range" min="1" max="8" step="1" value="2"></label>
+  <label class="ctl">b: el tamaño se divide por <output id="d4l2-b-o"></output><input id="d4l2-b" type="range" min="2" max="4" step="1" value="2"></label>
+  <label class="ctl">d: f(n) = nᵈ <output id="d4l2-d-o"></output><input id="d4l2-d" type="range" min="0" max="3" step="0.5" value="1"></label>
+  <label class="ctl">niveles, k (n = bᵏ) <output id="d4l2-k-o"></output><input id="d4l2-k" type="range" min="2" max="8" step="1" value="6"></label>
+</div>
+<div class="btns"><button type="button" id="d4l2-bs">Búsqueda binaria</button><button type="button" id="d4l2-ms">Merge sort</button><button type="button" id="d4l2-ka">Karatsuba</button><button type="button" id="d4l2-st">Strassen</button></div>
+<canvas id="d4l2-c" role="img" aria-label="Una fila por nivel del árbol de recursión: a la izquierda los subproblemas del nivel como puntos, a la derecha una barra con el trabajo total del nivel"></canvas>
+<div class="readout" id="d4l2-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El teorema maestro en números</h3></div><p>Vas a calcular exactamente <span class="math">T(n)</span> para los cuatro algoritmos de la lista, con <span class="math">n</span> potencia de 2, y a dividirlo por lo que predice el teorema: si el cociente se estabiliza, el teorema acierta. En la carpeta <code>discretas</code>, con el entorno activo:</p><ol class="steps"><li><span>Guarda este programa como <code>maestro.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""T(n) = a T(n/b) + n^d calculado exactamente y comparado con el teorema maestro.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python maestro.py</span>
+<span class="ln">"""</span>
+<span class="ln">from functools import lru_cache</span>
+<span class="ln">from math import log</span>
+<span class="ln"></span>
+<span class="ln">casos = {"búsqueda binaria": (1, 2, 0), "merge sort": (2, 2, 1),</span>
+<span class="ln">         "Karatsuba": (3, 2, 1), "Strassen": (7, 2, 2)}</span>
+<span class="ln"></span>
+<span class="ln">for nombre, (a, b, d) in casos.items():</span>
+<span class="ln">    @lru_cache(maxsize=None)</span>
+<span class="ln">    def T(n):</span>
+<span class="ln">        return 1 if n == 1 else a * T(n // b) + n**d</span>
+<span class="ln"></span>
+<span class="ln">    e = log(a, b)</span>
+<span class="ln">    if a &lt; b**d:</span>
+<span class="ln">        prediccion, texto = (lambda n: n**d), f"n^{d}"</span>
+<span class="ln">    elif a == b**d:</span>
+<span class="ln">        prediccion, texto = (lambda n: n**d * log(n, b)), f"n^{d} log n"</span>
+<span class="ln">    else:</span>
+<span class="ln">        prediccion, texto = (lambda n: n**e), f"n^{e:.3f}"</span>
+<span class="ln">    cocientes = [T(b**k) / prediccion(b**k) for k in (5, 10, 15, 20)]</span>
+<span class="ln">    print(f"{nombre:17} a={a} b={b} d={d}  Θ({texto:10})  T/predicción:",</span>
+<span class="ln">          "  ".join(f"{q:.3f}" for q in cocientes))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 25 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python maestro.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 maestro.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> para cada algoritmo, los cuatro cocientes (con <span class="math">n = 2^5, 2^{10}, 2^{15}, 2^{20}</span>) se acercan a una constante: algo más de 1 para la búsqueda binaria y el <i>merge sort</i> (el <span class="math">+1</span> de las hojas pesa cada vez menos), 3 para Karatsuba y <span class="math">7/3 \approx 2{,}333</span> para Strassen, las constantes <span class="math">t_0 + \frac{c}{r-1}</span> de la demostración. Si en vez de dividir por la predicción correcta divides por <span class="math">n^2</span> en Karatsuba, el cociente se va a cero: <span class="math">n^{1{,}585}</span> crece más despacio.</p></div></section>
+<section><h2>El análisis de algoritmos concretos está en Algoritmos</h2><div class="prose"><p>Este capítulo dio las herramientas para <b>resolver</b> recurrencias. Escribir la recurrencia de un algoritmo concreto (contar con cuidado qué hace en cada llamada), demostrar que es correcto y compararlo con otros es el trabajo del curso de <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos</a>, que analiza búsqueda binaria, <i>merge sort</i>, <i>quicksort</i>, los algoritmos de multiplicación y la programación dinámica con estas herramientas. El capítulo siguiente de este curso, el de funciones generadoras, da una segunda manera de resolver recurrencias lineales, sin adivinar la forma de la solución particular.</p></div><figure class="fig fig-esquema" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 800 330" style="min-width:660px" role="img" aria-label="Quién hace qué con una recurrencia: este curso la modela, la resuelve y demuestra el teorema maestro; el curso de Algoritmos escribe la recurrencia de cada algoritmo; en el medio, búsqueda binaria, merge sort, Karatsuba y Strassen con su resultado">
+<defs><marker id="c4d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="15" y="15" width="220" height="300" rx="12" class="c-red" style="fill-opacity:.3"/>
+<text x="30" y="40" class="t t-xs t-b k-red">MATEMÁTICAS DISCRETAS</text>
+<text x="30" y="76" class="t t-s">· modelar con recurrencias</text>
+<text x="30" y="118" class="t t-s">· ecuación característica</text>
+<text x="30" y="160" class="t t-s">· solución particular</text>
+<text x="30" y="202" class="t t-s">· funciones generadoras (cap. 5)</text>
+<text x="30" y="244" class="t t-s">· teorema maestro, demostrado</text>
+<rect x="565" y="15" width="220" height="300" rx="12" class="c-tra" style="fill-opacity:.3"/>
+<text x="580" y="40" class="t t-xs t-b k-tra">ALGORITMOS</text>
+<text x="580" y="76" class="t t-s">· escribir la recurrencia</text>
+<text x="580" y="118" class="t t-s">· de cada algoritmo</text>
+<text x="580" y="160" class="t t-s">· demostrar que es correcto</text>
+<text x="580" y="202" class="t t-s">· comparar y medir</text>
+<text x="580" y="244" class="t t-s">· programación dinámica</text>
+<text x="400" y="40" class="t t-xs t-b k-tra" text-anchor="middle">(a, b, d) → TEOREMA MAESTRO</text>
+<rect x="265" y="58" width="270" height="50" rx="8" class="caja"/>
+<text x="280" y="79" class="t t-s t-b">búsqueda binaria</text>
+<text x="520" y="79" class="t t-s t-mono" text-anchor="end">(1, 2, 0)</text>
+<text x="400" y="98" class="t t-s t-b t-mono k-enl" text-anchor="middle">Θ(log n)</text>
+<path d="M237 83L261 83" class="ln" marker-end="url(#c4d5-m)"/>
+<path d="M563 83L539 83" class="ln" marker-end="url(#c4d5-m)"/>
+<rect x="265" y="122" width="270" height="50" rx="8" class="caja"/>
+<text x="280" y="143" class="t t-s t-b">merge sort</text>
+<text x="520" y="143" class="t t-s t-mono" text-anchor="end">(2, 2, 1)</text>
+<text x="400" y="162" class="t t-s t-b t-mono k-enl" text-anchor="middle">Θ(n log n)</text>
+<path d="M237 147L261 147" class="ln" marker-end="url(#c4d5-m)"/>
+<path d="M563 147L539 147" class="ln" marker-end="url(#c4d5-m)"/>
+<rect x="265" y="186" width="270" height="50" rx="8" class="caja"/>
+<text x="280" y="207" class="t t-s t-b">Karatsuba</text>
+<text x="520" y="207" class="t t-s t-mono" text-anchor="end">(3, 2, 1)</text>
+<text x="400" y="226" class="t t-s t-b t-mono k-enl" text-anchor="middle">Θ(n^1,585)</text>
+<path d="M237 211L261 211" class="ln" marker-end="url(#c4d5-m)"/>
+<path d="M563 211L539 211" class="ln" marker-end="url(#c4d5-m)"/>
+<rect x="265" y="250" width="270" height="50" rx="8" class="caja"/>
+<text x="280" y="271" class="t t-s t-b">Strassen</text>
+<text x="520" y="271" class="t t-s t-mono" text-anchor="end">(7, 2, 2)</text>
+<text x="400" y="290" class="t t-s t-b t-mono k-enl" text-anchor="middle">Θ(n^2,807)</text>
+<path d="M237 275L261 275" class="ln" marker-end="url(#c4d5-m)"/>
+<path d="M563 275L539 275" class="ln" marker-end="url(#c4d5-m)"/>
+</svg></div><figcaption><b>Quién hace qué con una recurrencia.</b> A la izquierda, este curso: modelar con recurrencias, resolverlas con la ecuación característica o con funciones generadoras y demostrar el teorema maestro. A la derecha, el curso de Algoritmos: escribir la recurrencia de cada algoritmo y compararlos. En el medio, cuatro algoritmos con sus parámetros <span class="math">(a, b, d)</span> y el resultado del teorema: búsqueda binaria, <i>merge sort</i>, Karatsuba y Strassen.</figcaption></figure><div class="prose"><p>Las recurrencias lineales también viven fuera del análisis de algoritmos. Un <b>registro de desplazamiento con retroalimentación lineal</b> (<i>linear feedback shift register</i>, LFSR) es un circuito que genera bits con una recurrencia lineal módulo 2, como <span class="math">s_n = s_{n-3} + s_{n-7} \pmod 2</span>. Se usa para mezclar los bits antes de transmitirlos en Wi-Fi, para generar los códigos de los satélites GPS y para calcular sumas de verificación: su período y sus propiedades se estudian con el polinomio característico, igual que aquí, pero con aritmética módulo 2.</p></div><div class="caso"><b>Un caso real</b><p>En 1960, Andréi Kolmogórov, uno de los matemáticos más importantes del siglo, conjeturó en un seminario en Moscú que multiplicar dos números de <span class="math">n</span> cifras requería del orden de <span class="math">n^2</span> operaciones. Una semana después, Anatoli Karatsuba, un estudiante de 23 años, le mostró un método que hacía tres multiplicaciones de mitades en lugar de cuatro, con costo <span class="math">\Theta(n^{\log_2 3})</span>, y la conjetura cayó. El método se publicó en 1962. Hoy está en el código de casi todos los programas que multiplican números grandes: el intérprete de Python lo usa para multiplicar enteros cuando pasan de cierto tamaño, y bibliotecas como GMP lo combinan con métodos aún más rápidos para números de millones de cifras.</p></div><div class="ml"><b>En la práctica</b><p><b>Cuándo basta el teorema y cuándo no.</b> El teorema maestro da el ritmo de crecimiento, pero no la constante: un algoritmo <span class="math">\Theta(n^{1{,}585})</span> con una constante grande pierde contra uno <span class="math">\Theta(n^2)</span> con una constante pequeña mientras <span class="math">n</span> sea chico. Por eso Python multiplica con el método de la escuela los enteros pequeños y cambia a Karatsuba solo por encima de unas decenas de «dígitos» internos, y las bibliotecas de álgebra lineal usan Strassen solo para matrices grandes, si es que lo usan. Medir con datos reales, como en la práctica, es tan importante como el teorema.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c4-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Resuelve <span class="math">a_n = 5a_{n-1} - 6a_{n-2}</span> con <span class="math">a_0 = 2</span> y <span class="math">a_1 = 5</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">x^2 - 5x + 6 = (x-2)(x-3)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a_n = \alpha 2^n + \beta 3^n</span>; <span class="math">\alpha + \beta = 2</span> y <span class="math">2\alpha + 3\beta = 5</span> dan <span class="math">\alpha = \beta = 1</span>: <span class="math">a_n = 2^n + 3^n</span>.</p></details><div class="ejercicio" id="c4-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuántas cadenas de 10 bits no tienen dos unos seguidos?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">c_n = F_{n+2}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">c_{10} = F_{12} = 144</span>.</p></details><div class="ejercicio" id="c4-ejr-3"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Resuelve <span class="math">a_n = 6a_{n-1} - 9a_{n-2}</span> con <span class="math">a_0 = 1</span> y <span class="math">a_1 = 6</span>.</p></div><details class="pista"><summary>Pista</summary><p>Raíz doble.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(x - 3)^2</span>: <span class="math">a_n = (\alpha + \beta n)3^n</span>, con <span class="math">\alpha = 1</span> y <span class="math">3(1 + \beta) = 6</span>, <span class="math">\beta = 1</span>: <span class="math">a_n = (n+1)3^n</span>.</p></details><div class="ejercicio" id="c4-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un préstamo de 10.000 se paga con interés mensual del 1 % y cuota fija <span class="math">c</span>: <span class="math">s_n = 1{,}01\,s_{n-1} - c</span>, <span class="math">s_0 = 10.000</span>. Encuentra <span class="math">s_n</span> y la cuota que lo deja en cero en 24 meses.</p></div><details class="pista"><summary>Pista</summary><p>Particular constante: <span class="math">A = 1{,}01A - c</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A = 100c</span>, así que <span class="math">s_n = (10.000 - 100c)\,1{,}01^n + 100c</span>. Con <span class="math">s_{24} = 0</span>: <span class="math">c = \dfrac{100 \cdot 1{,}01^{24}}{1{,}01^{24} - 1} \approx 470{,}73</span>.</p></details><div class="ejercicio" id="c4-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Aplica el teorema maestro a <span class="math">T(n) = 4T(n/2) + n</span>, <span class="math">T(n) = 4T(n/2) + n^2</span> y <span class="math">T(n) = 4T(n/2) + n^3</span>.</p></div><details class="pista"><summary>Pista</summary><p>Compara <span class="math">a = 4</span> con <span class="math">b^d = 2^d</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\Theta(n^2)</span> (las hojas dominan), <span class="math">\Theta(n^2 \log n)</span> (empate) y <span class="math">\Theta(n^3)</span> (la raíz domina).</p></details><div class="ejercicio" id="c4-ejr-6"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">F_{m+n} = F_{m}F_{n+1} + F_{m-1}F_n</span> para <span class="math">m \ge 1</span>, <span class="math">n \ge 0</span>, y deduce que <span class="math">F_{2n} = F_n(F_{n+1} + F_{n-1})</span>.</p></div><details class="pista"><summary>Pista</summary><p>Inducción sobre <span class="math">n</span>, o cuenta las maneras de subir una escalera de <span class="math">m + n - 1</span> escalones según si pisas el escalón <span class="math">m - 1</span> o no.</p></details><details class="solucion"><summary>Solución</summary><p>Por inducción sobre <span class="math">n</span>: con <span class="math">n = 0</span> queda <span class="math">F_m = F_m</span>, y con <span class="math">n = 1</span>, <span class="math">F_{m+1} = F_m + F_{m-1}</span>. Si vale para <span class="math">n - 1</span> y <span class="math">n</span>, sumando las dos igualdades y usando la recurrencia en cada factor se obtiene la de <span class="math">n + 1</span>. Con <span class="math">m = n</span> queda <span class="math">F_{2n} = F_nF_{n+1} + F_{n-1}F_n</span>. Esta fórmula y su compañera para <span class="math">F_{2n+1}</span> calculan <span class="math">F_n</span> en <span class="math">O(\log n)</span> pasos.</p></details></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una recurrencia describe una sucesión por su relación con los términos anteriores, y aparece cada vez que un conteo se arma mirando el primer paso: escaleras, conejos, cadenas, Hanói. Si es lineal, homogénea y de coeficientes constantes, se resuelve buscando soluciones <span class="math">r^n</span>: <span class="math">r</span> debe ser raíz del polinomio característico, las raíces dobles agregan un factor <span class="math">n</span> y las complejas dan oscilaciones con senos y cosenos; las condiciones iniciales fijan las constantes. Si no es homogénea, se suma una solución particular. Las recurrencias de divide y vencerás, <span class="math">T(n) = aT(n/b) + cn^d</span>, se resuelven con el teorema maestro, que compara <span class="math">a</span> con <span class="math">b^d</span> en el árbol de recursión: domina la raíz, empatan todos los niveles o dominan las hojas. Una recurrencia lineal se resuelve con las raíces de un polinomio.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la escalera de 10 escalones se sube de 89 maneras?</summary><p>Porque, mirando el primer paso, <span class="math">E_n = E_{n-1} + E_{n-2}</span> con <span class="math">E_0 = E_1 = 1</span>, que es Fibonacci corrida: <span class="math">E_{10} = F_{11} = 89</span>.</p></details><details><summary>¿Cuál es el polinomio característico de <span class="math">a_n = 3a_{n-1} + 4a_{n-2}</span> y cuál es su solución general?</summary><p><span class="math">x^2 - 3x - 4 = (x-4)(x+1)</span>; la solución general es <span class="math">\alpha 4^n + \beta(-1)^n</span>.</p></details><details><summary>¿Qué cambia cuando la raíz es doble?</summary><p>Hace falta una segunda solución independiente, y es <span class="math">n r^n</span>; la general es <span class="math">(\alpha + \beta n) r^n</span>.</p></details><details><summary>¿Qué indica el módulo de las raíces complejas?</summary><p>Si la oscilación crece (<span class="math">\rho &gt; 1</span>), se apaga (<span class="math">\rho &lt; 1</span>) o se repite sin cambiar de tamaño (<span class="math">\rho = 1</span>).</p></details><details><summary>¿Por qué para <span class="math">a_n = 2a_{n-1} + 2^n</span> no sirve probar <span class="math">A 2^n</span>?</summary><p>Porque <span class="math">2^n</span> ya es solución de la parte homogénea, así que no puede producir el término <span class="math">2^n</span>; hay que probar <span class="math">A n 2^n</span>.</p></details><details><summary>¿Qué dice el teorema maestro de <span class="math">T(n) = 2T(n/2) + n</span>?</summary><p><span class="math">a = 2 = b^d</span>: todos los niveles del árbol pesan lo mismo, <span class="math">n</span>, y hay <span class="math">\log_2 n</span> niveles, así que <span class="math">T(n) = \Theta(n \log n)</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué relación hay entre la razón áurea y el pentágono regular, y por qué <span class="math">F_{n+1}/F_n</span> tiende a ella?<small>Pista: busca «razón áurea pentágono cociente Fibonacci».</small></li><li>¿Qué es el teorema de Akra-Bazzi y qué recurrencias resuelve que el teorema maestro no?<small>Pista: busca «Akra Bazzi method 1998».</small></li><li>¿Qué algoritmo usa GMP para multiplicar números de millones de cifras y qué tiene que ver con la transformada de Fourier?<small>Pista: busca «Schönhage-Strassen multiplication FFT GMP».</small></li><li>¿Qué es un LFSR de período máximo y qué tiene que ver con los polinomios primitivos módulo 2?<small>Pista: busca «LFSR maximal length primitive polynomial».</small></li><li>¿Qué es la recurrencia logística <span class="math">x_{n+1} = r x_n (1 - x_n)</span> y por qué no se puede resolver con los métodos de este capítulo?<small>Pista: busca «mapa logístico caos no lineal».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://discrete.openmathbooks.org/dmoi3/sec_recurrence.html" target="_blank" rel="noopener">Discrete Mathematics: An Open Introduction <small>la sección del libro abierto de Oscar Levin sobre recurrencias y la ecuación característica, en inglés</small></a><a class="vid" href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf" target="_blank" rel="noopener">Mathematics for Computer Science <small>el libro del MIT, con un capítulo sobre recurrencias lineales y de divide y vencerás, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/solvers/solvers.html" target="_blank" rel="noopener">rsolve en SymPy <small>la documentación de los resolutores de SymPy, con <code>rsolve</code> para recurrencias, en inglés</small></a><a class="vid" href="https://oeis.org/A000045" target="_blank" rel="noopener">Sucesión A000045 en la OEIS <small>la sucesión de Fibonacci y cientos de sus propiedades, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const NT=16;
+  const nf=(x,d)=>{if(!isFinite(x))return '—';const r=Math.abs(x)<1e-9?0:x;let s=Math.abs(r)>=1e7?r.toExponential(3):(+r.toFixed(d)).toString();return s.replace('-','−').replace('.',',');};
+  let terms=[],form=[];
+  function resolver(c1,c2,a0,a1,d){
+    // devuelve {f: n=>valor, txt, raices, nota}
+    const R={};
+    // solución particular
+    let p=n=>0,ptxt='';
+    if(d!==0){
+      if(Math.abs(1-c1-c2)>1e-12){const A=d/(1-c1-c2);p=n=>A;ptxt=' + '+nf(A,4);R.part='constante: A = d/(1 − c₁ − c₂) = '+nf(A,4);}
+      else if(Math.abs(c1+2*c2)>1e-12){const A=d/(c1+2*c2);p=n=>A*n;ptxt=' + '+nf(A,4)+'·n';R.part='1 es raíz simple (resonancia): p = A·n con A = '+nf(A,4);}
+      else{const A=d/2;p=n=>A*n*n;ptxt=' + '+nf(A,4)+'·n²';R.part='1 es raíz doble: p = A·n² con A = '+nf(A,4);}
+    }
+    const b0=a0-p(0),b1=a1-p(1);
+    if(c2===0){
+      if(c1===0){R.f=n=>n===0?a0:n===1?a1:d;R.txt='aₙ = '+nf(d,4)+' para n ≥ 2';R.raices='c₁ = c₂ = 0: no hay recurrencia de verdad';return R;}
+      const al=b1/c1;R.f=n=>n===0?a0:al*Math.pow(c1,n)+p(n);R.txt='aₙ = '+nf(al,4)+'·('+nf(c1,2)+')ⁿ'+ptxt+'  (n ≥ 1)';R.raices='c₂ = 0: orden 1, raíz '+nf(c1,2);return R;
+    }
+    const disc=c1*c1+4*c2;
+    if(disc>1e-12){const r1=(c1+Math.sqrt(disc))/2,r2=(c1-Math.sqrt(disc))/2,al=(b1-b0*r2)/(r1-r2),be=(b0*r1-b1)/(r1-r2);
+      R.f=n=>al*Math.pow(r1,n)+be*Math.pow(r2,n)+p(n);R.txt='aₙ = '+nf(al,4)+'·('+nf(r1,4)+')ⁿ + '+nf(be,4)+'·('+nf(r2,4)+')ⁿ'+ptxt;
+      R.raices='raíces reales distintas: r₁ = '+nf(r1,4)+', r₂ = '+nf(r2,4)+(Math.abs(r1)!==Math.abs(r2)?' · crece como la de mayor módulo, '+nf(Math.max(Math.abs(r1),Math.abs(r2)),4)+'ⁿ':'');}
+    else if(disc>-1e-12){const r=c1/2,al=b0,be=b1/r-al;R.f=n=>(al+be*n)*Math.pow(r,n)+p(n);R.txt='aₙ = ('+nf(al,4)+' + '+nf(be,4)+'·n)·('+nf(r,4)+')ⁿ'+ptxt;R.raices='raíz doble r = '+nf(r,4)+': aparece el factor n';}
+    else{const rho=Math.sqrt(-c2),th=Math.atan2(Math.sqrt(-disc)/2,c1/2),al=b0,be=(b1/rho-al*Math.cos(th))/Math.sin(th);
+      R.f=n=>Math.pow(rho,n)*(al*Math.cos(n*th)+be*Math.sin(n*th))+p(n);
+      R.txt='aₙ = '+nf(rho,4)+'ⁿ·('+nf(al,4)+'·cos(n·'+nf(th*180/Math.PI,2)+'°) + '+nf(be,4)+'·sen(n·'+nf(th*180/Math.PI,2)+'°))'+ptxt;
+      R.raices='raíces complejas ρe^(±iθ): ρ = '+nf(rho,4)+', θ = '+nf(th*180/Math.PI,2)+'° · '+(Math.abs(rho-1)<1e-9?'ρ = 1: oscila sin crecer'+(Math.abs(360/(th*180/Math.PI)-Math.round(360/(th*180/Math.PI)))<1e-9?', período '+Math.round(360/(th*180/Math.PI)):''):rho>1?'ρ > 1: la oscilación crece':'ρ < 1: la oscilación se apaga');}
+    return R;
+  }
+  const sl=v=>Math.sign(v)*Math.log10(1+Math.abs(v));
+  const dibujar=canvasWidget($('#d4l1-cv'),.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!terms.length)return;
+    const m=Math.max(1,...terms.map(v=>Math.abs(sl(v))),...form.map(v=>isFinite(v)?Math.abs(sl(v)):0));
+    const pos=terms.every(v=>v>=0)&&form.every(v=>!isFinite(v)||v>-1e-9),y0=pos?h-18:h/2,esc=(pos?h-30:h/2-14)/m,bw=(w-20)/NT;
+    ctx.strokeStyle=tok('--line');ctx.beginPath();ctx.moveTo(10,y0);ctx.lineTo(w-10,y0);ctx.stroke();
+    ctx.font='10px '+tok('--f-mono');ctx.textAlign='center';
+    terms.forEach((v,i)=>{const x=10+bw*i;ctx.fillStyle=tok('--accent');ctx.globalAlpha=.75;const hh=sl(v)*esc;ctx.fillRect(x+bw*.18,hh>0?y0-hh:y0,bw*.64,Math.abs(hh));ctx.globalAlpha=1;
+      const f=form[i];if(isFinite(f)){ctx.beginPath();ctx.arc(x+bw/2,y0-sl(f)*esc,3.5,0,7);ctx.fillStyle=tok('--warm');ctx.fill();}
+      ctx.fillStyle=tok('--muted');ctx.fillText(String(i),x+bw/2,h-3);});
+  });
+  function leer(){
+    const g=id=>+$('#d4l1-'+id).value,c1=g('c1'),c2=g('c2'),a0=g('a0'),a1=g('a1'),d=g('d');
+    ['c1','c2','a0','a1','d'].forEach(id=>$('#d4l1-'+id+'-o').textContent=nf(g(id),1));
+    terms=[a0,a1];for(let n=2;n<NT;n++)terms.push(c1*terms[n-1]+c2*terms[n-2]+d);
+    const R=resolver(c1,c2,a0,a1,d);form=terms.map((_,n)=>R.f(n));
+    const err=Math.max(...terms.map((v,n)=>Math.abs(v-form[n])/Math.max(1,Math.abs(v))));
+    let r='<span>Recurrencia: aₙ = '+nf(c1,1)+'·aₙ₋₁ + '+nf(c2,1)+'·aₙ₋₂'+(d?' + '+nf(d,0):'')+' · polinomio: x² − '+nf(c1,1)+'x − '+nf(c2,1)+'</span>';
+    r+='<span>'+R.raices+'</span>';if(R.part)r+='<span>Solución particular: '+R.part+'</span>';
+    r+='<span class="big">'+R.txt.replace(/\+ −/g,'− ')+'</span>';
+    r+=err<1e-6?'<span class="ok">La fórmula reproduce los '+NT+' términos (error relativo &lt; 10⁻⁶).</span>':'<span class="warn">Diferencia máxima relativa: '+nf(err,6)+'</span>';
+    $('#d4l1-out').innerHTML=r;
+    let t='<tr><th>n</th>'+terms.map((_,n)=>'<th>'+n+'</th>').join('')+'</tr>';
+    t+='<tr><th>recurrencia</th>'+terms.map(v=>'<td>'+nf(v,3)+'</td>').join('')+'</tr>';
+    t+='<tr><th>fórmula</th>'+form.map(v=>'<td>'+nf(v,3)+'</td>').join('')+'</tr>';
+    $('#d4l1-tab').innerHTML=t;dibujar();
+  }
+  $('#d4l1-ej').addEventListener('change',e=>{const v=e.target.value.split(',').map(Number);['c1','c2','a0','a1','d'].forEach((id,i)=>$('#d4l1-'+id).value=v[i]);leer();});
+  ['c1','c2','a0','a1','d'].forEach(id=>$('#d4l1-'+id).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const g=id=>+$('#d4l2-'+id).value;
+  const nf=x=>{if(x>=1e6)return x.toExponential(2).replace('.',',');return (Math.round(x*100)/100).toString().replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
+  function niveles(){const a=g('a'),b=g('b'),d=g('d'),k=g('k'),n=Math.pow(b,k),L=[];
+    for(let j=0;j<=k;j++){const sub=Math.pow(a,j),tam=n/Math.pow(b,j);L.push({sub,tam,trab:j<k?sub*Math.pow(tam,d):sub*1});}return {L,n,a,b,d,k};}
+  const dibujar=canvasWidget($('#d4l2-c'),w=>Math.max(.45,Math.min(.8,(g('k')+1)*34/w)),(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const {L,a}=niveles(),filas=L.length,fh=h/filas,izq=Math.min(w*.42,260),max=Math.max(...L.map(x=>x.trab));
+    ctx.font='11px '+tok('--f-mono');ctx.textBaseline='middle';
+    L.forEach((x,j)=>{const y=fh*(j+.5),hoja=j===filas-1;
+      const vis=Math.min(x.sub,48),paso=(izq-70)/Math.max(vis,1);
+      ctx.fillStyle=hoja?tok('--good'):tok('--accent');
+      for(let i=0;i<vis;i++){ctx.beginPath();ctx.arc(64+paso*(i+.5),y,Math.max(1.5,Math.min(6,paso*.38)),0,7);ctx.fill();}
+      ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.fillText((hoja?'hojas':'j='+j),4,y);
+      if(x.sub>vis){ctx.textAlign='right';ctx.fillText('+'+nf(x.sub-vis),izq-2,y-9);}
+      const bw=(w-izq-70)*x.trab/max;
+      ctx.fillStyle=hoja?tok('--good'):tok('--warm');ctx.globalAlpha=.8;ctx.fillRect(izq+6,y-fh*.3,Math.max(1,bw),fh*.6);ctx.globalAlpha=1;
+      ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.fillText(nf(x.trab),izq+10+Math.max(1,bw),y);
+    });
+  });
+  function leer(){
+    ['a','b','d','k'].forEach(id=>$('#d4l2-'+id+'-o').textContent=String(g(id)).replace('.',','));
+    const {L,n,a,b,d}=niveles(),r=a/Math.pow(b,d),e=Math.log(a)/Math.log(b),tot=L.reduce((s,x)=>s+x.trab,0);
+    let caso,pred;
+    if(Math.abs(r-1)<1e-9){caso='a = bᵈ (r = 1): todos los niveles pesan lo mismo → Θ(nᵈ log n)';pred=Math.pow(n,d)*Math.log(n)/Math.log(b);}
+    else if(r<1){caso='a < bᵈ (r = '+nf(r)+' < 1): domina la raíz → Θ(nᵈ) = Θ(n^'+String(d).replace('.',',')+')';pred=Math.pow(n,d);}
+    else{caso='a > bᵈ (r = '+nf(r)+' > 1): dominan las hojas → Θ(n^log_b a) = Θ(n^'+nf(e)+')';pred=Math.pow(n,e);}
+    let s='<span>T(n) = '+a+'·T(n/'+b+') + n^'+String(d).replace('.',',')+', con n = '+b+'^'+g('k')+' = '+nf(n)+'</span>';
+    s+='<span class="big">'+caso+'</span>';
+    s+='<span>log_'+b+' '+a+' = '+nf(e)+' frente a d = '+String(d).replace('.',',')+' · cada nivel multiplica el trabajo por r = a/bᵈ = '+nf(r)+'</span>';
+    s+='<span>Trabajo total: '+nf(tot)+' · predicción del teorema: '+nf(pred)+' · cociente: '+nf(tot/pred)+'</span>';
+    $('#d4l2-out').innerHTML=s;dibujar();
+  }
+  const fijar=(a,b,d)=>{$('#d4l2-a').value=a;$('#d4l2-b').value=b;$('#d4l2-d').value=d;leer();};
+  $('#d4l2-bs').addEventListener('click',()=>fijar(1,2,0));
+  $('#d4l2-ms').addEventListener('click',()=>fijar(2,2,1));
+  $('#d4l2-ka').addEventListener('click',()=>fijar(3,2,1));
+  $('#d4l2-st').addEventListener('click',()=>fijar(7,2,2));
+  ['a','b','d','k'].forEach(id=>$('#d4l2-'+id).addEventListener('input',leer));
+  leer();
+})();
+</script>
+</body>
+</html>

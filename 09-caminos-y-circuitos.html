@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caminos y circuitos · Matemáticas discretas · Matemáticas discretas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="caminos-y-circuitos">
+<header class="topbar"><a class="brand" href="index.html">Matemáticas <b>discretas</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 14</span><h1>Circuitos de Euler y ciclos de Hamilton</h1><p class="lede">Recorrer cada avenida una sola vez o pasar por cada barrio una sola vez: las dos preguntas suenan parecidas y son opuestas. La primera se decide contando grados y se resuelve en tiempo lineal; la segunda no tiene un criterio simple y es uno de los problemas difíciles más famosos de la computación.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>El teorema de Euler, demostrado: cuándo existe un circuito euleriano</h2><div class="prose"><p>Cada madrugada, la barredora de Ciudad Ejemplo sale del depósito en Centro, tiene que pasar por las 14 avenidas principales y volver al depósito. Lo ideal sería no repetir ninguna avenida: 56 km de recorrido, exactamente el largo de la red. ¿Se puede? Es la pregunta de los puentes de Königsberg del capítulo 8, ahora con un camión.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en dibujar una figura sin levantar el lápiz y sin pasar dos veces por la misma línea. La casita con techo en triángulo y una cruz adentro sale, si empiezas en la esquina correcta; otras figuras no salen nunca, por más que lo intentes. Lo que decide es cuántas líneas llegan a cada punto.</p></div><div class="enunciado enunciado-definicion" id="c09-euler-def"><p class="enunciado-t"><b>Definición 9.1</b> <span class="nombre">(sendero y circuito euleriano)</span></p><p>En un grafo o multigrafo <span class="math">G</span>, un <b>sendero euleriano</b> (<i>Eulerian trail</i>) es un sendero que usa cada arista exactamente una vez. Un <b>circuito euleriano</b> (<i>Eulerian circuit</i>) es un sendero euleriano cerrado, que termina donde empezó. Un grafo con un circuito euleriano se llama <b>euleriano</b> (<i>Eulerian</i>).</p></div><div class="prose"><p>Si un grafo tiene vértices aislados, no estorban: el circuito no necesita visitarlos. Por eso los enunciados piden que el grafo sea conexo <b>salvo vértices aislados</b>, es decir, que todas sus aristas estén en una misma componente. Antes del teorema, un lema que también se usa en el capítulo de árboles.</p></div><div class="enunciado enunciado-lema" id="c09-ciclo"><p class="enunciado-t"><b>Lema 9.2</b></p><p>Si todo vértice de un grafo simple tiene grado al menos 2, el grafo contiene un ciclo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-ciclo">Lema 9.2</a></summary><p>Toma un camino <span class="math">P=u_0u_1\dots u_k</span> de largo máximo, que existe porque el grafo es finito. El vértice <span class="math">u_0</span> tiene al menos dos vecinos, así que tiene un vecino <span class="math">w\ne u_1</span>. Si <span class="math">w</span> no estuviera en <span class="math">P</span>, el camino <span class="math">w\,u_0u_1\dots u_k</span> sería más largo que <span class="math">P</span>. Entonces <span class="math">w=u_j</span> para algún <span class="math">j\ge2</span>, y <span class="math">u_0u_1\dots u_ju_0</span> es un ciclo.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En un multigrafo el lema vale igual: un lazo o un par de aristas paralelas ya forman un ciclo (de largo 1 o 2), y si no hay ninguno, el grafo es simple.</p></div><div class="enunciado enunciado-teorema" id="c09-euler"><p class="enunciado-t"><b>Teorema 9.3</b> <span class="nombre">(Euler, 1736; Hierholzer, 1873)</span></p><p>Sea <span class="math">G</span> un multigrafo conexo salvo vértices aislados, con al menos una arista. Entonces <span class="math">G</span> tiene un circuito euleriano si y solo si todos sus vértices tienen grado par.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-euler">Teorema 9.3</a></summary><p><b>Idea:</b> cada pasada por un vértice gasta dos aristas; al revés, se quita un ciclo, se aplica inducción a lo que queda y se empalman los circuitos.</p><p>(<span class="math">\Rightarrow</span>) Recorre el circuito y anota, en cada vértice, las aristas por las que entras y sales. Cada vez que el circuito pasa por un vértice <span class="math">v</span> usa dos aristas distintas que inciden en <span class="math">v</span>: una para llegar y otra para irse. El vértice de partida también: la primera salida se empareja con la última llegada. Como cada arista se usa una sola vez, las aristas de <span class="math">v</span> quedan repartidas en parejas, y <span class="math">\deg(v)</span> es par.</p><p>(<span class="math">\Leftarrow</span>) Por inducción fuerte en el número de aristas <span class="math">m</span>. Si todos los grados son pares y <span class="math">m\ge1</span>, todo vértice no aislado tiene grado al menos 2. Aplicando el lema al subgrafo de los vértices no aislados, hay un ciclo <span class="math">Z</span>. Quita las aristas de <span class="math">Z</span>: cada vértice de <span class="math">Z</span> pierde exactamente 2 de grado, así que en <span class="math">G-E(Z)</span> todos los grados siguen siendo pares. Cada componente de <span class="math">G-E(Z)</span> que tenga aristas tiene menos aristas que <span class="math">G</span> y, por hipótesis de inducción, un circuito euleriano. Además, cada una de esas componentes toca a <span class="math">Z</span>: como <span class="math">G</span> era conexo, alguna arista de <span class="math">G</span> une esa componente con el resto, y esa arista solo pudo estar en <span class="math">Z</span>. Ahora recorre <span class="math">Z</span> y, la primera vez que llegues a un vértice de una componente cuyo circuito aún no usaste, recorre ese circuito completo, que vuelve al mismo vértice, y sigue por <span class="math">Z</span>. El resultado es un circuito cerrado que usa cada arista de <span class="math">Z</span> y de cada componente exactamente una vez.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 345" style="min-width:640px" role="img" aria-label="Dos paneles sobre el teorema de Euler. A la izquierda, por qué los grados deben ser pares: un vértice v con cuatro aristas; el paseo entra por una y sale por otra dos veces, y cada paso gasta dos aristas. A la derecha, por qué bastan, en tres etapas: en un grafo con todos los grados pares se encuentra un ciclo Z, un cuadrado a, b, c, d; al quitarlo quedan dos triángulos, b-e-f y d-g-h, cada uno con grados pares y con su propio circuito por inducción; al final se empalman los circuitos de los triángulos dentro de Z, en los vértices b y d que comparten." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="c9d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c9d1-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<rect x="20" y="30" width="230" height="300" rx="12" class="caja"/>
+<text x="135" y="52" class="t t-xs t-b t-m" text-anchor="middle">NECESARIO: LOS PASOS VAN DE A PARES</text>
+<path d="M71.3 111.3L123.7 163.7" class="ln s-red" style="stroke-width:2.2" marker-end="url(#c9d1-a)"/>
+<path d="M146.3 186.3L198.7 238.7" class="ln s-red" style="stroke-width:2.2" marker-end="url(#c9d1-a)"/>
+<path d="M71.3 238.7L123.7 186.3" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c9d1-b)"/>
+<path d="M146.3 163.7L198.7 111.3" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c9d1-b)"/>
+<circle cx="135.0" cy="175.0" r="16" class="c-fis"/><text x="135" y="180" class="t t-b" text-anchor="middle">v</text>
+<circle cx="60" cy="100" r="5" class="caja"/>
+<circle cx="210" cy="100" r="5" class="caja"/>
+<circle cx="60" cy="250" r="5" class="caja"/>
+<circle cx="210" cy="250" r="5" class="caja"/>
+<text x="80" y="132" class="t t-xs k-red">entra 1</text>
+<text x="160" y="225" class="t t-xs k-red">sale 1</text>
+<text x="70" y="222" class="t t-xs k-apl">entra 2</text>
+<text x="160" y="132" class="t t-xs k-apl">sale 2</text>
+<text x="135" y="292" class="t t-s" text-anchor="middle">Cada paso por v gasta 2 aristas:</text>
+<text x="135" y="310" class="t t-s" text-anchor="middle">deg(v) es par si v no es extremo.</text>
+<rect x="270" y="30" width="490" height="300" rx="12" class="caja"/>
+<text x="515" y="52" class="t t-xs t-b t-m" text-anchor="middle">SUFICIENTE: QUITAR UN CICLO, USAR INDUCCIÓN Y EMPALMAR</text>
+<text x="360" y="316" class="t t-s t-b" text-anchor="middle">1. Un ciclo Z</text>
+<path d="M310.0 180.0L360.0 120.0" class="ln s-fis" style="stroke-width:3.2"/>
+<path d="M360.0 120.0L410.0 180.0" class="ln s-fis" style="stroke-width:3.2"/>
+<path d="M410.0 180.0L360.0 240.0" class="ln s-fis" style="stroke-width:3.2"/>
+<path d="M360.0 240.0L310.0 180.0" class="ln s-fis" style="stroke-width:3.2"/>
+<path d="M360.0 120.0L330.0 70.0" class="ln" style="stroke-width:1.6"/>
+<path d="M330.0 70.0L390.0 70.0" class="ln" style="stroke-width:1.6"/>
+<path d="M390.0 70.0L360.0 120.0" class="ln" style="stroke-width:1.6"/>
+<path d="M360.0 240.0L330.0 285.0" class="ln" style="stroke-width:1.6"/>
+<path d="M330.0 285.0L390.0 285.0" class="ln" style="stroke-width:1.6"/>
+<path d="M390.0 285.0L360.0 240.0" class="ln" style="stroke-width:1.6"/>
+<circle cx="310.0" cy="180.0" r="11" class="caja"/><text x="310" y="184" class="t t-s t-b" text-anchor="middle">a</text>
+<circle cx="360.0" cy="120.0" r="11" class="caja"/><text x="360" y="124" class="t t-s t-b" text-anchor="middle">b</text>
+<circle cx="410.0" cy="180.0" r="11" class="caja"/><text x="410" y="184" class="t t-s t-b" text-anchor="middle">c</text>
+<circle cx="360.0" cy="240.0" r="11" class="caja"/><text x="360" y="244" class="t t-s t-b" text-anchor="middle">d</text>
+<circle cx="330.0" cy="70.0" r="11" class="caja"/><text x="330" y="74" class="t t-s t-b" text-anchor="middle">e</text>
+<circle cx="390.0" cy="70.0" r="11" class="caja"/><text x="390" y="74" class="t t-s t-b" text-anchor="middle">f</text>
+<circle cx="330.0" cy="285.0" r="11" class="caja"/><text x="330" y="290" class="t t-s t-b" text-anchor="middle">g</text>
+<circle cx="390.0" cy="285.0" r="11" class="caja"/><text x="390" y="290" class="t t-s t-b" text-anchor="middle">h</text>
+<text x="520" y="316" class="t t-s t-b" text-anchor="middle">2. Sin Z: grados pares</text>
+<path d="M520.0 120.0L490.0 70.0" class="ln s-red" style="stroke-width:2.6"/>
+<path d="M490.0 70.0L550.0 70.0" class="ln s-red" style="stroke-width:2.6"/>
+<path d="M550.0 70.0L520.0 120.0" class="ln s-red" style="stroke-width:2.6"/>
+<path d="M520.0 240.0L490.0 285.0" class="ln s-enl" style="stroke-width:2.6"/>
+<path d="M490.0 285.0L550.0 285.0" class="ln s-enl" style="stroke-width:2.6"/>
+<path d="M550.0 285.0L520.0 240.0" class="ln s-enl" style="stroke-width:2.6"/>
+<circle cx="470.0" cy="180.0" r="11" class="caja"/><text x="470" y="184" class="t t-s t-b" text-anchor="middle">a</text>
+<circle cx="520.0" cy="120.0" r="11" class="caja"/><text x="520" y="124" class="t t-s t-b" text-anchor="middle">b</text>
+<circle cx="570.0" cy="180.0" r="11" class="caja"/><text x="570" y="184" class="t t-s t-b" text-anchor="middle">c</text>
+<circle cx="520.0" cy="240.0" r="11" class="caja"/><text x="520" y="244" class="t t-s t-b" text-anchor="middle">d</text>
+<circle cx="490.0" cy="70.0" r="11" class="caja"/><text x="490" y="74" class="t t-s t-b" text-anchor="middle">e</text>
+<circle cx="550.0" cy="70.0" r="11" class="caja"/><text x="550" y="74" class="t t-s t-b" text-anchor="middle">f</text>
+<circle cx="490.0" cy="285.0" r="11" class="caja"/><text x="490" y="290" class="t t-s t-b" text-anchor="middle">g</text>
+<circle cx="550.0" cy="285.0" r="11" class="caja"/><text x="550" y="290" class="t t-s t-b" text-anchor="middle">h</text>
+<text x="680" y="316" class="t t-s t-b" text-anchor="middle">3. Empalmar</text>
+<path d="M630.0 180.0L680.0 120.0" class="ln s-fis" style="stroke-width:2.6"/>
+<path d="M680.0 120.0L730.0 180.0" class="ln s-fis" style="stroke-width:2.6"/>
+<path d="M730.0 180.0L680.0 240.0" class="ln s-fis" style="stroke-width:2.6"/>
+<path d="M680.0 240.0L630.0 180.0" class="ln s-fis" style="stroke-width:2.6"/>
+<path d="M680.0 120.0L650.0 70.0" class="ln s-red" style="stroke-width:2.6"/>
+<path d="M650.0 70.0L710.0 70.0" class="ln s-red" style="stroke-width:2.6"/>
+<path d="M710.0 70.0L680.0 120.0" class="ln s-red" style="stroke-width:2.6"/>
+<path d="M680.0 240.0L650.0 285.0" class="ln s-enl" style="stroke-width:2.6"/>
+<path d="M650.0 285.0L710.0 285.0" class="ln s-enl" style="stroke-width:2.6"/>
+<path d="M710.0 285.0L680.0 240.0" class="ln s-enl" style="stroke-width:2.6"/>
+<circle cx="630.0" cy="180.0" r="11" class="caja"/><text x="630" y="184" class="t t-s t-b" text-anchor="middle">a</text>
+<circle cx="680.0" cy="120.0" r="11" class="caja"/><text x="680" y="124" class="t t-s t-b" text-anchor="middle">b</text>
+<circle cx="730.0" cy="180.0" r="11" class="caja"/><text x="730" y="184" class="t t-s t-b" text-anchor="middle">c</text>
+<circle cx="680.0" cy="240.0" r="11" class="caja"/><text x="680" y="244" class="t t-s t-b" text-anchor="middle">d</text>
+<circle cx="650.0" cy="70.0" r="11" class="caja"/><text x="650" y="74" class="t t-s t-b" text-anchor="middle">e</text>
+<circle cx="710.0" cy="70.0" r="11" class="caja"/><text x="710" y="74" class="t t-s t-b" text-anchor="middle">f</text>
+<circle cx="650.0" cy="285.0" r="11" class="caja"/><text x="650" y="290" class="t t-s t-b" text-anchor="middle">g</text>
+<circle cx="710.0" cy="285.0" r="11" class="caja"/><text x="710" y="290" class="t t-s t-b" text-anchor="middle">h</text>
+</svg></div><figcaption><b>Las dos mitades de la demostración.</b> A la izquierda, la mitad «solo si»: cada vez que el recorrido pasa por <span class="math">v</span> entra por una arista y sale por otra, así que las aristas de <span class="math">v</span> se gastan de a dos. A la derecha, la mitad «si», en tres pasos: en un grafo con todos los grados pares se encuentra un ciclo <span class="math">Z</span> (en ámbar); al quitarlo, lo que queda vuelve a tener grados pares y, por inducción, cada pedazo tiene su circuito (los dos triángulos); por último, se empalman esos circuitos en los vértices <span class="math">b</span> y <span class="math">d</span>, donde tocan a <span class="math">Z</span>.</figcaption></figure><div class="enunciado enunciado-corolario" id="c09-sendero"><p class="enunciado-t"><b>Corolario 9.4</b></p><p>Un multigrafo conexo salvo vértices aislados tiene un sendero euleriano que no es cerrado si y solo si tiene exactamente dos vértices de grado impar. En ese caso, el sendero empieza en uno de ellos y termina en el otro.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-sendero">Corolario 9.4</a></summary><p>Si hay un sendero de <span class="math">u</span> a <span class="math">v</span> con <span class="math">u\ne v</span>, agrega una arista nueva <span class="math">uv</span>: el sendero más esa arista es un circuito euleriano del multigrafo nuevo, que tiene todos los grados pares por el teorema. Al quitar la arista agregada, <span class="math">u</span> y <span class="math">v</span> pierden 1 y quedan impares, y los demás siguen pares. Al revés, si <span class="math">u</span> y <span class="math">v</span> son los únicos impares, agrega la arista <span class="math">uv</span>; ahora todos son pares y hay un circuito euleriano, que se puede empezar justo después de la arista nueva. Al quitarla queda un sendero de <span class="math">u</span> a <span class="math">v</span> que usa todas las aristas originales.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ya se puede responder la pregunta de la barredora. En la ciudad, Puerto, El Prado, Los Cedros y Bellavista tienen grado 3: cuatro vértices impares. No hay circuito euleriano, y tampoco sendero, porque harían falta cero o dos. <b>La barredora no puede recorrer las 14 avenidas sin repetir ninguna</b>, empiece donde empiece. Königsberg tenía el mismo problema con sus cuatro zonas de grado impar.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Recorre cada calle una vez</h3></div><p class="hint">Toca un barrio para empezar y luego toca barrios vecinos para avanzar: cada avenida que usas se marca y no se puede volver a usar. Los barrios de grado impar están marcados con un anillo. Prueba en Königsberg, en la ciudad y en la ciudad con dos avenidas duplicadas (las del cartero chino, más abajo): el laboratorio te dice, antes de empezar, si el recorrido es posible y desde dónde.</p><style>
+[id="09-lab-1"] svg.c9l1-g{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;user-select:none}
+[id="09-lab-1"] .c9l1-teclado{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font:500 .82rem var(--f-display)}
+[id="09-lab-1"] .c9l1-teclado select{width:auto}
+[id="09-lab-1"] .c9l1-ruta{font:500 .86rem var(--f-mono);overflow-wrap:anywhere;margin:6px 0 0}
+</style>
+<div class="btns" role="group" aria-label="Grafo" id="c9l1-gr">
+  <button type="button" data-g="kon" aria-pressed="true">Königsberg</button>
+  <button type="button" data-g="casa" aria-pressed="false">La casita</button>
+  <button type="button" data-g="ciudad" aria-pressed="false">La ciudad</button>
+  <button type="button" data-g="cartero" aria-pressed="false">Ciudad con P–B y D–E dobles</button>
+</div>
+<div class="btns">
+  <button type="button" id="c9l1-des">Deshacer</button>
+  <button type="button" id="c9l1-rei">Reiniciar</button>
+</div>
+<svg class="c9l1-g" id="c9l1-svg" viewBox="0 0 640 440" role="img" aria-label="El grafo elegido; las aristas usadas se pintan y los vértices de grado impar llevan un anillo"></svg>
+<div class="c9l1-teclado"><span>Con teclado: ir a</span><select id="c9l1-sel" aria-label="Vértice al que vas"></select><button type="button" id="c9l1-ir">Avanzar</button></div>
+<p class="c9l1-ruta" id="c9l1-ruta"></p>
+<div class="readout texto" id="c9l1-out" aria-live="polite"></div></div></section>
+<section><h2>El algoritmo de Hierholzer</h2><div class="prose"><p>La demostración del teorema no solo dice que el circuito existe: dice cómo construirlo. Euler había enunciado el recíproco sin demostrarlo; la prueba y la construcción son de Carl Hierholzer, que murió en 1871 sin publicarlas. Un colega redactó el artículo a partir de lo que Hierholzer le había contado, y salió en 1873. El algoritmo que lleva su nombre es la demostración puesta en pasos.</p></div><figure class="fig fig-flujo" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 780 380" style="min-width:640px" role="img" aria-label="Diagrama de flujo del algoritmo de Hierholzer y un ejemplo. Paso 1: elegir un vértice v y caminar por aristas no usadas hasta atascarse, lo que solo puede pasar en v. Paso 2: si no quedan aristas sin usar, fin. Si quedan, paso 3: tomar un vértice u del circuito con aristas libres y caminar desde u otro ciclo; paso 4: empalmar el ciclo nuevo en el lugar de u y volver al paso 2. El ejemplo son dos triángulos que comparten el vértice x: desde a se recorre a, b, x, a; desde x se recorre x, c, d, x; al empalmar queda el circuito a, b, x, c, d, x, a." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="c9d2-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="30" y="40" width="330" height="58" rx="10" class="caja"/>
+<text x="44" y="64" class="t t-s t-b">1. Elige un vértice v y camina por aristas no usadas</text>
+<text x="44" y="82" class="t t-s">hasta atascarte: solo puede pasar en v.</text>
+<rect x="30" y="130" width="330" height="58" rx="10" class="c-tra"/>
+<text x="44" y="164" class="t t-s t-b">2. ¿Quedan aristas sin usar?</text>
+<rect x="30" y="220" width="330" height="58" rx="10" class="caja"/>
+<text x="44" y="244" class="t t-s t-b">3. Toma un vértice u del circuito que aún tenga</text>
+<text x="44" y="262" class="t t-s">aristas libres y camina desde u otro ciclo.</text>
+<rect x="30" y="310" width="330" height="58" rx="10" class="caja"/>
+<text x="44" y="334" class="t t-s t-b">4. Empalma el ciclo nuevo dentro del circuito,</text>
+<text x="44" y="352" class="t t-s">en el lugar donde aparece u. Vuelve al paso 2.</text>
+<path d="M195.0 98.0L195.0 128.0" class="ln" style="stroke-width:1.6" marker-end="url(#c9d2-fl)"/>
+<path d="M195.0 188.0L195.0 218.0" class="ln" style="stroke-width:1.6" marker-end="url(#c9d2-fl)"/>
+<text x="203" y="208" class="t t-xs t-b k-enl">sí</text>
+<path d="M195.0 278.0L195.0 308.0" class="ln" style="stroke-width:1.6" marker-end="url(#c9d2-fl)"/>
+<path d="M30 339 H14 V159 H28" class="ln" style="stroke-width:1.6" marker-end="url(#c9d2-fl)"/>
+<path d="M360.0 159.0L396.0 159.0" class="ln" style="stroke-width:1.6" marker-end="url(#c9d2-fl)"/>
+<text x="366" y="150" class="t t-xs t-b k-apl">no</text>
+<rect x="398" y="140" width="80" height="38" rx="10" class="c-enl"/>
+<text x="438" y="164" class="t t-s t-b" text-anchor="middle">fin</text>
+<text x="500" y="40" class="t t-xs t-b t-m">EJEMPLO: DOS TRIÁNGULOS QUE COMPARTEN X</text>
+<path d="M540.0 110.0L540.0 210.0" class="ln s-red" style="stroke-width:3"/>
+<path d="M540.0 210.0L620.0 160.0" class="ln s-red" style="stroke-width:3"/>
+<path d="M620.0 160.0L540.0 110.0" class="ln s-red" style="stroke-width:3"/>
+<path d="M620.0 160.0L700.0 110.0" class="ln s-enl" style="stroke-width:3"/>
+<path d="M700.0 110.0L700.0 210.0" class="ln s-enl" style="stroke-width:3"/>
+<path d="M700.0 210.0L620.0 160.0" class="ln s-enl" style="stroke-width:3"/>
+<circle cx="540.0" cy="110.0" r="14" class="caja"/><text x="540" y="114" class="t t-b" text-anchor="middle">a</text>
+<circle cx="540.0" cy="210.0" r="14" class="caja"/><text x="540" y="214" class="t t-b" text-anchor="middle">b</text>
+<circle cx="620.0" cy="160.0" r="14" class="caja"/><text x="620" y="164" class="t t-b" text-anchor="middle">x</text>
+<circle cx="700.0" cy="110.0" r="14" class="caja"/><text x="700" y="114" class="t t-b" text-anchor="middle">c</text>
+<circle cx="700.0" cy="210.0" r="14" class="caja"/><text x="700" y="214" class="t t-b" text-anchor="middle">d</text>
+<text x="500" y="262" class="t t-s t-b">Paso 1, desde a:</text>
+<text x="620" y="262" class="t t-s t-mono k-red">a → b → x → a</text>
+<text x="500" y="284" class="t t-s t-b">Paso 3, desde x:</text>
+<text x="620" y="284" class="t t-s t-mono k-enl">x → c → d → x</text>
+<text x="500" y="306" class="t t-s t-b">Paso 4, empalmar:</text>
+<text x="500" y="330" class="t t-s t-mono t-b">a → b → [x → c → d → x] → a</text>
+<text x="500" y="352" class="t t-s t-m">Cada arista se mira una vez: O(m).</text>
+</svg></div><figcaption><b>El algoritmo de Hierholzer.</b> A la izquierda, el diagrama de flujo: se camina sin repetir aristas hasta atascarse, lo que en un grafo con grados pares solo ocurre en el vértice de partida; mientras queden aristas sin usar, se arranca un ciclo nuevo desde un vértice del circuito que aún tenga aristas libres y se empalma en su lugar. A la derecha, el ejemplo de dos triángulos que comparten el vértice <span class="math">x</span>: el primer recorrido desde <span class="math">a</span> vuelve a <span class="math">a</span> sin tocar el segundo triángulo; el segundo ciclo, desde <span class="math">x</span>, se inserta donde aparece <span class="math">x</span>.</figcaption></figure><div class="prose"><p>¿Por qué el recorrido del paso 1 solo puede atascarse en el vértice de partida? Porque cada vez que el camión entra a un vértice <span class="math">w\ne v</span> por una arista nueva, ha usado un número impar de aristas de <span class="math">w</span> (las parejas completas de las pasadas anteriores más la de llegada). Como <span class="math">\deg(w)</span> es par, queda al menos una libre para salir. Solo en <span class="math">v</span>, donde la primera salida dejó un número impar de aristas usadas, el conteo puede cerrarse.</p><p>Bien programado, con una pila y un puntero a la próxima arista libre de cada vértice, el algoritmo mira cada arista una sola vez: su tiempo es proporcional al número de aristas, <span class="math">O(m)</span>. La versión con pila y su análisis están en <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos</a>. Existe otro método clásico, el de Fleury (1883), que avanza evitando los <b>puentes</b> (<i>bridges</i>), las aristas cuya eliminación desconecta el grafo; es más intuitivo para hacerlo a mano, pero más lento en una computadora.</p></div><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Hierholzer animado</h3></div><p class="hint">Elige el grafo y el vértice de partida y pulsa «Un paso». Cada ciclo nuevo aparece de otro color y la lista de abajo muestra el circuito, con el ciclo recién empalmado resaltado. Con «Todo» ves el resultado final. Prueba a empezar desde distintos vértices: el circuito cambia, pero siempre usa cada arista una vez.</p><style>
+[id="09-lab-2"] svg.c9l2-g{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+[id="09-lab-2"] .c9l2-fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 .85rem var(--f-display)}
+[id="09-lab-2"] .c9l2-fila select{width:auto}
+[id="09-lab-2"] .c9l2-circ{font:500 .9rem var(--f-mono);overflow-wrap:anywhere;line-height:1.7}
+[id="09-lab-2"] .c9l2-circ mark{background:color-mix(in srgb,var(--c-fis) 25%,transparent);color:inherit;border-radius:4px;padding:1px 2px}
+</style>
+<div class="c9l2-fila">
+  <label>Grafo <select id="c9l2-g"><option value="mono">Dos triángulos</option><option value="k5">K₅</option><option value="cartero" selected>Ciudad del cartero (16 aristas)</option></select></label>
+  <label>Empieza en <select id="c9l2-v"></select></label>
+</div>
+<div class="btns">
+  <button type="button" id="c9l2-paso">Un paso</button>
+  <button type="button" id="c9l2-todo">Todo</button>
+  <button type="button" id="c9l2-rei">Reiniciar</button>
+</div>
+<svg class="c9l2-g" id="c9l2-svg" viewBox="0 0 640 440" role="img" aria-label="El grafo; cada ciclo que encuentra el algoritmo se pinta de un color y las aristas sin usar van punteadas"></svg>
+<p class="c9l2-circ" id="c9l2-circ" aria-live="polite"></p>
+<div class="readout texto" id="c9l2-out" aria-live="polite"></div></div></section>
+<section><h2>El camión de la basura y el problema del cartero chino</h2><div class="prose"><p>Si el circuito euleriano no existe, hay que repetir avenidas. La pregunta cambia: <b>¿cuál es el recorrido cerrado más corto que pasa por todas las avenidas al menos una vez?</b> Se la conoce como el <b>problema del cartero chino</b> (<i>Chinese postman problem</i>) porque la planteó en 1962 el matemático chino Kwan Mei-Ko (Guan Meigu), pensando en un cartero que reparte en todas las calles de su zona y vuelve a la oficina.</p><p>La idea es la del corolario: repetir una avenida equivale a agregar al grafo una copia de esa arista, y lo que se busca es la colección de copias más barata que deje todos los grados pares.</p></div><div class="enunciado enunciado-proposicion" id="c09-cartero"><p class="enunciado-t"><b>Proposición 9.5</b></p><p>Sea <span class="math">G</span> un grafo conexo con pesos positivos y sea <span class="math">I</span> el conjunto de sus vértices de grado impar. El recorrido cerrado más corto que usa cada arista al menos una vez mide</p><div class="math-display">w(G)+\min_{\mathcal{M}}\ \sum_{\{u,v\}\in\mathcal{M}} d(u,v),</div><p>donde <span class="math">\mathcal{M}</span> recorre los <b>emparejamientos perfectos</b> de <span class="math">I</span> (las formas de partir <span class="math">I</span> en parejas) y <span class="math">d(u,v)</span> es la distancia más corta, con pesos, entre <span class="math">u</span> y <span class="math">v</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-cartero">Proposición 9.5</a></summary><p><b>Idea:</b> las aristas repetidas forman caminos que unen los vértices impares de a pares.</p><p>Todo recorrido cerrado que usa cada arista al menos una vez es un circuito euleriano del multigrafo <span class="math">G+H</span>, donde <span class="math">H</span> son las copias extra de las aristas repetidas. Por el teorema de Euler, <span class="math">G+H</span> tiene todos los grados pares, así que en <span class="math">H</span> los vértices de grado impar son exactamente los de <span class="math">I</span>. Un grafo en que los impares son <span class="math">I</span> se puede descomponer en <span class="math">|I|/2</span> senderos que unen los vértices de <span class="math">I</span> de a pares, más algunos ciclos: empieza en un vértice impar de <span class="math">H</span>, camina sin repetir aristas hasta atascarte, lo que solo puede pasar en otro vértice impar (el argumento de la sección anterior), quita ese sendero y repite. Cada uno de esos senderos mide al menos la distancia entre sus extremos, así que <span class="math">w(H)</span> es al menos el costo de algún emparejamiento de <span class="math">I</span>. Al revés, duplicar los caminos más cortos de un emparejamiento de costo mínimo deja todos los grados pares y da un recorrido de esa longitud.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En la ciudad, <span class="math">I=\{P,D,E,B\}</span> y hay tres maneras de emparejar cuatro vértices. Puerto–El Prado y Los Cedros–Bellavista cuestan <span class="math">8+6=14</span> km; Puerto–Bellavista y El Prado–Los Cedros, <span class="math">6+3=9</span> km; Puerto–Los Cedros y El Prado–Bellavista, <span class="math">11+8=19</span> km. La mejor es la segunda: la barredora recorre dos veces la avenida P–B y la avenida D–E, y su ruta mínima mide <span class="math">56+9=65</span> km.</p></div><figure class="fig fig-esquema" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 780 360" style="min-width:640px" role="img" aria-label="El problema del cartero chino en Ciudad Ejemplo. A la izquierda, el grafo de la ciudad con los cuatro barrios de grado impar resaltados: Puerto, El Prado, Los Cedros y Bellavista. Las avenidas Puerto–Bellavista y El Prado–Los Cedros están dibujadas dobles, en verde: son las que el camión recorre dos veces. A la derecha, las tres formas de emparejar los cuatro barrios impares con caminos mínimos: P–D y E–B cuestan 8 más 6, 14 km; P–B y D–E cuestan 6 más 3, 9 km, la mejor; P–E y D–B cuestan 11 más 8, 19 km. El recorrido mínimo mide 56 más 9, 65 km." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">LA CIUDAD: CUATRO BARRIOS IMPARES (P, D, E, B)</text>
+<path d="M103.6 195.6L74.8 80.4" class="ln" style="stroke-width:1.8"/>
+<path d="M103.6 195.6L218.8 123.6" class="ln" style="stroke-width:1.8"/>
+<path d="M103.6 195.6L218.8 238.8" class="ln" style="stroke-width:1.8"/>
+<path d="M103.6 195.6L132.4 310.8" class="ln" style="stroke-width:1.8"/>
+<path d="M74.8 80.4L218.8 123.6" class="ln" style="stroke-width:1.8"/>
+<path d="M74.8 80.4Q262.0 87.4 449.2 80.4" class="ln s-enl" style="stroke-width:2.6"/>
+<path d="M74.8 80.4Q262.0 73.4 449.2 80.4" class="ln s-enl" style="stroke-width:2.6"/>
+<path d="M218.8 123.6L218.8 238.8" class="ln" style="stroke-width:1.8"/>
+<path d="M218.8 238.8L132.4 310.8" class="ln" style="stroke-width:1.8"/>
+<path d="M218.8 238.8L348.4 181.2" class="ln" style="stroke-width:1.8"/>
+<path d="M132.4 310.8Q247.6 317.8 362.8 310.8" class="ln s-enl" style="stroke-width:2.6"/>
+<path d="M132.4 310.8Q247.6 303.8 362.8 310.8" class="ln s-enl" style="stroke-width:2.6"/>
+<path d="M348.4 181.2L362.8 310.8" class="ln" style="stroke-width:1.8"/>
+<path d="M348.4 181.2L449.2 80.4" class="ln" style="stroke-width:1.8"/>
+<path d="M362.8 310.8L449.2 80.4" class="ln" style="stroke-width:1.8"/>
+<path d="M218.8 123.6L348.4 181.2" class="ln" style="stroke-width:1.8"/>
+<rect x="92.8" y="126.8" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="102" y="139" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="159.1" y="162.6" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="168" y="175" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="147.6" y="221.4" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="157" y="233" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="96.4" y="248.4" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="105" y="260" class="t t-s t-mono" text-anchor="middle">5</text>
+<rect x="134.1" y="106.5" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="143" y="118" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="253.0" y="85.4" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="262" y="97" class="t t-s t-mono" text-anchor="middle">6</text>
+<rect x="196.8" y="173.2" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="206" y="185" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="158.3" y="256.8" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="167" y="269" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="279.9" y="213.9" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="289" y="226" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="238.6" y="315.8" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="248" y="328" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="333.7" y="239.4" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="343" y="251" class="t t-s t-mono" text-anchor="middle">5</text>
+<rect x="399.0" y="132.0" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="408" y="144" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="409.2" y="192.2" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="418" y="204" class="t t-s t-mono" text-anchor="middle">6</text>
+<rect x="269.3" y="156.3" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="278" y="168" class="t t-s t-mono" text-anchor="middle">7</text>
+<circle cx="74.8" cy="80.4" r="14" class="c-apl"/><text x="75" y="85" class="t t-b" text-anchor="middle">P</text>
+<circle cx="218.8" cy="123.6" r="14" class="caja"/><text x="219" y="128" class="t t-b" text-anchor="middle">M</text>
+<circle cx="449.2" cy="80.4" r="14" class="c-apl"/><text x="449" y="85" class="t t-b" text-anchor="middle">B</text>
+<circle cx="348.4" cy="181.2" r="14" class="caja"/><text x="348" y="186" class="t t-b" text-anchor="middle">R</text>
+<circle cx="103.6" cy="195.6" r="14" class="caja"/><text x="104" y="200" class="t t-b" text-anchor="middle">C</text>
+<circle cx="218.8" cy="238.8" r="14" class="caja"/><text x="219" y="243" class="t t-b" text-anchor="middle">V</text>
+<circle cx="132.4" cy="310.8" r="14" class="c-apl"/><text x="132" y="315" class="t t-b" text-anchor="middle">D</text>
+<circle cx="362.8" cy="310.8" r="14" class="c-apl"/><text x="363" y="315" class="t t-b" text-anchor="middle">E</text>
+<text x="20" y="350" class="t t-s t-m">En verde, las avenidas que se recorren dos veces.</text>
+<text x="500" y="24" class="t t-xs t-b t-m">TRES FORMAS DE EMPAREJARLOS</text>
+<rect x="500" y="40" width="260" height="74" rx="10" class="caja"/>
+<text x="514" y="64" class="t t-b">P–D y E–B</text>
+<text x="514" y="84" class="t t-s t-mono">8 + 6 = 14 km</text>
+<text x="514" y="102" class="t t-xs t-m">caminos: P–C–D y E–B</text>
+<rect x="500" y="128" width="260" height="74" rx="10" class="c-enl"/>
+<text x="514" y="152" class="t t-b">P–B y D–E</text>
+<text x="514" y="172" class="t t-s t-mono t-b">6 + 3 = 9 km</text>
+<text x="514" y="190" class="t t-xs t-m">caminos: directas</text>
+<rect x="500" y="216" width="260" height="74" rx="10" class="caja"/>
+<text x="514" y="240" class="t t-b">P–E y D–B</text>
+<text x="514" y="260" class="t t-s t-mono">11 + 8 = 19 km</text>
+<text x="514" y="278" class="t t-xs t-m">caminos: P–C–D–E y D–V–R–B</text>
+<text x="500" y="322" class="t t-s t-b">Mínimo: 56 km de avenidas + 9 km</text>
+<text x="500" y="340" class="t t-s t-b">repetidos = 65 km de recorrido.</text>
+</svg></div><figcaption><b>El cartero chino en la ciudad.</b> A la izquierda, el grafo con los cuatro barrios de grado impar resaltados y, en verde, las dos avenidas que se recorren dos veces. Con ellas duplicadas, todos los barrios quedan con grado 4 y hay circuito euleriano. A la derecha, las tres formas de emparejar los barrios impares, con el largo de los caminos más cortos que hay que repetir: la segunda gana con 9 km.</figcaption></figure><div class="prose"><p>Con muchos vértices impares, el número de emparejamientos crece muy rápido: con <span class="math">2k</span> vértices hay <span class="math">(2k-1)(2k-3)\cdots3\cdot1</span>, es decir, <span class="math">945</span> con 10 impares y más de 650 millones con 20. Jack Edmonds y Ellis Johnson mostraron en 1973 que el emparejamiento de costo mínimo se encuentra en tiempo polinomial, con el algoritmo de emparejamientos de Edmonds, así que el cartero chino es un problema fácil. Las versiones reales, con calles de un solo sentido, ventanas de horario y varios camiones, se estudian como <b>ruteo de arcos</b> (<i>arc routing</i>) en <a href="https://aaramirez.github.io/investigacion-de-operaciones/temario.html" target="_blank" rel="noopener">Investigación de operaciones</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La ruta de la barredora</h3></div><p>Vas a comprobar que la ciudad no es euleriana, calcular los tres emparejamientos de barrios impares y obtener un recorrido de 65 km con networkx. Entra a la carpeta <code>discretas</code>, activa el entorno y verifica que está el archivo <code>ciudad.py</code> del capítulo 8.</p><ol class="steps"><li><span>Guarda este programa como <code>cartero.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El cartero chino en Ciudad Ejemplo: recorrer cada avenida al menos una vez y volver, con el menor largo.</span>
+<span class="ln"></span>
+<span class="ln">Usa el grafo de ciudad.py (capítulo 8). Uso: python cartero.py</span>
+<span class="ln">"""</span>
+<span class="ln">import networkx as nx</span>
+<span class="ln">from ciudad import G</span>
+<span class="ln"></span>
+<span class="ln">print("¿Tiene circuito de Euler?", nx.is_eulerian(G))</span>
+<span class="ln">impares = [v for v, d in G.degree() if d % 2 == 1]</span>
+<span class="ln">print("Barrios de grado impar:", impares)</span>
+<span class="ln"></span>
+<span class="ln"># Las tres maneras de emparejar cuatro barrios impares, con su distancia más corta en km</span>
+<span class="ln">a, b, c, d = impares</span>
+<span class="ln">dist = dict(nx.all_pairs_dijkstra_path_length(G, weight="km"))</span>
+<span class="ln">parejas = [((a, b), (c, d)), ((a, c), (b, d)), ((a, d), (b, c))]</span>
+<span class="ln">for p in parejas:</span>
+<span class="ln">    print("Emparejar", p, "cuesta", sum(dist[u][v] for u, v in p), "km extra")</span>
+<span class="ln">mejor = min(parejas, key=lambda p: sum(dist[u][v] for u, v in p))</span>
+<span class="ln"></span>
+<span class="ln"># Duplicar los caminos más cortos de la mejor pareja: queda un multigrafo con todos los grados pares</span>
+<span class="ln">H = nx.MultiGraph(G)</span>
+<span class="ln">for u, v in mejor:</span>
+<span class="ln">    camino = nx.dijkstra_path(G, u, v, weight="km")</span>
+<span class="ln">    for x, y in zip(camino, camino[1:]):</span>
+<span class="ln">        H.add_edge(x, y, km=G[x][y]["km"])</span>
+<span class="ln">print("Después de duplicar:", dict(H.degree()))</span>
+<span class="ln"></span>
+<span class="ln">circuito = list(nx.eulerian_circuit(H, source="C"))</span>
+<span class="ln">print("Recorrido:", " ".join([circuito[0][0]] + [v for _, v in circuito]))</span>
+<span class="ln">print("Avenidas recorridas:", len(circuito), " largo:", H.size(weight="km"), "km (las avenidas suman",</span>
+<span class="ln">      G.size(weight="km"), "km)")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 31 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python cartero.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cartero.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> <code>is_eulerian</code> responde <code>False</code> y los barrios impares son P, D, B y E. Los tres emparejamientos cuestan 14, 9 y 19 km. Después de duplicar P–B y D–E todos los grados valen 4, y networkx entrega un circuito de 16 avenidas que sale de C y vuelve a C, con 65 km en total. El orden exacto del recorrido puede cambiar con la versión de networkx: hay muchos circuitos eulerianos y el algoritmo devuelve uno de ellos.</p></div></section>
+<section><h2>Ciclos hamiltonianos: los teoremas de Dirac y de Ore</h2><div class="prose"><p>Ahora la pregunta es otra. La empresa del metro quiere una línea circular que pase por <b>los ocho barrios</b>, cada uno una sola vez, y vuelva al de partida. No importa cuántas avenidas queden sin usar; importa no repetir barrios.</p></div><div class="enunciado enunciado-definicion" id="c09-hamilton-def"><p class="enunciado-t"><b>Definición 9.6</b> <span class="nombre">(ciclo hamiltoniano)</span></p><p>Un <b>ciclo hamiltoniano</b> (<i>Hamiltonian cycle</i>) de un grafo <span class="math">G</span> con <span class="math">n\ge3</span> vértices es un ciclo que pasa por todos los vértices. Un <b>camino hamiltoniano</b> (<i>Hamiltonian path</i>) es un camino que pasa por todos los vértices. Un grafo con un ciclo hamiltoniano es <b>hamiltoniano</b> (<i>Hamiltonian</i>).</p></div><div class="prose"><p>El nombre viene de William Rowan Hamilton, que en 1857 inventó el «juego icosiano»: recorrer las 20 esquinas de un dodecaedro pasando por cada una una vez y volviendo al inicio. La ciudad es hamiltoniana: C, P, B, R, E, D, V, M y de vuelta a C es un ciclo de 26 km. En total tiene 9 ciclos hamiltonianos distintos (contando una sola vez cada ciclo y su recorrido al revés), y el de 26 km es el más corto.</p><p>Para Euler bastaba mirar cada vértice por separado. Para Hamilton no hay un criterio así, pero sí condiciones <b>suficientes</b>: si los vértices tienen grados altos, hay tantas aristas que el ciclo no puede faltar.</p></div><div class="enunciado enunciado-teorema" id="c09-ore"><p class="enunciado-t"><b>Teorema 9.7</b> <span class="nombre">(Ore, 1960)</span></p><p>Sea <span class="math">G</span> un grafo simple con <span class="math">n\ge3</span> vértices tal que <span class="math">\deg(u)+\deg(v)\ge n</span> para todo par de vértices <b>no adyacentes</b> <span class="math">u,v</span>. Entonces <span class="math">G</span> es hamiltoniano.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-ore">Teorema 9.7</a></summary><p><b>Idea:</b> si falta el ciclo, hay un camino hamiltoniano entre dos vértices no adyacentes; por el palomar, sus vecinos se cruzan y permiten cerrar el ciclo.</p><p>Supón que el teorema es falso y toma un contraejemplo <span class="math">G</span> con <span class="math">n</span> vértices y el mayor número posible de aristas. Agregar aristas no rompe la hipótesis (los grados solo suben), así que agregar cualquier arista que falte a <span class="math">G</span> produce un grafo que cumple la hipótesis, tiene más aristas y, por la elección de <span class="math">G</span>, es hamiltoniano. <span class="math">G</span> no es completo, porque <span class="math">K_n</span> con <span class="math">n\ge3</span> es hamiltoniano. Toma dos vértices no adyacentes <span class="math">u</span> y <span class="math">v</span>. El grafo <span class="math">G+uv</span> tiene un ciclo hamiltoniano, y ese ciclo usa la arista <span class="math">uv</span>, porque <span class="math">G</span> no tiene ninguno. Al quitarla queda un camino hamiltoniano de <span class="math">G</span>:</p><div class="math-display">u=v_1,\ v_2,\ \dots,\ v_n=v.</div><p>Define <span class="math">S=\{i\in\{1,\dots,n-1\}: v_1v_{i+1}\in E\}</span> y <span class="math">T=\{i\in\{1,\dots,n-1\}: v_iv_n\in E\}</span>. Todos los vecinos de <span class="math">v_1</span> están en el camino, así que <span class="math">|S|=\deg(u)</span>, y del mismo modo <span class="math">|T|=\deg(v)</span>. Entonces <span class="math">|S|+|T|\ge n</span>, pero los dos son subconjuntos de un conjunto de <span class="math">n-1</span> elementos: por el palomar, hay un índice <span class="math">i</span> en <span class="math">S\cap T</span>. Ese <span class="math">i</span> no es <span class="math">1</span> ni <span class="math">n-1</span>, porque <span class="math">v_1</span> y <span class="math">v_n</span> no son adyacentes. El ciclo</p><div class="math-display">v_1,\ v_2,\ \dots,\ v_i,\ v_n,\ v_{n-1},\ \dots,\ v_{i+1},\ v_1</div><p>pasa por todos los vértices y usa las aristas <span class="math">v_iv_n</span> y <span class="math">v_{i+1}v_1</span>, que existen por la elección de <span class="math">i</span>. Es un ciclo hamiltoniano de <span class="math">G</span>: contradicción.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 445" style="min-width:640px" role="img" aria-label="La idea de la demostración del teorema de Ore. Arriba, un camino de Hamilton v1, v2, hasta v8, con v1 y v8 no adyacentes. Los arcos azules van de v1 a sus vecinos v4 y v6 (además de v2); los arcos morados van de v8 a sus vecinos v3 y v5 (además de v7). Para i igual a 3, v1 es vecino de v4 y v3 es vecino de v8. Abajo, el ciclo que resulta: v1, v2, v3, v8, v7, v6, v5, v4 y de vuelta a v1. Se quita la arista v3v4 del camino, se agregan v1v4 y v3v8, y el tramo de v4 a v8 se recorre al revés." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">UN CAMINO DE HAMILTON v₁ … v₈ EN G, CON v₁ Y v₈ NO ADYACENTES</text>
+<path d="M60.0 130.0L150.0 130.0" class="ln" style="stroke-width:2.2"/>
+<path d="M150.0 130.0L240.0 130.0" class="ln" style="stroke-width:2.2"/>
+<path d="M240.0 130.0L330.0 130.0" class="ln" style="stroke-width:2.2"/>
+<path d="M330.0 130.0L420.0 130.0" class="ln" style="stroke-width:2.2"/>
+<path d="M420.0 130.0L510.0 130.0" class="ln" style="stroke-width:2.2"/>
+<path d="M510.0 130.0L600.0 130.0" class="ln" style="stroke-width:2.2"/>
+<path d="M600.0 130.0L690.0 130.0" class="ln" style="stroke-width:2.2"/>
+<path d="M60 130 Q195.0 35.5 330 130" class="ln s-red" style="stroke-width:2"/>
+<path d="M60 130 Q285.0 -27.5 510 130" class="ln s-red" style="stroke-width:2"/>
+<path d="M240 130 Q465.0 287.5 690 130" class="ln s-tra" style="stroke-width:2"/>
+<path d="M420 130 Q555.0 224.5 690 130" class="ln s-tra" style="stroke-width:2"/>
+<circle cx="60.0" cy="130.0" r="17" class="caja"/><text x="60" y="134" class="t t-s t-b" text-anchor="middle">v1</text>
+<circle cx="150.0" cy="130.0" r="17" class="caja"/><text x="150" y="134" class="t t-s t-b" text-anchor="middle">v2</text>
+<circle cx="240.0" cy="130.0" r="17" class="c-fis"/><text x="240" y="134" class="t t-s t-b" text-anchor="middle">v3</text>
+<circle cx="330.0" cy="130.0" r="17" class="c-fis"/><text x="330" y="134" class="t t-s t-b" text-anchor="middle">v4</text>
+<circle cx="420.0" cy="130.0" r="17" class="caja"/><text x="420" y="134" class="t t-s t-b" text-anchor="middle">v5</text>
+<circle cx="510.0" cy="130.0" r="17" class="caja"/><text x="510" y="134" class="t t-s t-b" text-anchor="middle">v6</text>
+<circle cx="600.0" cy="130.0" r="17" class="caja"/><text x="600" y="134" class="t t-s t-b" text-anchor="middle">v7</text>
+<circle cx="690.0" cy="130.0" r="17" class="caja"/><text x="690" y="134" class="t t-s t-b" text-anchor="middle">v8</text>
+<text x="60" y="52" class="t t-s k-red">vecinos de v₁ (azul): v₂, v₄, v₆</text>
+<text x="60" y="230" class="t t-s k-tra">vecinos de v₈ (morado): v₇, v₃, v₅</text>
+<text x="500" y="230" class="t t-s t-b k-fis">i = 3: v₁ ~ v₄ y v₃ ~ v₈</text>
+<text x="20" y="280" class="t t-xs t-b t-m">EL CICLO: v₁ → v₂ → v₃ → v₈ → v₇ → v₆ → v₅ → v₄ → v₁</text>
+<path d="M60.0 330.0L150.0 330.0" class="ln s-enl" style="stroke-width:3"/>
+<path d="M150.0 330.0L240.0 330.0" class="ln s-enl" style="stroke-width:3"/>
+<path d="M330.0 330.0L420.0 330.0" class="ln s-enl" style="stroke-width:3"/>
+<path d="M420.0 330.0L510.0 330.0" class="ln s-enl" style="stroke-width:3"/>
+<path d="M510.0 330.0L600.0 330.0" class="ln s-enl" style="stroke-width:3"/>
+<path d="M600.0 330.0L690.0 330.0" class="ln s-enl" style="stroke-width:3"/>
+<path d="M60 330 Q195.0 235.5 330 330" class="ln s-enl" style="stroke-width:3"/>
+<path d="M240 330 Q465.0 487.5 690 330" class="ln s-enl" style="stroke-width:3"/>
+<circle cx="60.0" cy="330.0" r="17" class="caja"/><text x="60" y="334" class="t t-s t-b" text-anchor="middle">v1</text>
+<circle cx="150.0" cy="330.0" r="17" class="caja"/><text x="150" y="334" class="t t-s t-b" text-anchor="middle">v2</text>
+<circle cx="240.0" cy="330.0" r="17" class="c-fis"/><text x="240" y="334" class="t t-s t-b" text-anchor="middle">v3</text>
+<circle cx="330.0" cy="330.0" r="17" class="c-fis"/><text x="330" y="334" class="t t-s t-b" text-anchor="middle">v4</text>
+<circle cx="420.0" cy="330.0" r="17" class="caja"/><text x="420" y="334" class="t t-s t-b" text-anchor="middle">v5</text>
+<circle cx="510.0" cy="330.0" r="17" class="caja"/><text x="510" y="334" class="t t-s t-b" text-anchor="middle">v6</text>
+<circle cx="600.0" cy="330.0" r="17" class="caja"/><text x="600" y="334" class="t t-s t-b" text-anchor="middle">v7</text>
+<circle cx="690.0" cy="330.0" r="17" class="caja"/><text x="690" y="334" class="t t-s t-b" text-anchor="middle">v8</text>
+<text x="20" y="430" class="t t-s t-m">Se quita la arista v₃v₄ del camino y se agregan v₁v₄ y v₃v₈: el tramo v₄ … v₈ se recorre al revés.</text>
+</svg></div><figcaption><b>El cruce de la demostración de Ore.</b> Arriba, un camino hamiltoniano de <span class="math">v_1</span> a <span class="math">v_8</span>, que no son vecinos. Los arcos azules van de <span class="math">v_1</span> a sus vecinos; los morados, de <span class="math">v_8</span> a los suyos. Para <span class="math">i=3</span>, <span class="math">v_1</span> es vecino de <span class="math">v_4</span> y <span class="math">v_3</span> es vecino de <span class="math">v_8</span>. Abajo, el ciclo que resulta: se corta el camino entre <span class="math">v_3</span> y <span class="math">v_4</span>, se usan los dos arcos y el tramo de <span class="math">v_4</span> a <span class="math">v_8</span> se recorre al revés.</figcaption></figure><div class="enunciado enunciado-corolario" id="c09-dirac"><p class="enunciado-t"><b>Corolario 9.8</b> <span class="nombre">(Dirac, 1952)</span></p><p>Todo grafo simple con <span class="math">n\ge3</span> vértices y grado mínimo <span class="math">\delta(G)\ge n/2</span> es hamiltoniano.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c09-dirac">Corolario 9.8</a></summary><p>Para cualquier par de vértices, <span class="math">\deg(u)+\deg(v)\ge n/2+n/2=n</span>. Se cumple la hipótesis de Ore.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Gabriel Dirac publicó su teorema en 1952 y Øystein Ore lo generalizó en 1960. Las dos son condiciones suficientes, no necesarias, y la ciudad lo muestra: tiene <span class="math">n=8</span> y grado mínimo 3, menor que 4, así que Dirac no se aplica; Puerto y El Prado no son vecinos y suman <span class="math">3+3=6&lt;8</span>, así que Ore tampoco. Y sin embargo la ciudad es hamiltoniana. Un ciclo de 20 vértices, con todos los grados iguales a 2, también lo es. En el otro extremo, el grafo de Petersen tiene 10 vértices, todos de grado 3, es muy simétrico y no tiene ningún ciclo hamiltoniano.</p></div></section>
+<section><h2>Por qué Hamilton es difícil: un adelanto de la NP-completitud (en Teoría de la computación)</h2><div class="prose"><p>Encontrar un circuito euleriano cuesta <span class="math">O(m)</span>. Para el ciclo hamiltoniano, el método obvio es probar todos los órdenes de los vértices: con <span class="math">n</span> vértices, fijando el de partida y descontando el sentido, hay <span class="math">(n-1)!/2</span> ciclos candidatos. Con los 8 barrios son 2.520; con 20, unos <span class="math">6\cdot10^{16}</span>; con 25, más de <span class="math">3\cdot10^{23}</span>. Ninguna computadora termina eso.</p><p>Hay algoritmos mejores, como el de programación dinámica de Bellman, Held y Karp (1962), que tarda del orden de <span class="math">n^2 2^n</span> pasos, pero siguen siendo exponenciales. Nadie conoce un algoritmo de tiempo polinomial, y hay una razón profunda para sospechar que no existe. Richard Karp demostró en 1972 que decidir si un grafo tiene ciclo hamiltoniano es <b>NP-completo</b> (<i>NP-complete</i>): pertenece a la clase de problemas cuya solución, una vez que alguien la muestra, se verifica rápido (basta revisar que el ciclo propuesto pase por todos los vértices y use aristas que existen), y además cualquier otro problema de esa clase se traduce a él. Si alguien encontrara un algoritmo polinomial para Hamilton, lo tendría para miles de problemas, y habría resuelto la pregunta abierta de si <span class="math">\mathrm{P}=\mathrm{NP}</span>. Las clases P y NP, las reducciones y la demostración del teorema de Cook-Levin se estudian en <a href="https://aaramirez.github.io/teoria-de-la-computacion/temario.html" target="_blank" rel="noopener">Teoría de la computación</a>.</p></div><figure class="fig fig-comparacion" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 780 450" style="min-width:640px" role="img" aria-label="Euler frente a Hamilton. A la izquierda, un ciclo de Hamilton de la ciudad, resaltado: Centro, Puerto, Bellavista, San Rafael, Los Cedros, El Prado, La Vega, Mirador y de vuelta a Centro, 26 km; las demás avenidas van punteadas. A la derecha, el grafo de Petersen: diez vértices, todos de grado 3, y ningún ciclo de Hamilton. Abajo, una tabla: el circuito de Euler recorre cada arista una vez, se decide con los grados y la conexidad, lo encuentra el algoritmo de Hierholzer en tiempo lineal y el problema está en P; el ciclo de Hamilton recorre cada vértice una vez, no tiene un criterio simple, solo se conocen algoritmos exponenciales y el problema es NP-completo desde Karp, 1972." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">UN CICLO DE HAMILTON DE 26 KM</text>
+<path d="M91.5 156.5L69.5 68.5" class="ln s-fis" style="stroke-width:3.4"/>
+<path d="M91.5 156.5L179.5 101.5" class="ln s-fis" style="stroke-width:3.4"/>
+<path d="M91.5 156.5L179.5 189.5" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M91.5 156.5L113.5 244.5" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M69.5 68.5L179.5 101.5" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M69.5 68.5L355.5 68.5" class="ln s-fis" style="stroke-width:3.4"/>
+<path d="M179.5 101.5L179.5 189.5" class="ln s-fis" style="stroke-width:3.4"/>
+<path d="M179.5 189.5L113.5 244.5" class="ln s-fis" style="stroke-width:3.4"/>
+<path d="M179.5 189.5L278.5 145.5" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M113.5 244.5L289.5 244.5" class="ln s-fis" style="stroke-width:3.4"/>
+<path d="M278.5 145.5L289.5 244.5" class="ln s-fis" style="stroke-width:3.4"/>
+<path d="M278.5 145.5L355.5 68.5" class="ln s-fis" style="stroke-width:3.4"/>
+<path d="M289.5 244.5L355.5 68.5" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M179.5 101.5L278.5 145.5" class="ln ln-d" style="stroke-width:1.2"/>
+<circle cx="69.5" cy="68.5" r="12" class="caja"/><text x="70" y="73" class="t t-s t-b" text-anchor="middle">P</text>
+<circle cx="179.5" cy="101.5" r="12" class="caja"/><text x="180" y="106" class="t t-s t-b" text-anchor="middle">M</text>
+<circle cx="355.5" cy="68.5" r="12" class="caja"/><text x="356" y="73" class="t t-s t-b" text-anchor="middle">B</text>
+<circle cx="278.5" cy="145.5" r="12" class="caja"/><text x="278" y="150" class="t t-s t-b" text-anchor="middle">R</text>
+<circle cx="91.5" cy="156.5" r="12" class="caja"/><text x="92" y="161" class="t t-s t-b" text-anchor="middle">C</text>
+<circle cx="179.5" cy="189.5" r="12" class="caja"/><text x="180" y="194" class="t t-s t-b" text-anchor="middle">V</text>
+<circle cx="113.5" cy="244.5" r="12" class="caja"/><text x="114" y="249" class="t t-s t-b" text-anchor="middle">D</text>
+<circle cx="289.5" cy="244.5" r="12" class="caja"/><text x="290" y="249" class="t t-s t-b" text-anchor="middle">E</text>
+<text x="20" y="290" class="t t-s t-mono">C–P–B–R–E–D–V–M–C: 3+6+2+5+3+2+3+2</text>
+<text x="410" y="24" class="t t-xs t-b t-m">EL GRAFO DE PETERSEN: NINGUNO</text>
+<path d="M560.0 45.0L659.9 117.6" class="ln" style="stroke-width:2"/>
+<path d="M560.0 45.0L560.0 102.0" class="ln" style="stroke-width:2"/>
+<path d="M560.0 102.0L588.2 188.8" class="ln" style="stroke-width:2"/>
+<path d="M659.9 117.6L621.7 234.9" class="ln" style="stroke-width:2"/>
+<path d="M659.9 117.6L605.7 135.2" class="ln" style="stroke-width:2"/>
+<path d="M605.7 135.2L531.8 188.8" class="ln" style="stroke-width:2"/>
+<path d="M621.7 234.9L498.3 234.9" class="ln" style="stroke-width:2"/>
+<path d="M621.7 234.9L588.2 188.8" class="ln" style="stroke-width:2"/>
+<path d="M588.2 188.8L514.3 135.2" class="ln" style="stroke-width:2"/>
+<path d="M498.3 234.9L460.1 117.6" class="ln" style="stroke-width:2"/>
+<path d="M498.3 234.9L531.8 188.8" class="ln" style="stroke-width:2"/>
+<path d="M531.8 188.8L560.0 102.0" class="ln" style="stroke-width:2"/>
+<path d="M460.1 117.6L560.0 45.0" class="ln" style="stroke-width:2"/>
+<path d="M460.1 117.6L514.3 135.2" class="ln" style="stroke-width:2"/>
+<path d="M514.3 135.2L605.7 135.2" class="ln" style="stroke-width:2"/>
+<circle cx="560.0" cy="45.0" r="8" class="c-red"/>
+<circle cx="659.9" cy="117.6" r="8" class="c-red"/>
+<circle cx="621.7" cy="234.9" r="8" class="c-red"/>
+<circle cx="498.3" cy="234.9" r="8" class="c-red"/>
+<circle cx="460.1" cy="117.6" r="8" class="c-red"/>
+<circle cx="560.0" cy="102.0" r="8" class="c-red"/>
+<circle cx="605.7" cy="135.2" r="8" class="c-red"/>
+<circle cx="588.2" cy="188.8" r="8" class="c-red"/>
+<circle cx="531.8" cy="188.8" r="8" class="c-red"/>
+<circle cx="514.3" cy="135.2" r="8" class="c-red"/>
+<text x="560" y="290" class="t t-s" text-anchor="middle">10 vértices, 3-regular, sin ciclo de Hamilton</text>
+<text x="20" y="330" class="t t-s t-b"></text>
+<text x="210" y="330" class="t t-s t-b">Circuito de Euler</text>
+<text x="480" y="330" class="t t-s t-b">Ciclo de Hamilton</text>
+<path d="M20.0 337.0L760.0 337.0" class="ln" style="stroke-width:0.6"/>
+<text x="20" y="354" class="t t-s t-b">Recorre cada…</text>
+<text x="210" y="354" class="t t-s">arista una vez</text>
+<text x="480" y="354" class="t t-s">vértice una vez</text>
+<path d="M20.0 361.0L760.0 361.0" class="ln" style="stroke-width:0.6"/>
+<text x="20" y="378" class="t t-s t-b">Criterio</text>
+<text x="210" y="378" class="t t-s">grados pares y conexo</text>
+<text x="480" y="378" class="t t-s">no se conoce uno simple</text>
+<path d="M20.0 385.0L760.0 385.0" class="ln" style="stroke-width:0.6"/>
+<text x="20" y="402" class="t t-s t-b">Algoritmo</text>
+<text x="210" y="402" class="t t-s">Hierholzer, O(m)</text>
+<text x="480" y="402" class="t t-s">solo exponenciales</text>
+<path d="M20.0 409.0L760.0 409.0" class="ln" style="stroke-width:0.6"/>
+<text x="20" y="426" class="t t-s t-b">Complejidad</text>
+<text x="210" y="426" class="t t-s">en P</text>
+<text x="480" y="426" class="t t-s">NP-completo (Karp, 1972)</text>
+</svg></div><figcaption><b>Dos preguntas parecidas, dos mundos distintos.</b> A la izquierda, el ciclo hamiltoniano más corto de la ciudad, de 26 km (en ámbar); las avenidas que no usa van punteadas. A la derecha, el grafo de Petersen, que no tiene ninguno aunque todos sus vértices tienen grado 3. La tabla compara los dos problemas: qué recorre cada uno, si hay un criterio simple, qué algoritmo lo resuelve y en qué clase de complejidad está.</figcaption></figure><div class="prose"><p>La versión con pesos, encontrar el ciclo hamiltoniano más corto, es el <b>problema del viajante</b> (<i>traveling salesman problem</i>, TSP). En la práctica se ataca con dos estrategias. Los resolvedores exactos, como Concorde, combinan programación lineal y ramificación y han resuelto de forma óptima instancias de decenas de miles de ciudades, aunque sin garantía de terminar rápido en cualquier caso. Las heurísticas, como las que usan las empresas de reparto para planificar rutas cada mañana, dan soluciones muy buenas en segundos, sin prometer la óptima. Las dos se tratan en <a href="https://aaramirez.github.io/algoritmos-avanzados/temario.html" target="_blank" rel="noopener">Algoritmos avanzados</a> e <a href="https://aaramirez.github.io/investigacion-de-operaciones/temario.html" target="_blank" rel="noopener">Investigación de operaciones</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Fuerza bruta para Hamilton</h3></div><p>Vas a buscar todos los ciclos hamiltonianos de la ciudad probando los 5.040 órdenes de siete barrios y a ver cuánto crecería la búsqueda con más barrios. Entra a <code>discretas</code> y activa el entorno.</p><ol class="steps"><li><span>Guarda este programa como <code>hamilton.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Ciclos de Hamilton en Ciudad Ejemplo por fuerza bruta: probar todos los órdenes de los barrios.</span>
+<span class="ln"></span>
+<span class="ln">Usa el grafo de ciudad.py (capítulo 8). Uso: python hamilton.py</span>
+<span class="ln">"""</span>
+<span class="ln">import itertools</span>
+<span class="ln">import math</span>
+<span class="ln">from ciudad import G</span>
+<span class="ln"></span>
+<span class="ln">barrios = sorted(G.nodes())</span>
+<span class="ln">inicio, resto = barrios[0], barrios[1:]</span>
+<span class="ln">ciclos = []</span>
+<span class="ln">for orden in itertools.permutations(resto):</span>
+<span class="ln">    if orden[0] &gt; orden[-1]:          # cada ciclo aparece dos veces (un sentido y el otro): nos quedamos con uno</span>
+<span class="ln">        continue</span>
+<span class="ln">    ciclo = (inicio,) + orden + (inicio,)</span>
+<span class="ln">    if all(G.has_edge(u, v) for u, v in zip(ciclo, ciclo[1:])):</span>
+<span class="ln">        km = sum(G[u][v]["km"] for u, v in zip(ciclo, ciclo[1:]))</span>
+<span class="ln">        ciclos.append((km, ciclo))</span>
+<span class="ln"></span>
+<span class="ln">print("Órdenes probados:", math.factorial(len(resto)))</span>
+<span class="ln">print("Ciclos de Hamilton distintos:", len(ciclos))</span>
+<span class="ln">for km, ciclo in sorted(ciclos)[:3]:</span>
+<span class="ln">    print(km, "km:", "-".join(ciclo))</span>
+<span class="ln">for n in (10, 15, 20, 25):</span>
+<span class="ln">    print(f"Con {n} barrios habría que probar {math.factorial(n - 1) // 2:,} ciclos".replace(",", "."))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 25 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python hamilton.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 hamilton.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> de 5.040 órdenes, solo 9 son ciclos hamiltonianos, y el más corto mide 26 km (el programa lo escribe empezando por Bellavista, B-P-C-M-V-D-E-R-B, que es el mismo ciclo de la figura). La última parte muestra el crecimiento factorial: con 25 barrios habría que revisar unos <span class="math">3{,}1\cdot10^{23}</span> ciclos. Verificar un ciclo propuesto, en cambio, es una línea del programa: la del <code>all(...)</code>.</p></div></section>
+<section><h2>Los algoritmos de caminos mínimos están en Algoritmos</h2><div class="prose"><p>Entre el «recorrer todo» de Euler y el «visitar todo» de Hamilton está la pregunta más común de todas: ¿cuál es el camino más corto de un barrio a otro? En la ciudad, de Puerto a Los Cedros, el más corto es P–C–D–E, con <span class="math">3+5+3=11</span> km; los otros candidatos, como P–B–E o P–C–V–D–E, miden 12.</p><p>Dos hechos matemáticos sostienen todos los algoritmos para esta pregunta, y los dos se demuestran en una línea. El primero es la <b>desigualdad triangular</b> (<i>triangle inequality</i>): <span class="math">d(u,w)\le d(u,v)+d(v,w)</span>, porque pegar un camino de <span class="math">u</span> a <span class="math">v</span> con uno de <span class="math">v</span> a <span class="math">w</span> da un paseo de <span class="math">u</span> a <span class="math">w</span>. El segundo es la <b>subestructura óptima</b> (<i>optimal substructure</i>): todo tramo de un camino más corto es, a su vez, un camino más corto entre sus extremos, porque si hubiera un atajo para el tramo, también lo habría para el camino entero. En la ciudad, como P–C–D–E es el más corto de P a E, el tramo C–D–E es el más corto de C a E.</p></div><figure class="fig fig-comparacion" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 780 305" style="min-width:640px" role="img" aria-label="Caminos mínimos. A la izquierda, la ciudad con el camino más corto de Puerto a Los Cedros resaltado: Puerto, Centro, El Prado, Los Cedros, 3 más 5 más 3, 11 km. A la derecha, cuatro algoritmos que se estudian en el curso de Algoritmos: Dijkstra (1959), desde un origen con pesos no negativos; Bellman-Ford (1956 a 1958), que admite pesos negativos y detecta ciclos negativos; Floyd-Warshall (1962), para todas las parejas a la vez; y A* (1968), que usa una estimación de la distancia que falta y es la base de los planificadores de rutas." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">EL CAMINO MÁS CORTO DE PUERTO A LOS CEDROS</text>
+<path d="M91.5 156.5L69.5 68.5" class="ln s-enl" style="stroke-width:3.6"/>
+<path d="M91.5 156.5L179.5 101.5" class="ln" style="stroke-width:1.4"/>
+<path d="M91.5 156.5L179.5 189.5" class="ln" style="stroke-width:1.4"/>
+<path d="M91.5 156.5L113.5 244.5" class="ln s-enl" style="stroke-width:3.6"/>
+<path d="M69.5 68.5L179.5 101.5" class="ln" style="stroke-width:1.4"/>
+<path d="M69.5 68.5L355.5 68.5" class="ln" style="stroke-width:1.4"/>
+<path d="M179.5 101.5L179.5 189.5" class="ln" style="stroke-width:1.4"/>
+<path d="M179.5 189.5L113.5 244.5" class="ln" style="stroke-width:1.4"/>
+<path d="M179.5 189.5L278.5 145.5" class="ln" style="stroke-width:1.4"/>
+<path d="M113.5 244.5L289.5 244.5" class="ln s-enl" style="stroke-width:3.6"/>
+<path d="M278.5 145.5L289.5 244.5" class="ln" style="stroke-width:1.4"/>
+<path d="M278.5 145.5L355.5 68.5" class="ln" style="stroke-width:1.4"/>
+<path d="M289.5 244.5L355.5 68.5" class="ln" style="stroke-width:1.4"/>
+<path d="M179.5 101.5L278.5 145.5" class="ln" style="stroke-width:1.4"/>
+<rect x="81.2" y="102.1" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="90" y="114" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="131.8" y="129.5" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="141" y="141" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="123.0" y="174.4" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="132" y="186" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="83.8" y="194.9" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="93" y="207" class="t t-s t-mono" text-anchor="middle">5</text>
+<rect x="112.6" y="86.6" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="122" y="99" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="203.5" y="70.5" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="212" y="82" class="t t-s t-mono" text-anchor="middle">6</text>
+<rect x="160.5" y="137.5" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="170" y="150" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="131.1" y="201.3" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="140" y="213" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="224.1" y="168.6" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="233" y="181" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="192.5" y="246.5" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="202" y="258" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="265.1" y="188.1" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="274" y="200" class="t t-s t-mono" text-anchor="middle">5</text>
+<rect x="315.1" y="106.1" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="324" y="118" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="322.9" y="152.0" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="332" y="164" class="t t-s t-mono" text-anchor="middle">6</text>
+<rect x="215.9" y="124.6" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="225" y="137" class="t t-s t-mono" text-anchor="middle">7</text>
+<circle cx="69.5" cy="68.5" r="12" class="c-enl"/><text x="70" y="73" class="t t-s t-b" text-anchor="middle">P</text>
+<circle cx="179.5" cy="101.5" r="12" class="caja"/><text x="180" y="106" class="t t-s t-b" text-anchor="middle">M</text>
+<circle cx="355.5" cy="68.5" r="12" class="caja"/><text x="356" y="73" class="t t-s t-b" text-anchor="middle">B</text>
+<circle cx="278.5" cy="145.5" r="12" class="caja"/><text x="278" y="150" class="t t-s t-b" text-anchor="middle">R</text>
+<circle cx="91.5" cy="156.5" r="12" class="c-enl"/><text x="92" y="161" class="t t-s t-b" text-anchor="middle">C</text>
+<circle cx="179.5" cy="189.5" r="12" class="caja"/><text x="180" y="194" class="t t-s t-b" text-anchor="middle">V</text>
+<circle cx="113.5" cy="244.5" r="12" class="c-enl"/><text x="114" y="249" class="t t-s t-b" text-anchor="middle">D</text>
+<circle cx="289.5" cy="244.5" r="12" class="c-enl"/><text x="290" y="249" class="t t-s t-b" text-anchor="middle">E</text>
+<text x="20" y="290" class="t t-s t-mono">P–C–D–E: 3 + 5 + 3 = 11 km (hay otros de 12)</text>
+<text x="410" y="24" class="t t-xs t-b t-m">QUÉ ALGORITMO PARA QUÉ PREGUNTA (SE ESTUDIAN EN ALGORITMOS)</text>
+<rect x="410" y="52" width="350" height="54" rx="8" class="caja"/>
+<text x="424" y="72" class="t t-s t-b">Dijkstra (1959)</text>
+<text x="424" y="90" class="t t-s">desde un origen; pesos ≥ 0</text>
+<rect x="410" y="114" width="350" height="70" rx="8" class="caja"/>
+<text x="424" y="134" class="t t-s t-b">Bellman-Ford (1956-58)</text>
+<text x="424" y="152" class="t t-s">admite pesos negativos y detecta</text>
+<text x="424" y="168" class="t t-s">ciclos negativos</text>
+<rect x="410" y="192" width="350" height="54" rx="8" class="caja"/>
+<text x="424" y="212" class="t t-s t-b">Floyd-Warshall (1962)</text>
+<text x="424" y="230" class="t t-s">todas las parejas a la vez</text>
+<rect x="410" y="254" width="350" height="70" rx="8" class="caja"/>
+<text x="424" y="274" class="t t-s t-b">A* (1968)</text>
+<text x="424" y="292" class="t t-s">con una estimación de lo que falta;</text>
+<text x="424" y="308" class="t t-s">la base de los planificadores de rutas</text>
+</svg></div><figcaption><b>Caminos mínimos: la pregunta y sus algoritmos.</b> A la izquierda, el camino más corto de Puerto a Los Cedros, P–C–D–E, de 11 km. A la derecha, cuatro algoritmos clásicos, con el año de su publicación y para qué pregunta sirve cada uno. Cómo funcionan, por qué son correctos y cuánto tardan se estudia en el curso de Algoritmos.</figcaption></figure><div class="prose"><p>Sobre esas dos propiedades se construyen el algoritmo de Edsger Dijkstra (1959), el de Bellman y Ford, el de Floyd y Warshall (1962) y A* (1968), que agrega una estimación de la distancia que falta. Su implementación, sus demostraciones de correctitud y su complejidad son tema de <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos</a>. Los navegadores de rutas usan variantes con preprocesamiento: OSRM, un motor de rutas de código abierto que trabaja sobre los datos de OpenStreetMap, precalcula atajos entre esquinas importantes (las <b>jerarquías de contracción</b>, <i>contraction hierarchies</i>) para responder en milisegundos sobre redes de millones de vértices.</p></div><div class="ml"><b>En la práctica</b><p><b>De la barredora a la secuenciación del ADN.</b> Los circuitos eulerianos aparecen donde menos se esperan. Para leer un genoma, las máquinas de secuenciación producen millones de fragmentos cortos de ADN que hay que volver a ensamblar. En 2001, Pavel Pevzner, Haixu Tang y Michael Waterman propusieron ver el ensamblaje como un problema de Euler en un <b>grafo de De Bruijn</b> (<i>de Bruijn graph</i>): los trozos de largo <span class="math">k</span> son las aristas, y el genoma es un sendero euleriano que las usa todas. Planteado como Hamilton (cada fragmento un vértice) el problema es intratable; planteado como Euler se resuelve en tiempo lineal. Muchos ensambladores modernos de genomas siguen esa idea.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c09-ej-kn"><p class="enunciado-t"><b>Ejercicio 9.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Para qué valores de <span class="math">n</span> tiene <span class="math">K_n</span> un circuito euleriano? ¿Y <span class="math">K_{p,q}</span>?</p></div><details class="solucion"><summary>Solución</summary><p><span class="math">K_n</span> es <span class="math">(n-1)</span>-regular y conexo: es euleriano si y solo si <span class="math">n</span> es impar. En <span class="math">K_{p,q}</span> los grados son <span class="math">q</span> (en el lado de tamaño <span class="math">p</span>) y <span class="math">p</span>: es euleriano si y solo si <span class="math">p</span> y <span class="math">q</span> son pares.</p></details><div class="ejercicio" id="c09-ej-dominos"><p class="enunciado-t"><b>Ejercicio 9.2</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Las 28 fichas de un dominó de doble seis, ¿se pueden poner todas en un círculo, con los números que se tocan iguales?</p></div><details class="pista"><summary>Pista</summary><p>Haz un multigrafo con vértices 0 a 6: cada ficha <span class="math">[a|b]</span> es una arista entre <span class="math">a</span> y <span class="math">b</span>, y las dobles son lazos.</p></details><details class="solucion"><summary>Solución</summary><p>Sí. Cada vértice tiene 6 aristas hacia los otros números más un lazo, que cuenta 2: grado 8, par. El multigrafo es conexo y, por el teorema de Euler, tiene un circuito euleriano, que es justamente el círculo de fichas.</p></details><div class="ejercicio" id="c09-ej-petersen"><p class="enunciado-t"><b>Ejercicio 9.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">K_{p,q}</span> con <span class="math">p\ne q</span> no tiene ciclo hamiltoniano.</p></div><details class="solucion"><summary>Solución</summary><p>Un ciclo en un grafo bipartito alterna lados, así que usa tantos vértices de un lado como del otro. Un ciclo hamiltoniano usaría los <span class="math">p</span> de un lado y los <span class="math">q</span> del otro, lo que obliga a <span class="math">p=q</span>.</p></details><div class="ejercicio" id="c09-ej-ore"><p class="enunciado-t"><b>Ejercicio 9.4</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Muestra que la cota de Dirac no se puede bajar: para cada <span class="math">n</span> impar <span class="math">n=2k+1\ge3</span>, da un grafo con grado mínimo <span class="math">k=(n-1)/2</span> que no sea hamiltoniano.</p></div><details class="solucion"><summary>Solución</summary><p>Dos copias de <span class="math">K_{k+1}</span> que comparten un solo vértice. Tiene <span class="math">2(k+1)-1=n</span> vértices y grado mínimo <span class="math">k</span>. El vértice compartido es un <b>vértice de corte</b>: un ciclo que pase por los dos lados tendría que atravesarlo dos veces, así que no hay ciclo hamiltoniano.</p></details><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Otro ejemplo de Ore</h3></div><div class="code-copia"><pre><code>Dame un grafo de 6 vértices que cumpla la condición de Ore pero no la de Dirac, y recorre conmigo la demostración de Ore paso a paso sobre ese grafo: el camino hamiltoniano, los conjuntos S y T y el índice que cierra el ciclo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Euler se decide contando grados; Hamilton no tiene un criterio tan simple. Un grafo conexo tiene un circuito que usa cada arista una vez exactamente cuando todos sus grados son pares, y la demostración, quitar un ciclo, aplicar inducción y empalmar, es el algoritmo de Hierholzer, de tiempo lineal. Cuando hay vértices impares, el cartero chino repite el conjunto más barato de caminos que los une de a pares: en Ciudad Ejemplo, 9 km extra para un recorrido de 65. Visitar cada vértice una vez es otra historia: Dirac y Ore dan condiciones suficientes con una demostración elegante de palomar, pero decidir el caso general es NP-completo, y la diferencia entre los dos problemas es la frontera entre lo fácil y lo difícil que estudia la teoría de la computación.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la barredora de la ciudad no puede recorrer las 14 avenidas sin repetir ninguna, ni siquiera terminando en otro barrio?</summary><p>Porque hay cuatro barrios de grado impar (P, D, E y B). Un circuito euleriano exige cero impares y un sendero euleriano, exactamente dos.</p></details><details><summary>En el algoritmo de Hierholzer, ¿por qué el primer recorrido solo puede atascarse en el vértice de partida?</summary><p>Porque al llegar a cualquier otro vértice se ha usado un número impar de sus aristas y su grado es par: siempre queda una libre para salir.</p></details><details><summary>Si en la ciudad se cerrara la avenida E–B, ¿qué barrios quedarían impares y existiría un sendero euleriano?</summary><p>Los Cedros y Bellavista bajan a grado 2, así que solo quedan impares Puerto y El Prado. Con exactamente dos impares hay un sendero euleriano de Puerto a El Prado (o al revés).</p></details><details><summary>¿Por qué el cartero chino de la ciudad repite P–B y D–E y no otro par de avenidas?</summary><p>Porque emparejar P con B y D con E cuesta 6 + 3 = 9 km, menos que los otros dos emparejamientos (14 y 19 km).</p></details><details><summary>La ciudad no cumple las hipótesis de Dirac ni de Ore. ¿Significa que no es hamiltoniana?</summary><p>No: los dos teoremas dan condiciones suficientes, no necesarias. La ciudad tiene 9 ciclos hamiltonianos.</p></details><details><summary>¿Qué es lo fácil y qué es lo difícil en el problema del ciclo hamiltoniano?</summary><p>Verificar un ciclo propuesto es fácil (revisar que pase por todos los vértices con aristas que existen); encontrarlo no tiene algoritmo polinomial conocido, porque el problema es NP-completo.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo resolvió Leonard Adleman en 1994 un problema de camino hamiltoniano de siete vértices usando moléculas de ADN en un tubo de ensayo?<small>Pista: busca «Adleman 1994 DNA computing Hamiltonian path».</small></li><li>¿Qué dice la notación <span class="math">O(m)</span> y por qué se usa para comparar algoritmos sin medir segundos?<small>Pista: busca «notación O grande análisis de algoritmos».</small></li><li>¿Qué es la programación lineal y cómo la usa el resolvedor Concorde para el problema del viajante?<small>Pista: busca «Concorde TSP cutting planes linear programming».</small></li><li>¿Qué condición sobre grados de entrada y de salida hace falta para que un dígrafo tenga un circuito euleriano?<small>Pista: busca «Eulerian circuit directed graph in-degree out-degree».</small></li><li>¿Qué es el «problema del cartero rural» y por qué, a diferencia del chino, es NP-difícil?<small>Pista: busca «rural postman problem NP-hard».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://networkx.org/documentation/stable/reference/algorithms/euler.html" target="_blank" rel="noopener">Algoritmos de Euler en networkx <small><code>is_eulerian</code>, <code>eulerian_circuit</code> y <code>eulerize</code>, con sus referencias, en inglés</small></a><a class="vid" href="https://www.math.uwaterloo.ca/tsp/" target="_blank" rel="noopener">The Traveling Salesman Problem (Concorde) <small>el sitio de William Cook sobre el problema del viajante, con la historia y los récords, en inglés</small></a><a class="vid" href="https://diestel-graph-theory.com/" target="_blank" rel="noopener">Graph Theory, de Reinhard Diestel <small>los capítulos sobre circuitos eulerianos y ciclos hamiltonianos, en inglés</small></a><a class="vid" href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/" target="_blank" rel="noopener">Mathematics for Computer Science <small>el curso del MIT con sus clases de grafos, recorridos y emparejamientos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="09-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const svg=q('#c9l1-svg'),NS='http://www.w3.org/2000/svg';
+  const CP={P:[110,90],M:[290,140],B:[580,80],R:[450,215],C:[140,240],V:[290,295],D:[180,385],E:[470,385]};
+  const CA='CP CM CV CD PM PB MV VD VR DE RE RB EB MR'.split(' ');
+  const GRAFOS={
+    kon:{pos:{C:[320,70],A:[220,220],B:[320,375],D:[500,220]},ar:'AC AC AB AB AD CD BD'.split(' ')},
+    casa:{pos:{1:[200,390],2:[440,390],3:[440,230],4:[200,230],5:[320,80]},ar:'12 23 34 41 13 24 45 35'.split(' ')},
+    ciudad:{pos:CP,ar:CA},
+    cartero:{pos:CP,ar:CA.concat(['PB','DE'])}
+  };
+  let g,usadas,ruta;
+  const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e;};
+  function elegir(k){g=GRAFOS[k];g.E=g.ar.map(s=>[s[0],s[1]]);
+    const cuenta={};g.off=g.E.map(([a,b])=>{const c=a<b?a+b:b+a;cuenta[c]=(cuenta[c]||0)+1;return cuenta[c];});
+    g.tot=g.E.map(([a,b])=>{const c=a<b?a+b:b+a;return cuenta[c];});
+    usadas=[];ruta=[];
+    raiz.querySelectorAll('#c9l1-gr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===k));dibujar();}
+  function grado(v){return g.E.filter(([a,b])=>a===v||b===v).length;}
+  function libre(u,v){return g.E.findIndex(([a,b],i)=>!usadas.includes(i)&&((a===u&&b===v)||(a===v&&b===u)));}
+  function d(i){const [a,b]=g.E[i],p=g.pos[a],r=g.pos[b];const t=g.tot[i],k=g.off[i];
+    const desv=t===1?0:(k-(t+1)/2)*46*(a<b?1:-1);const mx=(p[0]+r[0])/2,my=(p[1]+r[1])/2,L=Math.hypot(r[0]-p[0],r[1]-p[1]);
+    const cx=mx-(r[1]-p[1])/L*desv,cy=my+(r[0]-p[0])/L*desv;return `M${p[0]} ${p[1]}Q${cx} ${cy} ${r[0]} ${r[1]}`;}
+  function dibujar(){
+    svg.textContent='';
+    g.E.forEach((e,i)=>{const u=usadas.indexOf(i);svg.appendChild(el('path',{d:d(i),style:u<0?'fill:none;stroke:var(--muted);stroke-width:2.4':'fill:none;stroke:var(--c-enl);stroke-width:5'}));});
+    const act=ruta[ruta.length-1];
+    for(const v in g.pos){const p=g.pos[v],imp=grado(v)%2===1,gr=el('g',{'data-v':v,style:'cursor:pointer'});
+      if(imp)gr.appendChild(el('circle',{cx:p[0],cy:p[1],r:33,style:'fill:none;stroke:var(--c-apl);stroke-width:3;stroke-dasharray:6 4'}));
+      gr.appendChild(el('circle',{cx:p[0],cy:p[1],r:24,style:`fill:${v===act?'var(--c-enl)':'var(--card)'};stroke:var(--c-red);stroke-width:3`}));
+      gr.appendChild(el('text',{x:p[0],y:p[1]+8,'text-anchor':'middle',style:`font:700 22px var(--f-display);fill:${v===act?'var(--card)':'var(--c-red)'};pointer-events:none`},v));
+      gr.appendChild(el('text',{x:p[0]+34,y:p[1]-30,style:'font:700 17px var(--f-mono);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px;pointer-events:none'},String(grado(v))));
+      svg.appendChild(gr);}
+    const V=Object.keys(g.pos),imp=V.filter(v=>grado(v)%2);
+    let ver=imp.length===0?'Todos los grados son pares: <b>hay circuito euleriano</b>; empieza donde quieras y volverás al mismo vértice.':
+      imp.length===2?`Hay exactamente dos vértices impares (${imp.join(' y ')}): <b>hay sendero euleriano</b>, pero solo si empiezas en uno de ellos y terminas en el otro.`:
+      `Hay <b>${imp.length} vértices impares</b> (${imp.join(', ')}): <b>es imposible</b> usar cada arista una sola vez. Inténtalo igual y mira dónde te atascas.`;
+    let est='';
+    if(!ruta.length)est='Toca un vértice para empezar.';
+    else if(usadas.length===g.E.length)est=`<b>¡Lo lograste!</b> Usaste las ${g.E.length} aristas una vez cada una${ruta[0]===act?' y volviste al inicio: es un circuito.':', de '+ruta[0]+' a '+act+': es un sendero.'}`;
+    else{const sal=g.E.some(([a,b],i)=>!usadas.includes(i)&&(a===act||b===act));
+      est=`Usaste ${usadas.length} de ${g.E.length} aristas. `+(sal?'Toca un vecino de '+act+' unido por una arista libre.':`<b>Te atascaste en ${act}</b>: no le quedan aristas libres y faltan ${g.E.length-usadas.length}. Deshaz o reinicia.`);}
+    q('#c9l1-out').innerHTML='<span>'+ver+' '+est+'</span>';
+    q('#c9l1-ruta').textContent=ruta.length?'Recorrido: '+ruta.join(' → '):'';
+    const s=q('#c9l1-sel'),val=s.value;s.innerHTML=V.map(v=>'<option>'+v+'</option>').join('');if(V.includes(val))s.value=val;
+  }
+  function ir(v){if(!ruta.length){ruta=[v];dibujar();return;}
+    const i=libre(ruta[ruta.length-1],v);if(i<0){q('#c9l1-out').innerHTML='<span>No hay una arista libre entre '+ruta[ruta.length-1]+' y '+v+'.</span>';return;}
+    usadas.push(i);ruta.push(v);dibujar();}
+  svg.addEventListener('click',e=>{const gr=e.target.closest('[data-v]');if(gr)ir(gr.getAttribute('data-v'));});
+  q('#c9l1-ir').addEventListener('click',()=>ir(q('#c9l1-sel').value));
+  q('#c9l1-des').addEventListener('click',()=>{if(usadas.length){usadas.pop();ruta.pop();}else ruta=[];dibujar();});
+  q('#c9l1-rei').addEventListener('click',()=>{usadas=[];ruta=[];dibujar();});
+  q('#c9l1-gr').addEventListener('click',e=>{const b=e.target.closest('button');if(b)elegir(b.dataset.g);});
+  elegir('kon');
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="09-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  const svg=q('#c9l2-svg'),NS='http://www.w3.org/2000/svg';
+  const COL=['--c-red','--c-enl','--c-tra','--c-fis','--c-apl','--d-casa'];
+  const CP={P:[110,90],M:[290,140],B:[580,80],R:[450,215],C:[140,240],V:[290,295],D:[180,385],E:[470,385]};
+  const k5={};for(let i=0;i<5;i++)k5[i+1]=[320+175*Math.cos(2*Math.PI*i/5-Math.PI/2),225+175*Math.sin(2*Math.PI*i/5-Math.PI/2)];
+  const GRAFOS={
+    mono:{pos:{a:[130,110],b:[130,340],x:[320,225],c:[510,110],d:[510,340]},ar:'ab bx xa xc cd dx'.split(' ')},
+    k5:{pos:k5,ar:'12 13 14 15 23 24 25 34 35 45'.split(' ')},
+    cartero:{pos:CP,ar:'CP CM CV CD PM PB MV VD VR DE RE RB EB MR PB DE'.split(' ')}
+  };
+  let g,usada,circ,sub,p,color,ultimo,fin;
+  const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e;};
+  function cargar(){g=GRAFOS[q('#c9l2-g').value];g.E=g.ar.map(s=>[s[0],s[1]]);
+    const c={};g.off=g.E.map(([a,b])=>{const k=a<b?a+b:b+a;c[k]=(c[k]||0)+1;return c[k];});g.tot=g.E.map(([a,b])=>c[a<b?a+b:b+a]);
+    const V=Object.keys(g.pos),s=q('#c9l2-v'),val=s.value;s.innerHTML=V.map(v=>'<option>'+v+'</option>').join('');if(V.includes(val))s.value=val;reiniciar();}
+  function reiniciar(){usada=g.E.map(()=>-1);circ=[q('#c9l2-v').value];sub=null;p=0;color=-1;ultimo=null;fin=false;dibujar('Pulsa «Un paso»: el algoritmo camina desde '+circ[0]+' por aristas sin usar.');}
+  const libres=v=>g.E.map((e,i)=>i).filter(i=>usada[i]<0&&(g.E[i][0]===v||g.E[i][1]===v));
+  function paso(){
+    if(fin)return;
+    if(!sub){p=circ.findIndex(v=>libres(v).length);
+      if(p<0){fin=true;dibujar('<b>Terminado.</b> El circuito usa las '+g.E.length+' aristas, cada una una vez, y vuelve a '+circ[0]+'.');return;}
+      color++;sub=[circ[p]];}
+    const v=sub[sub.length-1],L=libres(v);
+    if(!L.length){
+      circ=circ.slice(0,p).concat(sub,circ.slice(p+1));ultimo={desde:p,largo:sub.length,color};
+      const msg='Atascado en '+v+', que es donde empezó este ciclo. Se empalma en el circuito, en el lugar de '+sub[0]+(color?'':'')+'.';sub=null;dibujar(msg);return;}
+    const i=L[0];usada[i]=color;const w=g.E[i][0]===v?g.E[i][1]:g.E[i][0];sub.push(w);
+    dibujar('Ciclo '+(color+1)+': de '+v+' a '+w+' por una arista libre. '+(libres(w).length?(w===sub[0]?'Volvió a '+w+', pero aún le quedan aristas: sigue.':'En '+w+' quedan aristas libres: sigue.'):(w===sub[0]?'Volvió a '+w+' y no le quedan aristas: el ciclo se cerró.':'')));
+  }
+  function d(i){const [a,b]=g.E[i],P=g.pos[a],R=g.pos[b];const t=g.tot[i],k=g.off[i];
+    const desv=t===1?0:(k-(t+1)/2)*40*(a<b?1:-1);const mx=(P[0]+R[0])/2,my=(P[1]+R[1])/2,L=Math.hypot(R[0]-P[0],R[1]-P[1]);
+    return `M${P[0]} ${P[1]}Q${mx-(R[1]-P[1])/L*desv} ${my+(R[0]-P[0])/L*desv} ${R[0]} ${R[1]}`;}
+  function dibujar(msg){
+    svg.textContent='';
+    g.E.forEach((e,i)=>{const c=usada[i];svg.appendChild(el('path',{d:d(i),style:c<0?'fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5':`fill:none;stroke:var(${COL[c%COL.length]});stroke-width:5`}));});
+    const act=sub?sub[sub.length-1]:null;
+    for(const v in g.pos){const P=g.pos[v];
+      svg.appendChild(el('circle',{cx:P[0],cy:P[1],r:23,style:`fill:${v===act?'var(--ink)':'var(--card)'};stroke:var(--ink);stroke-width:2.5`}));
+      svg.appendChild(el('text',{x:P[0],y:P[1]+8,'text-anchor':'middle',style:`font:700 21px var(--f-display);fill:${v===act?'var(--card)':'var(--ink)'}`},v));}
+    let h='';
+    const ver=sub?circ.slice(0,p).concat(['['],sub,[']'],circ.slice(p+1)):circ;
+    if(sub){h='Circuito: '+circ.slice(0,p).join(' → ')+(p?' → ':'')+'<mark>['+sub.join(' → ')+' …]</mark>'+(p+1<circ.length?' → '+circ.slice(p+1).join(' → '):'');}
+    else if(ultimo){const a=circ.slice(0,ultimo.desde),b=circ.slice(ultimo.desde,ultimo.desde+ultimo.largo),c=circ.slice(ultimo.desde+ultimo.largo);
+      h='Circuito: '+(a.length?a.join(' → ')+' → ':'')+'<mark>['+b.join(' → ')+']</mark>'+(c.length?' → '+c.join(' → '):'');}
+    else h='Circuito: '+circ.join(' → ');
+    q('#c9l2-circ').innerHTML=h;
+    const usadas=usada.filter(c=>c>=0).length;
+    q('#c9l2-out').innerHTML='<span>'+msg+' Aristas usadas: <b>'+usadas+' de '+g.E.length+'</b>; ciclos encontrados: <b>'+(color+1)+'</b>.</span>';
+  }
+  q('#c9l2-paso').addEventListener('click',paso);
+  q('#c9l2-todo').addEventListener('click',()=>{let n=0;while(!fin&&n++<500)paso();});
+  q('#c9l2-rei').addEventListener('click',reiniciar);
+  q('#c9l2-g').addEventListener('change',cargar);
+  q('#c9l2-v').addEventListener('change',reiniciar);
+  q('#c9l2-v').innerHTML='<option>C</option>';
+  cargar();
+})();
+</script>
+</body>
+</html>

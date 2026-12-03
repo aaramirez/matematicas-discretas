@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inducción y recursión · Matemáticas discretas · Matemáticas discretas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="induccion-y-recursion">
+<header class="topbar"><a class="brand" href="index.html">Matemáticas <b>discretas</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 14</span><h1>Inducción y recursión</h1><p class="lede">Una ciudad tiene un número finito de barrios, de calles y de placas, y una computadora solo guarda bits. Para razonar sobre infinitos casos discretos hace falta una herramienta: la inducción, que demuestra el primero y que cada caso arrastra al siguiente. Su gemela, la recursión, define objetos y programas que se construyen a sí mismos.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Lo discreto frente a lo continuo: por qué la computación vive en lo discreto</h2><div class="prose"><p>Una avenida, vista desde un avión, es una línea continua: entre dos puntos cualesquiera hay otro, y otro más, sin fin. Pero cuando la oficina de movilidad de una ciudad planifica el tránsito no piensa en infinitos puntos. Piensa en barrios, en cruces, en cuántas avenidas salen de cada uno y en cuántas placas le quedan por emitir. Esas cantidades se cuentan con los dedos, aunque los dedos no alcancen: son <b>discretas</b>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una rampa y en una escalera que suben a la misma altura. En la rampa puedes pararte en cualquier punto; en la escalera, solo en un escalón. Para saber si llegas arriba por la escalera basta con dos cosas: poder subir al primer escalón y, desde cualquier escalón, poder subir al siguiente. Esa forma de razonar, escalón por escalón, es la inducción, y solo funciona porque la escalera es discreta.</p></div><div class="prose"><p>La <b>matemática discreta</b> (<i>discrete mathematics</i>) estudia los objetos que se pueden separar y contar: los enteros, los conjuntos finitos, las cadenas de símbolos, los grafos. Se opone a la <b>matemática continua</b> (<i>continuous mathematics</i>) del cálculo, que trabaja con los números reales, los límites y las derivadas. La frontera no es un muro: la probabilidad y el análisis de algoritmos usan las dos. Pero la computación vive del lado discreto por una razón física: una computadora guarda bits, ceros y unos, y cualquier dato (un número, un texto, una imagen) es una sucesión finita de ellos. Hasta un número «real» como <span class="math">\pi</span> se guarda en un <code>float</code> de 64 bits, que solo puede tomar <span class="math">2^{64}</span> valores distintos.</p><p>Este curso recorre una sola ciudad: <b>Ciudad Ejemplo</b>, ficticia, con ocho barrios unidos por catorce avenidas. Cada capítulo le hace una pregunta distinta. ¿Cuántas placas de tres letras y tres dígitos se pueden emitir? ¿Se puede recorrer cada avenida una sola vez? ¿Cuál es la red de fibra más corta que une todos los barrios? Todas son preguntas discretas y todas se responden con un teorema demostrado.</p></div><figure class="fig fig-mapa" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 720 460" style="min-width:600px" role="img" aria-label="Mapa de Ciudad Ejemplo: ocho barrios unidos por catorce avenidas con su largo en kilómetros, y la Línea 1 del metro que va de Puerto a Bellavista pasando por Centro, Mirador y San Rafael">
+<path d="M90 120 L220 210 L330 80 L510 210 L620 100" class="ln s-tra" style="stroke-width:9;stroke-opacity:.35;stroke-linejoin:round"/>
+<path d="M220 210L90 120" class="ln" style="stroke-width:1.8"/>
+<rect x="144" y="155" width="22" height="19" rx="9" class="caja"/>
+<text x="155" y="169" class="t t-s t-b" text-anchor="middle">3</text>
+<path d="M220 210L330 80" class="ln" style="stroke-width:1.8"/>
+<rect x="264" y="135" width="22" height="19" rx="9" class="caja"/>
+<text x="275" y="149" class="t t-s t-b" text-anchor="middle">2</text>
+<path d="M220 210L380 230" class="ln" style="stroke-width:1.8"/>
+<rect x="289" y="210" width="22" height="19" rx="9" class="caja"/>
+<text x="300" y="224" class="t t-s t-b" text-anchor="middle">4</text>
+<path d="M220 210L230 350" class="ln" style="stroke-width:1.8"/>
+<rect x="214" y="270" width="22" height="19" rx="9" class="caja"/>
+<text x="225" y="284" class="t t-s t-b" text-anchor="middle">5</text>
+<path d="M90 120L330 80" class="ln" style="stroke-width:1.8"/>
+<rect x="199" y="90" width="22" height="19" rx="9" class="caja"/>
+<text x="210" y="104" class="t t-s t-b" text-anchor="middle">4</text>
+<path d="M90 120 Q 355 -45 620 100" class="ln" style="stroke-width:1.8"/>
+<rect x="344" y="20" width="22" height="19" rx="9" class="caja"/>
+<text x="355" y="34" class="t t-s t-b" text-anchor="middle">6</text>
+<path d="M330 80L380 230" class="ln" style="stroke-width:1.8"/>
+<rect x="344" y="145" width="22" height="19" rx="9" class="caja"/>
+<text x="355" y="159" class="t t-s t-b" text-anchor="middle">3</text>
+<path d="M330 80L510 210" class="ln" style="stroke-width:1.8"/>
+<rect x="409" y="135" width="22" height="19" rx="9" class="caja"/>
+<text x="420" y="149" class="t t-s t-b" text-anchor="middle">7</text>
+<path d="M380 230L230 350" class="ln" style="stroke-width:1.8"/>
+<rect x="294" y="280" width="22" height="19" rx="9" class="caja"/>
+<text x="305" y="294" class="t t-s t-b" text-anchor="middle">2</text>
+<path d="M380 230L510 210" class="ln" style="stroke-width:1.8"/>
+<rect x="434" y="210" width="22" height="19" rx="9" class="caja"/>
+<text x="445" y="224" class="t t-s t-b" text-anchor="middle">4</text>
+<path d="M230 350L500 360" class="ln" style="stroke-width:1.8"/>
+<rect x="354" y="345" width="22" height="19" rx="9" class="caja"/>
+<text x="365" y="359" class="t t-s t-b" text-anchor="middle">3</text>
+<path d="M510 210L500 360" class="ln" style="stroke-width:1.8"/>
+<rect x="494" y="275" width="22" height="19" rx="9" class="caja"/>
+<text x="505" y="289" class="t t-s t-b" text-anchor="middle">5</text>
+<path d="M510 210L620 100" class="ln" style="stroke-width:1.8"/>
+<rect x="554" y="145" width="22" height="19" rx="9" class="caja"/>
+<text x="565" y="159" class="t t-s t-b" text-anchor="middle">2</text>
+<path d="M500 360L620 100" class="ln" style="stroke-width:1.8"/>
+<rect x="525" y="272" width="22" height="19" rx="9" class="caja"/>
+<text x="536" y="286" class="t t-s t-b" text-anchor="middle">6</text>
+<circle cx="90" cy="120" r="19" class="c-red"/>
+<text x="90" y="125" class="t t-b k-red" text-anchor="middle">P</text>
+<text x="86" y="90" class="t t-s t-b" text-anchor="middle">Puerto</text>
+<text x="86" y="103" class="t t-xs t-m" text-anchor="middle">grado 3</text>
+<circle cx="330" cy="80" r="19" class="c-red"/>
+<text x="330" y="85" class="t t-b k-red" text-anchor="middle">M</text>
+<text x="330" y="50" class="t t-s t-b" text-anchor="middle">Mirador</text>
+<text x="330" y="63" class="t t-xs t-m" text-anchor="middle">grado 4</text>
+<circle cx="620" cy="100" r="19" class="c-red"/>
+<text x="620" y="105" class="t t-b k-red" text-anchor="middle">B</text>
+<text x="626" y="70" class="t t-s t-b" text-anchor="middle">Bellavista</text>
+<text x="626" y="83" class="t t-xs t-m" text-anchor="middle">grado 3</text>
+<circle cx="220" cy="210" r="19" class="c-red"/>
+<text x="220" y="215" class="t t-b k-red" text-anchor="middle">C</text>
+<text x="162" y="214" class="t t-s t-b" text-anchor="middle">Centro</text>
+<text x="162" y="227" class="t t-xs t-m" text-anchor="middle">grado 4</text>
+<circle cx="380" cy="230" r="19" class="c-red"/>
+<text x="380" y="235" class="t t-b k-red" text-anchor="middle">V</text>
+<text x="380" y="270" class="t t-s t-b" text-anchor="middle">La Vega</text>
+<text x="380" y="283" class="t t-xs t-m" text-anchor="middle">grado 4</text>
+<circle cx="510" cy="210" r="19" class="c-red"/>
+<text x="510" y="215" class="t t-b k-red" text-anchor="middle">R</text>
+<text x="464" y="250" class="t t-s t-b" text-anchor="middle">San Rafael</text>
+<text x="464" y="263" class="t t-xs t-m" text-anchor="middle">grado 4</text>
+<circle cx="230" cy="350" r="19" class="c-red"/>
+<text x="230" y="355" class="t t-b k-red" text-anchor="middle">D</text>
+<text x="230" y="392" class="t t-s t-b" text-anchor="middle">El Prado</text>
+<text x="230" y="405" class="t t-xs t-m" text-anchor="middle">grado 3</text>
+<circle cx="500" cy="360" r="19" class="c-red"/>
+<text x="500" y="365" class="t t-b k-red" text-anchor="middle">E</text>
+<text x="500" y="402" class="t t-s t-b" text-anchor="middle">Los Cedros</text>
+<text x="500" y="415" class="t t-xs t-m" text-anchor="middle">grado 3</text>
+<path d="M30 445L70 445" class="ln s-tra" style="stroke-width:9;stroke-opacity:.35"/>
+<text x="78" y="449" class="t t-s">Línea 1 del metro: P · C · M · R · B</text>
+<path d="M330 445L370 445" class="ln" style="stroke-width:1.8"/>
+<text x="378" y="449" class="t t-s">avenida, con su largo en km (14 avenidas)</text>
+</svg></div><figcaption><b>Ciudad Ejemplo, la ciudad del curso.</b> Los ocho barrios son los círculos, con su inicial: Centro (C), Puerto (P), Mirador (M), La Vega (V), El Prado (D), San Rafael (R), Los Cedros (E) y Bellavista (B). Las catorce líneas grises son las avenidas principales, con su largo en kilómetros. La línea gruesa morada es la Línea 1 del metro, con cinco estaciones: Puerto, Centro, Mirador, San Rafael y Bellavista. El número junto a cada barrio es cuántas avenidas salen de él, su <b>grado</b>: C, M, V y R tienen 4; P, D, E y B tienen 3.</figcaption></figure><div class="prose"><p>En el mapa no hay nada continuo: importa quién se conecta con quién y cuánto mide cada tramo, no la forma de la curva. Esa abstracción se llama <b>grafo</b> (<i>graph</i>) y es el tema de la parte 4 del curso. Antes hace falta la herramienta con que se demuestra casi todo lo que viene: la inducción.</p></div></section>
+<section><h2>El principio de inducción y el buen orden de los naturales</h2><div class="prose"><p>La Línea 1 tiene cinco estaciones. ¿Cuántos boletos distintos de origen y destino se pueden vender, sin contar el sentido del viaje? Desde Puerto hay 4 destinos; desde Centro, 3 nuevos; desde Mirador, 2; desde San Rafael, 1. En total, <span class="math">4+3+2+1 = 10</span>. Con <span class="math">n+1</span> estaciones serían <span class="math">1 + 2 + \dots + n</span>. La fórmula del joven Gauss dice que esa suma vale <span class="math">n(n+1)/2</span>: para <span class="math">n = 4</span>, <span class="math">4 \cdot 5 / 2 = 10</span>. Pero comprobar unos casos no demuestra nada sobre infinitos. Hace falta un principio.</p><p>Llamamos <span class="math">\mathbb{N} = \{0, 1, 2, \dots\}</span> a los <b>números naturales</b> (<i>natural numbers</i>), con el 0 incluido, como es costumbre en computación. Un <b>predicado</b> (<i>predicate</i>) <span class="math">P(n)</span> es una afirmación que depende de <span class="math">n</span> y que, para cada <span class="math">n</span>, es verdadera o falsa.</p></div><div class="enunciado enunciado-teorema" id="c1-induccion"><p class="enunciado-t"><b>Teorema 1.1</b> <span class="nombre">(principio de inducción)</span></p><p>Sea <span class="math">P(n)</span> un predicado sobre los naturales y sea <span class="math">n_0 \in \mathbb{N}</span>. Si</p><ol class="steps"><li><span><b>paso base</b> (<i>base case</i>): <span class="math">P(n_0)</span> es verdadero, y</span></li><li><span><b>paso inductivo</b> (<i>inductive step</i>): para todo <span class="math">k \ge n_0</span>, si <span class="math">P(k)</span> es verdadero, entonces <span class="math">P(k+1)</span> es verdadero,</span></li></ol><p>entonces <span class="math">P(n)</span> es verdadero para todo <span class="math">n \ge n_0</span>.</p></div><div class="prose"><p>La suposición «<span class="math">P(k)</span> es verdadero» dentro del paso inductivo se llama <b>hipótesis inductiva</b> (<i>inductive hypothesis</i>). No es suponer lo que se quiere demostrar: es demostrar una implicación, «si vale para <span class="math">k</span>, vale para <span class="math">k+1</span>», para cada <span class="math">k</span>.</p></div><figure class="fig fig-flujo" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 780 330" style="min-width:640px" role="img" aria-label="La inducción como una fila de dominós: el paso base empuja la primera ficha, el paso inductivo hace que cada ficha tumbe a la siguiente y así caen todas; sin paso base no cae ninguna y con un hueco la fila se detiene">
+<defs><marker id="c1d2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c1d2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c1d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">LAS FICHAS</text>
+<rect x="51" y="50" width="18" height="70" rx="3" class="c-red" transform="rotate(-28 69 120)"/>
+<text x="60" y="140" class="t t-s t-b" text-anchor="middle">n₀</text>
+<rect x="129" y="50" width="18" height="70" rx="3" class="c-red" transform="rotate(-28 147 120)"/>
+<text x="138" y="140" class="t t-s t-b" text-anchor="middle">n₀+1</text>
+<rect x="207" y="50" width="18" height="70" rx="3" class="c-red" transform="rotate(0 225 120)"/>
+<text x="216" y="140" class="t t-s t-b" text-anchor="middle">n₀+2</text>
+<rect x="285" y="50" width="18" height="70" rx="3" class="c-red" transform="rotate(0 303 120)"/>
+<text x="294" y="140" class="t t-s t-b" text-anchor="middle">n₀+3</text>
+<rect x="363" y="50" width="18" height="70" rx="3" class="c-red" transform="rotate(0 381 120)"/>
+<text x="372" y="140" class="t t-s t-b" text-anchor="middle">n₀+4</text>
+<text x="450" y="95" class="t t-b" text-anchor="middle">…</text>
+<path d="M18 70 L 44 80" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#c1d2-apl)"/>
+<text x="18" y="58" class="t t-b k-apl" text-anchor="middle">①</text>
+<path d="M74 44 Q 99 22 124 44" class="ln" style="stroke:var(--c-tra);stroke-width:1.6" marker-end="url(#c1d2-tra)"/>
+<path d="M152 44 Q 177 22 202 44" class="ln" style="stroke:var(--c-tra);stroke-width:1.6" marker-end="url(#c1d2-tra)"/>
+<path d="M230 44 Q 255 22 280 44" class="ln" style="stroke:var(--c-tra);stroke-width:1.6" marker-end="url(#c1d2-tra)"/>
+<path d="M308 44 Q 333 22 358 44" class="ln" style="stroke:var(--c-tra);stroke-width:1.6" marker-end="url(#c1d2-tra)"/>
+<text x="255" y="20" class="t t-s k-tra" text-anchor="middle">②  cada ficha tumba a la siguiente</text>
+<text x="20" y="178" class="t t-xs t-b k-tra">LA MISMA IDEA EN LÓGICA</text>
+<rect x="20" y="192" width="86" height="34" rx="8" class="c-enl"/>
+<text x="63" y="214" class="t t-s t-b" text-anchor="middle">P(n₀)</text>
+<path d="M108 209L130 209" class="ln" style="stroke-width:1.6" marker-end="url(#c1d2-m)"/>
+<rect x="132" y="192" width="86" height="34" rx="8" class="c-red"/>
+<text x="175" y="214" class="t t-s t-b" text-anchor="middle">P(n₀+1)</text>
+<path d="M220 209L242 209" class="ln" style="stroke-width:1.6" marker-end="url(#c1d2-m)"/>
+<rect x="244" y="192" width="86" height="34" rx="8" class="c-red"/>
+<text x="287" y="214" class="t t-s t-b" text-anchor="middle">P(n₀+2)</text>
+<path d="M332 209L354 209" class="ln" style="stroke-width:1.6" marker-end="url(#c1d2-m)"/>
+<rect x="356" y="192" width="86" height="34" rx="8" class="c-red"/>
+<text x="399" y="214" class="t t-s t-b" text-anchor="middle">P(n₀+3)</text>
+<text x="464" y="214" class="t t-b">…</text>
+<text x="63" y="246" class="t t-s k-enl" text-anchor="middle">paso base</text>
+<text x="250" y="246" class="t t-s t-m" text-anchor="middle">paso inductivo: P(k) ⇒ P(k+1), para cada k ≥ n₀</text>
+<rect x="20" y="262" width="440" height="52" rx="8" class="c-enl"/>
+<text x="240" y="284" class="t t-b" text-anchor="middle">③ conclusión: P(n) vale para todo n ≥ n₀</text>
+<text x="240" y="302" class="t t-s t-m" text-anchor="middle">(si no, el menor contraejemplo tendría un anterior verdadero)</text>
+<rect x="500" y="40" width="262" height="120" rx="12" class="caja"/>
+<text x="514" y="62" class="t t-xs t-b k-warm">ERROR 1: SIN PASO BASE</text>
+<rect x="530" y="80" width="14" height="52" rx="3" class="c-red"/>
+<rect x="572" y="80" width="14" height="52" rx="3" class="c-red"/>
+<rect x="614" y="80" width="14" height="52" rx="3" class="c-red"/>
+<rect x="656" y="80" width="14" height="52" rx="3" class="c-red"/>
+<rect x="698" y="80" width="14" height="52" rx="3" class="c-red"/>
+<text x="631" y="150" class="t t-s" text-anchor="middle">nadie empuja: no cae ninguna</text>
+<rect x="500" y="176" width="262" height="138" rx="12" class="caja"/>
+<text x="514" y="198" class="t t-xs t-b k-warm">ERROR 2: UN HUECO</text>
+<rect x="530" y="216" width="14" height="52" rx="3" class="c-red" transform="rotate(-28 544 268)"/>
+<rect x="572" y="216" width="14" height="52" rx="3" class="c-red" transform="rotate(-28 586 268)"/>
+<rect x="654" y="216" width="14" height="52" rx="3" class="c-red" transform="rotate(0 668 268)"/>
+<rect x="696" y="216" width="14" height="52" rx="3" class="c-red" transform="rotate(0 710 268)"/>
+<rect x="738" y="216" width="14" height="52" rx="3" class="c-red" transform="rotate(0 752 268)"/>
+<path d="M612 284 L 650 284" class="ln" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:4 3"/>
+<text x="631" y="300" class="t t-s" text-anchor="middle">el paso falla aquí: la fila se detiene</text>
+</svg></div><figcaption><b>La inducción como una fila de dominós.</b> Arriba, las fichas <span class="math">n_0, n_0+1, n_0+2, \dots</span> El paso base empuja la primera (①). El paso inductivo garantiza que cada ficha, al caer, tumba a la siguiente (②, la flecha que se repite). Abajo, la misma idea en lógica: de <span class="math">P(n_0)</span> y de <span class="math">P(k) \Rightarrow P(k+1)</span> se sigue <span class="math">P(n_0+1)</span>, luego <span class="math">P(n_0+2)</span>, y así para todo <span class="math">n \ge n_0</span> (③). A la derecha, los dos errores: sin paso base no cae ninguna ficha; con un hueco, donde el paso falla, la fila se detiene.</figcaption></figure><div class="prose"><p>¿Por qué es cierto el principio? Se puede tomar como axioma (es uno de los axiomas que Giuseppe Peano propuso en 1889 para los naturales), pero también se deduce de otra propiedad que parece más evidente.</p></div><div class="enunciado enunciado-definicion" id="c1-buen-orden"><p class="enunciado-t"><b>Definición 1.2</b> <span class="nombre">(principio del buen orden)</span></p><p>Todo subconjunto no vacío de <span class="math">\mathbb{N}</span> tiene un elemento mínimo.</p></div><div class="prose"><p>El buen orden es lo que distingue a <span class="math">\mathbb{N}</span> de <span class="math">\mathbb{Z}</span> (los enteros negativos no tienen mínimo) y de los racionales positivos (el conjunto <span class="math">\{1, 1/2, 1/3, \dots\}</span> no tiene mínimo). La idea de la demostración que sigue es buscar el primer contraejemplo: si existiera, el anterior sería verdadero y lo arrastraría.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c1-induccion">Teorema 1.1</a></summary><p>Supongamos que se cumplen el paso base y el paso inductivo, y que aun así existe algún <span class="math">n \ge n_0</span> con <span class="math">P(n)</span> falso. Entonces el conjunto</p><div class="math-display">C = \{\, n \in \mathbb{N} : n \ge n_0 \text{ y } P(n) \text{ es falso} \,\}</div><p>no es vacío y, por el buen orden, tiene un mínimo <span class="math">m</span>. Como <span class="math">P(n_0)</span> es verdadero, <span class="math">m \ne n_0</span>, así que <span class="math">m &gt; n_0</span> y <span class="math">k = m - 1</span> cumple <span class="math">k \ge n_0</span>. Como <span class="math">k &lt; m</span> y <span class="math">m</span> es el mínimo de <span class="math">C</span>, <span class="math">k \notin C</span>: <span class="math">P(k)</span> es verdadero. Por el paso inductivo, <span class="math">P(k+1) = P(m)</span> es verdadero, lo que contradice <span class="math">m \in C</span>. Luego <span class="math">C</span> es vacío y <span class="math">P(n)</span> vale para todo <span class="math">n \ge n_0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c1-gauss"><p class="enunciado-t"><b>Teorema 1.3</b> <span class="nombre">(suma de Gauss)</span></p><p>Para todo <span class="math">n \ge 1</span>,</p><div class="math-display" id="eq:c1-gauss">1 + 2 + \dots + n = \sum_{i=1}^{n} i = \frac{n(n+1)}{2}.\tag{1.1}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c1-gauss">Teorema 1.3</a></summary><p>Sea <span class="math">P(n)</span> la igualdad <a class="ref" href="#eq:c1-gauss">(1.1)</a>. <b>Paso base</b>, <span class="math">n = 1</span>: el lado izquierdo es <span class="math">1</span> y el derecho, <span class="math">1 \cdot 2 / 2 = 1</span>. <b>Paso inductivo</b>: sea <span class="math">k \ge 1</span> y supongamos <span class="math">P(k)</span>, es decir, <span class="math">\sum_{i=1}^{k} i = k(k+1)/2</span>. Entonces</p><div class="math-display">\sum_{i=1}^{k+1} i = \Big(\sum_{i=1}^{k} i\Big) + (k+1) = \frac{k(k+1)}{2} + (k+1) = \frac{(k+1)(k+2)}{2},</div><p>que es <span class="math">P(k+1)</span>. Por el principio de inducción, <span class="math">P(n)</span> vale para todo <span class="math">n \ge 1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la fórmula, una línea de metro de 20 estaciones tiene <span class="math">19 \cdot 20 / 2 = 190</span> pares de origen y destino. El paso base no tiene por qué ser 0 o 1, y a veces el paso inductivo solo funciona desde cierto punto en adelante.</p></div><div class="enunciado enunciado-ejemplo" id="c1-ej-potencias"><p class="enunciado-t"><b>Ejemplo 1.4</b> <span class="nombre">(una base que no es la primera)</span></p><p>Afirmamos que <span class="math">2^n \ge n^2</span> para todo <span class="math">n \ge 4</span>. <b>Base</b>: <span class="math">2^4 = 16 \ge 16 = 4^2</span>. <b>Paso</b>: sea <span class="math">k \ge 4</span> con <span class="math">2^k \ge k^2</span>. Entonces <span class="math">2^{k+1} = 2 \cdot 2^k \ge 2k^2</span>, y basta ver que <span class="math">2k^2 \ge (k+1)^2</span>, es decir, <span class="math">k^2 - 2k - 1 \ge 0</span>, que vale para <span class="math">k \ge 3</span> porque <span class="math">k^2 - 2k - 1 = (k-1)^2 - 2 \ge 4 - 2 &gt; 0</span>. Ojo: la desigualdad también vale para <span class="math">n = 0, 1, 2</span>, pero es falsa para <span class="math">n = 3</span> (<span class="math">8 &lt; 9</span>). La inducción desde 4 no dice nada de los casos anteriores.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La fila de dominós: mueve el paso base y el paso inductivo y mira cuándo caen todas las fichas</h3></div><p class="hint">Elige qué ficha empuja el paso base y dónde falla el paso inductivo (un hueco en la fila), y pulsa «Empujar». Prueba también los enunciados de la lista: debajo de cada ficha aparece si la afirmación es verdadera para ese <span class="math">n</span>, y la lectura explica qué parte de la demostración falla.</p><style>
+[id="01-lab-1"] .d1l1-nota{font-size:.9rem;color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Enunciado
+    <select id="d1l1-enun">
+      <option value="libre" selected>Libre: elige tú la base y el hueco</option>
+      <option value="gauss">1 + 2 + … + n = n(n+1)/2</option>
+      <option value="pot">2ⁿ ≥ n²</option>
+      <option value="euler">n² + n + 41 es primo</option>
+      <option value="caballos">n caballos son todos del mismo color</option>
+      <option value="igual">n = n + 1</option>
+    </select></label>
+  <label>Paso base: la primera ficha que se empuja
+    <select id="d1l1-base"></select></label>
+  <label>Paso inductivo: falla entre las fichas
+    <select id="d1l1-hueco"></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Fichas en la fila <output id="d1l1-n-o"></output>
+    <input id="d1l1-n" type="range" min="10" max="44" step="1" value="16"></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="d1l1-go">Empujar</button><button type="button" id="d1l1-reset">Levantar las fichas</button></div>
+<canvas id="d1l1-c" role="img" aria-label="Una fila de dominós numerados; los que caen se inclinan, y debajo de cada uno una marca dice si el enunciado es verdadero para ese número"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>ficha en pie</span><span><i style="background:var(--good)"></i>ficha caída</span><span><i style="background:var(--warm)"></i>hueco: el paso falla</span><span>✓ / ✗ el enunciado es verdadero / falso para ese n</span></div>
+<div class="readout texto" id="d1l1-out" aria-live="polite"></div></div><div class="prose"><p>Comprobar muchos casos no reemplaza a la demostración. El polinomio <span class="math">n^2 + n + 41</span>, que estudió Euler, da un número primo para <span class="math">n = 0, 1, \dots, 39</span>: cuarenta casos seguidos. Para <span class="math">n = 40</span> da <span class="math">1681 = 41^2</span>. Ninguna cantidad de ejemplos habría dado el paso inductivo, que no existe.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Crea la carpeta del curso y comprueba, sin confundirlo con demostrar</h3></div><p>Vas a crear la carpeta <code>discretas</code> con un entorno virtual de Python y la biblioteca de álgebra simbólica <b>SymPy</b>, que las prácticas del curso usan para hacer el álgebra de los pasos inductivos. Necesitas Python 3.10 o más reciente.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>induccion.py</code> dentro de <code>discretas</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Comprobar no es demostrar: la suma de Gauss y el polinomio de Euler.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python induccion.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import symbols, simplify, summation, factor, factorint, isprime</span>
+<span class="ln"></span>
+<span class="ln"># 1. Comprobar la fórmula en algunos casos (no demuestra nada sobre todos)</span>
+<span class="ln">for n in [1, 4, 19, 100, 10_000]:</span>
+<span class="ln">    print(f"n = {n:&gt;6}: suma = {sum(range(1, n + 1)):&gt;10}, n(n+1)/2 = {n * (n + 1) // 2:&gt;10}")</span>
+<span class="ln"></span>
+<span class="ln"># 2. El paso inductivo es álgebra: S(k) + (k + 1) - S(k + 1) debe dar 0</span>
+<span class="ln">k, i = symbols("k i", integer=True, positive=True)</span>
+<span class="ln">S = lambda m: m * (m + 1) / 2</span>
+<span class="ln">print("S(k) + (k+1) - S(k+1) =", simplify(S(k) + (k + 1) - S(k + 1)))</span>
+<span class="ln">print("SymPy suma 1 + ... + k:", factor(summation(i, (i, 1, k))))</span>
+<span class="ln"></span>
+<span class="ln"># 3. Cuarenta casos seguidos que engañan</span>
+<span class="ln">primero = next(n for n in range(100) if not isprime(n * n + n + 41))</span>
+<span class="ln">print("n^2 + n + 41 es primo para n = 0 ...", primero - 1, "y falla en n =", primero)</span>
+<span class="ln">print("Para n = 40 vale", 40 * 40 + 40 + 41, "con factores", factorint(40 * 40 + 40 + 41))</span>
+<span class="ln">primos = [n for n in range(60) if isprime(n * n + n + 41)]</span>
+<span class="ln">print("De 0 a 59 es primo en", len(primos), "casos")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 22 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python induccion.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 induccion.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> las cinco comprobaciones coinciden, pero son cinco casos de infinitos. La línea del paso inductivo da <code>0</code>: SymPy hizo el álgebra de la demostración de <a class="ref" href="#c1-gauss">Teorema 1.3</a> para un <span class="math">k</span> cualquiera, y eso sí vale para todos. <code>summation</code> devuelve <code>k*(k + 1)/2</code>. El polinomio de Euler es primo de 0 a 39, falla en 40 con <span class="math">1681 = 41^2</span> (<code>factorint</code> lo muestra como <code>{41: 2}</code>) y, de 0 a 59, acierta en 55 casos: muchos aciertos no hacen una demostración.</p></div></section>
+<section><h2>Inducción fuerte: suponer todos los casos anteriores</h2><div class="prose"><p>El metro de Ciudad Ejemplo vende recargas en fichas de 3 y de 5 créditos. ¿Qué montos se pueden recargar exactamente? El 8 (<span class="math">3+5</span>), el 9 (<span class="math">3+3+3</span>), el 10 (<span class="math">5+5</span>), el 11 (<span class="math">3+3+5</span>)… pero no el 7. Para ir de un monto al siguiente, la inducción común no ayuda: saber pagar 10 no dice cómo pagar 11. Lo que sí ayuda es saber pagar 8: se le agrega una ficha de 3. Hace falta poder mirar más atrás.</p></div><div class="enunciado enunciado-teorema" id="c1-fuerte"><p class="enunciado-t"><b>Teorema 1.5</b> <span class="nombre">(inducción fuerte)</span></p><p>Sea <span class="math">P(n)</span> un predicado y <span class="math">n_0 \in \mathbb{N}</span>. Si para todo <span class="math">k \ge n_0</span> vale</p><div class="math-display">\big(P(n_0) \wedge P(n_0+1) \wedge \dots \wedge P(k-1)\big) \;\Rightarrow\; P(k),</div><p>entonces <span class="math">P(n)</span> vale para todo <span class="math">n \ge n_0</span>.</p></div><div class="prose"><p>En la <b>inducción fuerte</b> o completa (<i>strong induction</i>) la hipótesis inductiva supone <b>todos</b> los casos anteriores, no solo el último. No hay un paso base aparte: para <span class="math">k = n_0</span> la conjunción de la izquierda es vacía (no hay casos anteriores), así que la hipótesis exige demostrar <span class="math">P(n_0)</span> sin ayuda. En la práctica, los primeros casos se demuestran a mano y los demás con la hipótesis. La idea de la demostración es que la inducción fuerte es la común aplicada a un predicado más grande: «vale todo hasta <span class="math">n</span>».</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c1-fuerte">Teorema 1.5</a></summary><p>Sea <span class="math">Q(n)</span> el predicado «<span class="math">P(m)</span> vale para todo <span class="math">m</span> con <span class="math">n_0 \le m \le n</span>». Demostramos <span class="math">Q(n)</span> para todo <span class="math">n \ge n_0</span> por inducción común. <b>Base</b>: con <span class="math">k = n_0</span>, la hipótesis del teorema es vacía, así que <span class="math">P(n_0)</span> vale, y eso es <span class="math">Q(n_0)</span>. <b>Paso</b>: si vale <span class="math">Q(k)</span>, entonces valen <span class="math">P(n_0), \dots, P(k)</span>; por la hipótesis del teorema aplicada a <span class="math">k+1</span>, vale <span class="math">P(k+1)</span>, y con eso <span class="math">Q(k+1)</span>. Como <span class="math">Q(n)</span> implica <span class="math">P(n)</span>, terminamos. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="c1-fichas"><p class="enunciado-t"><b>Proposición 1.6</b> <span class="nombre">(recargas con fichas de 3 y de 5)</span></p><p>Todo monto <span class="math">n \ge 8</span> se puede pagar con fichas de 3 y de 5.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c1-fichas">Proposición 1.6</a></summary><p>Por inducción fuerte con <span class="math">n_0 = 8</span>. Si <span class="math">n \in \{8, 9, 10\}</span>: <span class="math">8 = 3 + 5</span>, <span class="math">9 = 3+3+3</span> y <span class="math">10 = 5+5</span>. Si <span class="math">n \ge 11</span>: entonces <span class="math">8 \le n - 3 &lt; n</span> y, por la hipótesis inductiva, <span class="math">n - 3</span> se paga con fichas de 3 y de 5; agregando una ficha de 3 se paga <span class="math">n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 780 300" style="min-width:640px" role="img" aria-label="Inducción común frente a inducción fuerte: en la común el caso 11 usa solo el 10; en la fuerte, con fichas de 3 y 5, los casos 8, 9 y 10 se hacen a mano y cada caso desde el 11 usa el que está tres lugares antes">
+<defs><marker id="c1d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="28" class="t t-xs t-b k-tra">INDUCCIÓN COMÚN: CADA CASO USA EL ANTERIOR</text>
+<circle cx="132" cy="80" r="20" class="c-red"/>
+<text x="132" y="85" class="t t-b" text-anchor="middle">8</text>
+<circle cx="204" cy="80" r="20" class="c-red"/>
+<text x="204" y="85" class="t t-b" text-anchor="middle">9</text>
+<circle cx="276" cy="80" r="20" class="c-red"/>
+<text x="276" y="85" class="t t-b" text-anchor="middle">10</text>
+<circle cx="348" cy="80" r="20" class="c-red"/>
+<text x="348" y="85" class="t t-b" text-anchor="middle">11</text>
+<circle cx="420" cy="80" r="20" class="c-red"/>
+<text x="420" y="85" class="t t-b" text-anchor="middle">12</text>
+<circle cx="492" cy="80" r="20" class="c-red"/>
+<text x="492" y="85" class="t t-b" text-anchor="middle">13</text>
+<circle cx="564" cy="80" r="20" class="c-red"/>
+<text x="564" y="85" class="t t-b" text-anchor="middle">14</text>
+<circle cx="636" cy="80" r="20" class="c-red"/>
+<text x="636" y="85" class="t t-b" text-anchor="middle">15</text>
+<circle cx="708" cy="80" r="20" class="c-red"/>
+<text x="708" y="85" class="t t-b" text-anchor="middle">16</text>
+<path d="M276 56 Q 312.0 34 344 58" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#c1d3-a)"/>
+<text x="312" y="40" class="t t-s k-apl" text-anchor="middle">P(10) ⇒ P(11)</text>
+<text x="20" y="140" class="t t-xs t-b k-tra">INDUCCIÓN FUERTE: RECARGAS CON FICHAS DE 3 Y DE 5</text>
+<circle cx="60" cy="210" r="20" class="caja"/>
+<text x="60" y="215" class="t t-b" text-anchor="middle">7</text>
+<circle cx="132" cy="210" r="20" class="c-enl"/>
+<text x="132" y="215" class="t t-b" text-anchor="middle">8</text>
+<circle cx="204" cy="210" r="20" class="c-enl"/>
+<text x="204" y="215" class="t t-b" text-anchor="middle">9</text>
+<circle cx="276" cy="210" r="20" class="c-enl"/>
+<text x="276" y="215" class="t t-b" text-anchor="middle">10</text>
+<circle cx="348" cy="210" r="20" class="c-red"/>
+<text x="348" y="215" class="t t-b" text-anchor="middle">11</text>
+<circle cx="420" cy="210" r="20" class="c-red"/>
+<text x="420" y="215" class="t t-b" text-anchor="middle">12</text>
+<circle cx="492" cy="210" r="20" class="c-red"/>
+<text x="492" y="215" class="t t-b" text-anchor="middle">13</text>
+<circle cx="564" cy="210" r="20" class="c-red"/>
+<text x="564" y="215" class="t t-b" text-anchor="middle">14</text>
+<circle cx="636" cy="210" r="20" class="c-red"/>
+<text x="636" y="215" class="t t-b" text-anchor="middle">15</text>
+<circle cx="708" cy="210" r="20" class="c-red"/>
+<text x="708" y="215" class="t t-b" text-anchor="middle">16</text>
+<path d="M44 194L76 226" class="ln" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M44 226L76 194" class="ln" style="stroke:var(--warm);stroke-width:2.2"/>
+<text x="60" y="252" class="t t-s k-warm" text-anchor="middle">imposible</text>
+<text x="132" y="252" class="t t-s k-enl" text-anchor="middle">3+5</text>
+<text x="204" y="252" class="t t-s k-enl" text-anchor="middle">3+3+3</text>
+<text x="276" y="252" class="t t-s k-enl" text-anchor="middle">5+5</text>
+<text x="204" y="272" class="t t-s t-b k-enl" text-anchor="middle">a mano</text>
+<path d="M132 188 Q 240.0 152 345 190" class="ln" style="stroke:var(--c-apl);stroke-width:1.5" marker-end="url(#c1d3-a)"/>
+<path d="M204 188 Q 312.0 140 417 190" class="ln" style="stroke:var(--c-apl);stroke-width:1.5" marker-end="url(#c1d3-a)"/>
+<path d="M276 188 Q 384.0 128 489 190" class="ln" style="stroke:var(--c-apl);stroke-width:1.5" marker-end="url(#c1d3-a)"/>
+<path d="M348 188 Q 456.0 152 561 190" class="ln" style="stroke:var(--c-apl);stroke-width:1.5" marker-end="url(#c1d3-a)"/>
+<path d="M420 188 Q 528.0 140 633 190" class="ln" style="stroke:var(--c-apl);stroke-width:1.5" marker-end="url(#c1d3-a)"/>
+<path d="M492 188 Q 600.0 128 705 190" class="ln" style="stroke:var(--c-apl);stroke-width:1.5" marker-end="url(#c1d3-a)"/>
+<text x="564" y="252" class="t t-s k-apl" text-anchor="middle">n = (n − 3) + 3</text>
+<text x="564" y="272" class="t t-s t-m" text-anchor="middle">el caso n usa el n − 3, no el n − 1</text>
+</svg></div><figcaption><b>Inducción común frente a inducción fuerte.</b> Arriba, la común: para demostrar el caso 11 se usa solo el 10 (una flecha). Abajo, la fuerte, con las recargas de 3 y 5 créditos: los casos 8, 9 y 10 se resuelven a mano (en verde); desde el 11, cada caso salta tres hacia atrás, al que ya se sabe pagar, y le agrega una ficha de 3. El 7 queda tachado: no se puede, y por eso la demostración empieza en 8.</figcaption></figure><div class="prose"><p>El mismo esquema demuestra que todo entero <span class="math">n \ge 2</span> es un producto de primos: si <span class="math">n</span> es primo, ya está; si no, <span class="math">n = ab</span> con <span class="math">2 \le a, b &lt; n</span>, y por la hipótesis fuerte <span class="math">a</span> y <span class="math">b</span> son productos de primos. Saber <span class="math">P(n-1)</span> no habría servido, porque <span class="math">a</span> y <span class="math">b</span> pueden estar lejos de <span class="math">n</span>. La unicidad de esa factorización se demuestra en el capítulo de teoría de números.</p></div></section>
+<section><h2>Definiciones recursivas: sucesiones, conjuntos y cadenas</h2><div class="prose"><p>La inducción demuestra propiedades de todos los naturales; la <b>recursión</b> (<i>recursion</i>) define objetos para todos los naturales con la misma estructura: un caso base y una regla que construye el caso siguiente a partir de los anteriores.</p></div><div class="enunciado enunciado-definicion" id="c1-def-sucesion"><p class="enunciado-t"><b>Definición 1.7</b> <span class="nombre">(sucesión definida por recursión)</span></p><p>Una sucesión <span class="math">(a_n)_{n \ge 0}</span> está <b>definida por recursión</b> cuando se dan sus primeros valores y una regla que calcula <span class="math">a_n</span> a partir de <span class="math">a_0, \dots, a_{n-1}</span>.</p></div><div class="prose"><p>El <b>factorial</b> se define por <span class="math">0! = 1</span> y <span class="math">n! = n \cdot (n-1)!</span> para <span class="math">n \ge 1</span>. La <b>sucesión de Fibonacci</b>, por <span class="math">F_0 = 0</span>, <span class="math">F_1 = 1</span> y <span class="math">F_n = F_{n-1} + F_{n-2}</span> para <span class="math">n \ge 2</span>: <span class="math">0, 1, 1, 2, 3, 5, 8, 13, \dots</span> Que estas definiciones definan algo, es decir, que exista una y solo una sucesión que las cumpla, se demuestra por inducción fuerte: cada término queda determinado por los anteriores. Y las propiedades de una sucesión recursiva se demuestran con la misma inducción que la define.</p></div><div class="enunciado enunciado-ejemplo" id="c1-ej-fib"><p class="enunciado-t"><b>Ejemplo 1.8</b> <span class="nombre">(una cota para Fibonacci)</span></p><p><span class="math">F_n &lt; 2^n</span> para todo <span class="math">n \ge 0</span>. Por inducción fuerte: <span class="math">F_0 = 0 &lt; 1</span> y <span class="math">F_1 = 1 &lt; 2</span>; para <span class="math">n \ge 2</span>, <span class="math">F_n = F_{n-1} + F_{n-2} &lt; 2^{n-1} + 2^{n-2} &lt; 2^{n-1} + 2^{n-1} = 2^n</span>. El paso usa los <b>dos</b> casos anteriores: es inducción fuerte.</p></div><div class="prose"><p>La recursión también define <b>conjuntos</b>. Una <b>definición recursiva de un conjunto</b> (<i>recursive definition</i>) tiene tres partes: los elementos base, las reglas que construyen elementos nuevos a partir de otros ya construidos, y una cláusula de cierre: nada más pertenece al conjunto. El ejemplo más importante en computación son las cadenas.</p></div><div class="enunciado enunciado-definicion" id="c1-def-cadenas"><p class="enunciado-t"><b>Definición 1.9</b> <span class="nombre">(cadenas sobre un alfabeto)</span></p><p>Sea <span class="math">\Sigma</span> un conjunto finito, el <b>alfabeto</b> (<i>alphabet</i>). El conjunto <span class="math">\Sigma^*</span> de las <b>cadenas</b> (<i>strings</i>) sobre <span class="math">\Sigma</span> se define así: (1) la <b>cadena vacía</b> <span class="math">\varepsilon</span> está en <span class="math">\Sigma^*</span>; (2) si <span class="math">w \in \Sigma^*</span> y <span class="math">a \in \Sigma</span>, entonces <span class="math">wa \in \Sigma^*</span>; (3) nada más está en <span class="math">\Sigma^*</span>.</p></div><div class="prose"><p>Una placa de Ciudad Ejemplo, como <code>MVR-207</code>, es una cadena de longitud 6 (sin contar el guion) sobre el alfabeto de las 26 letras y los 10 dígitos, con una forma fija. La <b>longitud</b> se define también por recursión: <span class="math">|\varepsilon| = 0</span> y <span class="math">|wa| = |w| + 1</span>. Y la <b>concatenación</b> <span class="math">u \cdot v</span>, que pega dos cadenas, se define por recursión sobre la segunda: <span class="math">u \cdot \varepsilon = u</span> y <span class="math">u \cdot (wa) = (u \cdot w)a</span>.</p><p>Fíjate en que <span class="math">\mathbb{N}</span> mismo tiene una definición recursiva: el 0 es natural y, si <span class="math">n</span> es natural, su sucesor <span class="math">n+1</span> también. Una cadena sobre un alfabeto de una sola letra, <span class="math">\Sigma = \{|\}</span>, es un natural escrito con palotes. La inducción sobre los naturales es el caso más simple de una idea más general.</p></div></section>
+<section><h2>Inducción estructural sobre listas y árboles</h2><div class="prose"><p>Si un conjunto se construye con reglas, sus propiedades se demuestran siguiendo las mismas reglas. Es la <b>inducción estructural</b> (<i>structural induction</i>): se demuestra la propiedad para los elementos base y se demuestra que cada regla la conserva. Como todo elemento se obtiene de los base aplicando reglas un número finito de veces, la propiedad vale para todos (formalmente, es inducción común sobre el número de reglas aplicadas).</p></div><div class="enunciado enunciado-proposicion" id="c1-longitud"><p class="enunciado-t"><b>Proposición 1.10</b> <span class="nombre">(longitud de una concatenación)</span></p><p>Para todas las cadenas <span class="math">u, v \in \Sigma^*</span>, <span class="math">|u \cdot v| = |u| + |v|</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c1-longitud">Proposición 1.10</a></summary><p>Fijamos <span class="math">u</span> y hacemos inducción estructural sobre <span class="math">v</span>. <b>Base</b>, <span class="math">v = \varepsilon</span>: <span class="math">|u \cdot \varepsilon| = |u| = |u| + 0 = |u| + |\varepsilon|</span>. <b>Regla</b>, <span class="math">v = wa</span>, suponiendo <span class="math">|u \cdot w| = |u| + |w|</span>: <span class="math">|u \cdot (wa)| = |(u \cdot w)a| = |u \cdot w| + 1 = |u| + |w| + 1 = |u| + |wa|</span>. Cada igualdad usa una definición o la hipótesis. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Las listas de Python, de Haskell o de Lisp tienen la misma estructura: una lista es vacía o es un elemento seguido de otra lista. Los árboles son el siguiente paso.</p></div><div class="enunciado enunciado-definicion" id="c1-def-arbol"><p class="enunciado-t"><b>Definición 1.11</b> <span class="nombre">(árbol binario lleno)</span></p><p>El conjunto de los <b>árboles binarios llenos</b> (<i>full binary trees</i>) se define así: (1) un solo vértice es un árbol binario lleno; (2) si <span class="math">T_1</span> y <span class="math">T_2</span> son árboles binarios llenos, el árbol que tiene una raíz nueva con <span class="math">T_1</span> como subárbol izquierdo y <span class="math">T_2</span> como subárbol derecho también lo es; (3) nada más lo es.</p></div><div class="prose"><p>En un árbol así, cada vértice tiene cero hijos (es una <b>hoja</b>, <i>leaf</i>) o exactamente dos (es un <b>vértice interno</b>). Son los árboles de las expresiones aritméticas: en <span class="math">(3+5) \cdot 2</span>, las hojas son los números y los vértices internos, las operaciones.</p></div><div class="enunciado enunciado-teorema" id="c1-hojas"><p class="enunciado-t"><b>Teorema 1.12</b> <span class="nombre">(hojas e internos)</span></p><p>En todo árbol binario lleno <span class="math">T</span>, el número de hojas <span class="math">h(T)</span> y el de vértices internos <span class="math">i(T)</span> cumplen <span class="math">h(T) = i(T) + 1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c1-hojas">Teorema 1.12</a></summary><p>Por inducción estructural. <b>Base</b>: un solo vértice es una hoja y no hay internos: <span class="math">h = 1 = 0 + 1</span>. <b>Regla</b>: si <span class="math">T</span> tiene raíz nueva con subárboles <span class="math">T_1</span> y <span class="math">T_2</span>, que cumplen <span class="math">h(T_j) = i(T_j) + 1</span>, entonces las hojas de <span class="math">T</span> son las de <span class="math">T_1</span> más las de <span class="math">T_2</span>, y los internos son los de <span class="math">T_1</span>, los de <span class="math">T_2</span> y la raíz:</p><div class="math-display">h(T) = h(T_1) + h(T_2) = i(T_1) + 1 + i(T_2) + 1 = \big(i(T_1) + i(T_2) + 1\big) + 1 = i(T) + 1. \quad\blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:620px" role="img" aria-label="Un árbol binario lleno construido por sus reglas: una raíz nueva junta dos árboles; el árbol de la expresión (3+5)·(7−2)+4 tiene 5 hojas, los números, y 4 vértices internos, las operaciones">
+<rect x="15" y="15" width="250" height="300" rx="12" class="caja"/>
+<text x="30" y="38" class="t t-xs t-b k-tra">LA REGLA</text>
+<circle cx="140" cy="90" r="18" class="c-tra"/>
+<text x="140" y="95" class="t t-s t-b" text-anchor="middle">raíz</text>
+<path d="M128 104L85 160" class="ln"/>
+<path d="M152 104L195 160" class="ln"/>
+<path d="M85 160 L45 250 L125 250 Z" class="c-red"/>
+<path d="M195 160 L155 250 L235 250 Z" class="c-red"/>
+<text x="85" y="230" class="t t-b" text-anchor="middle">T₁</text>
+<text x="195" y="230" class="t t-b" text-anchor="middle">T₂</text>
+<text x="140" y="276" class="t t-s t-mono" text-anchor="middle">h(T) = h(T₁) + h(T₂)</text>
+<text x="140" y="296" class="t t-s t-mono" text-anchor="middle">i(T) = i(T₁) + i(T₂) + 1</text>
+<text x="300" y="38" class="t t-xs t-b k-tra">EL ÁRBOL DE (3 + 5) · (7 − 2) + 4</text>
+<path d="M520 70L420 140" class="ln"/>
+<path d="M520 70L640 140" class="ln"/>
+<path d="M420 140L350 215" class="ln"/>
+<path d="M420 140L490 215" class="ln"/>
+<path d="M350 215L310 290" class="ln"/>
+<path d="M350 215L390 290" class="ln"/>
+<path d="M490 215L450 290" class="ln"/>
+<path d="M490 215L530 290" class="ln"/>
+<circle cx="520" cy="70" r="18" class="c-tra"/>
+<text x="520" y="75" class="t t-b" text-anchor="middle">+</text>
+<circle cx="420" cy="140" r="18" class="c-tra"/>
+<text x="420" y="145" class="t t-b" text-anchor="middle">·</text>
+<circle cx="640" cy="140" r="18" class="c-enl"/>
+<text x="640" y="145" class="t t-b" text-anchor="middle">4</text>
+<circle cx="350" cy="215" r="18" class="c-tra"/>
+<text x="350" y="220" class="t t-b" text-anchor="middle">+</text>
+<circle cx="490" cy="215" r="18" class="c-tra"/>
+<text x="490" y="220" class="t t-b" text-anchor="middle">−</text>
+<circle cx="310" cy="290" r="18" class="c-enl"/>
+<text x="310" y="295" class="t t-b" text-anchor="middle">3</text>
+<circle cx="390" cy="290" r="18" class="c-enl"/>
+<text x="390" y="295" class="t t-b" text-anchor="middle">5</text>
+<circle cx="450" cy="290" r="18" class="c-enl"/>
+<text x="450" y="295" class="t t-b" text-anchor="middle">7</text>
+<circle cx="530" cy="290" r="18" class="c-enl"/>
+<text x="530" y="295" class="t t-b" text-anchor="middle">2</text>
+<rect x="600" y="220" width="150" height="80" rx="10" class="caja"/>
+<text x="615" y="244" class="t t-s t-b k-enl">hojas: 5</text>
+<text x="615" y="264" class="t t-s t-b k-tra">internos: 4</text>
+<text x="615" y="286" class="t t-s t-mono">5 = 4 + 1</text>
+</svg></div><figcaption><b>Un árbol binario lleno, construido por sus reglas.</b> A la izquierda, la regla: una raíz nueva junta dos árboles ya construidos. A la derecha, el árbol de la expresión <span class="math">(3+5) \cdot (7-2) + 4</span>, construido de abajo arriba: las hojas (los números, en verde) y los vértices internos (las operaciones, en morado). Tiene 5 hojas y 4 internos, como dice el teorema. La inducción estructural sigue el mismo camino: si la propiedad vale para los dos subárboles, vale para el árbol que los junta.</figcaption></figure><div class="prose"><p>La consecuencia es útil: una expresión con <span class="math">n</span> operaciones binarias tiene exactamente <span class="math">n+1</span> operandos, y un torneo de eliminación directa con 8 equipos (8 hojas) juega 7 partidos (7 vértices internos), sin importar cómo se arme el cuadro.</p></div></section>
+<section><h2>Errores clásicos: la demostración de que todos los caballos son del mismo color</h2><div class="prose"><p>Una demostración por inducción tiene pocas piezas, y por eso sus errores son fáciles de cometer y difíciles de ver. El más famoso es una «demostración» atribuida a George Pólya.</p></div><div class="enunciado enunciado-ejemplo" id="c1-ej-caballos"><p class="enunciado-t"><b>Ejemplo 1.13</b> <span class="nombre">(todos los caballos son del mismo color)</span></p><p><b>Afirmación falsa</b>: en todo conjunto de <span class="math">n \ge 1</span> caballos, todos son del mismo color. <b>«Base»</b>: un caballo es de su propio color. <b>«Paso»</b>: tomemos <span class="math">k+1</span> caballos y numerémoslos <span class="math">1, \dots, k+1</span>. Los caballos <span class="math">1, \dots, k</span> son <span class="math">k</span>, así que por hipótesis son de un mismo color; los caballos <span class="math">2, \dots, k+1</span> también son <span class="math">k</span>, así que también son de un mismo color. Como los dos grupos comparten caballos, todos son del mismo color.</p></div><div class="prose"><p>¿Dónde está el error? El paso inductivo debe valer para <b>todo</b> <span class="math">k \ge 1</span>, y falla en <span class="math">k = 1</span>: con <span class="math">k + 1 = 2</span> caballos, el primer grupo es <span class="math">\{1\}</span> y el segundo es <span class="math">\{2\}</span>, y no comparten ningún caballo. El argumento «comparten caballos» es correcto para <span class="math">k \ge 2</span>, pero el dominó que falta es justo el que une la ficha 1 con la 2, y sin él no cae ninguna de las siguientes.</p></div><figure class="fig fig-comparacion" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:620px" role="img" aria-label="Dónde se rompe la demostración de los caballos: con cuatro caballos los grupos 1 a 3 y 2 a 4 se solapan; con dos caballos los grupos 1 y 2 no comparten ninguno; en la fila de dominós falta el que une la ficha 1 con la 2">
+<rect x="15" y="15" width="355" height="200" rx="12" class="caja"/>
+<text x="30" y="38" class="t t-xs t-b k-enl">k + 1 = 4: EL PASO FUNCIONA</text>
+<circle cx="70" cy="120" r="22" class="c-red"/>
+<text x="70" y="126" class="t t-b" text-anchor="middle">1</text>
+<circle cx="150" cy="120" r="22" class="c-red"/>
+<text x="150" y="126" class="t t-b" text-anchor="middle">2</text>
+<circle cx="230" cy="120" r="22" class="c-red"/>
+<text x="230" y="126" class="t t-b" text-anchor="middle">3</text>
+<circle cx="310" cy="120" r="22" class="c-red"/>
+<text x="310" y="126" class="t t-b" text-anchor="middle">4</text>
+<rect x="40" y="84" width="220" height="72" rx="16" class="c-enl" style="fill:none;stroke-width:2"/>
+<rect x="120" y="76" width="220" height="88" rx="18" class="c-tra" style="fill:none;stroke-width:2;stroke-dasharray:5 4"/>
+<text x="150" y="70" class="t t-s k-enl" text-anchor="middle">grupo {1, 2, 3}</text>
+<text x="260" y="182" class="t t-s k-tra" text-anchor="middle">grupo {2, 3, 4}</text>
+<text x="192" y="204" class="t t-s t-b" text-anchor="middle">comparten 2 y 3: el color pasa</text>
+<rect x="390" y="15" width="355" height="200" rx="12" class="caja"/>
+<text x="405" y="38" class="t t-xs t-b k-warm">k + 1 = 2: EL PASO FALLA</text>
+<circle cx="500" cy="120" r="22" class="c-red"/>
+<text x="500" y="126" class="t t-b" text-anchor="middle">1</text>
+<circle cx="620" cy="120" r="22" class="c-red"/>
+<text x="620" y="126" class="t t-b" text-anchor="middle">2</text>
+<rect x="462" y="90" width="76" height="60" rx="16" class="c-enl" style="fill:none;stroke-width:2"/>
+<rect x="582" y="90" width="76" height="60" rx="16" class="c-tra" style="fill:none;stroke-width:2;stroke-dasharray:5 4"/>
+<text x="500" y="80" class="t t-s k-enl" text-anchor="middle">{1}</text>
+<text x="620" y="80" class="t t-s k-tra" text-anchor="middle">{2}</text>
+<text x="567" y="182" class="t t-b t-mono" text-anchor="middle">{1} ∩ {2} = ∅</text>
+<text x="567" y="204" class="t t-s t-b" text-anchor="middle">no comparten ninguno: nada obliga</text>
+<text x="30" y="246" class="t t-xs t-b k-tra">LA FILA DE DOMINÓS DE LOS CABALLOS</text>
+<rect x="70" y="258" width="16" height="50" rx="3" class="c-red" transform="rotate(-25 86 308)"/>
+<text x="78" y="324" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="200" y="258" width="16" height="50" rx="3" class="c-red" transform="rotate(0 216 308)"/>
+<text x="208" y="324" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="270" y="258" width="16" height="50" rx="3" class="c-red" transform="rotate(0 286 308)"/>
+<text x="278" y="324" class="t t-s t-b" text-anchor="middle">3</text>
+<rect x="340" y="258" width="16" height="50" rx="3" class="c-red" transform="rotate(0 356 308)"/>
+<text x="348" y="324" class="t t-s t-b" text-anchor="middle">4</text>
+<rect x="410" y="258" width="16" height="50" rx="3" class="c-red" transform="rotate(0 426 308)"/>
+<text x="418" y="324" class="t t-s t-b" text-anchor="middle">5</text>
+<path d="M100 318 L 140 318" class="ln" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:4 3"/>
+<text x="420" y="288" class="t t-s">la ficha 1 cae (base correcta), pero entre la 1 y la 2</text>
+<text x="420" y="306" class="t t-s">hay un hueco: ninguna de las siguientes cae</text>
+</svg></div><figcaption><b>Dónde se rompe la demostración de los caballos.</b> A la izquierda, <span class="math">k + 1 = 4</span>: los grupos <span class="math">\{1,2,3\}</span> y <span class="math">\{2,3,4\}</span> se solapan en los caballos 2 y 3, y el color pasa de un grupo al otro. A la derecha, <span class="math">k + 1 = 2</span>: los grupos <span class="math">\{1\}</span> y <span class="math">\{2\}</span> no se tocan, y nada obliga a que los dos caballos sean del mismo color. Abajo, la fila de dominós: la ficha 1 cae (el paso base es correcto), pero entre la 1 y la 2 hay un hueco.</figcaption></figure><div class="prose"><p>Hay otros errores frecuentes:</p><ul><li><b>Olvidar el paso base.</b> «Si <span class="math">n = n + 1</span>, sumando 1 queda <span class="math">n + 1 = n + 2</span>»: el paso inductivo es impecable y la afirmación es falsa, porque no hay un primer caso verdadero.</li><li><b>Usar en el paso un caso que no está demostrado.</b> En inducción fuerte con varios casos base (como las fichas de 3 y 5), si el paso usa <span class="math">n - 3</span>, hay que verificar a mano todos los casos donde <span class="math">n - 3</span> cae por debajo de la base.</li><li><b>Demostrar la recíproca.</b> Partir de <span class="math">P(k+1)</span> y llegar a algo verdadero no demuestra <span class="math">P(k+1)</span>: hay que ir de <span class="math">P(k)</span> a <span class="math">P(k+1)</span>.</li><li><b>Cambiar el enunciado a mitad de camino.</b> La hipótesis inductiva es exactamente <span class="math">P(k)</span>; si el paso necesita algo más fuerte, hay que <b>fortalecer</b> el enunciado y demostrar el más fuerte (es lo que hace la inducción fuerte con <span class="math">Q(n)</span>).</li></ul></div></section>
+<section><h2>De la recursión al programa: la correspondencia con las funciones recursivas</h2><div class="prose"><p>Una definición recursiva se traduce casi palabra por palabra en un programa. El factorial en Python es</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def factorial(n):</span>
+<span class="ln">    if n == 0:          # caso base</span>
+<span class="ln">        return 1</span>
+<span class="ln">    return n * factorial(n - 1)   # regla recursiva</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>y la demostración de que el programa es correcto es una inducción sobre <span class="math">n</span>: devuelve <span class="math">0!</span> en el caso base y, si <code>factorial(n - 1)</code> devuelve <span class="math">(n-1)!</span>, <code>factorial(n)</code> devuelve <span class="math">n \cdot (n-1)! = n!</span>. Además, el programa <b>termina</b> porque cada llamada recibe un argumento natural menor: por el buen orden, no hay una cadena infinita decreciente de naturales. Las dos preguntas sobre todo programa recursivo, si es correcto y si termina, se responden con inducción y con buen orden.</p><p>El ejemplo clásico son las <b>torres de Hanói</b>, el rompecabezas que el matemático francés Édouard Lucas publicó en 1883: tres postes y <span class="math">n</span> discos de tamaños distintos, apilados en el primero. Hay que pasarlos al tercero moviendo un disco a la vez y sin poner nunca uno grande sobre uno chico. La solución recursiva es: mover los <span class="math">n-1</span> discos de arriba al poste auxiliar, mover el disco grande al destino y volver a poner los <span class="math">n-1</span> encima.</p></div><figure class="fig fig-flujo" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 780 345" style="min-width:660px" role="img" aria-label="Árbol de llamadas de hanoi de 3 discos: la llamada de 3 discos hace dos llamadas de 2 y mueve el disco 3 entre ellas; cada llamada de 2 hace dos de 1 y mueve el disco 2; leídos de izquierda a derecha, los siete movimientos son la solución">
+<rect x="315" y="20" width="150" height="30" rx="8" class="c-red"/>
+<text x="390" y="39" class="t t-s t-b t-mono" text-anchor="middle">hanoi(3, A→C)</text>
+<path d="M390 50L195 100" class="ln"/>
+<path d="M390 50L390 100" class="ln"/>
+<path d="M390 50L585 100" class="ln"/>
+<rect x="120" y="100" width="150" height="30" rx="8" class="c-red"/>
+<text x="195" y="119" class="t t-s t-b t-mono" text-anchor="middle">hanoi(2, A→B)</text>
+<rect x="330" y="100" width="120" height="30" rx="8" class="c-fis"/>
+<text x="390" y="119" class="t t-s t-b" text-anchor="middle">④ disco 3: A→C</text>
+<rect x="510" y="100" width="150" height="30" rx="8" class="c-red"/>
+<text x="585" y="119" class="t t-s t-b t-mono" text-anchor="middle">hanoi(2, B→C)</text>
+<path d="M195 130L75 180" class="ln"/>
+<rect x="15" y="180" width="120" height="40" rx="8" class="c-red"/>
+<text x="75" y="197" class="t t-s t-b t-mono" text-anchor="middle">hanoi(1, A→C)</text>
+<text x="75" y="213" class="t t-s t-b k-fis" text-anchor="middle">① disco 1: A→C</text>
+<path d="M195 130L195 180" class="ln"/>
+<rect x="135" y="185" width="120" height="30" rx="8" class="c-fis"/>
+<text x="195" y="204" class="t t-s t-b" text-anchor="middle">② disco 2: A→B</text>
+<path d="M195 130L315 180" class="ln"/>
+<rect x="255" y="180" width="120" height="40" rx="8" class="c-red"/>
+<text x="315" y="197" class="t t-s t-b t-mono" text-anchor="middle">hanoi(1, C→B)</text>
+<text x="315" y="213" class="t t-s t-b k-fis" text-anchor="middle">③ disco 1: C→B</text>
+<path d="M585 130L465 180" class="ln"/>
+<rect x="405" y="180" width="120" height="40" rx="8" class="c-red"/>
+<text x="465" y="197" class="t t-s t-b t-mono" text-anchor="middle">hanoi(1, B→A)</text>
+<text x="465" y="213" class="t t-s t-b k-fis" text-anchor="middle">⑤ disco 1: B→A</text>
+<path d="M585 130L585 180" class="ln"/>
+<rect x="525" y="185" width="120" height="30" rx="8" class="c-fis"/>
+<text x="585" y="204" class="t t-s t-b" text-anchor="middle">⑥ disco 2: B→C</text>
+<path d="M585 130L705 180" class="ln"/>
+<rect x="645" y="180" width="120" height="40" rx="8" class="c-red"/>
+<text x="705" y="197" class="t t-s t-b t-mono" text-anchor="middle">hanoi(1, A→C)</text>
+<text x="705" y="213" class="t t-s t-b k-fis" text-anchor="middle">⑦ disco 1: A→C</text>
+<text x="20" y="262" class="t t-xs t-b k-tra">PILA DE LLAMADAS</text>
+<rect x="20" y="312" width="120" height="20" rx="4" class="c-red"/>
+<rect x="20" y="290" width="120" height="20" rx="4" class="c-red"/>
+<rect x="20" y="268" width="120" height="20" rx="4" class="c-red"/>
+<text x="80" y="327" class="t t-xs t-mono" text-anchor="middle">hanoi(3, …)</text>
+<text x="80" y="305" class="t t-xs t-mono" text-anchor="middle">hanoi(2, …)</text>
+<text x="80" y="283" class="t t-xs t-mono" text-anchor="middle">hanoi(1, …)</text>
+<text x="160" y="290" class="t t-s t-m">en el peor momento hay 3 llamadas abiertas, una por disco</text>
+<text x="160" y="310" class="t t-s t-m">movimientos: 1 + 2 + 4 = 7 = 2³ − 1 (uno del nivel 0, dos del 1, cuatro del 2)</text>
+</svg></div><figcaption><b>El árbol de llamadas de <code>hanoi(3)</code>.</b> Cada caja es una llamada a la función, con cuántos discos mueve y de qué poste a cuál. La llamada de 3 discos hace dos llamadas de 2 y, entre ellas, mueve el disco 3 (en ámbar). Cada llamada de 2 hace dos de 1, y cada llamada de 1 mueve un disco. Leídos de izquierda a derecha, los siete movimientos ámbar son la solución: <span class="math">2^3 - 1 = 7</span>. La pila de llamadas (<i>call stack</i>) llega a 3 niveles, uno por disco.</figcaption></figure><div class="enunciado enunciado-teorema" id="c1-hanoi"><p class="enunciado-t"><b>Teorema 1.14</b> <span class="nombre">(torres de Hanói)</span></p><p>El mínimo número de movimientos para pasar <span class="math">n</span> discos de un poste a otro es <span class="math">H_n = 2^n - 1</span>.</p></div><div class="prose"><p>La idea de la demostración tiene dos mitades: el algoritmo recursivo usa <span class="math">2^n - 1</span> movimientos (una cota superior), y ningún método puede usar menos (una cota inferior), porque el disco más grande obliga a mover dos veces la torre de los <span class="math">n - 1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c1-hanoi">Teorema 1.14</a></summary><p>Sea <span class="math">M_n</span> el mínimo. <b>Cota superior.</b> El algoritmo recursivo usa <span class="math">A_0 = 0</span> y <span class="math">A_n = 2A_{n-1} + 1</span> movimientos. Por inducción, <span class="math">A_n = 2^n - 1</span>: vale para <span class="math">n = 0</span> y, si <span class="math">A_{k} = 2^{k} - 1</span>, entonces <span class="math">A_{k+1} = 2(2^k - 1) + 1 = 2^{k+1} - 1</span>. Así que <span class="math">M_n \le 2^n - 1</span>.</p><p><b>Cota inferior.</b> Por inducción, <span class="math">M_n \ge 2^n - 1</span>. Para <span class="math">n = 0</span> es <span class="math">0 \ge 0</span>. Sea <span class="math">n \ge 1</span> y supongamos <span class="math">M_{n-1} \ge 2^{n-1} - 1</span>. En cualquier solución, el disco más grande se mueve al menos una vez. Fijémonos en su primer movimiento: en ese momento los otros <span class="math">n - 1</span> discos están todos en el tercer poste (no pueden estar debajo de él ni en el poste al que va), así que antes hubo que llevar una torre de <span class="math">n - 1</span> discos de un poste a otro, al menos <span class="math">M_{n-1}</span> movimientos. Después de su último movimiento, el grande está en el destino y los <span class="math">n - 1</span> discos, en otro poste, deben volver encima: al menos <span class="math">M_{n-1}</span> más. Con el movimiento del grande,</p><div class="math-display">M_n \ge 2M_{n-1} + 1 \ge 2(2^{n-1} - 1) + 1 = 2^n - 1.</div><p>Las dos cotas dan <span class="math">M_n = 2^n - 1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La leyenda que acompañaba al juego hablaba de 64 discos de oro en un templo, y del fin del mundo cuando los monjes terminaran. Con un movimiento por segundo harían falta <span class="math">2^{64} - 1 = 18.446.744.073.709.551.615</span> segundos: unos 585 mil millones de años.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Las torres de Hanói: resuelve con 3 a 8 discos y compara los movimientos con la fórmula 2ⁿ − 1</h3></div><p class="hint">Mueve los discos tocando primero el poste de origen y después el de destino (o con los botones A, B y C). El contador compara tus movimientos con el mínimo <span class="math">2^n - 1</span>. Pulsa «Resolver» para ver la solución recursiva paso a paso, y sube el número de discos para ver cómo se duplica el trabajo.</p><style>
+[id="01-lab-2"] canvas{cursor:pointer}
+</style>
+<div class="ctls">
+  <label class="ctl">Discos <output id="d1l2-n-o"></output>
+    <input id="d1l2-n" type="range" min="3" max="8" step="1" value="4"></label>
+  <label class="ctl">Velocidad de «Resolver» <output id="d1l2-v-o"></output>
+    <input id="d1l2-v" type="range" min="1" max="10" step="1" value="5"></label>
+</div>
+<div class="btns" role="group" aria-label="Elegir poste">
+  <button type="button" id="d1l2-pA" aria-pressed="false">Poste A</button>
+  <button type="button" id="d1l2-pB" aria-pressed="false">Poste B</button>
+  <button type="button" id="d1l2-pC" aria-pressed="false">Poste C</button>
+  <button type="button" class="primary" id="d1l2-sol">Resolver</button>
+  <button type="button" id="d1l2-reset">Empezar de nuevo</button>
+</div>
+<canvas id="d1l2-c" role="img" aria-label="Tres postes A, B y C con discos apilados de mayor a menor; el poste elegido como origen se marca"></canvas>
+<div class="readout" id="d1l2-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Hanói en Python: la recursión, la fórmula y el límite de la pila</h3></div><p>Vas a generar los movimientos de Hanói con una función recursiva, a comparar su número con <span class="math">2^n - 1</span> y a chocar con el límite de recursión de Python. Entra a la carpeta <code>discretas</code> y activa el entorno, como en la práctica anterior (<code>cd</code> y <code>activate</code>).</p><ol class="steps"><li><span>Guarda este programa como <code>hanoi.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Las torres de Hanói: la recursión como programa y la fórmula 2^n - 1.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python hanoi.py</span>
+<span class="ln">"""</span>
+<span class="ln">import sys</span>
+<span class="ln">import time</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def hanoi(n, origen="A", auxiliar="B", destino="C", movs=None):</span>
+<span class="ln">    """Lista de movimientos (disco, de, a) para pasar n discos de origen a destino."""</span>
+<span class="ln">    if movs is None:</span>
+<span class="ln">        movs = []</span>
+<span class="ln">    if n == 0:                                     # caso base: nada que mover</span>
+<span class="ln">        return movs</span>
+<span class="ln">    hanoi(n - 1, origen, destino, auxiliar, movs)  # los n-1 de arriba, al auxiliar</span>
+<span class="ln">    movs.append((n, origen, destino))              # el disco grande, a su lugar</span>
+<span class="ln">    hanoi(n - 1, auxiliar, origen, destino, movs)  # los n-1, encima del grande</span>
+<span class="ln">    return movs</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("3 discos:", "  ".join(f"{d}:{a}-&gt;{b}" for d, a, b in hanoi(3)))</span>
+<span class="ln">for n in (1, 2, 3, 8, 16, 20):</span>
+<span class="ln">    t0 = time.perf_counter()</span>
+<span class="ln">    m = len(hanoi(n))</span>
+<span class="ln">    ms = (time.perf_counter() - t0) * 1000</span>
+<span class="ln">    print(f"{n:&gt;2} discos: {m:&gt;8} movimientos, 2^n - 1 = {2**n - 1:&gt;8}  ({ms:7.1f} ms)")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def profundidad(n):</span>
+<span class="ln">    return 0 if n == 0 else 1 + profundidad(n - 1)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("Límite de recursión de Python:", sys.getrecursionlimit())</span>
+<span class="ln">print("profundidad(900) =", profundidad(900))</span>
+<span class="ln">try:</span>
+<span class="ln">    profundidad(5000)</span>
+<span class="ln">except RecursionError as e:</span>
+<span class="ln">    print("profundidad(5000) -&gt; RecursionError:", e)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 38 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python hanoi.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 hanoi.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> con 3 discos salen los siete movimientos del árbol de llamadas, y el disco 3 se mueve en el centro. En todas las filas el número de movimientos es <span class="math">2^n - 1</span>, y el tiempo se duplica, más o menos, con cada disco: con 20 discos son más de un millón de movimientos. La profundidad de la recursión de Hanói es solo <span class="math">n</span>, pero <code>profundidad(5000)</code> choca con el límite de 1000 llamadas anidadas que Python fija por omisión para no agotar la pila: la recursión tiene un costo de memoria que la inducción no tiene.</p></div><div class="prose"><p>Esta correspondencia entre recursión e inducción está en el corazón de la tecnología actual. Los compiladores e intérpretes representan el programa como un árbol de sintaxis y lo recorren con funciones recursivas, una por regla de la gramática. Los formatos JSON y XML son definiciones recursivas: un valor puede contener listas y objetos que contienen valores. Y los <b>asistentes de demostración</b> (<i>proof assistants</i>) como Lean, Rocq (antes Coq) e Isabelle definen los naturales, las listas y los árboles por recursión y generan automáticamente el principio de inducción de cada tipo. Los lenguajes funcionales, como Haskell, se estudian en <a href="https://aaramirez.github.io/lenguajes-de-programacion/temario.html" target="_blank" rel="noopener">Lenguajes de programación</a>, y las funciones recursivas como modelo de cómputo, en <a href="https://aaramirez.github.io/teoria-de-la-computacion/temario.html" target="_blank" rel="noopener">Teoría de la computación</a>.</p></div><div class="caso"><b>Un caso real</b><p>CompCert es un compilador del lenguaje C cuya corrección está demostrada formalmente en el asistente Coq: el código de máquina que produce hace lo mismo que el programa fuente. El proyecto, que dirige Xavier Leroy desde mediados de los años 2000, se usa en la industria aeronáutica y en otros sistemas críticos. Casi todas sus demostraciones son inducciones estructurales sobre los árboles de sintaxis de los programas, como la de las hojas de este capítulo, pero con miles de casos. En 2011, un estudio que buscaba errores en compiladores de C con programas generados al azar (Csmith) encontró cientos de errores en GCC y en LLVM, y ninguno en la parte demostrada de CompCert.</p></div><div class="ml"><b>En la práctica</b><p><b>Comprobar y demostrar en un equipo de software.</b> Las pruebas automáticas de un programa (<i>tests</i>) son comprobaciones: verifican unos casos, como la primera práctica. Las herramientas de <b>pruebas basadas en propiedades</b> (<i>property-based testing</i>), como Hypothesis en Python o QuickCheck en Haskell, generan cientos de casos al azar y buscan un contraejemplo, que es el método del polinomio de Euler hecho en serio. Cuando un error sería demasiado caro (un compilador, el núcleo de un sistema operativo, un protocolo criptográfico) se pasa a la demostración formal con un asistente: el núcleo seL4 se verificó en Isabelle en 2009.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c1-ejr-1"><p class="enunciado-t"><b>Ejercicio 1.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra por inducción que <span class="math">1 + 3 + 5 + \dots + (2n - 1) = n^2</span> para todo <span class="math">n \ge 1</span>.</p></div><details class="pista"><summary>Pista</summary><p>En el paso, el término que se agrega es <span class="math">2(k+1) - 1 = 2k + 1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Base: <span class="math">1 = 1^2</span>. Paso: si <span class="math">1 + \dots + (2k-1) = k^2</span>, sumando <span class="math">2k+1</span> queda <span class="math">k^2 + 2k + 1 = (k+1)^2</span>.</p></details><div class="ejercicio" id="c1-ejr-2"><p class="enunciado-t"><b>Ejercicio 1.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra que <span class="math">3</span> divide a <span class="math">n^3 - n</span> para todo <span class="math">n \ge 0</span>.</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">(k+1)^3 - (k+1) - (k^3 - k)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Base: <span class="math">0^3 - 0 = 0</span>. La diferencia es <span class="math">3k^2 + 3k</span>, múltiplo de 3; si <span class="math">3 \mid k^3 - k</span>, entonces <span class="math">(k+1)^3 - (k+1) = (k^3 - k) + 3(k^2 + k)</span> es múltiplo de 3.</p></details><div class="ejercicio" id="c1-ejr-3"><p class="enunciado-t"><b>Ejercicio 1.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Qué montos de recarga se pueden pagar con fichas de 4 y de 7 créditos? Encuentra el mayor monto imposible y demuestra que todos los mayores son posibles.</p></div><details class="pista"><summary>Pista</summary><p>Revisa los montos de 1 a 20 y busca cuatro posibles seguidos.</p></details><details class="solucion"><summary>Solución</summary><p>El mayor imposible es 17. Los montos 18, 19, 20 y 21 son posibles (<span class="math">18 = 4 + 7 + 7</span>, <span class="math">19 = 4 \cdot 3 + 7</span>, <span class="math">20 = 4 \cdot 5</span>, <span class="math">21 = 7 \cdot 3</span>). Por inducción fuerte, si <span class="math">n \ge 22</span>, <span class="math">n - 4 \ge 18</span> es posible y se agrega una ficha de 4. En general, con fichas coprimas <span class="math">a</span> y <span class="math">b</span>, el mayor imposible es <span class="math">ab - a - b</span>.</p></details><div class="ejercicio" id="c1-ejr-4"><p class="enunciado-t"><b>Ejercicio 1.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra por inducción fuerte que <span class="math">F_n \ge \varphi^{n-2}</span> para todo <span class="math">n \ge 1</span>, donde <span class="math">\varphi = (1 + \sqrt 5)/2</span> cumple <span class="math">\varphi^2 = \varphi + 1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Casos base <span class="math">n = 1</span> y <span class="math">n = 2</span>. En el paso, <span class="math">\varphi^{n-3} + \varphi^{n-4} = \varphi^{n-4}(\varphi + 1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">F_1 = 1 \ge \varphi^{-1}</span> y <span class="math">F_2 = 1 = \varphi^0</span>. Para <span class="math">n \ge 3</span>: <span class="math">F_n = F_{n-1} + F_{n-2} \ge \varphi^{n-3} + \varphi^{n-4} = \varphi^{n-4}(\varphi + 1) = \varphi^{n-4}\varphi^2 = \varphi^{n-2}</span>.</p></details><div class="ejercicio" id="c1-ejr-5"><p class="enunciado-t"><b>Ejercicio 1.5</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Define la <b>altura</b> de un árbol binario lleno por recursión (<span class="math">0</span> para un vértice; <span class="math">1 + \max(\text{altura}(T_1), \text{altura}(T_2))</span> para una raíz con dos subárboles) y demuestra por inducción estructural que un árbol de altura <span class="math">a</span> tiene a lo sumo <span class="math">2^a</span> hojas.</p></div><details class="pista"><summary>Pista</summary><p>Las hojas del árbol son las de <span class="math">T_1</span> más las de <span class="math">T_2</span>, y cada subárbol tiene altura a lo sumo <span class="math">a - 1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Base: un vértice tiene altura 0 y <span class="math">1 = 2^0</span> hojas. Regla: si <span class="math">T</span> tiene altura <span class="math">a</span>, sus subárboles tienen altura <span class="math">\le a - 1</span>, así que a lo sumo <span class="math">2^{a-1}</span> hojas cada uno, y <span class="math">T</span> tiene a lo sumo <span class="math">2 \cdot 2^{a-1} = 2^a</span>.</p></details></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La inducción convierte un problema infinito en dos finitos: demostrar el primer caso y demostrar que cada caso arrastra al siguiente. Funciona porque los naturales están bien ordenados: si hubiera un contraejemplo, habría un primer contraejemplo, y el caso anterior lo arrastraría. La inducción fuerte supone todos los casos anteriores; la estructural sigue las reglas con que se construyen las cadenas, las listas y los árboles. La recursión es la misma idea usada para definir: un caso base y una regla, como en el factorial, Fibonacci o las torres de Hanói, cuyo mínimo de <span class="math">2^n - 1</span> movimientos se demuestra con una cota superior y una inferior. Para demostrar algo de todos los casos, basta demostrar el primero y que cada caso arrastra al siguiente.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dos cosas hay que demostrar en una inducción común?</summary><p>El paso base, <span class="math">P(n_0)</span>, y el paso inductivo: que para todo <span class="math">k \ge n_0</span>, <span class="math">P(k)</span> implica <span class="math">P(k+1)</span>.</p></details><details><summary>¿Qué principio se usa para demostrar que la inducción funciona?</summary><p>El buen orden: todo conjunto no vacío de naturales tiene un mínimo. Si hubiera contraejemplos, el menor de ellos tendría un anterior verdadero que lo arrastraría.</p></details><details><summary>¿Cuándo conviene la inducción fuerte?</summary><p>Cuando el caso <span class="math">n</span> depende de casos lejanos, no solo de <span class="math">n - 1</span>: las fichas de 3 y 5 usan <span class="math">n - 3</span>, y la factorización en primos usa dos factores cualesquiera menores que <span class="math">n</span>.</p></details><details><summary>¿Dónde falla la demostración de los caballos?</summary><p>En el paso de 1 a 2: los grupos <span class="math">\{1\}</span> y <span class="math">\{2\}</span> no comparten caballos, así que el color no se transmite.</p></details><details><summary>Un árbol binario lleno tiene 12 vértices internos. ¿Cuántas hojas tiene?</summary><p>13, porque las hojas son siempre los internos más uno.</p></details><details><summary>¿Por qué termina una función recursiva cuyo argumento natural baja en cada llamada?</summary><p>Porque no existe una sucesión infinita estrictamente decreciente de naturales: el conjunto de sus valores tendría un mínimo, del que no se podría bajar.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son los axiomas de Peano y cuál de ellos es el principio de inducción?<small>Pista: busca «axiomas de Peano 1889 inducción».</small></li><li>¿Qué es la inducción transfinita y sobre qué conjuntos funciona en lugar de los naturales?<small>Pista: busca «inducción transfinita ordinales».</small></li><li>¿Por qué Python no optimiza la recursión de cola y qué lenguajes sí lo hacen?<small>Pista: busca «tail call optimization Python Guido».</small></li><li>¿Qué es la función de Ackermann y por qué no se puede definir solo con recursión primitiva?<small>Pista: busca «función de Ackermann recursión primitiva».</small></li><li>¿Cómo genera Lean el principio de inducción de un tipo de datos que defines tú?<small>Pista: busca «Lean 4 inductive types recursor».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf" target="_blank" rel="noopener">Mathematics for Computer Science <small>el libro de Lehman, Leighton y Meyer del MIT, gratuito, con capítulos sobre inducción y tipos de datos recursivos, en inglés</small></a><a class="vid" href="https://discrete.openmathbooks.org/dmoi3.html" target="_blank" rel="noopener">Discrete Mathematics: An Open Introduction <small>el libro abierto de Oscar Levin, con la inducción en el capítulo 2, en inglés</small></a><a class="vid" href="https://adam.math.hhu.de/#/g/leanprover-community/nng4" target="_blank" rel="noopener">Natural Number Game <small>demuestra por inducción las propiedades de la suma y el producto en Lean, en el navegador, en inglés</small></a><a class="vid" href="https://compcert.org/" target="_blank" rel="noopener">CompCert <small>el compilador de C verificado del caso real, en inglés</small></a><a class="vid" href="https://oeis.org/A000225" target="_blank" rel="noopener">Sucesión A000225 en la OEIS <small>la sucesión <span class="math">2^n - 1</span> de Hanói y sus otras apariciones, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const esPrimo=m=>{if(m<2)return false;for(let d=2;d*d<=m;d++)if(m%d===0)return false;return true;};
+  // Cada enunciado: base y hueco que da su demostración (o su falla), y la verdad real para cada n
+  const E={
+    libre:{base:0,hueco:-1,verdad:null},
+    gauss:{base:1,hueco:-1,verdad:n=>n>=0,nota:'La demostración del capítulo: base en 1 y un paso que vale para todo k ≥ 1. (Para n = 0 también vale: la suma vacía es 0.)'},
+    pot:{base:4,hueco:-1,verdad:n=>Math.pow(2,n)>=n*n,nota:'Base en 4 y paso válido para k ≥ 3. La inducción no dice nada de 0, 1, 2 y 3: los tres primeros son verdaderos por casualidad y el 3 es falso (8 < 9).'},
+    euler:{base:0,hueco:39,verdad:n=>esPrimo(n*n+n+41),nota:'Es verdadero de 0 a 39, pero no hay paso inductivo: saber que un valor es primo no dice nada del siguiente. En 40 vale 1681 = 41². Sube las fichas a 41 o más para verlo.'},
+    caballos:{base:1,hueco:1,verdad:n=>n<=1,nota:'La base (un caballo) es correcta, pero el paso falla de 1 a 2: los grupos {1} y {2} no comparten caballos. La ficha 0 (cero caballos) es verdadera sin contenido.'},
+    igual:{base:-1,hueco:-1,verdad:()=>false,nota:'El paso inductivo es correcto (si n = n + 1, sumando 1 queda n + 1 = n + 2), pero no hay ningún caso base verdadero: nadie empuja la primera ficha.'}
+  };
+  let caidas=[],anim=null;
+  const N=()=>+$('#d1l1-n').value;
+  function llenar(){
+    const n=N(),b=$('#d1l1-base'),h=$('#d1l1-hueco'),vb=b.value,vh=h.value;
+    b.innerHTML='<option value="-1">ninguna (sin paso base)</option>'+Array.from({length:6},(_,i)=>'<option value="'+i+'">ficha '+i+'</option>').join('');
+    h.innerHTML='<option value="-1">en ninguna parte</option>'+Array.from({length:n-1},(_,i)=>'<option value="'+i+'">'+i+' y '+(i+1)+'</option>').join('');
+    if(vb!=='')b.value=vb;
+    if(vh!==''&&+vh<n-1)h.value=vh;else h.value='-1';
+  }
+  function aplicar(){
+    const e=E[$('#d1l1-enun').value];
+    if($('#d1l1-enun').value!=='libre'){
+      $('#d1l1-base').value=String(e.base);
+      const n=N();$('#d1l1-hueco').value=String(e.hueco<n-1?e.hueco:-1);
+    }
+  }
+  function calcular(){
+    const n=N(),b=+$('#d1l1-base').value,h=+$('#d1l1-hueco').value;
+    const c=new Array(n).fill(false);
+    if(b>=0&&b<n){for(let i=b;i<n;i++){c[i]=true;if(i===h)break;}}
+    return c;
+  }
+  const dibujar=canvasWidget($('#d1l1-c'),w=>Math.max(150,Math.min(210,w*.3))/w,(ctx,w,h)=>{
+    const n=N(),hu=+$('#d1l1-hueco').value,e=E[$('#d1l1-enun').value];
+    ctx.clearRect(0,0,w,h);
+    const L=14,R=14,paso=(w-L-R)/n,ancho=Math.max(4,Math.min(16,paso*.38)),alto=Math.min(70,h*.42),base=h*.62;
+    ctx.strokeStyle=tok('--line');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,base);ctx.lineTo(w-R,base);ctx.stroke();
+    ctx.font=(paso<16?'9px ':'11px ')+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let i=0;i<n;i++){
+      const x=L+paso*(i+.5);
+      const t=caidas[i]||0; // 0 en pie, 1 caída
+      const ang=-t*1.05;
+      ctx.save();ctx.translate(x+ancho/2,base);ctx.rotate(-ang);
+      ctx.fillStyle=t>0.5?tok('--good'):tok('--accent');ctx.fillRect(-ancho,-alto,ancho,alto);ctx.restore();
+      if(i===hu){ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(x+paso*.5,base-alto-6);ctx.lineTo(x+paso*.5,base+4);ctx.stroke();ctx.setLineDash([]);}
+      if(n<=24||i%2===0||i===n-1){ctx.fillStyle=tok('--muted');ctx.fillText(String(i),x,base+14);}
+      if(e.verdad){const v=e.verdad(i);ctx.fillStyle=v?tok('--good'):tok('--warm');ctx.fillText(v?'✓':'✗',x,base+32);}
+    }
+  });
+  function leer(final){
+    const n=N(),b=+$('#d1l1-base').value,h=+$('#d1l1-hueco').value,e=E[$('#d1l1-enun').value],c=calcular();
+    $('#d1l1-n-o').textContent=n;
+    const cae=c.filter(Boolean).length;let r='';
+    if(b<0)r='<span class="warn">Sin paso base no cae ninguna ficha, aunque el paso inductivo sea perfecto.</span>';
+    else if(h<0||h<b)r='<span class="ok">Caen todas las fichas desde la '+b+' hasta la '+(n-1)+': la inducción demuestra P(n) para todo n ≥ '+b+'.</span>';
+    else r='<span class="warn">Caen las fichas '+b+' a '+h+' y la fila se detiene en el hueco entre '+h+' y '+(h+1)+': solo queda demostrado P('+b+'), …, P('+h+').</span>';
+    let extra='';
+    if(e.verdad){const fal=[];for(let i=0;i<n;i++)if(!e.verdad(i))fal.push(i);
+      extra='<span>Falso para n = '+(fal.length?(fal.length>8?fal.slice(0,8).join(', ')+', …':fal.join(', ')):'ningún n de la fila')+'.</span><span>'+e.nota+'</span>';}
+    $('#d1l1-out').innerHTML=(final?r:'<span>Fichas que caerán: '+cae+' de '+n+'. Pulsa «Empujar».</span>')+extra;
+  }
+  function empujar(){
+    if(anim)cancelAnimationFrame(anim);
+    const c=calcular(),n=N(),orden=[];c.forEach((v,i)=>{if(v)orden.push(i);});
+    caidas=new Array(n).fill(0);
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce||!orden.length){orden.forEach(i=>caidas[i]=1);dibujar();leer(true);return;}
+    const t0=performance.now(),dt=90;
+    const f=now=>{const s=(now-t0)/dt;orden.forEach((i,k)=>{caidas[i]=Math.max(0,Math.min(1,s-k));});dibujar();
+      if(s<orden.length+1)anim=requestAnimationFrame(f);else{anim=null;leer(true);}};
+    anim=requestAnimationFrame(f);leer(false);
+  }
+  function levantar(){if(anim)cancelAnimationFrame(anim);anim=null;caidas=[];dibujar();leer(false);}
+  $('#d1l1-n').addEventListener('input',()=>{llenar();aplicar();levantar();});
+  $('#d1l1-enun').addEventListener('change',()=>{aplicar();levantar();});
+  ['#d1l1-base','#d1l1-hueco'].forEach(s=>$(s).addEventListener('change',()=>{$('#d1l1-enun').value='libre';levantar();}));
+  $('#d1l1-go').addEventListener('click',empujar);
+  $('#d1l1-reset').addEventListener('click',levantar);
+  llenar();$('#d1l1-base').value='0';levantar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  let n=4,postes=[[],[],[]],movs=0,sel=-1,timer=null,msg='';
+  const nom='ABC';
+  function reset(){if(timer){clearInterval(timer);timer=null;}n=+$('#d1l2-n').value;postes=[[],[],[]];for(let d=n;d>=1;d--)postes[0].push(d);movs=0;sel=-1;msg='Toca un poste de origen y después uno de destino.';pintar();}
+  const dibujar=canvasWidget($('#d1l2-c'),w=>Math.max(190,Math.min(260,w*.42))/w,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const base=h-26,col=w/3,dh=Math.min(22,(h-70)/9),maxw=col*.88,minw=col*.22;
+    ctx.fillStyle=tok('--line');ctx.fillRect(8,base,w-16,6);
+    ctx.font='600 13px '+tok('--f-display');ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let p=0;p<3;p++){
+      const cx=col*(p+.5);
+      ctx.fillStyle=sel===p?tok('--warm'):tok('--muted');ctx.fillRect(cx-3,base-dh*9-10,6,dh*9+10);
+      ctx.fillStyle=sel===p?tok('--warm'):tok('--ink');ctx.fillText(nom[p],cx,base+16);
+      postes[p].forEach((d,i)=>{
+        const ww=minw+(maxw-minw)*(d-1)/Math.max(1,n-1),y=base-(i+1)*dh;
+        ctx.fillStyle=d===n?tok('--warm'):tok('--accent');
+        ctx.globalAlpha=.35+.65*d/n;ctx.fillRect(cx-ww/2,y+1,ww,dh-2);ctx.globalAlpha=1;
+        ctx.fillStyle=tok('--card');ctx.font='600 11px '+tok('--f-mono');ctx.fillText(String(d),cx,y+dh/2);ctx.font='600 13px '+tok('--f-display');
+      });
+    }
+  });
+  function pintar(){
+    $('#d1l2-n-o').textContent=n;$('#d1l2-v-o').textContent=$('#d1l2-v').value;
+    ['A','B','C'].forEach((l,i)=>$('#d1l2-p'+l).setAttribute('aria-pressed',sel===i?'true':'false'));
+    const min=Math.pow(2,n)-1,listo=postes[2].length===n;
+    let r='<span>Movimientos: <b class="big">'+movs+'</b> · mínimo posible: 2<sup>'+n+'</sup> − 1 = '+min+'</span>';
+    if(listo)r+=movs===min?'<span class="ok">¡Resuelto con el mínimo! Ninguna solución usa menos: es la cota inferior del teorema.</span>':'<span class="warn">Resuelto con '+(movs-min)+' movimientos de más.</span>';
+    else r+='<span>'+msg+'</span>';
+    r+='<span>Recursión: H('+n+') = 2·H('+(n-1)+') + 1 = 2·'+(Math.pow(2,n-1)-1)+' + 1 = '+min+'</span>';
+    r+='<span>Con un disco más serían '+(2*min+1)+' movimientos: el doble, más uno.</span>';
+    $('#d1l2-out').innerHTML=r;dibujar();
+  }
+  function mover(a,b){
+    const pa=postes[a],pb=postes[b];
+    if(!pa.length){msg='El poste '+nom[a]+' está vacío.';return false;}
+    const d=pa[pa.length-1];
+    if(pb.length&&pb[pb.length-1]<d){msg='No se puede: el disco '+d+' no va sobre el '+pb[pb.length-1]+'.';return false;}
+    pb.push(pa.pop());movs++;msg='Disco '+d+': '+nom[a]+' → '+nom[b]+'.';return true;
+  }
+  function tocar(p){
+    if(timer)return;
+    if(sel<0){if(!postes[p].length){msg='El poste '+nom[p]+' está vacío: elige otro origen.';}else{sel=p;msg='Origen: '+nom[p]+'. Ahora elige el destino.';}}
+    else if(sel===p){sel=-1;msg='Selección cancelada.';}
+    else{mover(sel,p);sel=-1;}
+    pintar();
+  }
+  function plan(k,a,b,c,out){if(k===0)return out;plan(k-1,a,c,b,out);out.push([a,c]);plan(k-1,b,a,c,out);return out;}
+  function resolver(){
+    reset();const lista=plan(n,0,1,2,[]);let i=0;
+    const vel=+$('#d1l2-v').value,ms=Math.round(900/vel);
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){lista.forEach(([a,b])=>mover(a,b));pintar();return;}
+    timer=setInterval(()=>{if(i>=lista.length){clearInterval(timer);timer=null;pintar();return;}mover(lista[i][0],lista[i][1]);i++;pintar();},ms);
+  }
+  $('#d1l2-c').addEventListener('click',ev=>{const r=ev.currentTarget.getBoundingClientRect();tocar(Math.min(2,Math.floor((ev.clientX-r.left)/(r.width/3))));});
+  ['A','B','C'].forEach((l,i)=>$('#d1l2-p'+l).addEventListener('click',()=>tocar(i)));
+  $('#d1l2-n').addEventListener('input',reset);
+  $('#d1l2-v').addEventListener('input',()=>{$('#d1l2-v-o').textContent=$('#d1l2-v').value;});
+  $('#d1l2-sol').addEventListener('click',resolver);
+  $('#d1l2-reset').addEventListener('click',reset);
+  reset();
+})();
+</script>
+</body>
+</html>

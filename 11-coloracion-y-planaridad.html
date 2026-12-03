@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coloración y planaridad · Matemáticas discretas · Matemáticas discretas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="coloracion-y-planaridad">
+<header class="topbar"><a class="brand" href="index.html">Matemáticas <b>discretas</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 14</span><h1>Coloración, planaridad y emparejamientos</h1><p class="lede">¿Cuántas fases necesita el semáforo de Centro? ¿Se puede dibujar la ciudad sin que dos avenidas se crucen? ¿Se puede dar a cada conductor una ruta que sepa manejar? Tres preguntas sobre conflictos, dibujos y parejas que se responden con teoremas: Brooks, Euler, Kuratowski, los cuatro colores, Hall y König.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Las fases del semáforo: coloración de vértices y número cromático</h2><div class="prose"><p>En el cruce de Centro se encuentran cuatro avenidas: las que llegan desde Puerto, El Prado, Mirador y La Vega. La oficina de movilidad tiene que programar el semáforo. Un auto que viene de Puerto y sigue recto no puede tener luz verde al mismo tiempo que uno que viene de Mirador y también sigue recto: sus trayectorias se cruzan. Cada combinación de movimientos que pueden ir juntos es una <b>fase</b> del semáforo, y cada fase extra alarga la espera de todos. ¿Cuántas fases hacen falta como mínimo?</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en armar el horario de exámenes de una facultad. Dos materias que comparten estudiantes no pueden rendirse el mismo día. Si pintas cada materia con el color de su día, la regla es simple: dos materias en conflicto, colores distintos. La pregunta es cuántos días, es decir, cuántos colores, bastan.</p></div><div class="prose"><p>El modelo es un <b>grafo de conflictos</b> (<i>conflict graph</i>): un vértice por movimiento y una arista entre dos movimientos que se cruzan. En el cruce hay ocho movimientos, si se dejan aparte los giros a la derecha, que casi no chocan con nada: desde cada lado, seguir recto (r) o girar a la izquierda (i). Los que van de norte a sur chocan con todos los que van de este a oeste, y cada giro a la izquierda corta al que viene de frente y sigue recto. Son 20 conflictos.</p></div><figure class="fig fig-esquema" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 415" style="min-width:640px" role="img" aria-label="A la izquierda, el esquema del cruce de Centro: llegan autos desde Puerto por el norte, desde El Prado por el sur, desde Mirador por el este y desde La Vega por el oeste. Ocho flechas muestran los movimientos: de cada lado, seguir recto (r) o girar a la izquierda (i). A la derecha, el grafo de conflictos: un vértice por movimiento y una arista entre dos movimientos que se cruzan, 20 en total. Cada vértice tiene el color de su fase. Cuatro movimientos, giro desde el norte, recto desde el sur, giro desde el este y recto desde el oeste, chocan todos entre sí y forman una camarilla, así que hacen falta al menos 4 fases: Nr con Sr, Ni con Si, Er con Or y Ei con Oi." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="c11d1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c11d1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c11d1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c11d1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">EL CRUCE DE CENTRO (ESQUEMA)</text>
+<rect x="150" y="40" width="80" height="320" class="caja" style="stroke:none"/>
+<rect x="30" y="160" width="320" height="80" class="caja" style="stroke:none"/>
+<path d="M150.0 40.0L150.0 160.0" class="ln" style="stroke-width:1"/>
+<path d="M150.0 240.0L150.0 360.0" class="ln" style="stroke-width:1"/>
+<path d="M230.0 40.0L230.0 160.0" class="ln" style="stroke-width:1"/>
+<path d="M230.0 240.0L230.0 360.0" class="ln" style="stroke-width:1"/>
+<path d="M30.0 160.0L150.0 160.0" class="ln" style="stroke-width:1"/>
+<path d="M230.0 160.0L350.0 160.0" class="ln" style="stroke-width:1"/>
+<path d="M30.0 240.0L150.0 240.0" class="ln" style="stroke-width:1"/>
+<path d="M230.0 240.0L350.0 240.0" class="ln" style="stroke-width:1"/>
+<path d="M190.0 40.0L190.0 160.0" class="ln ln-d" style="stroke-width:1"/>
+<path d="M190.0 240.0L190.0 360.0" class="ln ln-d" style="stroke-width:1"/>
+<path d="M30.0 200.0L150.0 200.0" class="ln ln-d" style="stroke-width:1"/>
+<path d="M230.0 200.0L350.0 200.0" class="ln ln-d" style="stroke-width:1"/>
+<text x="190" y="36" class="t t-xs t-b" text-anchor="middle">desde Puerto (N)</text>
+<text x="190" y="376" class="t t-xs t-b" text-anchor="middle">desde El Prado (S)</text>
+<text x="352" y="152" class="t t-xs t-b" text-anchor="end">desde Mirador (E)</text>
+<text x="30" y="256" class="t t-xs t-b">desde La Vega (O)</text>
+<path d="M170 60 V340" class="ln s-red" style="stroke-width:3;fill:none" marker-end="url(#c11d1-red)"/><text x="158" y="80" class="t t-s t-b k-red" text-anchor="middle">Nr</text>
+<path d="M170 160 Q170 218 260 220" class="ln s-enl" style="stroke-width:3;fill:none" marker-end="url(#c11d1-enl)"/><text x="266" y="238" class="t t-s t-b k-enl" text-anchor="middle">Ni</text>
+<path d="M210 340 V60" class="ln s-red" style="stroke-width:3;fill:none" marker-end="url(#c11d1-red)"/><text x="222" y="330" class="t t-s t-b k-red" text-anchor="middle">Sr</text>
+<path d="M210 240 Q210 182 120 180" class="ln s-enl" style="stroke-width:3;fill:none" marker-end="url(#c11d1-enl)"/><text x="114" y="172" class="t t-s t-b k-enl" text-anchor="middle">Si</text>
+<path d="M330 180 H50" class="ln s-tra" style="stroke-width:3;fill:none" marker-end="url(#c11d1-tra)"/><text x="320" y="172" class="t t-s t-b k-tra" text-anchor="middle">Er</text>
+<path d="M230 180 Q172 180 170 270" class="ln s-fis" style="stroke-width:3;fill:none" marker-end="url(#c11d1-fis)"/><text x="150" y="282" class="t t-s t-b k-fis" text-anchor="middle">Ei</text>
+<path d="M50 220 H330" class="ln s-tra" style="stroke-width:3;fill:none" marker-end="url(#c11d1-tra)"/><text x="60" y="236" class="t t-s t-b k-tra" text-anchor="middle">Or</text>
+<path d="M150 220 Q208 220 210 130" class="ln s-fis" style="stroke-width:3;fill:none" marker-end="url(#c11d1-fis)"/><text x="230" y="120" class="t t-s t-b k-fis" text-anchor="middle">Oi</text>
+<text x="20" y="400" class="t t-xs t-m">r: sigue recto · i: gira a la izquierda (los giros a la derecha van aparte)</text>
+<text x="400" y="24" class="t t-xs t-b t-m">GRAFO DE CONFLICTOS: 8 VÉRTICES, 20 ARISTAS</text>
+<path d="M575.0 65.0L715.0 205.0" class="ln" style="stroke-width:1.1"/>
+<path d="M575.0 65.0L674.0 304.0" class="ln" style="stroke-width:1.1"/>
+<path d="M575.0 65.0L435.0 205.0" class="ln" style="stroke-width:1.1"/>
+<path d="M575.0 65.0L476.0 106.0" class="ln" style="stroke-width:1.1"/>
+<path d="M674.0 106.0L715.0 205.0" class="ln" style="stroke-width:1.1"/>
+<path d="M674.0 106.0L674.0 304.0" class="ln s-apl" style="stroke-width:2.4"/>
+<path d="M674.0 106.0L435.0 205.0" class="ln s-apl" style="stroke-width:2.4"/>
+<path d="M674.0 106.0L476.0 106.0" class="ln" style="stroke-width:1.1"/>
+<path d="M575.0 345.0L715.0 205.0" class="ln" style="stroke-width:1.1"/>
+<path d="M575.0 345.0L674.0 304.0" class="ln s-apl" style="stroke-width:2.4"/>
+<path d="M575.0 345.0L435.0 205.0" class="ln s-apl" style="stroke-width:2.4"/>
+<path d="M575.0 345.0L476.0 106.0" class="ln" style="stroke-width:1.1"/>
+<path d="M476.0 304.0L715.0 205.0" class="ln" style="stroke-width:1.1"/>
+<path d="M476.0 304.0L674.0 304.0" class="ln" style="stroke-width:1.1"/>
+<path d="M476.0 304.0L435.0 205.0" class="ln" style="stroke-width:1.1"/>
+<path d="M476.0 304.0L476.0 106.0" class="ln" style="stroke-width:1.1"/>
+<path d="M674.0 106.0L575.0 345.0" class="ln s-apl" style="stroke-width:2.4"/>
+<path d="M476.0 304.0L575.0 65.0" class="ln" style="stroke-width:1.1"/>
+<path d="M674.0 304.0L435.0 205.0" class="ln s-apl" style="stroke-width:2.4"/>
+<path d="M476.0 106.0L715.0 205.0" class="ln" style="stroke-width:1.1"/>
+<circle cx="575.0" cy="65.0" r="18" class="c-red"/><text x="575" y="70" class="t t-s t-b" text-anchor="middle">Nr</text>
+<circle cx="674.0" cy="106.0" r="18" class="c-enl"/><text x="674" y="111" class="t t-s t-b" text-anchor="middle">Ni</text>
+<circle cx="715.0" cy="205.0" r="18" class="c-tra"/><text x="715" y="210" class="t t-s t-b" text-anchor="middle">Er</text>
+<circle cx="674.0" cy="304.0" r="18" class="c-fis"/><text x="674" y="308" class="t t-s t-b" text-anchor="middle">Ei</text>
+<circle cx="575.0" cy="345.0" r="18" class="c-red"/><text x="575" y="350" class="t t-s t-b" text-anchor="middle">Sr</text>
+<circle cx="476.0" cy="304.0" r="18" class="c-enl"/><text x="476" y="308" class="t t-s t-b" text-anchor="middle">Si</text>
+<circle cx="435.0" cy="205.0" r="18" class="c-tra"/><text x="435" y="210" class="t t-s t-b" text-anchor="middle">Or</text>
+<circle cx="476.0" cy="106.0" r="18" class="c-fis"/><text x="476" y="111" class="t t-s t-b" text-anchor="middle">Oi</text>
+<text x="400" y="380" class="t t-s t-m">En rosa, una camarilla de 4 (Ni, Sr, Ei, Or): hacen falta 4 fases.</text>
+<text x="400" y="400" class="t t-s t-b">Fases: {Nr, Sr} · {Ni, Si} · {Er, Or} · {Ei, Oi}</text>
+</svg></div><figcaption><b>El cruce y su grafo de conflictos.</b> A la izquierda, el esquema del cruce de Centro con los ocho movimientos (Nr: desde Puerto, recto; Ni: desde Puerto, gira a la izquierda, y así con S, E y O). A la derecha, el grafo de conflictos: cada vértice tiene el color de su fase. En rosa, cuatro movimientos que chocan todos entre sí: no puede haber menos de cuatro fases.</figcaption></figure><div class="enunciado enunciado-definicion" id="c11-coloracion"><p class="enunciado-t"><b>Definición 11.1</b> <span class="nombre">(coloración y número cromático)</span></p><p>Una <b>coloración</b> (<i>coloring</i>) propia de un grafo <span class="math">G</span> con <span class="math">k</span> colores es una función <span class="math">c:V\to\{1,\dots,k\}</span> tal que <span class="math">c(u)\ne c(v)</span> para toda arista <span class="math">uv</span>. Si existe, <span class="math">G</span> es <b><span class="math">k</span>-coloreable</b> (<i><span class="math">k</span>-colorable</i>). El <b>número cromático</b> (<i>chromatic number</i>) <span class="math">\chi(G)</span> es el menor <span class="math">k</span> con el que <span class="math">G</span> es <span class="math">k</span>-coloreable.</p></div><div class="prose"><p>Cada color es un conjunto de vértices sin aristas entre ellos, un <b>conjunto independiente</b> (<i>independent set</i>): en el semáforo, una fase. Algunos números cromáticos salen enseguida: <span class="math">\chi(K_n)=n</span>, porque todos chocan con todos; un grafo con al menos una arista es bipartito exactamente cuando <span class="math">\chi=2</span> (capítulo 8); un ciclo impar necesita 3. La ciudad tiene triángulos, así que <span class="math">\chi\ge3</span>, y 3 colores alcanzan: {Centro, San Rafael}, {Puerto, La Vega, Los Cedros} y {Mirador, El Prado, Bellavista}.</p></div><div class="enunciado enunciado-proposicion" id="c11-cotas-inf"><p class="enunciado-t"><b>Proposición 11.2</b></p><p>Sea <span class="math">\omega(G)</span> el tamaño de la mayor <b>camarilla</b> (<i>clique</i>), un conjunto de vértices todos vecinos entre sí, y <span class="math">\alpha(G)</span> el del mayor conjunto independiente. Entonces <span class="math">\chi(G)\ge\omega(G)</span> y <span class="math">\chi(G)\ge n/\alpha(G)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-cotas-inf">Proposición 11.2</a></summary><p>Los vértices de una camarilla necesitan colores distintos entre sí. Y en una coloración con <span class="math">k</span> colores, cada color es un conjunto independiente con a lo sumo <span class="math">\alpha(G)</span> vértices, así que <span class="math">n\le k\,\alpha(G)</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En el semáforo, los movimientos Ni, Sr, Ei y Or forman una camarilla de 4: <span class="math">\chi\ge4</span>. Y cuatro fases alcanzan, de dos maneras distintas: <b>giros protegidos</b>, {Nr, Sr}, {Ni, Si}, {Er, Or}, {Ei, Oi}, o <b>fases por acceso</b>, en que cada lado tiene su turno con recto y giro juntos. El semáforo de Centro necesita exactamente 4 fases. Si se prohibieran los giros a la izquierda, quedarían cuatro movimientos y un grafo bipartito: bastarían 2.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Las fases del semáforo</h3></div><p class="hint">Toca un movimiento para cambiarle el color (la fase). Las aristas en conflicto con colores iguales se marcan en naranja. Busca el mínimo de fases y compáralo con la camarilla resaltada. Después prueba el algoritmo voraz con distintos órdenes y quita los giros a la izquierda para ver cuántas fases bastan.</p><style>
+[id="11-lab-1"] svg.c11l1-g{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;user-select:none}
+[id="11-lab-1"] .c11l1-fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 .85rem var(--f-display);margin:6px 0}
+[id="11-lab-1"] .c11l1-fila select{width:auto}
+[id="11-lab-1"] .c11l1-fases{font:500 .88rem var(--f-display);margin:6px 0 0;display:grid;gap:3px}
+[id="11-lab-1"] .c11l1-fases i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<div class="c11l1-fila">
+  <button type="button" id="c11l1-giros" aria-pressed="true">Con giros a la izquierda</button>
+  <button type="button" id="c11l1-borrar">Borrar colores</button>
+</div>
+<div class="c11l1-fila">
+  <label>Orden del voraz <select id="c11l1-orden">
+    <option value="nat">Nr, Ni, Er, Ei, Sr, Si, Or, Oi</option>
+    <option value="mal">Nr, Er, Ni, Sr, Ei, Or, Si, Oi</option>
+    <option value="azar">al azar</option></select></label>
+  <button type="button" id="c11l1-voraz">Colorear con el voraz</button>
+</div>
+<svg class="c11l1-g" id="c11l1-svg" viewBox="0 0 560 470" role="img" aria-label="Grafo de conflictos del semáforo: un vértice por movimiento, coloreado con su fase; las aristas mal coloreadas se marcan en naranja"></svg>
+<div class="c11l1-fila"><span>Con teclado: movimiento</span><select id="c11l1-sel" aria-label="Movimiento"></select><button type="button" id="c11l1-cambiar">Cambiar su fase</button></div>
+<div class="c11l1-fases" id="c11l1-fases"></div>
+<div class="readout texto" id="c11l1-out" aria-live="polite"></div></div><div class="prose"><p>La coloración de grafos está en muchos lugares de la tecnología. Un compilador que decide qué variables del programa guarda en los pocos registros del procesador arma el grafo de las variables que están «vivas» al mismo tiempo y lo colorea con tantos colores como registros: es la <b>asignación de registros por coloración</b> (<i>graph-coloring register allocation</i>), que propuso Gregory Chaitin en 1981 y se estudia en <a href="https://aaramirez.github.io/compiladores/temario.html" target="_blank" rel="noopener">Compiladores</a>. Las redes Wi-Fi vecinas que se interfieren deben usar canales distintos, y un sudoku es una coloración con 9 colores de un grafo de 81 vértices.</p></div></section>
+<section><h2>Cotas y el algoritmo voraz; el teorema de Brooks</h2><div class="prose"><p>Decidir si un grafo es 3-coloreable es NP-completo, como el ciclo hamiltoniano del capítulo 9. En la práctica se usan cotas y heurísticas. La más simple es el <b>algoritmo voraz</b> (<i>greedy coloring</i>): se ordenan los vértices <span class="math">v_1,\dots,v_n</span> y a cada uno, en orden, se le da el menor color que no use ninguno de sus vecinos ya pintados.</p></div><div class="enunciado enunciado-proposicion" id="c11-voraz"><p class="enunciado-t"><b>Proposición 11.3</b></p><p>Si <span class="math">\Delta(G)</span> es el grado máximo, el algoritmo voraz usa a lo sumo <span class="math">\Delta(G)+1</span> colores, con cualquier orden. En consecuencia, <span class="math">\chi(G)\le\Delta(G)+1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-voraz">Proposición 11.3</a></summary><p>Cuando le toca a <span class="math">v_i</span>, sus vecinos ya pintados son a lo sumo <span class="math">\deg(v_i)\le\Delta</span>, así que ocupan a lo sumo <span class="math">\Delta</span> colores, y entre <span class="math">1,\dots,\Delta+1</span> siempre queda uno libre.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La cota es justa para <span class="math">K_n</span> (<span class="math">\Delta=n-1</span>, <span class="math">\chi=n</span>) y para los ciclos impares (<span class="math">\Delta=2</span>, <span class="math">\chi=3</span>). Pero el voraz puede equivocarse mucho según el orden.</p></div><figure class="fig fig-comparacion" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 305" style="min-width:640px" role="img" aria-label="El algoritmo voraz depende del orden. Las dos mitades muestran el mismo grafo: ocho vértices, a1 a a4 arriba y b1 a b4 abajo, con cada ai unido a cada bj salvo cuando i es igual a j. Debajo de cada vértice, su número en el orden. A la izquierda, con el orden a1, b1, a2, b2 y así, el voraz usa 4 colores, porque cada pareja ai, bi recibe un color nuevo. A la derecha, con el orden que pone primero todos los a y después todos los b, usa 2 colores, el número cromático de este grafo bipartito." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">ORDEN a1, b1, a2, b2, …: 4 COLORES</text>
+<path d="M40.0 80.0L140.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M40.0 80.0L240.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M40.0 80.0L340.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M140.0 80.0L40.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M140.0 80.0L240.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M140.0 80.0L340.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M240.0 80.0L40.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M240.0 80.0L140.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M240.0 80.0L340.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M340.0 80.0L40.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M340.0 80.0L140.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M340.0 80.0L240.0 230.0" class="ln" style="stroke-width:1.3"/>
+<circle cx="40.0" cy="80.0" r="18" class="c-red"/><text x="40" y="84" class="t t-s t-b" text-anchor="middle">a1</text>
+<text x="40" y="54" class="t t-xs t-m" text-anchor="middle">#1</text>
+<circle cx="140.0" cy="80.0" r="18" class="c-enl"/><text x="140" y="84" class="t t-s t-b" text-anchor="middle">a2</text>
+<text x="140" y="54" class="t t-xs t-m" text-anchor="middle">#3</text>
+<circle cx="240.0" cy="80.0" r="18" class="c-tra"/><text x="240" y="84" class="t t-s t-b" text-anchor="middle">a3</text>
+<text x="240" y="54" class="t t-xs t-m" text-anchor="middle">#5</text>
+<circle cx="340.0" cy="80.0" r="18" class="c-fis"/><text x="340" y="84" class="t t-s t-b" text-anchor="middle">a4</text>
+<text x="340" y="54" class="t t-xs t-m" text-anchor="middle">#7</text>
+<circle cx="40.0" cy="230.0" r="18" class="c-red"/><text x="40" y="234" class="t t-s t-b" text-anchor="middle">b1</text>
+<text x="40" y="266" class="t t-xs t-m" text-anchor="middle">#2</text>
+<circle cx="140.0" cy="230.0" r="18" class="c-enl"/><text x="140" y="234" class="t t-s t-b" text-anchor="middle">b2</text>
+<text x="140" y="266" class="t t-xs t-m" text-anchor="middle">#4</text>
+<circle cx="240.0" cy="230.0" r="18" class="c-tra"/><text x="240" y="234" class="t t-s t-b" text-anchor="middle">b3</text>
+<text x="240" y="266" class="t t-xs t-m" text-anchor="middle">#6</text>
+<circle cx="340.0" cy="230.0" r="18" class="c-fis"/><text x="340" y="234" class="t t-s t-b" text-anchor="middle">b4</text>
+<text x="340" y="266" class="t t-xs t-m" text-anchor="middle">#8</text>
+<text x="20" y="290" class="t t-s">Cada aᵢ y bᵢ no son vecinos y reciben el mismo color nuevo.</text>
+<text x="420" y="24" class="t t-xs t-b t-m">ORDEN a1, a2, a3, a4, b1, …: 2 COLORES</text>
+<path d="M460.0 80.0L560.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M460.0 80.0L660.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M460.0 80.0L760.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M560.0 80.0L460.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M560.0 80.0L660.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M560.0 80.0L760.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M660.0 80.0L460.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M660.0 80.0L560.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M660.0 80.0L760.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M760.0 80.0L460.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M760.0 80.0L560.0 230.0" class="ln" style="stroke-width:1.3"/>
+<path d="M760.0 80.0L660.0 230.0" class="ln" style="stroke-width:1.3"/>
+<circle cx="460.0" cy="80.0" r="18" class="c-red"/><text x="460" y="84" class="t t-s t-b" text-anchor="middle">a1</text>
+<text x="460" y="54" class="t t-xs t-m" text-anchor="middle">#1</text>
+<circle cx="560.0" cy="80.0" r="18" class="c-red"/><text x="560" y="84" class="t t-s t-b" text-anchor="middle">a2</text>
+<text x="560" y="54" class="t t-xs t-m" text-anchor="middle">#2</text>
+<circle cx="660.0" cy="80.0" r="18" class="c-red"/><text x="660" y="84" class="t t-s t-b" text-anchor="middle">a3</text>
+<text x="660" y="54" class="t t-xs t-m" text-anchor="middle">#3</text>
+<circle cx="760.0" cy="80.0" r="18" class="c-red"/><text x="760" y="84" class="t t-s t-b" text-anchor="middle">a4</text>
+<text x="760" y="54" class="t t-xs t-m" text-anchor="middle">#4</text>
+<circle cx="460.0" cy="230.0" r="18" class="c-enl"/><text x="460" y="234" class="t t-s t-b" text-anchor="middle">b1</text>
+<text x="460" y="266" class="t t-xs t-m" text-anchor="middle">#5</text>
+<circle cx="560.0" cy="230.0" r="18" class="c-enl"/><text x="560" y="234" class="t t-s t-b" text-anchor="middle">b2</text>
+<text x="560" y="266" class="t t-xs t-m" text-anchor="middle">#6</text>
+<circle cx="660.0" cy="230.0" r="18" class="c-enl"/><text x="660" y="234" class="t t-s t-b" text-anchor="middle">b3</text>
+<text x="660" y="266" class="t t-xs t-m" text-anchor="middle">#7</text>
+<circle cx="760.0" cy="230.0" r="18" class="c-enl"/><text x="760" y="234" class="t t-s t-b" text-anchor="middle">b4</text>
+<text x="760" y="266" class="t t-xs t-m" text-anchor="middle">#8</text>
+<text x="420" y="290" class="t t-s">Primero todo un lado: es bipartito y bastan 2.</text>
+</svg></div><figcaption><b>El orden importa.</b> El mismo grafo bipartito, ocho vértices con cada <span class="math">a_i</span> unido a cada <span class="math">b_j</span> salvo <span class="math">j=i</span>, pintado con dos órdenes. Con <span class="math">a_1,b_1,a_2,b_2,\dots</span>, cada pareja <span class="math">a_i,b_i</span>, que no son vecinos, recibe un color nuevo: 4 colores. Si primero van todos los <span class="math">a</span>, bastan 2. Con <span class="math">2k</span> vértices el mal orden usa <span class="math">k</span> colores aunque <span class="math">\chi=2</span>.</figcaption></figure><div class="prose"><p>Una heurística conocida es la de Welsh y Powell (1967): pintar de mayor a menor grado. No garantiza el óptimo, pero suele andar bien. Lo que sí está garantizado es que solo dos familias alcanzan la cota <span class="math">\Delta+1</span>.</p></div><div class="enunciado enunciado-teorema" id="c11-brooks"><p class="enunciado-t"><b>Teorema 11.4</b> <span class="nombre">(Brooks, 1941)</span></p><p>Si <span class="math">G</span> es conexo y no es un grafo completo ni un ciclo impar, entonces <span class="math">\chi(G)\le\Delta(G)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-brooks">Teorema 11.4</a></summary><p><b>Idea:</b> si el voraz pinta al final un vértice que tiene un vecino de sobra, ese vértice encuentra un color libre entre <span class="math">\Delta</span>; el truco es ordenar para que cada vértice tenga un vecino que viene después.</p><p>Si <span class="math">\Delta\le2</span>, <span class="math">G</span> es un camino o un ciclo par, y bastan <span class="math">\Delta</span> colores. Supón <span class="math">\Delta\ge3</span>.</p><p><i>Caso no regular.</i> Hay un vértice <span class="math">r</span> con <span class="math">\deg(r)&lt;\Delta</span>. Ordena los vértices de mayor a menor distancia a <span class="math">r</span>, con <span class="math">r</span> al final. Todo vértice <span class="math">u\ne r</span> tiene un vecino más cerca de <span class="math">r</span> (el siguiente en un camino más corto), que en el orden viene después. Cuando el voraz pinta <span class="math">u</span>, a lo sumo <span class="math">\Delta-1</span> vecinos están pintados: queda un color libre entre <span class="math">\Delta</span>. Para <span class="math">r</span>, al final, sus vecinos son menos de <span class="math">\Delta</span>. Bastan <span class="math">\Delta</span> colores.</p><p><i>Caso regular.</i> La idea es la misma, pero ahora el último vértice <span class="math">r</span> tiene <span class="math">\Delta</span> vecinos, y hace falta que dos de ellos tengan el mismo color. László Lovász mostró en 1975 que, si <span class="math">G</span> es <span class="math">\Delta</span>-regular, no completo y cada vértice deja el grafo conexo al quitarlo, siempre hay un vértice <span class="math">r</span> con dos vecinos <span class="math">a,b</span> no adyacentes tales que <span class="math">G-\{a,b\}</span> sigue conexo. Se pintan <span class="math">a</span> y <span class="math">b</span> primero, los dos con el color 1, y el resto en orden de mayor a menor distancia a <span class="math">r</span> dentro de <span class="math">G-\{a,b\}</span>, con <span class="math">r</span> al final: cada vértice anterior tiene un vecino posterior, y <span class="math">r</span> ve a lo sumo <span class="math">\Delta-1</span> colores entre sus vecinos. Si algún vértice desconecta el grafo al quitarlo, se pinta cada pedazo por separado (cada pedazo, con ese vértice, ya no es regular) y se permutan los colores para que coincidan en él. La demostración del lema de Lovász, un análisis de casos sobre la conexidad del grafo, está en el libro de Diestel, en «Para saber más».</p><p class="qed" aria-hidden="true">∎</p></details></section>
+<section><h2>Grafos planos y la fórmula de Euler V − E + F = 2</h2><div class="prose"><p>Las avenidas de una ciudad se cruzan en las esquinas, que son los vértices. Si dos avenidas se cruzaran sin esquina, haría falta un puente o un túnel. El mapa de Ciudad Ejemplo se dibuja sin cruces (figura 2 del capítulo 8): es un grafo plano.</p></div><div class="enunciado enunciado-definicion" id="c11-plano"><p class="enunciado-t"><b>Definición 11.5</b> <span class="nombre">(grafo plano y caras)</span></p><p>Un grafo es <b>plano</b> o <b>planar</b> (<i>planar</i>) si se puede dibujar en el plano sin que sus aristas se crucen fuera de los vértices; ese dibujo es una <b>inmersión plana</b> (<i>plane embedding</i>). Las regiones en que el dibujo parte el plano son las <b>caras</b> (<i>faces</i>); una de ellas, la <b>cara exterior</b> (<i>outer face</i>), no está acotada.</p></div><div class="enunciado enunciado-teorema" id="c11-euler-f"><p class="enunciado-t"><b>Teorema 11.6</b> <span class="nombre">(fórmula de Euler)</span></p><p>Si un grafo plano conexo, dibujado sin cruces, tiene <span class="math">V</span> vértices, <span class="math">E</span> aristas y <span class="math">F</span> caras, entonces</p><div class="math-display" id="eq:c11-euler">V-E+F=2.\tag{11.1}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-euler-f">Teorema 11.6</a></summary><p><b>Idea:</b> quitar aristas de ciclos hasta llegar a un árbol, viendo que <span class="math">V-E+F</span> no cambia.</p><p>Por inducción en <span class="math">E</span>. Si el grafo no tiene ciclos es un árbol: <span class="math">E=V-1</span> y hay una sola cara, porque un árbol no encierra ninguna región, así que <span class="math">V-(V-1)+1=2</span>. Si tiene un ciclo, toma una arista <span class="math">e</span> de ese ciclo. En el dibujo, el ciclo es una curva cerrada que separa el plano en un adentro y un afuera (es el teorema de la curva de Jordan), así que las dos caras a los lados de <span class="math">e</span> son distintas: una adentro y otra afuera. Al quitar <span class="math">e</span>, esas dos caras se funden en una, y el grafo sigue conexo porque <span class="math">e</span> estaba en un ciclo. Quedan <span class="math">V</span> vértices, <span class="math">E-1</span> aristas y <span class="math">F-1</span> caras, y por hipótesis de inducción <span class="math">V-(E-1)+(F-1)=2</span>, que es la misma cuenta.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En la ciudad: 8 barrios, 14 avenidas y 8 caras, contando la exterior: <span class="math">8-14+8=2</span>.</p></div><figure class="fig fig-mapa" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 490" style="min-width:620px" role="img" aria-label="La ciudad dibujada sin cruces, con sus caras coloreadas y numeradas, cada una con el número de aristas que la rodean: F1 Centro, Puerto, Mirador, un triángulo; F2 Centro, Mirador, La Vega, triángulo; F3 Centro, La Vega, El Prado, triángulo; F4 Puerto, Bellavista, San Rafael, Mirador, cuadrilátero; F5 Mirador, San Rafael, La Vega, triángulo; F6 La Vega, San Rafael, Los Cedros, El Prado, cuadrilátero; F7 Bellavista, Los Cedros, San Rafael, triángulo; y F8, la cara exterior, rodeada por cinco aristas. Hay 8 vértices, 14 aristas y 8 caras: 8 menos 14 más 8 es 2. La suma de los tamaños de las caras es 28, el doble de las aristas." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">LA CIUDAD COMO GRAFO PLANO: V − E + F = 8 − 14 + 8 = 2</text>
+<rect x="20" y="36" width="720" height="440" rx="12" class="d-inet" style="opacity:.35"/>
+<polygon points="170,270 130,110 330,170" class="c-red" style="opacity:.55;stroke:none"/>
+<text x="210" y="188" class="t t-s t-b" text-anchor="middle">F1 · 3</text>
+<polygon points="170,270 330,170 330,330" class="c-enl" style="opacity:.55;stroke:none"/>
+<text x="277" y="262" class="t t-s t-b" text-anchor="middle">F2 · 3</text>
+<polygon points="170,270 330,330 210,430" class="c-tra" style="opacity:.55;stroke:none"/>
+<text x="237" y="348" class="t t-s t-b" text-anchor="middle">F3 · 3</text>
+<polygon points="130,110 650,110 510,250 330,170" class="c-fis" style="opacity:.55;stroke:none"/>
+<text x="405" y="165" class="t t-s t-b" text-anchor="middle">F4 · 4</text>
+<polygon points="330,170 510,250 330,330" class="c-apl" style="opacity:.55;stroke:none"/>
+<text x="390" y="255" class="t t-s t-b" text-anchor="middle">F5 · 3</text>
+<polygon points="330,330 510,250 530,430 210,430" class="d-casa" style="opacity:.55;stroke:none"/>
+<text x="395" y="365" class="t t-s t-b" text-anchor="middle">F6 · 4</text>
+<polygon points="650,110 530,430 510,250" class="d-sis" style="opacity:.55;stroke:none"/>
+<text x="563" y="268" class="t t-s t-b" text-anchor="middle">F7 · 3</text>
+<path d="M170.0 270.0L130.0 110.0" class="ln" style="stroke-width:2.2"/>
+<path d="M170.0 270.0L330.0 170.0" class="ln" style="stroke-width:2.2"/>
+<path d="M170.0 270.0L330.0 330.0" class="ln" style="stroke-width:2.2"/>
+<path d="M170.0 270.0L210.0 430.0" class="ln" style="stroke-width:2.2"/>
+<path d="M130.0 110.0L330.0 170.0" class="ln" style="stroke-width:2.2"/>
+<path d="M130.0 110.0L650.0 110.0" class="ln" style="stroke-width:2.2"/>
+<path d="M330.0 170.0L330.0 330.0" class="ln" style="stroke-width:2.2"/>
+<path d="M330.0 330.0L210.0 430.0" class="ln" style="stroke-width:2.2"/>
+<path d="M330.0 330.0L510.0 250.0" class="ln" style="stroke-width:2.2"/>
+<path d="M210.0 430.0L530.0 430.0" class="ln" style="stroke-width:2.2"/>
+<path d="M510.0 250.0L530.0 430.0" class="ln" style="stroke-width:2.2"/>
+<path d="M510.0 250.0L650.0 110.0" class="ln" style="stroke-width:2.2"/>
+<path d="M530.0 430.0L650.0 110.0" class="ln" style="stroke-width:2.2"/>
+<path d="M330.0 170.0L510.0 250.0" class="ln" style="stroke-width:2.2"/>
+<circle cx="130.0" cy="110.0" r="16" class="caja"/><text x="130" y="114" class="t t-b" text-anchor="middle">P</text>
+<circle cx="330.0" cy="170.0" r="16" class="caja"/><text x="330" y="174" class="t t-b" text-anchor="middle">M</text>
+<circle cx="650.0" cy="110.0" r="16" class="caja"/><text x="650" y="114" class="t t-b" text-anchor="middle">B</text>
+<circle cx="510.0" cy="250.0" r="16" class="caja"/><text x="510" y="254" class="t t-b" text-anchor="middle">R</text>
+<circle cx="170.0" cy="270.0" r="16" class="caja"/><text x="170" y="274" class="t t-b" text-anchor="middle">C</text>
+<circle cx="330.0" cy="330.0" r="16" class="caja"/><text x="330" y="334" class="t t-b" text-anchor="middle">V</text>
+<circle cx="210.0" cy="430.0" r="16" class="caja"/><text x="210" y="434" class="t t-b" text-anchor="middle">D</text>
+<circle cx="530.0" cy="430.0" r="16" class="caja"/><text x="530" y="434" class="t t-b" text-anchor="middle">E</text>
+<text x="40" y="462" class="t t-s t-b">F8 · 5: la cara exterior (C, D, E, B, P)</text>
+<text x="420" y="462" class="t t-s">Suma de los tamaños: 3·5 + 4·2 + 5 = 28 = 2E</text>
+</svg></div><figcaption><b>Las caras de la ciudad.</b> Cada región entre avenidas tiene un color, un nombre y el número de aristas que la rodean: cinco triángulos, dos cuadriláteros y la cara exterior, de cinco aristas. Como cada avenida separa exactamente dos caras, la suma de esos números es <span class="math">2E=28</span>.</figcaption></figure><div class="prose"><p>Esa suma da la herramienta que sigue. Si <span class="math">G</span> es simple, con <span class="math">V\ge3</span>, cada cara está rodeada por al menos 3 aristas, y cada arista toca a lo sumo dos caras.</p></div><div class="enunciado enunciado-corolario" id="c11-cota-plana"><p class="enunciado-t"><b>Corolario 11.7</b></p><p>Si <span class="math">G</span> es un grafo plano simple con <span class="math">V\ge3</span>, entonces <span class="math">E\le3V-6</span>. Si además no tiene triángulos, <span class="math">E\le2V-4</span>. En particular, todo grafo plano simple tiene un vértice de grado a lo sumo 5.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-cota-plana">Corolario 11.7</a></summary><p>Basta probarlo para <span class="math">G</span> conexo: si no lo es, se agregan aristas entre componentes sin crear cruces y la cota para el grafo grande implica la del chico. Contando pares (cara, arista del borde), <span class="math">3F\le2E</span>; reemplazando <span class="math">F=2-V+E</span> queda <span class="math">3(2-V+E)\le2E</span>, es decir, <span class="math">E\le3V-6</span>. Sin triángulos, cada cara tiene al menos 4 aristas: <span class="math">4F\le2E</span> da <span class="math">E\le2V-4</span>. Si todos los grados fueran al menos 6, la suma de grados sería <span class="math">2E\ge6V</span>, contra <span class="math">E\le3V-6</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Decidir si un grafo es plano no exige probar dibujos: John Hopcroft y Robert Tarjan publicaron en 1974 un algoritmo de tiempo lineal, y networkx usa una variante, la prueba izquierda-derecha. Los diseñadores de <b>circuitos impresos</b> (<i>printed circuit boards</i>, PCB) y de chips enfrentan la misma pregunta: las pistas de cobre de una capa no pueden cruzarse, y cada grafo no plano obliga a usar más capas.</p></div></section>
+<section><h2>K₅ y K₃,₃: el teorema de Kuratowski</h2><div class="prose"><p>Hay un acertijo viejo: tres casas y tres servicios (agua, luz y gas), y hay que unir cada casa con cada servicio sin que dos tuberías se crucen. Es el grafo bipartito completo <span class="math">K_{3,3}</span>, y no se puede.</p></div><div class="enunciado enunciado-proposicion" id="c11-k5k33"><p class="enunciado-t"><b>Proposición 11.8</b></p><p><span class="math">K_5</span> y <span class="math">K_{3,3}</span> no son planos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-k5k33">Proposición 11.8</a></summary><p><span class="math">K_5</span> tiene <span class="math">V=5</span> y <span class="math">E=10&gt;3\cdot5-6=9</span>. <span class="math">K_{3,3}</span> es bipartito, así que no tiene triángulos (capítulo 8), y tiene <span class="math">V=6</span>, <span class="math">E=9&gt;2\cdot6-4=8</span>. Los dos violan el corolario.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 780 315" style="min-width:640px" role="img" aria-label="Los dos grafos de Kuratowski. Primero, K5: cinco vértices todos unidos entre sí; tiene 10 aristas, más que el máximo de 9 que permite la fórmula de Euler a un grafo plano de 5 vértices, y al dibujarlo siempre queda al menos un cruce, resaltado en rosa. Segundo, K3,3, el acertijo de las tres casas y los tres servicios: tres vértices a, b, c arriba unidos con tres vértices 1, 2, 3 abajo; tiene 9 aristas, más que el máximo de 8 para un grafo plano sin triángulos de 6 vértices. Tercero, una subdivisión de K3,3: el mismo grafo con dos aristas partidas por vértices nuevos de grado 2, en ámbar; sigue sin poder dibujarse sin cruces." xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="30" width="240" height="270" rx="12" class="caja"/>
+<text x="140" y="52" class="t t-xs t-b t-m" text-anchor="middle">K₅: 10 ARISTAS &gt; 3·5 − 6 = 9</text>
+<rect x="270" y="30" width="240" height="270" rx="12" class="caja"/>
+<text x="390" y="52" class="t t-xs t-b t-m" text-anchor="middle">K₃,₃: 9 ARISTAS &gt; 2·6 − 4 = 8</text>
+<rect x="520" y="30" width="240" height="270" rx="12" class="caja"/>
+<text x="640" y="52" class="t t-xs t-b t-m" text-anchor="middle">UNA SUBDIVISIÓN DE K₃,₃</text>
+<path d="M140.0 85.0L225.6 147.2" class="ln" style="stroke-width:1.6"/>
+<path d="M140.0 85.0L192.9 247.8" class="ln" style="stroke-width:1.6"/>
+<path d="M140.0 85.0L87.1 247.8" class="ln" style="stroke-width:1.6"/>
+<path d="M140.0 85.0L54.4 147.2" class="ln" style="stroke-width:1.6"/>
+<path d="M225.6 147.2L192.9 247.8" class="ln" style="stroke-width:1.6"/>
+<path d="M225.6 147.2L87.1 247.8" class="ln" style="stroke-width:1.6"/>
+<path d="M225.6 147.2L54.4 147.2" class="ln s-apl" style="stroke-width:2.6"/>
+<path d="M192.9 247.8L87.1 247.8" class="ln" style="stroke-width:1.6"/>
+<path d="M192.9 247.8L54.4 147.2" class="ln" style="stroke-width:1.6"/>
+<path d="M87.1 247.8L54.4 147.2" class="ln" style="stroke-width:1.6"/>
+<circle cx="140.0" cy="85.0" r="13" class="c-red"/><text x="140" y="90" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="225.6" cy="147.2" r="13" class="c-red"/><text x="226" y="152" class="t t-s t-b" text-anchor="middle">2</text>
+<circle cx="192.9" cy="247.8" r="13" class="c-red"/><text x="193" y="252" class="t t-s t-b" text-anchor="middle">3</text>
+<circle cx="87.1" cy="247.8" r="13" class="c-red"/><text x="87" y="252" class="t t-s t-b" text-anchor="middle">4</text>
+<circle cx="54.4" cy="147.2" r="13" class="c-red"/><text x="54" y="152" class="t t-s t-b" text-anchor="middle">5</text>
+<text x="140" y="290" class="t t-xs k-apl" text-anchor="middle">siempre queda un cruce (rosa)</text>
+<path d="M310.0 90.0L310.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M310.0 90.0L390.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M310.0 90.0L470.0 240.0" class="ln s-apl" style="stroke-width:2.6"/>
+<path d="M390.0 90.0L310.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M390.0 90.0L390.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M390.0 90.0L470.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M470.0 90.0L310.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M470.0 90.0L390.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M470.0 90.0L470.0 240.0" class="ln" style="stroke-width:1.6"/>
+<circle cx="310.0" cy="90.0" r="13" class="c-tra"/><text x="310" y="94" class="t t-s t-b" text-anchor="middle">a</text>
+<circle cx="390.0" cy="90.0" r="13" class="c-tra"/><text x="390" y="94" class="t t-s t-b" text-anchor="middle">b</text>
+<circle cx="470.0" cy="90.0" r="13" class="c-tra"/><text x="470" y="94" class="t t-s t-b" text-anchor="middle">c</text>
+<circle cx="310.0" cy="240.0" r="13" class="c-enl"/><text x="310" y="244" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="390.0" cy="240.0" r="13" class="c-enl"/><text x="390" y="244" class="t t-s t-b" text-anchor="middle">2</text>
+<circle cx="470.0" cy="240.0" r="13" class="c-enl"/><text x="470" y="244" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="390" y="290" class="t t-xs k-apl" text-anchor="middle">tres casas, tres servicios</text>
+<path d="M560.0 90.0L560.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M560.0 90.0L600.0 150.0" class="ln" style="stroke-width:1.6"/>
+<path d="M600.0 150.0L640.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M560.0 90.0L720.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M640.0 90.0L560.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M640.0 90.0L640.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M640.0 90.0L720.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M720.0 90.0L660.0 200.0" class="ln" style="stroke-width:1.6"/>
+<path d="M660.0 200.0L560.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M720.0 90.0L640.0 240.0" class="ln" style="stroke-width:1.6"/>
+<path d="M720.0 90.0L720.0 240.0" class="ln" style="stroke-width:1.6"/>
+<circle cx="600" cy="150" r="6" class="c-fis"/>
+<circle cx="660" cy="200" r="6" class="c-fis"/>
+<circle cx="560.0" cy="90.0" r="13" class="c-tra"/><text x="560" y="94" class="t t-s t-b" text-anchor="middle">a</text>
+<circle cx="640.0" cy="90.0" r="13" class="c-tra"/><text x="640" y="94" class="t t-s t-b" text-anchor="middle">b</text>
+<circle cx="720.0" cy="90.0" r="13" class="c-tra"/><text x="720" y="94" class="t t-s t-b" text-anchor="middle">c</text>
+<circle cx="560.0" cy="240.0" r="13" class="c-enl"/><text x="560" y="244" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="640.0" cy="240.0" r="13" class="c-enl"/><text x="640" y="244" class="t t-s t-b" text-anchor="middle">2</text>
+<circle cx="720.0" cy="240.0" r="13" class="c-enl"/><text x="720" y="244" class="t t-s t-b" text-anchor="middle">3</text>
+<text x="640" y="290" class="t t-xs t-m" text-anchor="middle">aristas partidas por vértices de grado 2</text>
+</svg></div><figcaption><b>Los dos obstáculos.</b> <span class="math">K_5</span> y <span class="math">K_{3,3}</span> tienen más aristas de las que la fórmula de Euler permite, y siempre queda al menos un cruce (en rosa). A la derecha, una <b>subdivisión</b> de <span class="math">K_{3,3}</span>: el mismo grafo con algunas aristas partidas por vértices nuevos de grado 2 (en ámbar). Partir una arista no cambia si el dibujo puede hacerse sin cruces.</figcaption></figure><div class="prose"><p>Una <b>subdivisión</b> (<i>subdivision</i>) de un grafo se obtiene reemplazando aristas por caminos. Si <span class="math">H</span> no es plano, ninguna subdivisión de <span class="math">H</span> lo es (el camino se dibujaría donde iba la arista), y ningún grafo que contenga una subdivisión de <span class="math">H</span> lo es. El teorema sorprendente es que no hay más obstáculos.</p></div><div class="enunciado enunciado-teorema" id="c11-kuratowski"><p class="enunciado-t"><b>Teorema 11.9</b> <span class="nombre">(Kuratowski, 1930)</span></p><p>Un grafo es plano si y solo si no contiene una subdivisión de <span class="math">K_5</span> ni de <span class="math">K_{3,3}</span> como subgrafo.</p></div><div class="prose"><p>La dirección «solo si» acaba de demostrarse. La otra, que todo grafo no plano esconde uno de los dos, es larga y se encuentra completa en el libro de Diestel. Kazimierz Kuratowski la publicó en 1930; en 1937 Klaus Wagner dio una versión con <b>menores</b> (<i>minors</i>): un grafo es plano si y solo si no tiene a <span class="math">K_5</span> ni a <span class="math">K_{3,3}</span> como menor. El grafo de Petersen del capítulo 9 no es plano: contiene una subdivisión de <span class="math">K_{3,3}</span>. El teorema da además un <b>certificado</b> verificable: cuando networkx dice que un grafo no es plano, puede entregar la subdivisión que lo prueba.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Desenreda el grafo</h3></div><p class="hint">Arrastra los vértices para quitar los cruces; el contador muestra cuántos quedan. Cuando llegues a cero, el laboratorio cuenta las caras y verifica <span class="math">V-E+F=2</span>. En <span class="math">K_5</span>, <span class="math">K_{3,3}</span> y Petersen nunca llegarás: pulsa «Mostrar el obstáculo» para ver la subdivisión de <span class="math">K_5</span> o de <span class="math">K_{3,3}</span> que lo impide.</p><style>
+[id="11-lab-2"] svg.c11l2-g{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none}
+</style>
+<div class="btns" role="group" aria-label="Grafo" id="c11l2-gr">
+  <button type="button" data-g="ciudad" aria-pressed="true">La ciudad, revuelta</button>
+  <button type="button" data-g="cubo" aria-pressed="false">El cubo</button>
+  <button type="button" data-g="k5" aria-pressed="false">K₅</button>
+  <button type="button" data-g="k33" aria-pressed="false">K₃,₃</button>
+  <button type="button" data-g="pet" aria-pressed="false">Petersen</button>
+</div>
+<div class="btns">
+  <button type="button" id="c11l2-rev">Revolver</button>
+  <button type="button" id="c11l2-sol">Mostrar un dibujo sin cruces</button>
+  <button type="button" id="c11l2-obs" aria-pressed="false">Mostrar el obstáculo</button>
+</div>
+<svg class="c11l2-g" id="c11l2-svg" viewBox="0 0 640 460" role="img" aria-label="Un grafo para desenredar: arrastra los vértices; las aristas que se cruzan se marcan"></svg>
+<div class="readout texto" id="c11l2-out" aria-live="polite"></div></div></section>
+<section><h2>El teorema de los cuatro colores y la primera demostración por computadora</h2><div class="prose"><p>En 1852, Francis Guthrie, coloreando un mapa de los condados de Inglaterra, notó que le bastaban cuatro colores para que dos condados vecinos nunca tuvieran el mismo. ¿Bastan siempre? Un mapa se convierte en un grafo plano poniendo un vértice por región y una arista entre regiones con frontera común: la pregunta es si todo grafo plano tiene <span class="math">\chi\le4</span>.</p></div><div class="enunciado enunciado-teorema" id="c11-cuatro"><p class="enunciado-t"><b>Teorema 11.10</b> <span class="nombre">(de los cuatro colores, Appel y Haken, 1976)</span></p><p>Todo grafo plano es 4-coloreable.</p></div><div class="prose"><p>Su historia es la de un teorema que se resistió más de un siglo. Alfred Kempe publicó una demostración en 1879, que se aceptó durante once años, hasta que Percy Heawood encontró en 1890 un error. Con la idea de Kempe, Heawood sí demostró que bastan cinco colores. Kenneth Appel y Wolfgang Haken, en 1976, redujeron el problema a revisar casi 2.000 configuraciones y lo hicieron con una computadora, en más de mil horas de cálculo: fue la primera demostración importante que nadie podía verificar a mano, y desató una discusión sobre qué es una demostración. En 1997, Neil Robertson, Daniel Sanders, Paul Seymour y Robin Thomas dieron una prueba más ordenada, con 633 configuraciones, y en 2005 Georges Gonthier la verificó por completo con el <b>asistente de demostraciones</b> (<i>proof assistant</i>) Coq: hoy no hace falta confiar en un programa de 1976, sino en un verificador pequeño y revisado. Los asistentes como Coq (ahora Rocq) y Lean se tratan en <a href="https://aaramirez.github.io/logica-simbolica/temario.html" target="_blank" rel="noopener">Lógica simbólica</a>.</p><p>La versión de cinco colores sí cabe aquí, completa.</p></div><div class="enunciado enunciado-teorema" id="c11-cinco"><p class="enunciado-t"><b>Teorema 11.11</b> <span class="nombre">(de los cinco colores, Heawood, 1890)</span></p><p>Todo grafo plano simple es 5-coloreable.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-cinco">Teorema 11.11</a></summary><p><b>Idea:</b> quitar un vértice de grado a lo sumo 5, colorear el resto y, si sus cinco vecinos usan los cinco colores, liberar uno intercambiando colores en una cadena.</p><p>Por inducción en <span class="math">V</span>; con <span class="math">V\le5</span> es obvio. Por el corolario hay un vértice <span class="math">v</span> con <span class="math">\deg(v)\le5</span>. Por hipótesis de inducción, <span class="math">G-v</span> tiene una coloración con 5 colores. Si los vecinos de <span class="math">v</span> usan a lo sumo 4 colores, a <span class="math">v</span> le queda uno. Si no, <span class="math">v</span> tiene cinco vecinos <span class="math">v_1,\dots,v_5</span>, en ese orden alrededor de <span class="math">v</span> en el dibujo, con colores <span class="math">1,\dots,5</span>.</p><p>Llama <b>cadena de Kempe</b> (<i>Kempe chain</i>) <span class="math">H_{13}</span> a la componente conexa que contiene a <span class="math">v_1</span> del subgrafo formado por los vértices de colores 1 y 3. Si <span class="math">v_3\notin H_{13}</span>, intercambia los colores 1 y 3 en <span class="math">H_{13}</span>: la coloración sigue siendo propia (dentro de la cadena se cambian los dos a la vez, y fuera ningún vecino tiene color 1 o 3 sin estar en ella), <span class="math">v_1</span> pasa a tener color 3, <span class="math">v_3</span> conserva el 3, y el color 1 queda libre para <span class="math">v</span>.</p><p>Si <span class="math">v_3\in H_{13}</span>, hay un camino de <span class="math">v_1</span> a <span class="math">v_3</span> con colores 1 y 3. Junto con <span class="math">v</span> forma una curva cerrada, y como los vecinos están en orden alrededor de <span class="math">v</span>, esa curva deja a <span class="math">v_2</span> de un lado y a <span class="math">v_4</span> del otro (de nuevo el teorema de la curva de Jordan). Toda cadena de colores 2 y 4 que salga de <span class="math">v_2</span> tendría que cruzar la curva para llegar a <span class="math">v_4</span>, y no puede: en un grafo plano solo se cruza por un vértice, y los de la curva tienen colores 1 o 3 (o son <span class="math">v</span>, que no está pintado). Entonces <span class="math">v_4</span> no está en la cadena <span class="math">H_{24}</span> de <span class="math">v_2</span>; intercambia 2 y 4 en ella y el color 2 queda libre para <span class="math">v</span>.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 780 370" style="min-width:640px" role="img" aria-label="Arriba, una línea de tiempo del teorema de los cuatro colores: 1852, Francis Guthrie pregunta si cuatro colores bastan para un mapa; 1879, Kempe publica una demostración; 1890, Heawood encuentra el error y prueba que bastan cinco; 1976, Appel y Haken lo demuestran con ayuda de una computadora; 1997, Robertson, Sanders, Seymour y Thomas dan una prueba más simple con 633 configuraciones; 2005, Gonthier la verifica formalmente con el asistente de demostraciones Coq. Abajo, el paso clave de la demostración de los cinco colores: un vértice v de grado 5 cuyos vecinos v1 a v5 usan los cinco colores, y una cadena de Kempe de colores 1 y 3 que va de v1 a v3; si no llega, se intercambian los colores en la cadena; si llega, encierra a v2 y deja afuera a v4, y se intercambian los colores 2 y 4." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">DEL MAPA A LA COMPUTADORA: 124 AÑOS</text>
+<path d="M80.0 90.0L700.0 90.0" class="ln" style="stroke-width:2"/>
+<circle cx="80" cy="90" r="7" class="c-red"/>
+<text x="80" y="74" class="t t-s t-b" text-anchor="middle">1852</text>
+<text x="80" y="116" class="t t-xs" text-anchor="middle">Guthrie: ¿bastan</text>
+<text x="80" y="130" class="t t-xs" text-anchor="middle">4 colores?</text>
+<circle cx="204" cy="90" r="7" class="c-red"/>
+<text x="204" y="74" class="t t-s t-b" text-anchor="middle">1879</text>
+<text x="204" y="116" class="t t-xs" text-anchor="middle">Kempe publica</text>
+<text x="204" y="130" class="t t-xs" text-anchor="middle">una «prueba»</text>
+<circle cx="328" cy="90" r="7" class="c-red"/>
+<text x="328" y="74" class="t t-s t-b" text-anchor="middle">1890</text>
+<text x="328" y="116" class="t t-xs" text-anchor="middle">Heawood: error</text>
+<text x="328" y="130" class="t t-xs" text-anchor="middle">y prueba de 5</text>
+<circle cx="452" cy="90" r="7" class="c-apl"/>
+<text x="452" y="74" class="t t-s t-b" text-anchor="middle">1976</text>
+<text x="452" y="116" class="t t-xs" text-anchor="middle">Appel y Haken,</text>
+<text x="452" y="130" class="t t-xs" text-anchor="middle">con computadora</text>
+<circle cx="576" cy="90" r="7" class="c-apl"/>
+<text x="576" y="74" class="t t-s t-b" text-anchor="middle">1997</text>
+<text x="576" y="116" class="t t-xs" text-anchor="middle">Robertson, Sanders,</text>
+<text x="576" y="130" class="t t-xs" text-anchor="middle">Seymour y Thomas</text>
+<circle cx="700" cy="90" r="7" class="c-apl"/>
+<text x="700" y="74" class="t t-s t-b" text-anchor="middle">2005</text>
+<text x="700" y="116" class="t t-xs" text-anchor="middle">Gonthier: prueba</text>
+<text x="700" y="130" class="t t-xs" text-anchor="middle">verificada en Coq</text>
+<text x="20" y="172" class="t t-xs t-b t-m">EL PASO CLAVE DE LOS CINCO COLORES: UNA CADENA DE KEMPE</text>
+<path d="M200.0 280.0L200.0 200.0" class="ln" style="stroke-width:1.6"/>
+<path d="M200.0 280.0L276.0 255.0" class="ln" style="stroke-width:1.6"/>
+<path d="M200.0 280.0L247.0 345.0" class="ln" style="stroke-width:1.6"/>
+<path d="M200.0 280.0L153.0 345.0" class="ln" style="stroke-width:1.6"/>
+<path d="M200.0 280.0L124.0 255.0" class="ln" style="stroke-width:1.6"/>
+<path d="M200.0 200.0L276.0 255.0" class="ln ln-d" style="stroke-width:1"/>
+<path d="M276.0 255.0L247.0 345.0" class="ln ln-d" style="stroke-width:1"/>
+<path d="M247.0 345.0L153.0 345.0" class="ln ln-d" style="stroke-width:1"/>
+<path d="M153.0 345.0L124.0 255.0" class="ln ln-d" style="stroke-width:1"/>
+<path d="M124.0 255.0L200.0 200.0" class="ln ln-d" style="stroke-width:1"/>
+<path d="M200 200 C330 120 420 260 330 330 C300 360 270 360 247 345" class="ln s-red" style="stroke-width:3;fill:none;stroke-dasharray:8 4"/>
+<text x="372" y="300" class="t t-xs t-b k-red">cadena 1–3</text>
+<text x="372" y="315" class="t t-xs t-b k-red">de v₁ a v₃</text>
+<circle cx="200.0" cy="200.0" r="14" class="c-red"/><text x="200" y="204" class="t t-s t-b" text-anchor="middle">v1</text>
+<circle cx="276.0" cy="255.0" r="14" class="c-enl"/><text x="276" y="260" class="t t-s t-b" text-anchor="middle">v2</text>
+<circle cx="247.0" cy="345.0" r="14" class="c-tra"/><text x="247" y="350" class="t t-s t-b" text-anchor="middle">v3</text>
+<circle cx="153.0" cy="345.0" r="14" class="c-fis"/><text x="153" y="350" class="t t-s t-b" text-anchor="middle">v4</text>
+<circle cx="124.0" cy="255.0" r="14" class="c-apl"/><text x="124" y="260" class="t t-s t-b" text-anchor="middle">v5</text>
+<circle cx="200.0" cy="280.0" r="14" class="caja"/><text x="200" y="284" class="t t-b" text-anchor="middle">v</text>
+<text x="470" y="214" class="t t-s">v tiene grado 5 y sus vecinos usan los 5 colores.</text>
+<text x="470" y="236" class="t t-s">Si la cadena de colores 1 y 3 que sale de v₁</text>
+<text x="470" y="254" class="t t-s">no llega a v₃, se intercambian 1 y 3 en ella</text>
+<text x="470" y="272" class="t t-s">y el color 1 queda libre para v.</text>
+<text x="470" y="298" class="t t-s">Si llega, cierra un ciclo con v que deja a v₂</text>
+<text x="470" y="316" class="t t-s">adentro y a v₄ afuera: la cadena 2–4 de v₂ no</text>
+<text x="470" y="334" class="t t-s">llega a v₄, y se intercambian 2 y 4.</text>
+</svg></div><figcaption><b>Cuatro colores: la historia y el paso clave.</b> Arriba, los hitos de 1852 a 2005. Abajo, el argumento de las cadenas de Kempe: el vértice <span class="math">v</span> y sus cinco vecinos, que usan los cinco colores. La cadena de colores 1 y 3 que sale de <span class="math">v_1</span> llega a <span class="math">v_3</span> y, con <span class="math">v</span>, encierra a <span class="math">v_2</span> y deja afuera a <span class="math">v_4</span>: la cadena de colores 2 y 4 no puede unirlos, y se intercambian esos dos colores.</figcaption></figure></section>
+<section><h2>Emparejamientos: el teorema de Hall y el de König</h2><div class="prose"><p>La empresa de buses de Ciudad Ejemplo tiene cinco conductores, c1 a c5, y cada mañana cinco rutas que cubrir, R1 a R5. No todos pueden manejar todas: cada ruta pide un tipo de bus y una habilitación. ¿Se puede dar a cada conductor una ruta distinta que sepa manejar?</p></div><div class="enunciado enunciado-definicion" id="c11-emparejamiento"><p class="enunciado-t"><b>Definición 11.12</b> <span class="nombre">(emparejamiento)</span></p><p>Un <b>emparejamiento</b> (<i>matching</i>) en un grafo es un conjunto de aristas sin vértices en común. Un vértice que toca una arista del emparejamiento está <b>cubierto</b> (<i>saturated</i>). En un grafo bipartito con lados <span class="math">X</span> e <span class="math">Y</span>, un emparejamiento <b>cubre <span class="math">X</span></b> si cubre todos sus vértices, y es <b>perfecto</b> (<i>perfect</i>) si cubre todos los vértices del grafo. Para <span class="math">S\subseteq X</span>, <span class="math">N(S)</span> es el conjunto de vecinos de los vértices de <span class="math">S</span>.</p></div><div class="prose"><p>Una condición necesaria es evidente: si un grupo de <span class="math">k</span> conductores sabe manejar, entre todos, menos de <span class="math">k</span> rutas, alguno se queda sin ruta. En la ciudad, c1, c2 y c3 solo saben manejar R1 y R2: tres conductores para dos rutas. Philip Hall demostró en 1935 que esa es la <b>única</b> obstrucción.</p></div><div class="enunciado enunciado-teorema" id="c11-hall"><p class="enunciado-t"><b>Teorema 11.13</b> <span class="nombre">(Hall, 1935)</span></p><p>Un grafo bipartito con lados <span class="math">X</span> e <span class="math">Y</span> tiene un emparejamiento que cubre <span class="math">X</span> si y solo si <span class="math">|N(S)|\ge|S|</span> para todo <span class="math">S\subseteq X</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-hall">Teorema 11.13</a></summary><p><b>Idea:</b> si todos los grupos tienen holgura, se empareja cualquier vértice y se aplica inducción; si algún grupo está justo, se resuelve ese grupo por separado y después el resto.</p><p>La necesidad es la observación anterior: los vértices de <span class="math">S</span> van a parar a vértices distintos de <span class="math">N(S)</span>. Para la suficiencia, por inducción en <span class="math">|X|</span>; con <span class="math">|X|=1</span> es claro. Hay dos casos.</p><p><i>Caso 1: <span class="math">|N(S)|\ge|S|+1</span> para todo <span class="math">S</span> con <span class="math">\varnothing\ne S\subsetneq X</span>.</i> Toma cualquier <span class="math">x\in X</span> y un vecino <span class="math">y</span> (existe, porque <span class="math">|N(\{x\})|\ge1</span>). Quita <span class="math">x</span> e <span class="math">y</span>. En el grafo que queda, cada <span class="math">S\subseteq X\setminus\{x\}</span> no vacío perdió a lo sumo un vecino, <span class="math">y</span>, así que sigue teniendo <span class="math">|N(S)|\ge|S|</span>. Por inducción hay un emparejamiento que cubre <span class="math">X\setminus\{x\}</span>, y con la arista <span class="math">xy</span> se cubre <span class="math">X</span>.</p><p><i>Caso 2: hay un <span class="math">S_0</span> con <span class="math">\varnothing\ne S_0\subsetneq X</span> y <span class="math">|N(S_0)|=|S_0|</span>.</i> El grafo entre <span class="math">S_0</span> y <span class="math">N(S_0)</span> cumple la condición de Hall (los vecinos de un <span class="math">S\subseteq S_0</span> están todos en <span class="math">N(S_0)</span>), así que por inducción tiene un emparejamiento que cubre <span class="math">S_0</span>, y usa todo <span class="math">N(S_0)</span>. En el grafo entre <span class="math">X\setminus S_0</span> e <span class="math">Y\setminus N(S_0)</span>, sea <span class="math">S\subseteq X\setminus S_0</span>. Los vecinos de <span class="math">S\cup S_0</span> en el grafo original son <span class="math">N(S_0)</span> más los vecinos de <span class="math">S</span> fuera de <span class="math">N(S_0)</span>, así que</p><div class="math-display">|N(S)\setminus N(S_0)|=|N(S\cup S_0)|-|N(S_0)|\ \ge\ |S|+|S_0|-|S_0|=|S|.</div><p>Ese grafo también cumple Hall y, por inducción, tiene un emparejamiento que cubre <span class="math">X\setminus S_0</span>. Los dos emparejamientos no comparten vértices y juntos cubren <span class="math">X</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Cuando no hay emparejamiento perfecto, la pregunta es cuántas parejas se pueden formar. La respuesta tiene una pareja dual: un <b>cubrimiento por vértices</b> (<i>vertex cover</i>) es un conjunto de vértices que toca todas las aristas. Cada arista de un emparejamiento necesita su propio vértice del cubrimiento, así que el máximo emparejamiento es a lo sumo el mínimo cubrimiento. En los grafos bipartitos son iguales.</p></div><div class="enunciado enunciado-teorema" id="c11-konig"><p class="enunciado-t"><b>Teorema 11.14</b> <span class="nombre">(König, 1931)</span></p><p>En un grafo bipartito, el tamaño de un emparejamiento máximo es igual al de un cubrimiento por vértices mínimo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-konig">Teorema 11.14</a></summary><p>Sea <span class="math">C</span> un cubrimiento mínimo, con <span class="math">A=C\cap X</span> y <span class="math">B=C\cap Y</span>. Veamos que el grafo entre <span class="math">A</span> e <span class="math">Y\setminus B</span> cumple Hall. Si un <span class="math">S\subseteq A</span> tuviera menos de <span class="math">|S|</span> vecinos en <span class="math">Y\setminus B</span>, el conjunto <span class="math">(C\setminus S)\cup\big(N(S)\setminus B\big)</span> también cubriría todas las aristas (las que salían de <span class="math">S</span> ahora las cubre <span class="math">B</span> o <span class="math">N(S)\setminus B</span>) y sería más chico que <span class="math">C</span>. Entonces hay un emparejamiento que cubre <span class="math">A</span> con vértices de <span class="math">Y\setminus B</span>. Por el mismo argumento, hay otro que cubre <span class="math">B</span> con vértices de <span class="math">X\setminus A</span>. Los dos no comparten vértices, y juntos tienen <span class="math">|A|+|B|=|C|</span> aristas. Como ningún emparejamiento supera a un cubrimiento, es máximo.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 780 405" style="min-width:640px" role="img" aria-label="Emparejamientos entre cinco conductores, c1 a c5, a la izquierda de cada panel, y cinco rutas, R1 a R5, a la derecha. Cada línea dice qué ruta puede manejar cada conductor: c1, c2 y c3 solo R1 y R2; c4, R3, R4 y R5; c5, R2 y R5. En el primer panel, el conjunto S de c1, c2 y c3, resaltado, solo tiene dos rutas posibles: la condición de Hall falla y no se pueden emparejar los cinco. En el segundo panel, un emparejamiento máximo de 4 parejas en verde, c2 con R1, c3 con R2, c4 con R3 y c5 con R5, y un cubrimiento de 4 vértices en ámbar, R1, R2, c4 y c5, que toca todas las aristas: por el teorema de König, los dos números coinciden." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">CONDUCTORES Y RUTAS: DONDE FALLA HALL</text>
+<rect x="38" y="78" width="64" height="196" rx="14" class="c-apl" style="opacity:.35"/>
+<rect x="298" y="78" width="64" height="141" rx="14" class="c-apl" style="opacity:.35"/>
+<path d="M70.0 105.0L330.0 105.0" class="ln s-apl" style="stroke-width:2.2"/>
+<path d="M70.0 105.0L330.0 160.0" class="ln s-apl" style="stroke-width:2.2"/>
+<path d="M70.0 160.0L330.0 105.0" class="ln s-apl" style="stroke-width:2.2"/>
+<path d="M70.0 160.0L330.0 160.0" class="ln s-apl" style="stroke-width:2.2"/>
+<path d="M70.0 215.0L330.0 105.0" class="ln s-apl" style="stroke-width:2.2"/>
+<path d="M70.0 215.0L330.0 160.0" class="ln s-apl" style="stroke-width:2.2"/>
+<path d="M70.0 270.0L330.0 215.0" class="ln" style="stroke-width:1.4"/>
+<path d="M70.0 270.0L330.0 270.0" class="ln" style="stroke-width:1.4"/>
+<path d="M70.0 270.0L330.0 325.0" class="ln" style="stroke-width:1.4"/>
+<path d="M70.0 325.0L330.0 160.0" class="ln" style="stroke-width:1.4"/>
+<path d="M70.0 325.0L330.0 325.0" class="ln" style="stroke-width:1.4"/>
+<circle cx="70.0" cy="105.0" r="16" class="c-tra"/><text x="70" y="110" class="t t-s t-b" text-anchor="middle">c1</text>
+<circle cx="70.0" cy="160.0" r="16" class="c-tra"/><text x="70" y="164" class="t t-s t-b" text-anchor="middle">c2</text>
+<circle cx="70.0" cy="215.0" r="16" class="c-tra"/><text x="70" y="220" class="t t-s t-b" text-anchor="middle">c3</text>
+<circle cx="70.0" cy="270.0" r="16" class="c-tra"/><text x="70" y="274" class="t t-s t-b" text-anchor="middle">c4</text>
+<circle cx="70.0" cy="325.0" r="16" class="c-tra"/><text x="70" y="330" class="t t-s t-b" text-anchor="middle">c5</text>
+<circle cx="330.0" cy="105.0" r="16" class="c-enl"/><text x="330" y="110" class="t t-s t-b" text-anchor="middle">R1</text>
+<circle cx="330.0" cy="160.0" r="16" class="c-enl"/><text x="330" y="164" class="t t-s t-b" text-anchor="middle">R2</text>
+<circle cx="330.0" cy="215.0" r="16" class="c-enl"/><text x="330" y="220" class="t t-s t-b" text-anchor="middle">R3</text>
+<circle cx="330.0" cy="270.0" r="16" class="c-enl"/><text x="330" y="274" class="t t-s t-b" text-anchor="middle">R4</text>
+<circle cx="330.0" cy="325.0" r="16" class="c-enl"/><text x="330" y="330" class="t t-s t-b" text-anchor="middle">R5</text>
+<text x="20" y="372" class="t t-s">S = {c1, c2, c3} solo puede manejar N(S) = {R1, R2}:</text>
+<text x="20" y="390" class="t t-s t-b k-apl">|N(S)| = 2 &lt; 3 = |S|. Nadie empareja a los cinco.</text>
+<text x="420" y="24" class="t t-xs t-b t-m">KÖNIG: EMPAREJAMIENTO MÁXIMO = CUBRIMIENTO MÍNIMO</text>
+<path d="M470.0 105.0L730.0 105.0" class="ln" style="stroke-width:1.3"/>
+<path d="M470.0 105.0L730.0 160.0" class="ln" style="stroke-width:1.3"/>
+<path d="M470.0 160.0L730.0 105.0" class="ln s-enl" style="stroke-width:4"/>
+<path d="M470.0 160.0L730.0 160.0" class="ln" style="stroke-width:1.3"/>
+<path d="M470.0 215.0L730.0 105.0" class="ln" style="stroke-width:1.3"/>
+<path d="M470.0 215.0L730.0 160.0" class="ln s-enl" style="stroke-width:4"/>
+<path d="M470.0 270.0L730.0 215.0" class="ln s-enl" style="stroke-width:4"/>
+<path d="M470.0 270.0L730.0 270.0" class="ln" style="stroke-width:1.3"/>
+<path d="M470.0 270.0L730.0 325.0" class="ln" style="stroke-width:1.3"/>
+<path d="M470.0 325.0L730.0 160.0" class="ln" style="stroke-width:1.3"/>
+<path d="M470.0 325.0L730.0 325.0" class="ln s-enl" style="stroke-width:4"/>
+<circle cx="470.0" cy="105.0" r="16" class="caja"/><text x="470" y="110" class="t t-s t-b" text-anchor="middle">c1</text>
+<circle cx="470.0" cy="160.0" r="16" class="caja"/><text x="470" y="164" class="t t-s t-b" text-anchor="middle">c2</text>
+<circle cx="470.0" cy="215.0" r="16" class="caja"/><text x="470" y="220" class="t t-s t-b" text-anchor="middle">c3</text>
+<circle cx="470.0" cy="270.0" r="16" class="c-fis"/><text x="470" y="274" class="t t-s t-b" text-anchor="middle">c4</text>
+<circle cx="470.0" cy="325.0" r="16" class="c-fis"/><text x="470" y="330" class="t t-s t-b" text-anchor="middle">c5</text>
+<circle cx="730.0" cy="105.0" r="16" class="c-fis"/><text x="730" y="110" class="t t-s t-b" text-anchor="middle">R1</text>
+<circle cx="730.0" cy="160.0" r="16" class="c-fis"/><text x="730" y="164" class="t t-s t-b" text-anchor="middle">R2</text>
+<circle cx="730.0" cy="215.0" r="16" class="caja"/><text x="730" y="220" class="t t-s t-b" text-anchor="middle">R3</text>
+<circle cx="730.0" cy="270.0" r="16" class="caja"/><text x="730" y="274" class="t t-s t-b" text-anchor="middle">R4</text>
+<circle cx="730.0" cy="325.0" r="16" class="caja"/><text x="730" y="330" class="t t-s t-b" text-anchor="middle">R5</text>
+<text x="420" y="372" class="t t-s">En verde, 4 parejas. En ámbar, 4 vértices que tocan</text>
+<text x="420" y="390" class="t t-s">todas las aristas. Por König, 4 es el máximo.</text>
+</svg></div><figcaption><b>Hall y König con los conductores.</b> A la izquierda, el grupo <span class="math">S=\{c1,c2,c3\}</span> y sus rutas posibles, <span class="math">N(S)=\{R1,R2\}</span>: la condición de Hall falla y no hay forma de dar ruta a los cinco. A la derecha, la mejor respuesta posible: 4 parejas (en verde) y un cubrimiento de 4 vértices (en ámbar) que toca todas las líneas. Por König, como los dos miden 4, ninguno se puede mejorar.</figcaption></figure><div class="prose"><p>Las dos demostraciones son, en el fondo, el mismo algoritmo: buscar <b>caminos aumentantes</b> (<i>augmenting paths</i>), que alternan aristas fuera y dentro del emparejamiento y permiten agregar una pareja. El algoritmo de John Hopcroft y Richard Karp (1973) lo hace en tiempo <span class="math">O(E\sqrt V)</span>; con pesos, el <b>método húngaro</b> (<i>Hungarian method</i>) de Harold Kuhn (1955), que honra a König y a Jenő Egerváry, encuentra la asignación de menor costo. Su análisis está en <a href="https://aaramirez.github.io/algoritmos-avanzados/temario.html" target="_blank" rel="noopener">Algoritmos avanzados</a>, y los problemas de asignación con muchas restricciones, en <a href="https://aaramirez.github.io/investigacion-de-operaciones/temario.html" target="_blank" rel="noopener">Investigación de operaciones</a>.</p></div><div class="lab" id="11-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La condición de Hall</h3></div><p class="hint">Toca un conductor y luego una ruta para agregar o quitar la línea «sabe manejarla». El laboratorio calcula un emparejamiento máximo (en verde) y, si no cubre a todos los conductores, resalta un grupo <span class="math">S</span> con menos rutas que conductores. Prueba a habilitar a c1 para R4: ¿desaparece el obstáculo?</p><style>
+[id="11-lab-3"] svg.c11l3-g{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;user-select:none}
+[id="11-lab-3"] .c11l3-fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 .85rem var(--f-display);margin:6px 0}
+[id="11-lab-3"] .c11l3-fila select{width:auto}
+</style>
+<div class="btns" role="group" aria-label="Situación de partida" id="c11l3-pre">
+  <button type="button" data-p="obst" aria-pressed="true">Con obstáculo</button>
+  <button type="button" data-p="bien" aria-pressed="false">Todos con ruta</button>
+  <button type="button" data-p="vacio" aria-pressed="false">Vaciar</button>
+</div>
+<svg class="c11l3-g" id="c11l3-svg" viewBox="0 0 560 390" role="img" aria-label="Conductores a la izquierda y rutas a la derecha; las líneas dicen quién sabe manejar qué ruta; en verde, el emparejamiento máximo; resaltado, el grupo que impide emparejar a todos"></svg>
+<div class="c11l3-fila"><span>Con teclado:</span><select id="c11l3-c" aria-label="Conductor"></select><select id="c11l3-r" aria-label="Ruta"></select><button type="button" id="c11l3-t">Agregar o quitar</button></div>
+<div class="readout texto" id="c11l3-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Semáforos, planos y conductores en Python</h3></div><p>Vas a calcular el número cromático del semáforo y de la ciudad, comprobar la planaridad con los testigos de Kuratowski y resolver el emparejamiento de conductores con Hopcroft-Karp y König. Entra a <code>discretas</code>, activa el entorno y verifica que está <code>ciudad.py</code> del capítulo 8.</p><ol class="steps"><li><span>Guarda este programa como <code>colores.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Coloración, planaridad y emparejamientos con networkx: el semáforo, el plano de la ciudad y los conductores.</span>
+<span class="ln"></span>
+<span class="ln">Usa el grafo de ciudad.py (capítulo 8). Uso: python colores.py</span>
+<span class="ln">"""</span>
+<span class="ln">import itertools</span>
+<span class="ln">import networkx as nx</span>
+<span class="ln">from ciudad import G</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def cromatico(H):</span>
+<span class="ln">    """Número cromático por fuerza bruta: prueba k = 1, 2, 3... colores (sirve para grafos chicos)."""</span>
+<span class="ln">    nodos = list(H)</span>
+<span class="ln">    for k in range(1, len(nodos) + 1):</span>
+<span class="ln">        for colores in itertools.product(range(k), repeat=len(nodos)):</span>
+<span class="ln">            c = dict(zip(nodos, colores))</span>
+<span class="ln">            if all(c[u] != c[v] for u, v in H.edges()):</span>
+<span class="ln">                return k, c</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 1. El semáforo de Centro: 8 movimientos (r = sigue recto, i = gira a la izquierda) y sus conflictos</span>
+<span class="ln">ns = ["Nr", "Ni", "Sr", "Si"]                     # los que llegan desde Puerto (N) y desde El Prado (S)</span>
+<span class="ln">eo = ["Er", "Ei", "Or", "Oi"]                     # los que llegan desde Mirador (E) y desde La Vega (O)</span>
+<span class="ln">S = nx.Graph()</span>
+<span class="ln">S.add_edges_from(itertools.product(ns, eo))       # todo lo que cruza de norte a sur choca con lo que cruza de este a oeste</span>
+<span class="ln">S.add_edges_from([("Ni", "Sr"), ("Si", "Nr"), ("Ei", "Or"), ("Oi", "Er")])  # un giro a la izquierda corta al que viene de frente</span>
+<span class="ln">k, c = cromatico(S)</span>
+<span class="ln">print("Semáforo:", S.number_of_edges(), "conflictos; fases mínimas:", k)</span>
+<span class="ln">for fase in range(k):</span>
+<span class="ln">    print("  fase", fase + 1, [m for m in c if c[m] == fase])</span>
+<span class="ln">print("Voraz (de mayor a menor grado):", max(nx.greedy_color(S, strategy="largest_first").values()) + 1, "colores")</span>
+<span class="ln"></span>
+<span class="ln"># 2. La ciudad: número cromático, voraz y planaridad</span>
+<span class="ln">k, c = cromatico(G)</span>
+<span class="ln">print("Ciudad: número cromático", k, c)</span>
+<span class="ln">plano, inmersion = nx.check_planarity(G)</span>
+<span class="ln">print("¿La ciudad es plana?", plano, " caras:", 2 - G.number_of_nodes() + G.number_of_edges())</span>
+<span class="ln">for nombre, H in [("K5", nx.complete_graph(5)), ("K33", nx.complete_bipartite_graph(3, 3)), ("Petersen", nx.petersen_graph())]:</span>
+<span class="ln">    plano, testigo = nx.check_planarity(H, counterexample=True)</span>
+<span class="ln">    print(nombre, "plano:", plano, " testigo de Kuratowski con", testigo.number_of_nodes(), "vértices y",</span>
+<span class="ln">          testigo.number_of_edges(), "aristas")</span>
+<span class="ln"></span>
+<span class="ln"># 3. Conductores y rutas: emparejamiento máximo y cubrimiento mínimo (König)</span>
+<span class="ln">B = nx.Graph()</span>
+<span class="ln">puede = {"c1": ["R1", "R2"], "c2": ["R1", "R2"], "c3": ["R1", "R2"], "c4": ["R3", "R4", "R5"], "c5": ["R2", "R5"]}</span>
+<span class="ln">for cond, rutas in puede.items():</span>
+<span class="ln">    B.add_edges_from((cond, r) for r in rutas)</span>
+<span class="ln">M = nx.bipartite.hopcroft_karp_matching(B, top_nodes=puede.keys())</span>
+<span class="ln">pares = {u: v for u, v in M.items() if u in puede}</span>
+<span class="ln">print("Emparejamiento máximo:", pares, "-&gt;", len(pares), "parejas")</span>
+<span class="ln">cubierta = nx.bipartite.to_vertex_cover(B, M, top_nodes=puede.keys())</span>
+<span class="ln">print("Cubrimiento mínimo:", sorted(cubierta), "-&gt;", len(cubierta), "vértices")</span>
+<span class="ln">print("Hall falla en {c1, c2, c3}: sus rutas posibles son", sorted({r for x in ("c1", "c2", "c3") for r in puede[x]}))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 52 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python colores.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 colores.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> el semáforo tiene 20 conflictos y necesita 4 fases. La fuerza bruta encuentra las fases por acceso ({Nr, Ni}, {Er, Ei} y así), otra solución óptima distinta de los giros protegidos del texto. La ciudad tiene número cromático 3 y es plana, con <span class="math">2-8+14=8</span> caras. <span class="math">K_5</span>, <span class="math">K_{3,3}</span> y Petersen no son planos, y el testigo de Petersen tiene 9 vértices y 12 aristas: es una subdivisión de <span class="math">K_{3,3}</span> con tres vértices de más. El emparejamiento máximo tiene 4 parejas y el cubrimiento mínimo 4 vértices, como dice König; cuáles parejas salen puede cambiar con la versión de networkx.</p></div><div class="ml"><b>En la práctica</b><p><b>Del semáforo a los trasplantes.</b> Las mismas ideas sostienen sistemas que deciden cosas serias. Los controladores de tráfico agrupan movimientos compatibles en fases y anillos, que son conjuntos independientes del grafo de conflictos. Los programas de intercambio de riñones buscan emparejamientos en grafos de donantes y receptores compatibles, con algoritmos que vienen de Edmonds y de los caminos aumentantes. Y en 2012 Alvin Roth y Lloyd Shapley recibieron el premio de Economía en memoria de Alfred Nobel por la teoría de las asignaciones estables, que se usa para asignar médicos residentes a hospitales y estudiantes a escuelas: otro problema de emparejamiento, con preferencias en lugar de pesos.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c11-ej-ciclo"><p class="enunciado-t"><b>Ejercicio 11.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula el número cromático del ciclo <span class="math">C_n</span> y de la rueda <span class="math">W_n</span> (un ciclo <span class="math">C_n</span> más un vértice unido a todos).</p></div><details class="solucion"><summary>Solución</summary><p><span class="math">\chi(C_n)=2</span> si <span class="math">n</span> es par y 3 si es impar. La rueda necesita un color más que el ciclo para el centro, vecino de todos: 3 si <span class="math">n</span> es par y 4 si es impar.</p></details><div class="ejercicio" id="c11-ej-seis"><p class="enunciado-t"><b>Ejercicio 11.2</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra el teorema de los seis colores sin cadenas de Kempe: todo grafo plano simple es 6-coloreable.</p></div><details class="pista"><summary>Pista</summary><p>Inducción en <span class="math">V</span>, quitando un vértice de grado a lo sumo 5.</p></details><details class="solucion"><summary>Solución</summary><p>Hay un vértice <span class="math">v</span> con <span class="math">\deg(v)\le5</span>. Por inducción, <span class="math">G-v</span> se colorea con 6 colores. Los vecinos de <span class="math">v</span> usan a lo sumo 5, y a <span class="math">v</span> le queda uno.</p></details><div class="ejercicio" id="c11-ej-poliedros"><p class="enunciado-t"><b>Ejercicio 11.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa la fórmula de Euler para demostrar que no hay un poliedro convexo cuyas caras sean todas hexágonos y en el que cada vértice tenga grado 3.</p></div><details class="solucion"><summary>Solución</summary><p>Si todas las caras son hexágonos, <span class="math">6F=2E</span>; si todos los vértices tienen grado 3, <span class="math">3V=2E</span>. Entonces <span class="math">V-E+F=\tfrac{2E}{3}-E+\tfrac{E}{3}=0\ne2</span>. Por eso una pelota de fútbol necesita 12 pentágonos.</p></details><div class="ejercicio" id="c11-ej-regular"><p class="enunciado-t"><b>Ejercicio 11.4</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Usa el teorema de Hall para demostrar que todo grafo bipartito <span class="math">k</span>-regular, con <span class="math">k\ge1</span>, tiene un emparejamiento perfecto.</p></div><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">S\subseteq X</span>. De <span class="math">S</span> salen <span class="math">k|S|</span> aristas y todas llegan a <span class="math">N(S)</span>, donde cada vértice recibe a lo sumo <span class="math">k</span>. Entonces <span class="math">k|N(S)|\ge k|S|</span> y se cumple Hall, así que hay un emparejamiento que cubre <span class="math">X</span>. Como <span class="math">k|X|=k|Y|</span> (contando las aristas desde cada lado), <span class="math">|X|=|Y|</span> y el emparejamiento es perfecto.</p></details><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi coloración</h3></div><div class="code-copia"><pre><code>Te voy a dar un grafo como lista de aristas y una coloración. Verifica que sea propia, dime si se puede usar un color menos y, si no se puede, muéstrame una camarilla u otro argumento que lo demuestre.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Los conflictos se modelan como aristas y los recursos como colores. El semáforo de Centro necesita 4 fases porque hay 4 movimientos que chocan todos entre sí, y la ciudad necesita 3 colores porque tiene triángulos. El voraz da <span class="math">\Delta+1</span> colores y Brooks baja la cota a <span class="math">\Delta</span> salvo en completos y ciclos impares. En los grafos planos, la fórmula de Euler <span class="math">V-E+F=2</span> limita las aristas a <span class="math">3V-6</span>, prueba que <span class="math">K_5</span> y <span class="math">K_{3,3}</span> no son planos (y Kuratowski dice que son los únicos obstáculos) y garantiza un vértice de grado a lo sumo 5, la llave de los cinco colores; los cuatro necesitaron una computadora. Por último, emparejar conductores con rutas es posible exactamente cuando ningún grupo tiene menos opciones que miembros, y cuando no lo es, el máximo de parejas es el mínimo de vértices que tocan todas las líneas.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el semáforo de Centro no puede funcionar con 3 fases?</summary><p>Porque Ni, Sr, Ei y Or chocan todos entre sí: son una camarilla de 4 en el grafo de conflictos, y una camarilla necesita tantos colores como vértices.</p></details><details><summary>¿El algoritmo voraz siempre encuentra el número cromático?</summary><p>No. Depende del orden: en un grafo bipartito con 2k vértices un mal orden puede usar k colores. Lo único que garantiza es Δ + 1.</p></details><details><summary>Un grafo plano simple tiene 10 vértices. ¿Cuántas aristas puede tener como máximo?</summary><p>3 · 10 − 6 = 24.</p></details><details><summary>¿Por qué el acertijo de las tres casas y los tres servicios no tiene solución?</summary><p>Porque es K₃,₃, que no tiene triángulos y tiene 9 aristas, más que el máximo de 2 · 6 − 4 = 8 que permite la fórmula de Euler a un grafo plano sin triángulos.</p></details><details><summary>¿Qué tuvo de especial la demostración de Appel y Haken de 1976?</summary><p>Fue la primera demostración importante que dependía de una computadora para revisar casi 2.000 configuraciones, imposible de verificar a mano.</p></details><details><summary>En el problema de los conductores, ¿qué dice el grupo {c1, c2, c3}?</summary><p>Que no hay emparejamiento que cubra a los cinco: tres conductores solo saben manejar dos rutas, R1 y R2, y la condición de Hall falla.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el teorema de la curva de Jordan y por qué su demostración es más difícil de lo que parece?<small>Pista: busca «teorema de la curva de Jordan demostración».</small></li><li>¿Qué es el polinomio cromático de un grafo y qué cuenta?<small>Pista: busca «chromatic polynomial Birkhoff 1912».</small></li><li>¿Cuántos colores necesita un mapa dibujado sobre un toro (la superficie de una dona)?<small>Pista: busca «Heawood number torus seven colors».</small></li><li>¿Qué es la conjetura de Hadwiger y cómo generaliza el teorema de los cuatro colores?<small>Pista: busca «Hadwiger conjecture graph minors».</small></li><li>¿Qué es un emparejamiento estable y cómo funciona el algoritmo de Gale y Shapley?<small>Pista: busca «Gale Shapley deferred acceptance 1962».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://diestel-graph-theory.com/" target="_blank" rel="noopener">Graph Theory, de Reinhard Diestel <small>con las demostraciones completas de Brooks (capítulo 5) y Kuratowski (capítulo 4), en inglés</small></a><a class="vid" href="https://people.math.gatech.edu/~thomas/FC/fourcolor.html" target="_blank" rel="noopener">The Four Color Theorem <small>la página de Robin Thomas sobre la prueba de 1997: la idea, las 633 configuraciones y los programas, en inglés</small></a><a class="vid" href="https://github.com/rocq-community/fourcolor" target="_blank" rel="noopener">La prueba formal en Rocq <small>el código de la verificación de Gonthier, que cualquiera puede volver a comprobar, en inglés</small></a><a class="vid" href="https://networkx.org/documentation/stable/reference/algorithms/planarity.html" target="_blank" rel="noopener">Planaridad en networkx <small><code>check_planarity</code> y los testigos de Kuratowski, en inglés</small></a><a class="vid" href="https://networkx.org/documentation/stable/reference/algorithms/bipartite.html" target="_blank" rel="noopener">Emparejamientos bipartitos en networkx <small>Hopcroft-Karp, el teorema de König y la asignación de costo mínimo, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const svg=q('#c11l1-svg'),NS='http://www.w3.org/2000/svg';
+  const COL=['--c-red','--c-enl','--c-tra','--c-fis','--c-apl','--d-casa'];
+  const NOM={Nr:'desde Puerto, recto',Ni:'desde Puerto, gira',Er:'desde Mirador, recto',Ei:'desde Mirador, gira',Sr:'desde El Prado, recto',Si:'desde El Prado, gira',Or:'desde La Vega, recto',Oi:'desde La Vega, gira'};
+  const TODOS=['Nr','Ni','Er','Ei','Sr','Si','Or','Oi'];
+  let giros=true,V,E,color={};
+  const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e;};
+  function armar(){V=giros?TODOS:TODOS.filter(v=>v[1]==='r');
+    const ns=V.filter(v=>v[0]==='N'||v[0]==='S'),eo=V.filter(v=>v[0]==='E'||v[0]==='O');E=[];
+    ns.forEach(a=>eo.forEach(b=>E.push([a,b])));
+    if(giros)E.push(['Ni','Sr'],['Si','Nr'],['Ei','Or'],['Oi','Er']);
+    color={};q('#c11l1-sel').innerHTML=V.map(v=>'<option>'+v+'</option>').join('');dibujar();}
+  const pos=v=>{const i=TODOS.indexOf(v);return [280+180*Math.cos(2*Math.PI*i/8-Math.PI/2),230+180*Math.sin(2*Math.PI*i/8-Math.PI/2)];};
+  function dibujar(){
+    svg.textContent='';let malas=0;
+    const cl=giros?['Ni','Sr','Ei','Or']:['Nr','Er'];
+    E.forEach(([a,b])=>{const p=pos(a),r=pos(b),mal=color[a]!==undefined&&color[a]===color[b];if(mal)malas++;
+      const cam=cl.includes(a)&&cl.includes(b);
+      svg.appendChild(el('line',{x1:p[0],y1:p[1],x2:r[0],y2:r[1],style:mal?'stroke:var(--warm);stroke-width:6':(cam?'stroke:var(--c-apl);stroke-width:2.6;stroke-dasharray:8 5':'stroke:var(--muted);stroke-width:1.5')}));});
+    V.forEach(v=>{const p=pos(v),c=color[v],g=el('g',{'data-v':v,style:'cursor:pointer'});
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:30,style:`fill:${c===undefined?'var(--card)':'var('+COL[c]+')'};stroke:var(--ink);stroke-width:2`}));
+      g.appendChild(el('text',{x:p[0],y:p[1]+8,'text-anchor':'middle',style:`font:700 22px var(--f-display);fill:${c===undefined?'var(--ink)':'var(--card)'};pointer-events:none`},v));
+      g.appendChild(el('title',{},v+': '+NOM[v]));svg.appendChild(g);});
+    const usados=[...new Set(Object.values(color))].sort(),sin=V.filter(v=>color[v]===undefined).length,w=giros?4:2;
+    q('#c11l1-fases').innerHTML=usados.map((c,i)=>`<span><i style="background:var(${COL[c]})"></i>Fase ${i+1}: ${V.filter(v=>color[v]===c).join(', ')}</span>`).join('');
+    let t=`${V.length} movimientos y <b>${E.length}</b> conflictos. Camarilla resaltada (punteado rosa): <b>${cl.join(', ')}</b>, así que hacen falta al menos <b>${w}</b> fases. `;
+    if(sin)t+=`Faltan ${sin} movimientos por colorear. `;
+    if(malas)t+=`<b>${malas} conflicto${malas>1?'s':''}</b> con la misma fase (en naranja). `;
+    if(!sin&&!malas)t+=usados.length===w?`<b>Semáforo válido con ${w} fases: es el mínimo.</b>`:`Semáforo válido con <b>${usados.length}</b> fases; se puede con ${w}.`;
+    q('#c11l1-out').innerHTML='<span>'+t+'</span>';
+  }
+  function ciclar(v){const c=color[v];if(c===undefined)color[v]=0;else if(c>=5)delete color[v];else color[v]=c+1;dibujar();}
+  svg.addEventListener('click',e=>{const g=e.target.closest('[data-v]');if(g)ciclar(g.getAttribute('data-v'));});
+  q('#c11l1-cambiar').addEventListener('click',()=>ciclar(q('#c11l1-sel').value));
+  q('#c11l1-borrar').addEventListener('click',()=>{color={};dibujar();});
+  q('#c11l1-giros').addEventListener('click',e=>{giros=!giros;e.target.setAttribute('aria-pressed',giros);e.target.textContent=giros?'Con giros a la izquierda':'Sin giros a la izquierda';armar();});
+  q('#c11l1-voraz').addEventListener('click',()=>{
+    let ord;const o=q('#c11l1-orden').value;
+    if(o==='nat')ord=TODOS.slice();else if(o==='mal')ord=['Nr','Er','Ni','Sr','Ei','Or','Si','Oi'];
+    else{ord=TODOS.slice();for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]];}}
+    ord=ord.filter(v=>V.includes(v));color={};
+    for(const v of ord){const usados=new Set(E.filter(([a,b])=>a===v||b===v).map(([a,b])=>color[a===v?b:a]).filter(x=>x!==undefined));let c=0;while(usados.has(c))c++;color[v]=c;}
+    dibujar();q('#c11l1-out').insertAdjacentHTML('beforeend','<span>Orden usado: '+ord.join(', ')+'. '+(giros?'En este grafo los 40.320 órdenes dan 4 fases: aquí el voraz siempre acierta, pero en la figura 2 el orden sí importa.':'')+'</span>');});
+  armar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  const svg=q('#c11l2-svg'),NS='http://www.w3.org/2000/svg';
+  const sp=s=>s.split(' ').map(x=>x.split('-'));
+  const GR={
+    ciudad:{E:sp('C-P C-M C-V C-D P-M P-B M-V V-D V-R D-E R-E R-B E-B M-R'),plano:true,sol:{P:[110,80],M:[300,140],B:[590,70],R:[470,220],C:[150,240],V:[300,300],D:[190,400],E:[490,400]}},
+    cubo:{E:sp('0-1 1-3 3-2 2-0 4-5 5-7 7-6 6-4 0-4 1-5 2-6 3-7'),plano:true,sol:{0:[140,60],1:[500,60],3:[500,400],2:[140,400],4:[240,150],5:[400,150],7:[400,310],6:[240,310]}},
+    k5:{E:sp('1-2 1-3 1-4 1-5 2-3 2-4 2-5 3-4 3-5 4-5'),plano:false,obs:'todo el grafo es K₅',kur:null},
+    k33:{E:sp('a-1 a-2 a-3 b-1 b-2 b-3 c-1 c-2 c-3'),plano:false,obs:'todo el grafo es K₃,₃',kur:null},
+    pet:{E:sp('0-1 0-4 0-5 1-2 1-6 2-3 2-7 3-4 3-8 4-9 5-7 5-8 6-8 6-9 7-9'),plano:false,
+      kur:sp('1-2 1-6 2-3 2-7 3-4 3-8 4-9 6-8 6-9 7-5 7-9 8-5'),obs:'una subdivisión de K₃,₃ con lados {2, 8, 9} y {3, 6, 7}; 1, 4 y 5 (en ámbar) solo parten aristas, y el vértice 0 (gris) sobra'}
+  };
+  let g,pos,arr=null,obs=false;
+  const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e;};
+  function revolver(){const V=[...new Set(g.E.flat())];pos={};
+    V.forEach((v,i)=>{const a=2*Math.PI*((i*7)%V.length)/V.length+Math.random()*0.3;pos[v]=[320+190*Math.cos(a)+Math.random()*30,230+180*Math.sin(a)+Math.random()*20];});}
+  function cruza(p1,p2,p3,p4){const o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);return o(p1,p2,p3)*o(p1,p2,p4)<0&&o(p3,p4,p1)*o(p3,p4,p2)<0;}
+  function caras(){const ady={};g.E.forEach(([a,b])=>{(ady[a]=ady[a]||[]).push(b);(ady[b]=ady[b]||[]).push(a);});
+    for(const v in ady)ady[v].sort((x,y)=>Math.atan2(pos[x][1]-pos[v][1],pos[x][0]-pos[v][0])-Math.atan2(pos[y][1]-pos[v][1],pos[y][0]-pos[v][0]));
+    const vis=new Set();let f=0;
+    for(const a in ady)for(const b of ady[a]){if(vis.has(a+'>'+b))continue;f++;let u=a,v=b,n=0;
+      while(!vis.has(u+'>'+v)&&n++<500){vis.add(u+'>'+v);const L=ady[v],i=L.indexOf(u),w=L[(i-1+L.length)%L.length];u=v;v=w;}}
+    return f;}
+  function dibujar(){
+    svg.textContent='';const malos=new Set();let n=0;
+    for(let i=0;i<g.E.length;i++)for(let j=i+1;j<g.E.length;j++){const [a,b]=g.E[i],[c,d]=g.E[j];if(new Set([a,b,c,d]).size<4)continue;
+      if(cruza(pos[a],pos[b],pos[c],pos[d])){n++;malos.add(i);malos.add(j);}}
+    const kur=obs&&g.kur?new Set(g.kur.map(([a,b])=>a<b?a+b:b+a)):null;
+    g.E.forEach(([a,b],i)=>{const enK=obs&&!g.plano&&(!kur||kur.has(a<b?a+b:b+a));
+      svg.appendChild(el('line',{x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1],style:enK?'stroke:var(--c-apl);stroke-width:5':(malos.has(i)?'stroke:var(--warm);stroke-width:3':'stroke:var(--c-enl);stroke-width:3')}));});
+    const gr={};g.E.forEach(([a,b])=>{gr[a]=(gr[a]||0)+1;gr[b]=(gr[b]||0)+1;});
+    for(const v in pos){const gg=el('g',{'data-v':v,style:'cursor:grab'});
+      const sub=obs&&g.kur&&['1','4','5'].includes(v),fuera=obs&&g.kur&&v==='0';
+      gg.appendChild(el('circle',{cx:pos[v][0],cy:pos[v][1],r:20,style:`fill:${sub?'var(--c-fis)':(fuera?'var(--line)':'var(--card)')};stroke:var(--ink);stroke-width:2.5`}));
+      gg.appendChild(el('text',{x:pos[v][0],y:pos[v][1]+7,'text-anchor':'middle',style:'font:700 19px var(--f-display);fill:var(--ink);pointer-events:none'},v));svg.appendChild(gg);}
+    const V=Object.keys(pos).length,E=g.E.length;
+    let t=`V = <b>${V}</b>, E = <b>${E}</b>. Cruces: <b>${n}</b> (aristas en naranja). `;
+    if(n===0){const F=caras();t+=`<b>¡Sin cruces!</b> El dibujo tiene <b>${F}</b> caras, contando la exterior: V − E + F = ${V} − ${E} + ${F} = <b>${V-E+F}</b>.`;}
+    else if(g.plano)t+=`Este grafo es plano: se puede llegar a 0. Cota: E ≤ 3V − 6 = ${3*V-6}.`;
+    else t+=`Este grafo no es plano: nunca llegarás a 0. ${g===GR.k5?'E = 10 > 3V − 6 = 9.':g===GR.k33?'Sin triángulos, E = 9 > 2V − 4 = 8.':'Contiene una subdivisión de K₃,₃.'}`+(obs?' Obstáculo (rosa): '+g.obs+'.':'');
+    q('#c11l2-out').innerHTML='<span>'+t+'</span>';
+  }
+  function punto(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const r=p.matrixTransform(svg.getScreenCTM().inverse());return [Math.max(20,Math.min(620,r.x)),Math.max(20,Math.min(440,r.y))];}
+  svg.addEventListener('pointerdown',e=>{const gg=e.target.closest('[data-v]');if(!gg)return;arr=gg.getAttribute('data-v');svg.setPointerCapture(e.pointerId);});
+  svg.addEventListener('pointermove',e=>{if(!arr)return;pos[arr]=punto(e);dibujar();});
+  const fin=()=>{arr=null;};svg.addEventListener('pointerup',fin);svg.addEventListener('pointercancel',fin);
+  function elegir(k){g=GR[k];obs=false;q('#c11l2-obs').setAttribute('aria-pressed','false');revolver();
+    raiz.querySelectorAll('#c11l2-gr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===k));dibujar();}
+  q('#c11l2-gr').addEventListener('click',e=>{const b=e.target.closest('button');if(b)elegir(b.dataset.g);});
+  q('#c11l2-sol').addEventListener('click',()=>{if(g.sol){pos=JSON.parse(JSON.stringify(g.sol));dibujar();}else{q('#c11l2-out').insertAdjacentHTML('beforeend','<span>Este grafo no tiene un dibujo sin cruces.</span>');}});
+  q('#c11l2-rev').addEventListener('click',()=>{revolver();dibujar();});
+  q('#c11l2-obs').addEventListener('click',e=>{obs=!obs;e.target.setAttribute('aria-pressed',obs);dibujar();});
+  elegir('ciudad');
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-3"]');
+  const q=s=>raiz.querySelector(s);
+  const svg=q('#c11l3-svg'),NS='http://www.w3.org/2000/svg';
+  const C=['c1','c2','c3','c4','c5'],R=['R1','R2','R3','R4','R5'];
+  const PRE={obst:{c1:['R1','R2'],c2:['R1','R2'],c3:['R1','R2'],c4:['R3','R4','R5'],c5:['R2','R5']},
+    bien:{c1:['R1','R4'],c2:['R1','R2'],c3:['R2','R3'],c4:['R3','R4','R5'],c5:['R2','R5']},vacio:{}};
+  let ar=new Set(),sel=null;
+  const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e;};
+  const P=v=>v[0]==='c'?[110,40+C.indexOf(v)*70]:[450,40+R.indexOf(v)*70];
+  function cargar(k){ar=new Set();for(const c in PRE[k])PRE[k][c].forEach(r=>ar.add(c+'|'+r));sel=null;
+    raiz.querySelectorAll('#c11l3-pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));dibujar();}
+  const vec=c=>R.filter(r=>ar.has(c+'|'+r));
+  function emparejar(){const pr={},pc={};
+    function aum(c,vis){for(const r of vec(c)){if(vis.has(r))continue;vis.add(r);if(!pr[r]||aum(pr[r],vis)){pr[r]=c;pc[c]=r;return true;}}return false;}
+    C.forEach(c=>aum(c,new Set()));return {pr,pc};}
+  function dibujar(){
+    const {pr,pc}=emparejar();let S=null,NSet=null;
+    const libre=C.find(c=>!pc[c]);
+    if(libre){S=new Set([libre]);NSet=new Set();const cola=[libre];
+      while(cola.length){const c=cola.shift();for(const r of vec(c)){if(NSet.has(r))continue;NSet.add(r);const d=pr[r];if(d&&!S.has(d)){S.add(d);cola.push(d);}}}}
+    svg.textContent='';
+    if(S){const ys=[...S].map(c=>P(c)[1]);svg.appendChild(el('rect',{x:70,y:Math.min(...ys)-32,width:80,height:Math.max(...ys)-Math.min(...ys)+64,rx:16,style:'fill:color-mix(in srgb,var(--c-apl) 22%,transparent);stroke:var(--c-apl);stroke-width:2'}));
+      if(NSet.size){const yr=[...NSet].map(r=>P(r)[1]);svg.appendChild(el('rect',{x:410,y:Math.min(...yr)-32,width:80,height:Math.max(...yr)-Math.min(...yr)+64,rx:16,style:'fill:color-mix(in srgb,var(--c-apl) 22%,transparent);stroke:var(--c-apl);stroke-width:2'}));}}
+    ar.forEach(k=>{const [c,r]=k.split('|'),a=P(c),b=P(r),m=pc[c]===r;
+      svg.appendChild(el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],style:m?'stroke:var(--c-enl);stroke-width:6':'stroke:var(--muted);stroke-width:2'}));});
+    C.concat(R).forEach(v=>{const p=P(v),g=el('g',{'data-v':v,style:'cursor:pointer'});
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:24,style:`fill:var(--card);stroke:${sel===v?'var(--c-fis)':(v[0]==='c'?'var(--c-tra)':'var(--c-red)')};stroke-width:${sel===v?6:3}`}));
+      g.appendChild(el('text',{x:p[0],y:p[1]+7,'text-anchor':'middle',style:`font:700 19px var(--f-display);fill:${v[0]==='c'?'var(--c-tra)':'var(--c-red)'};pointer-events:none`},v));svg.appendChild(g);});
+    svg.appendChild(el('text',{x:110,y:380,'text-anchor':'middle',style:'font:600 14px var(--f-display);fill:var(--muted)'},'conductores'));
+    svg.appendChild(el('text',{x:450,y:380,'text-anchor':'middle',style:'font:600 14px var(--f-display);fill:var(--muted)'},'rutas'));
+    const n=Object.keys(pc).length;
+    let t=`Emparejamiento máximo: <b>${n} de 5</b> conductores con ruta (en verde). `;
+    if(!libre)t+='<b>Todos tienen ruta</b>: la condición de Hall se cumple para cada grupo de conductores.';
+    else t+=`Hall falla en el grupo resaltado S = {${[...S].sort().join(', ')}}: entre todos solo saben manejar N(S) = {${[...NSet].sort().join(', ')||'ninguna'}}, ${NSet.size} ruta${NSet.size===1?'':'s'} para ${S.size} conductores. Por König, el mejor posible es ${n}.`;
+    q('#c11l3-out').innerHTML='<span>'+t+'</span>';
+  }
+  function tocar(v){if(sel===null){sel=v;dibujar();return;}
+    const c=sel[0]==='c'?sel:v,r=sel[0]==='c'?v:sel;
+    if(c[0]==='c'&&r[0]==='R'){const k=c+'|'+r;ar.has(k)?ar.delete(k):ar.add(k);}
+    sel=null;dibujar();}
+  svg.addEventListener('click',e=>{const g=e.target.closest('[data-v]');if(g)tocar(g.getAttribute('data-v'));});
+  q('#c11l3-c').innerHTML=C.map(c=>'<option>'+c+'</option>').join('');q('#c11l3-r').innerHTML=R.map(r=>'<option>'+r+'</option>').join('');
+  q('#c11l3-t').addEventListener('click',()=>{const k=q('#c11l3-c').value+'|'+q('#c11l3-r').value;ar.has(k)?ar.delete(k):ar.add(k);sel=null;dibujar();});
+  q('#c11l3-pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)cargar(b.dataset.p);});
+  cargar('obst');
+})();
+</script>
+</body>
+</html>

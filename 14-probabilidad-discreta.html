@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Probabilidad discreta · Matemáticas discretas · Matemáticas discretas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="probabilidad-discreta">
+<header class="topbar"><a class="brand" href="index.html">Matemáticas <b>discretas</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 14 DE 14</span><h1>Probabilidad discreta</h1><p class="lede">Si la oficina de tránsito sortea placas al azar, ¿cuántos vehículos hacen falta para que dos reciban la misma? Menos de cinco mil, entre 17.576.000 placas posibles. Este capítulo arma la probabilidad sobre conjuntos finitos con lo que ya sabes contar, demuestra la linealidad de la esperanza y la usa para algo sorprendente: probar que un objeto existe sin construirlo.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Espacios muestrales finitos: probabilidad como conteo</h2><div class="prose"><p>La oficina de tránsito de Ciudad Ejemplo decide asignar las placas nuevas al azar, para que nadie pueda pedir una combinación especial. ¿Qué probabilidad hay de que una placa tenga las tres letras iguales? El capítulo 2 contó las placas: 26³ · 10³ = 17.576.000. Las que tienen las tres letras iguales son 26 · 10³ = 26.000. Si todas las placas tienen la misma oportunidad, la probabilidad es el cociente: 26.000 / 17.576.000 = 1/676, algo menos de una en seiscientas.</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina una urna con 17.576.000 bolitas, una por placa, bien mezcladas. Sacar una placa al azar es meter la mano y sacar una bolita. La probabilidad de un tipo de placa es la fracción de bolitas de ese tipo: si una de cada 676 tiene las tres letras iguales, la mano la encuentra una vez de cada 676, en promedio.</p></div><div class="enunciado enunciado-definicion" id="def-espacio"><p class="enunciado-t"><b>Definición 14.1</b> <span class="nombre">(espacio de probabilidad finito)</span></p><p>Un <b>espacio de probabilidad finito</b> (<i>finite probability space</i>) es un conjunto finito no vacío <span class="math">\Omega</span>, el <b>espacio muestral</b> (<i>sample space</i>), con una función <span class="math">p: \Omega \to [0, 1]</span> tal que <span class="math">\sum_{\omega \in \Omega} p(\omega) = 1</span>. Cada <span class="math">\omega</span> es un <b>resultado</b> (<i>outcome</i>); cada subconjunto <span class="math">A \subseteq \Omega</span> es un <b>evento</b> (<i>event</i>), y su probabilidad es <span class="math">P(A) = \sum_{\omega \in A} p(\omega)</span>.</p></div><div class="prose"><p>Si todos los resultados tienen la misma probabilidad, <span class="math">p(\omega) = 1/|\Omega|</span>, el espacio es <b>uniforme</b> (<i>uniform</i>) y</p><div class="math-display" id="eq:laplace">P(A) = \frac{|A|}{|\Omega|}.\tag{14.1}</div><p>Es la definición clásica de Pierre-Simon Laplace: casos favorables sobre casos posibles. Con ella, la probabilidad sobre un conjunto finito es combinatoria: todo lo que el capítulo 2 enseñó a contar se vuelve una probabilidad. Con una placa al azar, la probabilidad de que sus tres cifras sean distintas es <span class="math">10 \cdot 9 \cdot 8 / 10^3 = 0{,}72</span>; la de que tenga al menos una letra A es <span class="math">1 - (25/26)^3 \approx 0{,}111</span>, contando por el complemento.</p></div><div class="enunciado enunciado-proposicion" id="prop-reglas"><p class="enunciado-t"><b>Proposición 14.2</b> <span class="nombre">(reglas básicas)</span></p><p>En un espacio de probabilidad finito, para eventos <span class="math">A</span> y <span class="math">B</span>:</p><ol class="steps"><li><span><span class="math">P(\varnothing) = 0</span>, <span class="math">P(\Omega) = 1</span> y <span class="math">P(\Omega \setminus A) = 1 - P(A)</span>.</span></li><li><span>Si <span class="math">A \subseteq B</span>, entonces <span class="math">P(A) \le P(B)</span>.</span></li><li><span><span class="math">P(A \cup B) = P(A) + P(B) - P(A \cap B)</span>; en particular, <span class="math">P(A \cup B) \le P(A) + P(B)</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prop-reglas">Proposición 14.2</a></summary><p>Todas salen de que <span class="math">P</span> es una suma de pesos no negativos. (1) La suma vacía es 0; la de todo <span class="math">\Omega</span> es 1; y <span class="math">A</span> y su complemento reparten <span class="math">\Omega</span>, así que sus probabilidades suman 1. (2) <span class="math">P(B) = P(A) + P(B \setminus A)</span> y el segundo término es <span class="math">\ge 0</span>. (3) En <span class="math">P(A) + P(B)</span>, cada resultado de <span class="math">A \cap B</span> se cuenta dos veces y los demás de <span class="math">A \cup B</span> una vez; restando <span class="math">P(A \cap B)</span> queda cada uno una vez. Es la inclusión-exclusión del capítulo 3 con pesos.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La desigualdad <span class="math">P(A \cup B) \le P(A) + P(B)</span>, extendida a muchos eventos, se llama <b>cota de la unión</b> (<i>union bound</i>) y es la herramienta más usada de la sección 5. En 1933, Andréi Kolmogorov dio los axiomas de la probabilidad para espacios cualesquiera, incluidos los infinitos; en lo finito, todo se reduce a esta suma de pesos.</p></div><figure class="fig fig-esquema" id="14-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:660px" role="img" aria-label="Cuadrícula de 10 por 10 con las cien terminaciones posibles de dos cifras. La diagonal de cifras iguales es el evento A, de 10 casillas; las cinco columnas de última cifra par son el evento B, de 50 casillas; la intersección tiene 5 casillas. A la derecha, P(A) = 0,1, P(B) = 0,5, P(A ∩ B) = 0,05 y P(A dado B) = 5/50 = 0,1, igual a P(A): los eventos son independientes.">
+<text x="20" y="26" class="t t-xs t-b t-m">LAS DOS ÚLTIMAS CIFRAS DE UNA PLACA: 100 RESULTADOS IGUAL DE PROBABLES</text>
+<text x="200" y="54" class="t t-s t-m" text-anchor="middle">última cifra</text>
+<text x="30" y="196" class="t t-s t-m" text-anchor="middle" transform="rotate(-90 30 196)">penúltima</text>
+<text x="83" y="342" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="109" y="342" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="135" y="342" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="161" y="342" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="187" y="342" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="213" y="342" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="239" y="342" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="265" y="342" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="291" y="342" class="t t-s t-mono" text-anchor="middle">8</text>
+<text x="317" y="342" class="t t-s t-mono" text-anchor="middle">9</text>
+<text x="60" y="83" class="t t-s t-mono" text-anchor="end">0</text>
+<rect x="71" y="67" width="24" height="24" rx="3" class="c-tra"/>
+<rect x="97" y="67" width="24" height="24" rx="3" class="caja"/>
+<rect x="123" y="67" width="24" height="24" rx="3" class="c-red"/>
+<rect x="149" y="67" width="24" height="24" rx="3" class="caja"/>
+<rect x="175" y="67" width="24" height="24" rx="3" class="c-red"/>
+<rect x="201" y="67" width="24" height="24" rx="3" class="caja"/>
+<rect x="227" y="67" width="24" height="24" rx="3" class="c-red"/>
+<rect x="253" y="67" width="24" height="24" rx="3" class="caja"/>
+<rect x="279" y="67" width="24" height="24" rx="3" class="c-red"/>
+<rect x="305" y="67" width="24" height="24" rx="3" class="caja"/>
+<text x="60" y="109" class="t t-s t-mono" text-anchor="end">1</text>
+<rect x="71" y="93" width="24" height="24" rx="3" class="c-red"/>
+<rect x="97" y="93" width="24" height="24" rx="3" class="c-apl"/>
+<rect x="123" y="93" width="24" height="24" rx="3" class="c-red"/>
+<rect x="149" y="93" width="24" height="24" rx="3" class="caja"/>
+<rect x="175" y="93" width="24" height="24" rx="3" class="c-red"/>
+<rect x="201" y="93" width="24" height="24" rx="3" class="caja"/>
+<rect x="227" y="93" width="24" height="24" rx="3" class="c-red"/>
+<rect x="253" y="93" width="24" height="24" rx="3" class="caja"/>
+<rect x="279" y="93" width="24" height="24" rx="3" class="c-red"/>
+<rect x="305" y="93" width="24" height="24" rx="3" class="caja"/>
+<text x="60" y="135" class="t t-s t-mono" text-anchor="end">2</text>
+<rect x="71" y="119" width="24" height="24" rx="3" class="c-red"/>
+<rect x="97" y="119" width="24" height="24" rx="3" class="caja"/>
+<rect x="123" y="119" width="24" height="24" rx="3" class="c-tra"/>
+<rect x="149" y="119" width="24" height="24" rx="3" class="caja"/>
+<rect x="175" y="119" width="24" height="24" rx="3" class="c-red"/>
+<rect x="201" y="119" width="24" height="24" rx="3" class="caja"/>
+<rect x="227" y="119" width="24" height="24" rx="3" class="c-red"/>
+<rect x="253" y="119" width="24" height="24" rx="3" class="caja"/>
+<rect x="279" y="119" width="24" height="24" rx="3" class="c-red"/>
+<rect x="305" y="119" width="24" height="24" rx="3" class="caja"/>
+<text x="60" y="161" class="t t-s t-mono" text-anchor="end">3</text>
+<rect x="71" y="145" width="24" height="24" rx="3" class="c-red"/>
+<rect x="97" y="145" width="24" height="24" rx="3" class="caja"/>
+<rect x="123" y="145" width="24" height="24" rx="3" class="c-red"/>
+<rect x="149" y="145" width="24" height="24" rx="3" class="c-apl"/>
+<rect x="175" y="145" width="24" height="24" rx="3" class="c-red"/>
+<rect x="201" y="145" width="24" height="24" rx="3" class="caja"/>
+<rect x="227" y="145" width="24" height="24" rx="3" class="c-red"/>
+<rect x="253" y="145" width="24" height="24" rx="3" class="caja"/>
+<rect x="279" y="145" width="24" height="24" rx="3" class="c-red"/>
+<rect x="305" y="145" width="24" height="24" rx="3" class="caja"/>
+<text x="60" y="187" class="t t-s t-mono" text-anchor="end">4</text>
+<rect x="71" y="171" width="24" height="24" rx="3" class="c-red"/>
+<rect x="97" y="171" width="24" height="24" rx="3" class="caja"/>
+<rect x="123" y="171" width="24" height="24" rx="3" class="c-red"/>
+<rect x="149" y="171" width="24" height="24" rx="3" class="caja"/>
+<rect x="175" y="171" width="24" height="24" rx="3" class="c-tra"/>
+<rect x="201" y="171" width="24" height="24" rx="3" class="caja"/>
+<rect x="227" y="171" width="24" height="24" rx="3" class="c-red"/>
+<rect x="253" y="171" width="24" height="24" rx="3" class="caja"/>
+<rect x="279" y="171" width="24" height="24" rx="3" class="c-red"/>
+<rect x="305" y="171" width="24" height="24" rx="3" class="caja"/>
+<text x="60" y="213" class="t t-s t-mono" text-anchor="end">5</text>
+<rect x="71" y="197" width="24" height="24" rx="3" class="c-red"/>
+<rect x="97" y="197" width="24" height="24" rx="3" class="caja"/>
+<rect x="123" y="197" width="24" height="24" rx="3" class="c-red"/>
+<rect x="149" y="197" width="24" height="24" rx="3" class="caja"/>
+<rect x="175" y="197" width="24" height="24" rx="3" class="c-red"/>
+<rect x="201" y="197" width="24" height="24" rx="3" class="c-apl"/>
+<rect x="227" y="197" width="24" height="24" rx="3" class="c-red"/>
+<rect x="253" y="197" width="24" height="24" rx="3" class="caja"/>
+<rect x="279" y="197" width="24" height="24" rx="3" class="c-red"/>
+<rect x="305" y="197" width="24" height="24" rx="3" class="caja"/>
+<text x="60" y="239" class="t t-s t-mono" text-anchor="end">6</text>
+<rect x="71" y="223" width="24" height="24" rx="3" class="c-red"/>
+<rect x="97" y="223" width="24" height="24" rx="3" class="caja"/>
+<rect x="123" y="223" width="24" height="24" rx="3" class="c-red"/>
+<rect x="149" y="223" width="24" height="24" rx="3" class="caja"/>
+<rect x="175" y="223" width="24" height="24" rx="3" class="c-red"/>
+<rect x="201" y="223" width="24" height="24" rx="3" class="caja"/>
+<rect x="227" y="223" width="24" height="24" rx="3" class="c-tra"/>
+<rect x="253" y="223" width="24" height="24" rx="3" class="caja"/>
+<rect x="279" y="223" width="24" height="24" rx="3" class="c-red"/>
+<rect x="305" y="223" width="24" height="24" rx="3" class="caja"/>
+<text x="60" y="265" class="t t-s t-mono" text-anchor="end">7</text>
+<rect x="71" y="249" width="24" height="24" rx="3" class="c-red"/>
+<rect x="97" y="249" width="24" height="24" rx="3" class="caja"/>
+<rect x="123" y="249" width="24" height="24" rx="3" class="c-red"/>
+<rect x="149" y="249" width="24" height="24" rx="3" class="caja"/>
+<rect x="175" y="249" width="24" height="24" rx="3" class="c-red"/>
+<rect x="201" y="249" width="24" height="24" rx="3" class="caja"/>
+<rect x="227" y="249" width="24" height="24" rx="3" class="c-red"/>
+<rect x="253" y="249" width="24" height="24" rx="3" class="c-apl"/>
+<rect x="279" y="249" width="24" height="24" rx="3" class="c-red"/>
+<rect x="305" y="249" width="24" height="24" rx="3" class="caja"/>
+<text x="60" y="291" class="t t-s t-mono" text-anchor="end">8</text>
+<rect x="71" y="275" width="24" height="24" rx="3" class="c-red"/>
+<rect x="97" y="275" width="24" height="24" rx="3" class="caja"/>
+<rect x="123" y="275" width="24" height="24" rx="3" class="c-red"/>
+<rect x="149" y="275" width="24" height="24" rx="3" class="caja"/>
+<rect x="175" y="275" width="24" height="24" rx="3" class="c-red"/>
+<rect x="201" y="275" width="24" height="24" rx="3" class="caja"/>
+<rect x="227" y="275" width="24" height="24" rx="3" class="c-red"/>
+<rect x="253" y="275" width="24" height="24" rx="3" class="caja"/>
+<rect x="279" y="275" width="24" height="24" rx="3" class="c-tra"/>
+<rect x="305" y="275" width="24" height="24" rx="3" class="caja"/>
+<text x="60" y="317" class="t t-s t-mono" text-anchor="end">9</text>
+<rect x="71" y="301" width="24" height="24" rx="3" class="c-red"/>
+<rect x="97" y="301" width="24" height="24" rx="3" class="caja"/>
+<rect x="123" y="301" width="24" height="24" rx="3" class="c-red"/>
+<rect x="149" y="301" width="24" height="24" rx="3" class="caja"/>
+<rect x="175" y="301" width="24" height="24" rx="3" class="c-red"/>
+<rect x="201" y="301" width="24" height="24" rx="3" class="caja"/>
+<rect x="227" y="301" width="24" height="24" rx="3" class="c-red"/>
+<rect x="253" y="301" width="24" height="24" rx="3" class="caja"/>
+<rect x="279" y="301" width="24" height="24" rx="3" class="c-red"/>
+<rect x="305" y="301" width="24" height="24" rx="3" class="c-apl"/>
+<rect x="360" y="66" width="14" height="14" rx="3" class="c-apl"/>
+<text x="380" y="78" class="t t-s">A: cifras iguales (10)</text>
+<rect x="360" y="90" width="14" height="14" rx="3" class="c-red"/>
+<text x="380" y="102" class="t t-s">B: la última es par (50)</text>
+<rect x="360" y="114" width="14" height="14" rx="3" class="c-tra"/>
+<text x="380" y="126" class="t t-s">A ∩ B (5)</text>
+<rect x="360" y="150" width="520" height="176" rx="8" class="caja"/>
+<text x="374" y="174" class="t t-xs t-b t-m">CONTAR ES CALCULAR</text>
+<text x="374" y="198" class="t t-s t-mono">P(A) = 10/100 = 0,1</text>
+<text x="374" y="218" class="t t-s t-mono">P(B) = 50/100 = 0,5</text>
+<text x="374" y="238" class="t t-s t-mono">P(A ∩ B) = 5/100 = 0,05</text>
+<text x="374" y="266" class="t t-s t-b">Condicional: mirar solo dentro de B</text>
+<text x="374" y="286" class="t t-s t-mono k-tra t-b">P(A | B) = 5/50 = 0,1 = P(A)</text>
+<text x="374" y="310" class="t t-s">saber B no cambia A: independientes</text>
+</svg></div><figcaption><b>Las dos últimas cifras de una placa como espacio muestral.</b> Cada casilla de la cuadrícula de 10 × 10 es un resultado, todos igual de probables. El evento <span class="math">A</span>, «las dos cifras son iguales», es la diagonal (10 casillas, rosa); el evento <span class="math">B</span>, «la última cifra es par», son cinco columnas (50 casillas, azul). Su intersección tiene 5 casillas. Contar da <span class="math">P(A) = 0{,}1</span>, <span class="math">P(B) = 0{,}5</span> y <span class="math">P(A \cap B) = 0{,}05</span>. A la derecha, la probabilidad condicional: mirar solo dentro de <span class="math">B</span>.</figcaption></figure></section>
+<section><h2>Probabilidad condicional, independencia y el teorema de Bayes</h2><div class="prose"><p>Si ya se sabe que la última cifra de la placa es par, ¿cambia la probabilidad de que las dos últimas cifras sean iguales? Saber algo reduce el espacio: ahora solo cuentan las 50 casillas de <span class="math">B</span>, y de ellas 5 están en la diagonal. La probabilidad sigue siendo <span class="math">5/50 = 0{,}1</span>. Saber que la última es par no dijo nada sobre si las dos son iguales.</p></div><div class="enunciado enunciado-definicion" id="def-condicional"><p class="enunciado-t"><b>Definición 14.3</b> <span class="nombre">(probabilidad condicional e independencia)</span></p><p>Si <span class="math">P(B) &gt; 0</span>, la <b>probabilidad condicional</b> (<i>conditional probability</i>) de <span class="math">A</span> dado <span class="math">B</span> es</p><div class="math-display">P(A \mid B) = \frac{P(A \cap B)}{P(B)}.</div><p>Dos eventos son <b>independientes</b> (<i>independent</i>) si <span class="math">P(A \cap B) = P(A)\,P(B)</span>; con <span class="math">P(B) &gt; 0</span>, eso equivale a <span class="math">P(A \mid B) = P(A)</span>.</p></div><div class="prose"><p>La independencia no siempre es intuitiva. Lanza dos monedas y llama <span class="math">A</span> a «la primera sale cara», <span class="math">B</span> a «la segunda sale cara» y <span class="math">C</span> a «las dos salen igual». Cada par es independiente: por ejemplo, <span class="math">P(A \cap C) = P(\text{cara, cara}) = 1/4 = P(A)\,P(C)</span>. Pero los tres juntos no lo son: si <span class="math">A</span> y <span class="math">B</span> ocurren, <span class="math">C</span> ocurre seguro, así que <span class="math">P(A \cap B \cap C) = 1/4 \ne 1/8</span>. <b>Independencia de a pares</b> (<i>pairwise independence</i>) no implica <b>independencia mutua</b> (<i>mutual independence</i>), que exige la regla del producto para cada subfamilia. La distinción importa en el análisis de funciones de dispersión, donde muchas familias solo garantizan independencia de a pares.</p><p>Multiplicando la definición, <span class="math">P(A \cap B) = P(A \mid B)\,P(B)</span>. Si <span class="math">B_1, \dots, B_k</span> parten <span class="math">\Omega</span> en eventos de probabilidad positiva, sumando sobre los pedazos se obtiene la <b>ley de la probabilidad total</b> (<i>law of total probability</i>):</p><div class="math-display" id="eq:total">P(A) = \sum_{i=1}^{k} P(A \mid B_i)\, P(B_i).\tag{14.2}</div></div><div class="enunciado enunciado-teorema" id="teo-bayes"><p class="enunciado-t"><b>Teorema 14.4</b> <span class="nombre">(teorema de Bayes)</span></p><p>Si <span class="math">B_1, \dots, B_k</span> parten <span class="math">\Omega</span> con <span class="math">P(B_i) &gt; 0</span> y <span class="math">P(A) &gt; 0</span>, entonces</p><div class="math-display">P(B_j \mid A) = \frac{P(A \mid B_j)\,P(B_j)}{\sum_{i=1}^{k} P(A \mid B_i)\,P(B_i)}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-bayes">Teorema 14.4</a></summary><p>Por la definición, <span class="math">P(B_j \mid A) = P(A \cap B_j)/P(A)</span>. El numerador es <span class="math">P(A \mid B_j)\,P(B_j)</span>, otra vez por la definición, y el denominador es <a class="ref" href="#eq:total">(14.2)</a>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El resultado lleva el nombre de Thomas Bayes, cuyo ensayo publicó Richard Price en 1763, dos años después de la muerte de Bayes; Laplace lo formuló en general. Su uso típico es invertir una condicional: se conoce qué tan seguido un síntoma aparece con una causa, y se quiere saber qué tan probable es la causa dado el síntoma.</p><p>Un ejemplo con la ciudad. Los semáforos tienen un sensor que avisa cuando creen que la lámpara falló. En un día cualquiera, el 2 % de los semáforos está averiado. Si un semáforo está averiado, el sensor avisa con probabilidad 0,95; si está sano, da una falsa alarma con probabilidad 0,10. Llega una alarma. ¿Qué probabilidad hay de que el semáforo esté averiado? Con Bayes:</p><div class="math-display">P(\text{averiado} \mid \text{alarma}) = \frac{0{,}95 \cdot 0{,}02}{0{,}95 \cdot 0{,}02 + 0{,}10 \cdot 0{,}98} = \frac{0{,}019}{0{,}117} \approx 0{,}162.</div><p>Solo el 16 %. La mayoría de las alarmas son falsas, aunque el sensor «acierte el 95 %», porque hay muchos más semáforos sanos que averiados. Olvidar la proporción de partida, la <b>probabilidad previa</b> (<i>prior probability</i>), es un error tan común que tiene nombre: la <b>falacia de la tasa base</b> (<i>base rate fallacy</i>).</p></div><figure class="fig fig-flujo" id="14-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 346" style="min-width:680px" role="img" aria-label="Árbol de frecuencias: de 1.000 semáforos, 20 están averiados y 980 sanos. De los 20 averiados, 19 dan alarma y 1 no; de los 980 sanos, 98 dan falsa alarma y 882 no. Las 117 alarmas se juntan a la derecha y solo 19 son reales: la probabilidad de avería dada una alarma es 19/117, cerca del 16 %.">
+<defs><marker id="c14d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c14d2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c14d2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c14d2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">BAYES CON FRECUENCIAS: 1.000 SEMÁFOROS, 2 % AVERIADOS</text>
+<rect x="20" y="150" width="130" height="50" rx="10" class="caja"/>
+<text x="85" y="172" class="t t-b t-mono" text-anchor="middle">1.000</text>
+<text x="85" y="190" class="t t-s t-m" text-anchor="middle">semáforos</text>
+<rect x="230" y="70" width="150" height="50" rx="10" class="c-apl"/>
+<text x="305" y="92" class="t t-b k-apl" text-anchor="middle">20 averiados</text>
+<text x="305" y="110" class="t t-s" text-anchor="middle">2 %</text>
+<rect x="230" y="230" width="150" height="50" rx="10" class="c-red"/>
+<text x="305" y="252" class="t t-b k-red" text-anchor="middle">980 sanos</text>
+<text x="305" y="270" class="t t-s" text-anchor="middle">98 %</text>
+<path d="M150 168L228 100" class="ln" marker-end="url(#c14d2-muted)"/>
+<path d="M150 182L228 250" class="ln" marker-end="url(#c14d2-muted)"/>
+<rect x="470" y="40" width="150" height="40" rx="10" class="c-fis"/>
+<text x="545" y="65" class="t t-s t-b k-fis" text-anchor="middle">19 con alarma</text>
+<path d="M380 95L468 60" class="ln" marker-end="url(#c14d2-muted)"/>
+<text x="420" y="71.5" class="t t-xs t-m" text-anchor="middle">× 0,95</text>
+<rect x="470" y="110" width="150" height="40" rx="10" class="caja"/>
+<text x="545" y="135" class="t t-s t-b " text-anchor="middle">1 sin alarma</text>
+<path d="M380 95L468 130" class="ln" marker-end="url(#c14d2-muted)"/>
+<text x="420" y="106.5" class="t t-xs t-m" text-anchor="middle">× 0,05</text>
+<rect x="470" y="200" width="150" height="40" rx="10" class="c-fis"/>
+<text x="545" y="225" class="t t-s t-b k-fis" text-anchor="middle">98 con alarma</text>
+<path d="M380 255L468 220" class="ln" marker-end="url(#c14d2-muted)"/>
+<text x="420" y="231.5" class="t t-xs t-m" text-anchor="middle">× 0,10</text>
+<rect x="470" y="270" width="150" height="40" rx="10" class="caja"/>
+<text x="545" y="295" class="t t-s t-b " text-anchor="middle">882 sin alarma</text>
+<path d="M380 255L468 290" class="ln" marker-end="url(#c14d2-muted)"/>
+<text x="420" y="266.5" class="t t-xs t-m" text-anchor="middle">× 0,90</text>
+<path d="M620 60H660V210" class="ln" style="stroke:var(--c-fis);stroke-width:2"/>
+<path d="M620 220H660" class="ln" style="stroke:var(--c-fis);stroke-width:2"/>
+<path d="M660 140L688 140" class="ln" marker-end="url(#c14d2-muted)" style="stroke-width:2"/>
+<rect x="690" y="90" width="190" height="104" rx="10" class="c-fis"/>
+<text x="785" y="114" class="t t-b k-fis" text-anchor="middle">117 alarmas</text>
+<text x="785" y="138" class="t t-s" text-anchor="middle">de ellas, 19 reales:</text>
+<text x="785" y="164" class="t t-b t-mono" text-anchor="middle">19 / 117 ≈ 16 %</text>
+<text x="785" y="184" class="t t-xs t-m" text-anchor="middle">P(averiado | alarma)</text>
+<text x="20" y="330" class="t t-s">La mayoría de las alarmas (98 de 117) vienen de semáforos sanos, porque los sanos son 49 veces más.</text>
+</svg></div><figcaption><b>Bayes con frecuencias: 1.000 semáforos.</b> El árbol parte primero por el estado real (20 averiados, 980 sanos) y después por lo que dice el sensor: de los 20 averiados, 19 dan alarma; de los 980 sanos, 98 dan falsa alarma. A la derecha se juntan todas las alarmas, 19 + 98 = 117, y solo 19 vienen de semáforos averiados: 19/117 ≈ 16 %. Contar personas o casos en lugar de porcentajes hace evidente el resultado.</figcaption></figure><div class="prose"><p>Los filtros de correo no deseado usaron esta cuenta a gran escala desde que Paul Graham publicó en 2002 «A Plan for Spam»: cada palabra de un mensaje mueve la probabilidad de que sea basura, y el filtro combina las palabras con Bayes suponiendo que son independientes dado el tipo de mensaje. Esa suposición, casi nunca cierta del todo, da nombre a los clasificadores <b>bayesianos ingenuos</b> (<i>naive Bayes</i>). La estadística bayesiana completa está en <a href="https://aaramirez.github.io/mate-estadistica-bayesiana/temario.html" target="_blank" rel="noopener">Estadística bayesiana</a>.</p></div></section>
+<section><h2>Variables aleatorias y la linealidad de la esperanza</h2><div class="prose"><p>El vagón de la Línea 1 tiene <span class="math">n</span> asientos numerados, y cada uno de los <span class="math">n</span> pasajeros tiene un boleto con su número. Un día los pasajeros se sientan donde caen, al azar: cada una de las <span class="math">n!</span> formas de repartirlos es igual de probable. ¿Cuántos pasajeros terminan, en promedio, en su propio asiento? Parece que la respuesta debería depender de <span class="math">n</span>. No depende: es 1, con 4 asientos o con 400.</p></div><div class="enunciado enunciado-definicion" id="def-variable"><p class="enunciado-t"><b>Definición 14.5</b> <span class="nombre">(variable aleatoria y esperanza)</span></p><p>Una <b>variable aleatoria</b> (<i>random variable</i>) sobre un espacio finito <span class="math">\Omega</span> es una función <span class="math">X: \Omega \to \mathbb{R}</span>. Su <b>esperanza</b> (<i>expected value</i>) es el promedio ponderado</p><div class="math-display">\mathbb{E}[X] = \sum_{\omega \in \Omega} X(\omega)\, p(\omega) = \sum_{x} x\, P(X = x).</div><p>La <b>variable indicadora</b> (<i>indicator variable</i>) de un evento <span class="math">A</span> vale 1 en <span class="math">A</span> y 0 fuera; su esperanza es <span class="math">\mathbb{E}[\mathbf{1}_A] = P(A)</span>.</p></div><div class="prose"><p>Las dos fórmulas de la esperanza dan lo mismo: la segunda agrupa los resultados según el valor que toma <span class="math">X</span>. La propiedad que hace a la esperanza tan útil es la siguiente.</p></div><div class="enunciado enunciado-teorema" id="teo-linealidad"><p class="enunciado-t"><b>Teorema 14.6</b> <span class="nombre">(linealidad de la esperanza)</span></p><p>Para variables aleatorias <span class="math">X_1, \dots, X_n</span> sobre el mismo espacio y constantes <span class="math">c_1, \dots, c_n</span>,</p><div class="math-display">\mathbb{E}\Big[\sum_{i=1}^{n} c_i X_i\Big] = \sum_{i=1}^{n} c_i\, \mathbb{E}[X_i],</div><p><b>sean o no independientes</b>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-linealidad">Teorema 14.6</a></summary><p>Por la definición, reordenando una suma finita:</p><div class="math-display">\mathbb{E}\Big[\sum_i c_i X_i\Big] = \sum_{\omega} \Big(\sum_i c_i X_i(\omega)\Big) p(\omega) = \sum_i c_i \sum_{\omega} X_i(\omega)\, p(\omega) = \sum_i c_i\, \mathbb{E}[X_i].</div><p>En ningún paso se usó la independencia: solo que la suma de sumas se puede reordenar.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con eso, los pasajeros se resuelven en dos líneas. Sea <span class="math">X</span> el número de pasajeros en su asiento y <span class="math">I_j</span> la indicadora de «el pasajero <span class="math">j</span> quedó en el asiento <span class="math">j</span>». Entonces <span class="math">X = I_1 + \dots + I_n</span>. El pasajero <span class="math">j</span> cae en cada asiento con probabilidad <span class="math">1/n</span>, así que <span class="math">\mathbb{E}[I_j] = 1/n</span>, y</p><div class="math-display">\mathbb{E}[X] = \sum_{j=1}^{n} \mathbb{E}[I_j] = n \cdot \frac{1}{n} = 1.</div><p>Las indicadoras no son independientes: si los primeros <span class="math">n - 1</span> pasajeros están en su asiento, el último también lo está. No importa. Calcular la distribución de <span class="math">X</span> es mucho más difícil: la probabilidad de que nadie quede en su asiento es la de un desarreglo, que el capítulo 3 calculó con inclusión-exclusión y que se acerca a <span class="math">1/e \approx 0{,}368</span>.</p></div><figure class="fig fig-comparacion" id="14-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 312" style="min-width:680px" role="img" aria-label="Las 24 permutaciones de cuatro pasajeros en tres bloques de ocho filas; en cada fila, el número de cada casilla es el pasajero sentado en ese asiento y las casillas verdes son pasajeros en su propio asiento. A la derecha, la distribución: 9 permutaciones con 0 aciertos, 8 con 1, 6 con 2, 0 con 3 y 1 con 4. En total hay 24 casillas verdes, así que el promedio es 1, y cada columna tiene 6.">
+<text x="20" y="26" class="t t-xs t-b t-m">LAS 24 MANERAS DE SENTAR A 4 PASAJEROS EN 4 ASIENTOS</text>
+<text x="30" y="50" class="t t-xs t-m">asiento →</text>
+<text x="41" y="66" class="t t-xs t-m t-b" text-anchor="middle">1</text>
+<text x="63" y="66" class="t t-xs t-m t-b" text-anchor="middle">2</text>
+<text x="85" y="66" class="t t-xs t-m t-b" text-anchor="middle">3</text>
+<text x="107" y="66" class="t t-xs t-m t-b" text-anchor="middle">4</text>
+<text x="201" y="66" class="t t-xs t-m t-b" text-anchor="middle">1</text>
+<text x="223" y="66" class="t t-xs t-m t-b" text-anchor="middle">2</text>
+<text x="245" y="66" class="t t-xs t-m t-b" text-anchor="middle">3</text>
+<text x="267" y="66" class="t t-xs t-m t-b" text-anchor="middle">4</text>
+<text x="361" y="66" class="t t-xs t-m t-b" text-anchor="middle">1</text>
+<text x="383" y="66" class="t t-xs t-m t-b" text-anchor="middle">2</text>
+<text x="405" y="66" class="t t-xs t-m t-b" text-anchor="middle">3</text>
+<text x="427" y="66" class="t t-xs t-m t-b" text-anchor="middle">4</text>
+<rect x="30" y="74" width="20" height="20" rx="4" class="c-enl"/>
+<text x="40" y="89" class="t t-s t-mono k-enl t-b" text-anchor="middle">1</text>
+<rect x="52" y="74" width="20" height="20" rx="4" class="c-enl"/>
+<text x="62" y="89" class="t t-s t-mono k-enl t-b" text-anchor="middle">2</text>
+<rect x="74" y="74" width="20" height="20" rx="4" class="c-enl"/>
+<text x="84" y="89" class="t t-s t-mono k-enl t-b" text-anchor="middle">3</text>
+<rect x="96" y="74" width="20" height="20" rx="4" class="c-enl"/>
+<text x="106" y="89" class="t t-s t-mono k-enl t-b" text-anchor="middle">4</text>
+<text x="126" y="89" class="t t-s t-mono t-m">4</text>
+<rect x="30" y="102" width="20" height="20" rx="4" class="c-enl"/>
+<text x="40" y="117" class="t t-s t-mono k-enl t-b" text-anchor="middle">1</text>
+<rect x="52" y="102" width="20" height="20" rx="4" class="c-enl"/>
+<text x="62" y="117" class="t t-s t-mono k-enl t-b" text-anchor="middle">2</text>
+<rect x="74" y="102" width="20" height="20" rx="4" class="caja"/>
+<text x="84" y="117" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="96" y="102" width="20" height="20" rx="4" class="caja"/>
+<text x="106" y="117" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="126" y="117" class="t t-s t-mono t-m">2</text>
+<rect x="30" y="130" width="20" height="20" rx="4" class="c-enl"/>
+<text x="40" y="145" class="t t-s t-mono k-enl t-b" text-anchor="middle">1</text>
+<rect x="52" y="130" width="20" height="20" rx="4" class="caja"/>
+<text x="62" y="145" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="74" y="130" width="20" height="20" rx="4" class="caja"/>
+<text x="84" y="145" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="96" y="130" width="20" height="20" rx="4" class="c-enl"/>
+<text x="106" y="145" class="t t-s t-mono k-enl t-b" text-anchor="middle">4</text>
+<text x="126" y="145" class="t t-s t-mono t-m">2</text>
+<rect x="30" y="158" width="20" height="20" rx="4" class="c-enl"/>
+<text x="40" y="173" class="t t-s t-mono k-enl t-b" text-anchor="middle">1</text>
+<rect x="52" y="158" width="20" height="20" rx="4" class="caja"/>
+<text x="62" y="173" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="74" y="158" width="20" height="20" rx="4" class="caja"/>
+<text x="84" y="173" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="96" y="158" width="20" height="20" rx="4" class="caja"/>
+<text x="106" y="173" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="126" y="173" class="t t-s t-mono t-m">1</text>
+<rect x="30" y="186" width="20" height="20" rx="4" class="c-enl"/>
+<text x="40" y="201" class="t t-s t-mono k-enl t-b" text-anchor="middle">1</text>
+<rect x="52" y="186" width="20" height="20" rx="4" class="caja"/>
+<text x="62" y="201" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="74" y="186" width="20" height="20" rx="4" class="caja"/>
+<text x="84" y="201" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="96" y="186" width="20" height="20" rx="4" class="caja"/>
+<text x="106" y="201" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="126" y="201" class="t t-s t-mono t-m">1</text>
+<rect x="30" y="214" width="20" height="20" rx="4" class="c-enl"/>
+<text x="40" y="229" class="t t-s t-mono k-enl t-b" text-anchor="middle">1</text>
+<rect x="52" y="214" width="20" height="20" rx="4" class="caja"/>
+<text x="62" y="229" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="74" y="214" width="20" height="20" rx="4" class="c-enl"/>
+<text x="84" y="229" class="t t-s t-mono k-enl t-b" text-anchor="middle">3</text>
+<rect x="96" y="214" width="20" height="20" rx="4" class="caja"/>
+<text x="106" y="229" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="126" y="229" class="t t-s t-mono t-m">2</text>
+<rect x="30" y="242" width="20" height="20" rx="4" class="caja"/>
+<text x="40" y="257" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="52" y="242" width="20" height="20" rx="4" class="caja"/>
+<text x="62" y="257" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="74" y="242" width="20" height="20" rx="4" class="c-enl"/>
+<text x="84" y="257" class="t t-s t-mono k-enl t-b" text-anchor="middle">3</text>
+<rect x="96" y="242" width="20" height="20" rx="4" class="c-enl"/>
+<text x="106" y="257" class="t t-s t-mono k-enl t-b" text-anchor="middle">4</text>
+<text x="126" y="257" class="t t-s t-mono t-m">2</text>
+<rect x="30" y="270" width="20" height="20" rx="4" class="caja"/>
+<text x="40" y="285" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="52" y="270" width="20" height="20" rx="4" class="caja"/>
+<text x="62" y="285" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="74" y="270" width="20" height="20" rx="4" class="caja"/>
+<text x="84" y="285" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="96" y="270" width="20" height="20" rx="4" class="caja"/>
+<text x="106" y="285" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="126" y="285" class="t t-s t-mono t-m">0</text>
+<rect x="190" y="74" width="20" height="20" rx="4" class="caja"/>
+<text x="200" y="89" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="212" y="74" width="20" height="20" rx="4" class="caja"/>
+<text x="222" y="89" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="234" y="74" width="20" height="20" rx="4" class="caja"/>
+<text x="244" y="89" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="256" y="74" width="20" height="20" rx="4" class="c-enl"/>
+<text x="266" y="89" class="t t-s t-mono k-enl t-b" text-anchor="middle">4</text>
+<text x="286" y="89" class="t t-s t-mono t-m">1</text>
+<rect x="190" y="102" width="20" height="20" rx="4" class="caja"/>
+<text x="200" y="117" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="212" y="102" width="20" height="20" rx="4" class="caja"/>
+<text x="222" y="117" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="234" y="102" width="20" height="20" rx="4" class="caja"/>
+<text x="244" y="117" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="256" y="102" width="20" height="20" rx="4" class="caja"/>
+<text x="266" y="117" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="286" y="117" class="t t-s t-mono t-m">0</text>
+<rect x="190" y="130" width="20" height="20" rx="4" class="caja"/>
+<text x="200" y="145" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="212" y="130" width="20" height="20" rx="4" class="caja"/>
+<text x="222" y="145" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="234" y="130" width="20" height="20" rx="4" class="caja"/>
+<text x="244" y="145" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="256" y="130" width="20" height="20" rx="4" class="caja"/>
+<text x="266" y="145" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="286" y="145" class="t t-s t-mono t-m">0</text>
+<rect x="190" y="158" width="20" height="20" rx="4" class="caja"/>
+<text x="200" y="173" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="212" y="158" width="20" height="20" rx="4" class="caja"/>
+<text x="222" y="173" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="234" y="158" width="20" height="20" rx="4" class="c-enl"/>
+<text x="244" y="173" class="t t-s t-mono k-enl t-b" text-anchor="middle">3</text>
+<rect x="256" y="158" width="20" height="20" rx="4" class="caja"/>
+<text x="266" y="173" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="286" y="173" class="t t-s t-mono t-m">1</text>
+<rect x="190" y="186" width="20" height="20" rx="4" class="caja"/>
+<text x="200" y="201" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="212" y="186" width="20" height="20" rx="4" class="caja"/>
+<text x="222" y="201" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="234" y="186" width="20" height="20" rx="4" class="caja"/>
+<text x="244" y="201" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="256" y="186" width="20" height="20" rx="4" class="c-enl"/>
+<text x="266" y="201" class="t t-s t-mono k-enl t-b" text-anchor="middle">4</text>
+<text x="286" y="201" class="t t-s t-mono t-m">1</text>
+<rect x="190" y="214" width="20" height="20" rx="4" class="caja"/>
+<text x="200" y="229" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="212" y="214" width="20" height="20" rx="4" class="caja"/>
+<text x="222" y="229" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="234" y="214" width="20" height="20" rx="4" class="caja"/>
+<text x="244" y="229" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="256" y="214" width="20" height="20" rx="4" class="caja"/>
+<text x="266" y="229" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="286" y="229" class="t t-s t-mono t-m">0</text>
+<rect x="190" y="242" width="20" height="20" rx="4" class="caja"/>
+<text x="200" y="257" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="212" y="242" width="20" height="20" rx="4" class="c-enl"/>
+<text x="222" y="257" class="t t-s t-mono k-enl t-b" text-anchor="middle">2</text>
+<rect x="234" y="242" width="20" height="20" rx="4" class="caja"/>
+<text x="244" y="257" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="256" y="242" width="20" height="20" rx="4" class="c-enl"/>
+<text x="266" y="257" class="t t-s t-mono k-enl t-b" text-anchor="middle">4</text>
+<text x="286" y="257" class="t t-s t-mono t-m">2</text>
+<rect x="190" y="270" width="20" height="20" rx="4" class="caja"/>
+<text x="200" y="285" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="212" y="270" width="20" height="20" rx="4" class="c-enl"/>
+<text x="222" y="285" class="t t-s t-mono k-enl t-b" text-anchor="middle">2</text>
+<rect x="234" y="270" width="20" height="20" rx="4" class="caja"/>
+<text x="244" y="285" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="256" y="270" width="20" height="20" rx="4" class="caja"/>
+<text x="266" y="285" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="286" y="285" class="t t-s t-mono t-m">1</text>
+<rect x="350" y="74" width="20" height="20" rx="4" class="caja"/>
+<text x="360" y="89" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="372" y="74" width="20" height="20" rx="4" class="caja"/>
+<text x="382" y="89" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="394" y="74" width="20" height="20" rx="4" class="caja"/>
+<text x="404" y="89" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="416" y="74" width="20" height="20" rx="4" class="caja"/>
+<text x="426" y="89" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="446" y="89" class="t t-s t-mono t-m">0</text>
+<rect x="350" y="102" width="20" height="20" rx="4" class="caja"/>
+<text x="360" y="117" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="372" y="102" width="20" height="20" rx="4" class="caja"/>
+<text x="382" y="117" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="394" y="102" width="20" height="20" rx="4" class="caja"/>
+<text x="404" y="117" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="416" y="102" width="20" height="20" rx="4" class="caja"/>
+<text x="426" y="117" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="446" y="117" class="t t-s t-mono t-m">0</text>
+<rect x="350" y="130" width="20" height="20" rx="4" class="caja"/>
+<text x="360" y="145" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="372" y="130" width="20" height="20" rx="4" class="caja"/>
+<text x="382" y="145" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="394" y="130" width="20" height="20" rx="4" class="caja"/>
+<text x="404" y="145" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="416" y="130" width="20" height="20" rx="4" class="caja"/>
+<text x="426" y="145" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="446" y="145" class="t t-s t-mono t-m">0</text>
+<rect x="350" y="158" width="20" height="20" rx="4" class="caja"/>
+<text x="360" y="173" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="372" y="158" width="20" height="20" rx="4" class="caja"/>
+<text x="382" y="173" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="394" y="158" width="20" height="20" rx="4" class="c-enl"/>
+<text x="404" y="173" class="t t-s t-mono k-enl t-b" text-anchor="middle">3</text>
+<rect x="416" y="158" width="20" height="20" rx="4" class="caja"/>
+<text x="426" y="173" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="446" y="173" class="t t-s t-mono t-m">1</text>
+<rect x="350" y="186" width="20" height="20" rx="4" class="caja"/>
+<text x="360" y="201" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="372" y="186" width="20" height="20" rx="4" class="c-enl"/>
+<text x="382" y="201" class="t t-s t-mono k-enl t-b" text-anchor="middle">2</text>
+<rect x="394" y="186" width="20" height="20" rx="4" class="caja"/>
+<text x="404" y="201" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="416" y="186" width="20" height="20" rx="4" class="caja"/>
+<text x="426" y="201" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="446" y="201" class="t t-s t-mono t-m">1</text>
+<rect x="350" y="214" width="20" height="20" rx="4" class="caja"/>
+<text x="360" y="229" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="372" y="214" width="20" height="20" rx="4" class="c-enl"/>
+<text x="382" y="229" class="t t-s t-mono k-enl t-b" text-anchor="middle">2</text>
+<rect x="394" y="214" width="20" height="20" rx="4" class="c-enl"/>
+<text x="404" y="229" class="t t-s t-mono k-enl t-b" text-anchor="middle">3</text>
+<rect x="416" y="214" width="20" height="20" rx="4" class="caja"/>
+<text x="426" y="229" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="446" y="229" class="t t-s t-mono t-m">2</text>
+<rect x="350" y="242" width="20" height="20" rx="4" class="caja"/>
+<text x="360" y="257" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="372" y="242" width="20" height="20" rx="4" class="caja"/>
+<text x="382" y="257" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="394" y="242" width="20" height="20" rx="4" class="caja"/>
+<text x="404" y="257" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="416" y="242" width="20" height="20" rx="4" class="caja"/>
+<text x="426" y="257" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="446" y="257" class="t t-s t-mono t-m">0</text>
+<rect x="350" y="270" width="20" height="20" rx="4" class="caja"/>
+<text x="360" y="285" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="372" y="270" width="20" height="20" rx="4" class="caja"/>
+<text x="382" y="285" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="394" y="270" width="20" height="20" rx="4" class="caja"/>
+<text x="404" y="285" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="416" y="270" width="20" height="20" rx="4" class="caja"/>
+<text x="426" y="285" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="446" y="285" class="t t-s t-mono t-m">0</text>
+<text x="540" y="56" class="t t-xs t-b t-m">ACIERTOS → PERMUTACIONES</text>
+<text x="540" y="92" class="t t-b t-mono">0</text>
+<rect x="564" y="78" width="234" height="20" rx="3" class="c-enl"/>
+<text x="804" y="93" class="t t-s t-mono">9</text>
+<text x="540" y="126" class="t t-b t-mono">1</text>
+<rect x="564" y="112" width="208" height="20" rx="3" class="c-enl"/>
+<text x="778" y="127" class="t t-s t-mono">8</text>
+<text x="540" y="160" class="t t-b t-mono">2</text>
+<rect x="564" y="146" width="156" height="20" rx="3" class="c-enl"/>
+<text x="726" y="161" class="t t-s t-mono">6</text>
+<text x="540" y="194" class="t t-b t-mono">3</text>
+<text x="570" y="195" class="t t-s t-mono">0</text>
+<text x="540" y="228" class="t t-b t-mono">4</text>
+<rect x="564" y="214" width="26" height="20" rx="3" class="c-enl"/>
+<text x="596" y="229" class="t t-s t-mono">1</text>
+<rect x="540" y="250" width="340" height="50" rx="8" class="caja"/>
+<text x="552" y="272" class="t t-s t-mono">casillas verdes: 8 + 2·6 + 4·1 = 24</text>
+<text x="552" y="290" class="t t-s t-mono t-b">E[X] = 24 / 24 = 1; cada columna: 6 verdes</text>
+</svg></div><figcaption><b>Las 24 maneras de sentar a 4 pasajeros.</b> Cada fila es una permutación: el número de la casilla es el pasajero sentado en ese asiento, y las casillas verdes son los pasajeros que quedaron en el suyo. A la derecha, cuántas permutaciones tienen 0, 1, 2, 3 o 4 aciertos: 9, 8, 6, 0 y 1. En total hay 24 casillas verdes, una por permutación en promedio: <span class="math">\mathbb{E}[X] = 24/24 = 1</span>. Cada columna tiene exactamente 6 verdes: es la cuenta <span class="math">\mathbb{E}[I_j] = 6/24 = 1/4</span>.</figcaption></figure><div class="lab" id="14-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Linealidad de la esperanza: cuántos pasajeros se sientan en su puesto si todos eligen al azar</h3></div><p class="hint">Mueve el número de asientos y pulsa «Una ronda» para ver una forma de sentarse, con los aciertos en verde. Después pulsa «1.000 rondas»: el histograma cuenta cuántas veces hubo 0, 1, 2, … aciertos, junto a la probabilidad exacta. Compara el promedio con 1 para 3 asientos y para 40. ¿Qué pasa con la barra del 0?</p><style>
+[id="14-lab-2"] .c14l2-vagon{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px;padding:10px;border:2px solid var(--line);border-radius:14px;background:var(--paper)}
+[id="14-lab-2"] .c14l2-vagon div{display:grid;justify-items:center;gap:1px;padding:4px 2px;border-radius:8px;border:1px solid var(--line);background:var(--card);font:600 .7rem var(--f-mono);color:var(--muted)}
+[id="14-lab-2"] .c14l2-vagon div b{font:800 .95rem var(--f-mono);color:var(--ink)}
+[id="14-lab-2"] .c14l2-vagon div.ok{background:var(--good-soft);border-color:var(--good)}
+[id="14-lab-2"] .c14l2-vagon div.ok b{color:var(--good)}
+[id="14-lab-2"] .c14l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:6px 0}
+[id="14-lab-2"] canvas{width:100%;display:block;border-radius:8px}
+[id="14-lab-2"] .c14l2-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="14-lab-2"] .c14l2-ley i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="c14l2-n">Asientos (y pasajeros) n</label><input type="range" id="c14l2-n" min="2" max="40" step="1" value="8"><output id="c14l2-nv">8</output></div>
+</div>
+<div class="btns"><button type="button" id="c14l2-una">Una ronda</button><button type="button" id="c14l2-mil">1.000 rondas</button><button type="button" id="c14l2-borrar">Borrar</button></div>
+<span class="c14l2-rot">El vagón: asiento (arriba) y pasajero que se sentó (número grande)</span>
+<div class="c14l2-vagon" id="c14l2-vagon" role="img" aria-label="Asientos del vagón con el pasajero sentado en cada uno; en verde los que quedaron en su propio asiento"></div>
+<span class="c14l2-rot">Cuántos pasajeros quedaron en su asiento</span>
+<canvas id="c14l2-cv" aria-label="Histograma del número de pasajeros en su asiento en las rondas simuladas, junto a la probabilidad exacta"></canvas>
+<div class="c14l2-ley" aria-hidden="true"><span><i style="background:var(--c-red)"></i>Frecuencia en las rondas</span><span><i style="background:var(--c-fis)"></i>Probabilidad exacta</span></div>
+<div class="readout texto" id="c14l2-out" aria-live="polite"></div></div><div class="prose"><p>La linealidad responde muchas preguntas que parecen difíciles. Si se colorea cada barrio de la ciudad de rojo o azul al azar, cada avenida une barrios de distinto color con probabilidad <span class="math">1/2</span>, así que el número esperado de avenidas «bicolores» es <span class="math">14 \cdot 1/2 = 7</span>, sin mirar cómo están conectados los barrios. Ese cálculo reaparece en la sección 5. El valor esperado de un producto, en cambio, no es el producto de los valores esperados salvo que las variables sean independientes: con <span class="math">X = Y</span> igual a la indicadora de una moneda, <span class="math">\mathbb{E}[XY] = 1/2</span> y <span class="math">\mathbb{E}[X]\,\mathbb{E}[Y] = 1/4</span>.</p></div></section>
+<section><h2>La paradoja del cumpleaños y las colisiones de <i>hashing</i></h2><div class="prose"><p>¿Cuántas personas tiene que haber en un salón para que sea más probable que no que dos cumplan años el mismo día? Con 365 días posibles, la intuición dice algo como 183. La respuesta es 23. No es una paradoja de verdad, pero sorprende tanto que se llama así.</p><p>La clave es contar parejas, no personas. Con 23 personas hay <span class="math">\binom{23}{2} = 253</span> parejas, y cada una coincide con probabilidad <span class="math">1/365</span>. Por la linealidad, el número esperado de parejas que coinciden es <span class="math">253/365 \approx 0{,}69</span>. Para la probabilidad exacta se cuenta el complemento.</p></div><div class="enunciado enunciado-teorema" id="teo-cumple"><p class="enunciado-t"><b>Teorema 14.7</b> <span class="nombre">(cumpleaños)</span></p><p>Se eligen <span class="math">k</span> valores al azar, independientes y uniformes, entre <span class="math">N</span> posibles. La probabilidad de que todos sean distintos es</p><div class="math-display">q(k, N) = \prod_{i=0}^{k-1}\left(1 - \frac{i}{N}\right) \le e^{-k(k-1)/(2N)}.</div><p>En consecuencia, si <span class="math">k \ge \tfrac12 + \sqrt{2N \ln 2 + \tfrac14}</span>, la probabilidad de alguna coincidencia es al menos <span class="math">1/2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-cumple">Teorema 14.7</a></summary><p>Los <span class="math">k</span> valores forman una sucesión de <span class="math">\Omega = \{1, \dots, N\}^k</span>, con <span class="math">N^k</span> resultados igual de probables. Las sucesiones sin repetición son <span class="math">N(N-1)\cdots(N-k+1)</span> (capítulo 2), así que</p><div class="math-display">q(k, N) = \frac{N(N-1)\cdots(N-k+1)}{N^k} = \prod_{i=0}^{k-1} \frac{N - i}{N} = \prod_{i=0}^{k-1} \left(1 - \frac{i}{N}\right).</div><p>La función <span class="math">e^{-x}</span> es convexa y su recta tangente en <span class="math">x = 0</span> es <span class="math">1 - x</span>, así que <span class="math">1 - x \le e^{-x}</span> para todo <span class="math">x</span>. Aplicándolo a cada factor,</p><div class="math-display">q(k, N) \le \prod_{i=0}^{k-1} e^{-i/N} = e^{-\sum_{i} i/N} = e^{-k(k-1)/(2N)}.</div><p>Esa cota es <span class="math">\le 1/2</span> cuando <span class="math">k(k-1) \ge 2N \ln 2</span>, y la desigualdad de segundo grado se cumple para <span class="math">k \ge \tfrac12 + \sqrt{2N\ln 2 + \tfrac14}</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">N = 365</span>, la cota pide <span class="math">k \ge 23{,}0</span> y la cuenta exacta da <span class="math">1 - q(23, 365) \approx 0{,}507</span>. Con 57 personas la probabilidad pasa del 99 %. La regla general es que las coincidencias aparecen alrededor de <span class="math">\sqrt{N}</span> elecciones, no de <span class="math">N</span>: aproximadamente <span class="math">1{,}18\sqrt{N}</span> para la mitad. Para las placas de Ciudad Ejemplo, <span class="math">N = 17.576.000</span> y basta asignar al azar <b>4.937</b> placas para que la probabilidad de repetir una pase del 50 %. Por eso la oficina no asigna al azar sin más: lleva un registro de las emitidas.</p></div><figure class="fig fig-comparacion" id="14-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 316" style="min-width:680px" role="img" aria-label="Gráfico de la probabilidad de al menos una coincidencia de cumpleaños entre k personas, de 1 a 60. La curva exacta, morada, cruza el 50 % en k = 23 y llega al 99 % en k = 57; la aproximación exponencial, punteada, va casi encima. A la derecha, cuántos valores al azar hacen falta para un 50 % de coincidencia: 23 con 365 días, 38 con 1.000 terminaciones, 4.937 con las placas, unos 77.000 con un hash de 32 bits y cantidades astronómicas con 128 y 256 bits.">
+<text x="20" y="26" class="t t-xs t-b t-m">PROBABILIDAD DE ALGUNA COINCIDENCIA ENTRE k PERSONAS (365 DÍAS)</text>
+<path d="M60 280L580 280" class="ln" style="stroke-opacity:.3"/>
+<text x="52" y="284" class="t t-s t-mono" text-anchor="end">0 %</text>
+<path d="M60 222.5L580 222.5" class="ln" style="stroke-opacity:.3"/>
+<text x="52" y="226.5" class="t t-s t-mono" text-anchor="end">25 %</text>
+<path d="M60 165L580 165" class="ln" style="stroke-opacity:.3"/>
+<text x="52" y="169" class="t t-s t-mono" text-anchor="end">50 %</text>
+<path d="M60 107.5L580 107.5" class="ln" style="stroke-opacity:.3"/>
+<text x="52" y="111.5" class="t t-s t-mono" text-anchor="end">75 %</text>
+<path d="M60 50L580 50" class="ln" style="stroke-opacity:.3"/>
+<text x="52" y="54" class="t t-s t-mono" text-anchor="end">100 %</text>
+<text x="60" y="298" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="146.667" y="298" class="t t-s t-mono" text-anchor="middle">10</text>
+<text x="233.333" y="298" class="t t-s t-mono" text-anchor="middle">20</text>
+<text x="320" y="298" class="t t-s t-mono" text-anchor="middle">30</text>
+<text x="406.667" y="298" class="t t-s t-mono" text-anchor="middle">40</text>
+<text x="493.333" y="298" class="t t-s t-mono" text-anchor="middle">50</text>
+<text x="580" y="298" class="t t-s t-mono" text-anchor="middle">60</text>
+<text x="320" y="316" class="t t-s t-m" text-anchor="middle">k (personas)</text>
+<path d="M60 165L580 165" class="ln ln-d"/>
+<path d="M259.333 280L259.333 50" class="ln ln-d"/>
+<path d="M60.0 280.0L64.3 280.0L68.7 280.0L73.0 279.8L77.3 279.4L81.7 278.8L86.0 278.1L90.3 277.3L94.7 276.3L99.0 275.1L103.3 273.8L107.7 272.3L112.0 270.7L116.3 269.0L120.7 267.1L125.0 265.1L129.3 263.0L133.7 260.8L138.0 258.4L142.3 255.9L146.7 253.3L151.0 250.6L155.3 247.8L159.7 244.9L164.0 242.0L168.3 238.9L172.7 235.7L177.0 232.5L181.3 229.2L185.7 225.9L190.0 222.5L194.3 219.1L198.7 215.6L203.0 212.0L207.3 208.5L211.7 204.9L216.0 201.2L220.3 197.6L224.7 194.0L229.0 190.3L233.3 186.7L237.7 183.0L242.0 179.4L246.3 175.8L250.7 172.1L255.0 168.6L259.3 165.0L263.7 161.5L268.0 158.0L272.3 154.5L276.7 151.1L281.0 147.7L285.3 144.4L289.7 141.1L294.0 137.9L298.3 134.8L302.7 131.7L307.0 128.6L311.3 125.6L315.7 122.7L320.0 119.8L324.3 117.1L328.7 114.3L333.0 111.7L337.3 109.1L341.7 106.6L346.0 104.1L350.3 101.8L354.7 99.5L359.0 97.2L363.3 95.1L367.7 93.0L372.0 90.9L376.3 89.0L380.7 87.1L385.0 85.3L389.3 83.5L393.7 81.8L398.0 80.2L402.3 78.6L406.7 77.1L411.0 75.7L415.3 74.3L419.7 73.0L424.0 71.7L428.3 70.5L432.7 69.4L437.0 68.3L441.3 67.2L445.7 66.2L450.0 65.3L454.3 64.4L458.7 63.5L463.0 62.7L467.3 61.9L471.7 61.2L476.0 60.5L480.3 59.8L484.7 59.2L489.0 58.6L493.3 58.0L497.7 57.5L502.0 57.0L506.3 56.5L510.7 56.1L515.0 55.7L519.3 55.3L523.7 54.9L528.0 54.6L532.3 54.2L536.7 53.9L541.0 53.6L545.3 53.4L549.7 53.1L554.0 52.9L558.3 52.7L562.7 52.5L567.0 52.3L571.3 52.1L575.7 52.0L580.0 51.8" class="ln" style="stroke:var(--c-fis);stroke-width:2;stroke-dasharray:6 5"/>
+<path d="M60.0 280.0L68.7 280.0L77.3 279.4L86.0 278.1L94.7 276.2L103.3 273.8L112.0 270.7L120.7 267.1L129.3 262.9L138.0 258.2L146.7 253.1L155.3 247.5L164.0 241.6L172.7 235.3L181.3 228.7L190.0 221.8L198.7 214.8L207.3 207.5L216.0 200.2L224.7 192.8L233.3 185.4L242.0 178.0L250.7 170.6L259.3 163.3L268.0 156.2L276.7 149.2L285.3 142.4L294.0 135.8L302.7 129.5L311.3 123.4L320.0 117.5L328.7 112.0L337.3 106.7L346.0 101.8L354.7 97.1L363.3 92.7L372.0 88.6L380.7 84.8L389.3 81.3L398.0 78.0L406.7 75.0L415.3 72.3L424.0 69.8L432.7 67.5L441.3 65.4L450.0 63.6L458.7 61.9L467.3 60.4L476.0 59.1L484.7 57.9L493.3 56.8L502.0 55.9L510.7 55.1L519.3 54.3L528.0 53.7L536.7 53.2L545.3 52.7L554.0 52.3L562.7 51.9L571.3 51.6L580.0 51.4" class="ln" style="stroke:var(--c-tra);stroke-width:2.6"/>
+<circle cx="259.3" cy="163.3" r="6" style="fill:var(--c-tra)"/>
+<text x="269.333" y="181.322" class="t t-s t-b k-tra">k = 23: 50,7 %</text>
+<text x="550" y="72.2718" class="t t-s t-m" text-anchor="end">k = 57: 99 %</text>
+<path d="M406.667 70L441.333 70" class="ln" style="stroke:var(--c-tra);stroke-width:2.6"/>
+<text x="447.333" y="74" class="t t-s">exacta</text>
+<path d="M406.667 90L441.333 90" class="ln" style="stroke:var(--c-fis);stroke-width:2;stroke-dasharray:6 5"/>
+<text x="447.333" y="94" class="t t-s">1 − e<tspan dy="-5" style="font-size:.72em">−k(k−1)/730</tspan></text>
+<rect x="610" y="50" width="270" height="230" rx="8" class="caja"/>
+<text x="624" y="74" class="t t-xs t-b t-m">LA REGLA DE LA RAÍZ: 50 % CERCA DE 1,18 √N</text>
+<text x="624" y="104" class="t t-s">365 días</text>
+<text x="866" y="104" class="t t-s t-mono t-b" text-anchor="end">23</text>
+<text x="624" y="132" class="t t-s">1.000 terminaciones</text>
+<text x="866" y="132" class="t t-s t-mono t-b" text-anchor="end">38</text>
+<text x="624" y="160" class="t t-s">17.576.000 placas</text>
+<text x="866" y="160" class="t t-s t-mono t-b" text-anchor="end">4.937</text>
+<text x="624" y="188" class="t t-s">hash de 32 bits</text>
+<text x="866" y="188" class="t t-s t-mono t-b" text-anchor="end">≈ 77.000</text>
+<text x="624" y="216" class="t t-s">hash de 128 bits</text>
+<text x="866" y="216" class="t t-s t-mono t-b" text-anchor="end">≈ 2,2 · 10<tspan dy="-5" style="font-size:.72em">19</tspan></text>
+<text x="624" y="244" class="t t-s">hash de 256 bits</text>
+<text x="866" y="244" class="t t-s t-mono t-b" text-anchor="end">≈ 4 · 10<tspan dy="-5" style="font-size:.72em">38</tspan></text>
+</svg></div><figcaption><b>La curva del cumpleaños.</b> Probabilidad de al menos una coincidencia entre <span class="math">k</span> personas con 365 días posibles, para <span class="math">k</span> de 1 a 60. La curva morada es la exacta, <span class="math">1 - q(k, 365)</span>; la punteada ámbar es la aproximación <span class="math">1 - e^{-k(k-1)/730}</span>, casi encima. La línea horizontal marca el 50 % y la vertical, <span class="math">k = 23</span>. Abajo, la misma regla de la raíz cuadrada para las placas y para funciones de dispersión de 32 y de 128 bits.</figcaption></figure><div class="lab" id="14-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La paradoja del cumpleaños: mueve el número de personas y compara la fórmula con mil simulaciones</h3></div><p class="hint">Elige el número de valores posibles (365 días, los 1.000 finales de una placa o un <i>hash</i> de 16 bits) y mueve <span class="math">k</span>. La curva es la probabilidad exacta de alguna coincidencia; el punto, tu <span class="math">k</span>. Pulsa «Simular 1.000 grupos» para sortear de verdad y ver la proporción con coincidencia sobre la curva. ¿Dónde cruza la curva el 50 %, y cuánto es eso comparado con <span class="math">\sqrt{N}</span>?</p><style>
+[id="14-lab-1"] canvas{width:100%;display:block;border-radius:8px}
+[id="14-lab-1"] .c14l1-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="14-lab-1"] .c14l1-ley i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+[id="14-lab-1"] .c14l1-ley i.p{background:none!important;border-top:2px dashed}
+[id="14-lab-1"] .c14l1-ley i.d{width:10px;height:10px;border-radius:50%}
+</style>
+<div class="btns" role="group" aria-label="Número de valores posibles N" id="c14l1-N">
+  <button type="button" data-n="365" aria-pressed="true">365 días</button>
+  <button type="button" data-n="1000" aria-pressed="false">1.000 terminaciones de placa</button>
+  <button type="button" data-n="65536" aria-pressed="false"><i>Hash</i> de 16 bits (65.536)</button>
+</div>
+<div class="ctls">
+  <div class="ctl"><label for="c14l1-k">k: cuántos valores se eligen al azar</label><input type="range" id="c14l1-k" min="2" max="80" step="1" value="23"><output id="c14l1-kv">23</output></div>
+</div>
+<div class="btns"><button type="button" id="c14l1-sim">Simular 1.000 grupos</button><button type="button" id="c14l1-borrar">Borrar simulaciones</button></div>
+<canvas id="c14l1-cv" aria-label="Curva de la probabilidad de al menos una coincidencia en función de k, con el punto elegido y las simulaciones"></canvas>
+<div class="c14l1-ley" aria-hidden="true"><span><i style="background:var(--c-tra)"></i>Exacta</span><span><i class="p" style="border-color:var(--c-fis)"></i>Aproximación 1 − e^(−k(k−1)/2N)</span><span><i class="d" style="background:var(--good)"></i>Simulación (1.000 grupos)</span></div>
+<div class="readout texto" id="c14l1-out" aria-live="polite"></div></div><div class="prose"><p>La misma cuenta gobierna las <b>funciones de dispersión</b> (<i>hash functions</i>), que convierten un dato en un número de tamaño fijo. Una <b>tabla de dispersión</b> (<i>hash table</i>) con <span class="math">m</span> casillas y <span class="math">n</span> claves tiene, por la linealidad, <span class="math">\binom{n}{2}/m</span> pares en colisión esperados; los diccionarios de Python, los <code>HashMap</code> de Java y los índices de las bases de datos se dimensionan con esta cuenta y resuelven las colisiones que igual ocurren. En criptografía, el cumpleaños fija la seguridad: una función de dispersión de <span class="math">b</span> bits tiene colisiones tras unas <span class="math">2^{b/2}</span> pruebas, y por eso se usan salidas de 256 bits, que exigen unas <span class="math">2^{128}</span>. Un identificador UUID versión 4 tiene 122 bits al azar: harían falta unos <span class="math">2{,}7 \cdot 10^{18}</span> para que la probabilidad de repetir uno llegara a la mitad.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El cumpleaños, las placas y una colisión de 32 bits</h3></div><p>Vas a calcular la probabilidad exacta del cumpleaños, comprobarla con una simulación y encontrar una colisión real en una función de dispersión recortada a 32 bits. Solo usa la biblioteca estándar de Python. Entra a <code>discretas</code> y activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>cumple.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Paradoja del cumpleanos: formula exacta, simulacion y una colision de 32 bits con SHA-256."""</span>
+<span class="ln">import hashlib</span>
+<span class="ln">import math</span>
+<span class="ln">import random</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def p_coincidencia(k, N):</span>
+<span class="ln">    return 1 - math.prod(1 - i / N for i in range(k))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def primer_k(N, objetivo=0.5):</span>
+<span class="ln">    k = 1</span>
+<span class="ln">    while p_coincidencia(k, N) &lt; objetivo:</span>
+<span class="ln">        k += 1</span>
+<span class="ln">    return k</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">rng = random.Random(2026)</span>
+<span class="ln">for k in (10, 23, 30, 57):</span>
+<span class="ln">    sim = sum(len(set(rng.randrange(365) for _ in range(k))) &lt; k for _ in range(10_000)) / 10_000</span>
+<span class="ln">    print(f"k = {k:2d}: exacta {p_coincidencia(k, 365):.3f}  simulada {sim:.3f}")</span>
+<span class="ln"></span>
+<span class="ln">placas = 26**3 * 10**3</span>
+<span class="ln">print(f"Placas al azar para 50 % de repetir una: {primer_k(placas):,}  (1,18*raiz(N) = {1.1774 * math.sqrt(placas):,.0f})")</span>
+<span class="ln"></span>
+<span class="ln">vistos = {}</span>
+<span class="ln">for i in range(10**7):</span>
+<span class="ln">    h = hashlib.sha256(f"placa-{i}".encode()).digest()[:4]</span>
+<span class="ln">    if h in vistos:</span>
+<span class="ln">        print(f"Colision de 32 bits tras {i + 1:,} entradas: {vistos[h]!r} y {'placa-' + str(i)!r} -&gt; {h.hex()}")</span>
+<span class="ln">        break</span>
+<span class="ln">    vistos[h] = f"placa-{i}"</span>
+<span class="ln">print(f"Prediccion: alrededor de {1.1774 * 2**16:,.0f} entradas para 50 %")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 33 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo (tarda unos segundos):</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python cumple.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cumple.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> las columnas exacta y simulada difieren en menos de un centésimo; las exactas son 0,117, 0,507, 0,706 y 0,990. Para las placas sale 4.937, junto a la aproximación 4.936. Después, el programa calcula SHA-256 de «placa-0», «placa-1», … y se queda con los primeros 4 bytes (32 bits): encuentra dos entradas distintas con los mismos 32 bits tras unas decenas de miles de intentos, del orden de las 77.000 que predice el teorema, y no de los 4.300 millones de valores posibles. El número exacto depende de las entradas; con el SHA-256 completo, de 256 bits, no encontrarías ninguna aunque probaras durante siglos.</p></div></section>
+<section><h2>El método probabilístico de Erdős: demostrar que algo existe sin construirlo</h2><div class="prose"><p>La linealidad tiene un corolario modesto con consecuencias enormes: una variable aleatoria no puede estar siempre por debajo de su promedio. Si <span class="math">\mathbb{E}[X] \ge t</span>, algún resultado <span class="math">\omega</span> cumple <span class="math">X(\omega) \ge t</span>; si todos fueran menores, el promedio también lo sería. Del mismo modo, si <span class="math">\mathbb{E}[X] &lt; 1</span> y <span class="math">X</span> toma valores naturales, algún resultado cumple <span class="math">X(\omega) = 0</span>. Eso permite demostrar que un objeto existe calculando un promedio, sin dar el objeto. La técnica se llama <b>método probabilístico</b> (<i>probabilistic method</i>), y Paul Erdős la convirtió en una herramienta central de la combinatoria.</p></div><div class="analogia"><b>Imagínalo así</b><p>Si el promedio de notas de un curso es 15, alguien sacó 15 o más. No sabes quién, pero sabes que existe. El método probabilístico inventa un «curso» de objetos al azar, calcula el promedio de lo que te interesa y concluye que algún objeto llega a ese promedio.</p></div><div class="prose"><p>El primer ejemplo es la ciudad. Se quiere dividir los ocho barrios en dos zonas de mantenimiento de modo que muchas avenidas crucen de una zona a la otra (por ejemplo, para que cada cuadrilla tenga trabajo en la frontera). Un <b>corte</b> (<i>cut</i>) de un grafo es una partición de sus vértices en dos lados, y su tamaño es el número de aristas entre los lados.</p></div><div class="enunciado enunciado-teorema" id="teo-corte"><p class="enunciado-t"><b>Teorema 14.8</b> <span class="nombre">(corte grande)</span></p><p>Todo grafo con <span class="math">m</span> aristas tiene un corte de tamaño al menos <span class="math">m/2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-corte">Teorema 14.8</a></summary><p>Se asigna cada vértice a un lado al azar, con probabilidad <span class="math">1/2</span>, independientemente. Para cada arista <span class="math">uv</span>, la indicadora <span class="math">I_{uv}</span> de «<span class="math">u</span> y <span class="math">v</span> quedaron en lados distintos» tiene esperanza <span class="math">1/2</span>: de las cuatro combinaciones de lados de <span class="math">u</span> y <span class="math">v</span>, dos los separan. El tamaño del corte es <span class="math">X = \sum_{uv} I_{uv}</span>, y por linealidad <span class="math">\mathbb{E}[X] = m/2</span>. Por lo tanto, algún corte tiene <span class="math">X \ge m/2</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con las 14 avenidas, el teorema garantiza una partición que corta al menos 7. La mejor corta 10: por ejemplo, Puerto, El Prado y San Rafael de un lado y los otros cinco barrios del otro. Encontrar el corte máximo en general es NP-difícil, pero el argumento dice dónde buscar, y una versión sin azar del mismo razonamiento, que pone cada vértice del lado que corta más aristas con los ya colocados, siempre logra <span class="math">m/2</span>.</p></div><figure class="fig fig-mapa" id="14-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 414" style="min-width:680px" role="img" aria-label="Mapa de Ciudad Ejemplo con sus ocho barrios y catorce avenidas con su largo en kilómetros. Puerto, El Prado y San Rafael están en ámbar y los otros cinco barrios en azul. Las diez avenidas que unen barrios de distinto color van en trazo grueso verde: Centro–Puerto, Centro–El Prado, Puerto–Mirador, Puerto–Bellavista, La Vega–El Prado, La Vega–San Rafael, El Prado–Los Cedros, San Rafael–Los Cedros, San Rafael–Bellavista y Mirador–San Rafael. Las cuatro restantes quedan dentro de una zona. Un reparto al azar corta 7 en promedio.">
+<text x="20" y="26" class="t t-xs t-b t-m">UN CORTE DE 10 DE LAS 14 AVENIDAS</text>
+<path d="M220 190L90 210" class="ln" style="stroke:var(--c-enl);stroke-width:4"/>
+<rect x="144" y="191" width="22" height="16" rx="4" class="caja"/>
+<text x="155" y="203" class="t t-xs t-mono" text-anchor="middle">3</text>
+<path d="M220 190L330 60" class="ln" style="stroke-width:1.6;stroke-opacity:.6"/>
+<rect x="264" y="116" width="22" height="16" rx="4" class="caja"/>
+<text x="275" y="128" class="t t-xs t-mono" text-anchor="middle">2</text>
+<path d="M220 190L390 170" class="ln" style="stroke-width:1.6;stroke-opacity:.6"/>
+<rect x="294" y="171" width="22" height="16" rx="4" class="caja"/>
+<text x="305" y="183" class="t t-xs t-mono" text-anchor="middle">4</text>
+<path d="M220 190L320 270" class="ln" style="stroke:var(--c-enl);stroke-width:4"/>
+<rect x="259" y="221" width="22" height="16" rx="4" class="caja"/>
+<text x="270" y="233" class="t t-xs t-mono" text-anchor="middle">5</text>
+<path d="M90 210L330 60" class="ln" style="stroke:var(--c-enl);stroke-width:4"/>
+<rect x="199" y="126" width="22" height="16" rx="4" class="caja"/>
+<text x="210" y="138" class="t t-xs t-mono" text-anchor="middle">4</text>
+<path d="M90 210L330 370" class="ln" style="stroke:var(--c-enl);stroke-width:4"/>
+<rect x="199" y="281" width="22" height="16" rx="4" class="caja"/>
+<text x="210" y="293" class="t t-xs t-mono" text-anchor="middle">6</text>
+<path d="M330 60L390 170" class="ln" style="stroke-width:1.6;stroke-opacity:.6"/>
+<rect x="349" y="106" width="22" height="16" rx="4" class="caja"/>
+<text x="360" y="118" class="t t-xs t-mono" text-anchor="middle">3</text>
+<path d="M390 170L320 270" class="ln" style="stroke:var(--c-enl);stroke-width:4"/>
+<rect x="344" y="211" width="22" height="16" rx="4" class="caja"/>
+<text x="355" y="223" class="t t-xs t-mono" text-anchor="middle">2</text>
+<path d="M390 170L610 210" class="ln" style="stroke:var(--c-enl);stroke-width:4"/>
+<rect x="489" y="181" width="22" height="16" rx="4" class="caja"/>
+<text x="500" y="193" class="t t-xs t-mono" text-anchor="middle">4</text>
+<path d="M320 270L470 290" class="ln" style="stroke:var(--c-enl);stroke-width:4"/>
+<rect x="384" y="271" width="22" height="16" rx="4" class="caja"/>
+<text x="395" y="283" class="t t-xs t-mono" text-anchor="middle">3</text>
+<path d="M610 210L470 290" class="ln" style="stroke:var(--c-enl);stroke-width:4"/>
+<rect x="529" y="241" width="22" height="16" rx="4" class="caja"/>
+<text x="540" y="253" class="t t-xs t-mono" text-anchor="middle">5</text>
+<path d="M610 210L330 370" class="ln" style="stroke:var(--c-enl);stroke-width:4"/>
+<rect x="459" y="281" width="22" height="16" rx="4" class="caja"/>
+<text x="470" y="293" class="t t-xs t-mono" text-anchor="middle">2</text>
+<path d="M470 290L330 370" class="ln" style="stroke-width:1.6;stroke-opacity:.6"/>
+<rect x="389" y="321" width="22" height="16" rx="4" class="caja"/>
+<text x="400" y="333" class="t t-xs t-mono" text-anchor="middle">6</text>
+<path d="M330 60L610 210" class="ln" style="stroke:var(--c-enl);stroke-width:4"/>
+<rect x="459" y="126" width="22" height="16" rx="4" class="caja"/>
+<text x="470" y="138" class="t t-xs t-mono" text-anchor="middle">7</text>
+<circle cx="90" cy="210" r="17" class="c-fis" style="stroke-width:2"/>
+<text x="90" y="215" class="t t-b k-fis" text-anchor="middle">P</text>
+<text x="90" y="242" class="t t-s" text-anchor="middle">Puerto</text>
+<circle cx="330" cy="60" r="17" class="c-red" style="stroke-width:2"/>
+<text x="330" y="65" class="t t-b k-red" text-anchor="middle">M</text>
+<text x="330" y="36" class="t t-s" text-anchor="middle">Mirador</text>
+<circle cx="610" cy="210" r="17" class="c-fis" style="stroke-width:2"/>
+<text x="610" y="215" class="t t-b k-fis" text-anchor="middle">R</text>
+<text x="610" y="242" class="t t-s" text-anchor="middle">San Rafael</text>
+<circle cx="330" cy="370" r="17" class="c-red" style="stroke-width:2"/>
+<text x="330" y="375" class="t t-b k-red" text-anchor="middle">B</text>
+<text x="330" y="402" class="t t-s" text-anchor="middle">Bellavista</text>
+<circle cx="220" cy="190" r="17" class="c-red" style="stroke-width:2"/>
+<text x="220" y="195" class="t t-b k-red" text-anchor="middle">C</text>
+<text x="220" y="166" class="t t-s" text-anchor="middle">Centro</text>
+<circle cx="390" cy="170" r="17" class="c-red" style="stroke-width:2"/>
+<text x="390" y="175" class="t t-b k-red" text-anchor="middle">V</text>
+<text x="412" y="154" class="t t-s" text-anchor="start">La Vega</text>
+<circle cx="320" cy="270" r="17" class="c-fis" style="stroke-width:2"/>
+<text x="320" y="275" class="t t-b k-fis" text-anchor="middle">D</text>
+<text x="320" y="304" class="t t-s" text-anchor="middle">El Prado</text>
+<circle cx="470" cy="290" r="17" class="c-red" style="stroke-width:2"/>
+<text x="470" y="295" class="t t-b k-red" text-anchor="middle">E</text>
+<text x="470" y="322" class="t t-s" text-anchor="middle">Los Cedros</text>
+<rect x="660" y="50" width="220" height="300" rx="8" class="caja"/>
+<text x="674" y="74" class="t t-xs t-b t-m">ZONAS</text>
+<circle cx="682" cy="96" r="7" class="c-fis"/>
+<text x="696" y="100" class="t t-s">Puerto, El Prado,</text>
+<text x="696" y="116" class="t t-s">San Rafael</text>
+<circle cx="682" cy="138" r="7" class="c-red"/>
+<text x="696" y="142" class="t t-s">los otros cinco</text>
+<path d="M674 168L694 168" class="ln" style="stroke:var(--c-enl);stroke-width:4"/>
+<text x="702" y="172" class="t t-s t-b k-enl">cruzan: 10</text>
+<path d="M674 192L694 192" class="ln" style="stroke-width:1.6;stroke-opacity:.6"/>
+<text x="702" y="196" class="t t-s">dentro: 4</text>
+<text x="674" y="228" class="t t-s t-mono">Al azar: 14 · ½ = 7</text>
+<text x="674" y="248" class="t t-s">en promedio, así que</text>
+<text x="674" y="266" class="t t-s">existe uno con ≥ 7.</text>
+<text x="674" y="296" class="t t-s t-b">El mejor posible: 10</text>
+<text x="674" y="316" class="t t-xs t-m">(los números son km)</text>
+</svg></div><figcaption><b>Un corte de 10 avenidas en Ciudad Ejemplo.</b> Los ocho barrios con sus 14 avenidas. Puerto, El Prado y San Rafael (ámbar) forman una zona y los otros cinco (azul) la otra. Las 10 avenidas que cruzan de una zona a otra están en trazo grueso verde; las 4 que quedan dentro de una zona, en gris. Un reparto al azar corta 7 en promedio; el teorema asegura que existe uno con al menos 7, y este, que corta 10, es el mejor posible.</figcaption></figure><div class="prose"><p>El segundo ejemplo es el que hizo famosa la técnica. El capítulo 3 mostró que entre seis personas siempre hay tres que se conocen todas o tres que no se conocen ninguna: el <b>número de Ramsey</b> <span class="math">R(3, 3)</span> es 6. En general, <span class="math">R(k, k)</span> es el menor <span class="math">n</span> tal que toda coloración de las aristas de <span class="math">K_n</span> con dos colores tiene un <span class="math">K_k</span> de un solo color. Para probar que <span class="math">R(k, k) &gt; n</span> hay que mostrar una coloración de <span class="math">K_n</span> sin <span class="math">K_k</span> monocromático. Para <span class="math">k</span> grande nadie sabe construirlas, pero Erdős probó en 1947 que existen.</p></div><div class="enunciado enunciado-teorema" id="teo-erdos"><p class="enunciado-t"><b>Teorema 14.9</b> <span class="nombre">(Erdős, 1947)</span></p><p>Para todo <span class="math">k \ge 3</span>, <span class="math">R(k, k) &gt; \lfloor 2^{k/2} \rfloor</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-erdos">Teorema 14.9</a></summary><p>Sea <span class="math">n = \lfloor 2^{k/2} \rfloor</span>. Se colorea cada arista de <span class="math">K_n</span> de rojo o azul al azar, con probabilidad <span class="math">1/2</span> e independientemente. Para cada conjunto <span class="math">S</span> de <span class="math">k</span> vértices, sus <span class="math">\binom{k}{2}</span> aristas son todas rojas con probabilidad <span class="math">2^{-\binom{k}{2}}</span> y todas azules con la misma probabilidad, así que <span class="math">P(S \text{ monocromático}) = 2^{1 - \binom{k}{2}}</span>. Sea <span class="math">X</span> el número de conjuntos monocromáticos; por linealidad,</p><div class="math-display">\mathbb{E}[X] = \binom{n}{k}\, 2^{1 - \binom{k}{2}}.</div><p>Acotamos: <span class="math">\binom{n}{k} \le \frac{n^k}{k!}</span> y <span class="math">n^k \le 2^{k^2/2}</span>, así que</p><div class="math-display">\mathbb{E}[X] \le \frac{2^{k^2/2}}{k!}\, 2^{1 - k(k-1)/2} = \frac{2^{1 + k/2}}{k!}.</div><p>Para <span class="math">k = 3</span> esto vale <span class="math">2^{2{,}5}/6 \approx 0{,}94 &lt; 1</span>, y al pasar de <span class="math">k</span> a <span class="math">k + 1</span> el cociente se multiplica por <span class="math">\sqrt 2/(k+1) &lt; 1</span>; luego <span class="math">\mathbb{E}[X] &lt; 1</span> para todo <span class="math">k \ge 3</span>. Entonces alguna coloración tiene <span class="math">X = 0</span>: es una coloración de <span class="math">K_n</span> sin <span class="math">K_k</span> monocromático, y <span class="math">R(k, k) &gt; n</span>.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="14-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 314" style="min-width:680px" role="img" aria-label="Cuatro pasos del argumento de Erdős: colorear al azar cada arista de Kn, contar con indicadoras los conjuntos de k vértices monocromáticos, calcular por linealidad que su número esperado es menor que 1 cuando n es la parte entera de 2 a la k/2, y concluir que alguna coloración no tiene ninguno, así que R(k, k) es mayor que n. Abajo, una tabla con la cota de Erdős y lo que se sabe: R(3,3) = 6, R(4,4) = 18 y R(5,5) entre 43 y 46.">
+<defs><marker id="c14d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">EL ARGUMENTO DE ERDŐS (1947): UN PROMEDIO MENOR QUE 1 OBLIGA A QUE EXISTA UN CERO</text>
+<rect x="20" y="44" width="200" height="108" rx="10" class="c-red"/>
+<text x="32" y="68" class="t t-b k-red">① Colorea al azar</text>
+<text x="32" y="92" class="t t-s">cada arista de Kₙ,</text>
+<text x="32" y="110" class="t t-s">roja o azul con ½,</text>
+<text x="32" y="128" class="t t-s">independientes</text>
+<path d="M220 98L238 98" class="ln" marker-end="url(#c14d6-muted)" style="stroke-width:1.8"/>
+<rect x="240" y="44" width="200" height="108" rx="10" class="c-tra"/>
+<text x="252" y="68" class="t t-b k-tra">② Indicadoras</text>
+<text x="252" y="92" class="t t-s">X = Σ 1[S monocromático]</text>
+<text x="252" y="110" class="t t-s">sobre los C(n, k)</text>
+<text x="252" y="128" class="t t-s">conjuntos S de k</text>
+<path d="M440 98L458 98" class="ln" marker-end="url(#c14d6-muted)" style="stroke-width:1.8"/>
+<rect x="460" y="44" width="200" height="108" rx="10" class="c-fis"/>
+<text x="472" y="68" class="t t-b k-fis">③ Linealidad</text>
+<text x="472" y="92" class="t t-s">E[X] = C(n,k) · 2<tspan dy="-5" style="font-size:.72em">1−C(k,2)</tspan></text>
+<text x="472" y="110" class="t t-s">≤ 2<tspan dy="-5" style="font-size:.72em">1+k/2</tspan><tspan dy="5"> / k!</tspan></text>
+<text x="472" y="128" class="t t-s">&lt; 1 si n = ⌊2<tspan dy="-5" style="font-size:.72em">k/2</tspan><tspan dy="5">⌋</tspan></text>
+<path d="M660 98L678 98" class="ln" marker-end="url(#c14d6-muted)" style="stroke-width:1.8"/>
+<rect x="680" y="44" width="200" height="108" rx="10" class="c-enl"/>
+<text x="692" y="68" class="t t-b k-enl">④ Existe un cero</text>
+<text x="692" y="92" class="t t-s">si E[X] &lt; 1, alguna</text>
+<text x="692" y="110" class="t t-s">coloración tiene X = 0:</text>
+<text x="692" y="128" class="t t-s">R(k, k) &gt; n</text>
+<rect x="20" y="170" width="860" height="130" rx="8" class="caja"/>
+<text x="36" y="194" class="t t-xs t-b t-m">LO QUE SE SABE DE R(k, k)</text>
+<text x="36" y="218" class="t t-s t-b t-m">k</text>
+<text x="110" y="218" class="t t-s t-b t-m">cota de Erdős: R(k,k) &gt; ⌊2<tspan dy="-5" style="font-size:.72em">k/2</tspan><tspan dy="5">⌋</tspan></text>
+<text x="520" y="218" class="t t-s t-b t-m">valor conocido</text>
+<text x="36" y="242" class="t t-s t-mono">3</text>
+<text x="110" y="242" class="t t-s t-mono">&gt; 2</text>
+<text x="520" y="242" class="t t-s">R(3,3) = 6 (capítulo 3)</text>
+<text x="36" y="262" class="t t-s t-mono">4</text>
+<text x="110" y="262" class="t t-s t-mono">&gt; 4</text>
+<text x="520" y="262" class="t t-s">R(4,4) = 18 (1955)</text>
+<text x="36" y="282" class="t t-s t-mono">5</text>
+<text x="110" y="282" class="t t-s t-mono">&gt; 5</text>
+<text x="520" y="282" class="t t-s">43 ≤ R(5,5) ≤ 46: abierto</text>
+</svg></div><figcaption><b>El argumento de Erdős en cuatro pasos.</b> ① Colorear al azar cada arista de <span class="math">K_n</span>. ② Contar con indicadoras los conjuntos de <span class="math">k</span> vértices monocromáticos. ③ Calcular por linealidad su número esperado y mostrar que es menor que 1. ④ Concluir que alguna coloración no tiene ninguno. Abajo, lo que se sabe de <span class="math">R(k, k)</span>: la cota de Erdős frente a los valores conocidos, <span class="math">R(3,3) = 6</span>, <span class="math">R(4,4) = 18</span>, y <span class="math">R(5,5)</span> entre 43 y 46.</figcaption></figure><div class="prose"><p>La cota de Erdős sigue siendo, salvo factores menores, la mejor cota inferior conocida, y nadie sabe construir explícitamente coloraciones tan buenas: es el ejemplo clásico de un objeto que se sabe que existe y no se sabe encontrar. Por el lado de arriba, en 2023 Marcelo Campos, Simon Griffiths, Robert Morris y Julian Sahasrabudhe probaron que <span class="math">R(k, k) \le (4 - \varepsilon)^k</span> para un <span class="math">\varepsilon &gt; 0</span> fijo, la primera mejora exponencial en casi noventa años. Y el valor exacto de <span class="math">R(5, 5)</span> sigue abierto.</p></div></section>
+<section><h2>Las distribuciones y la estadística a fondo están en Probabilidad y estadística</h2><div class="prose"><p>Este capítulo trabajó sobre espacios finitos y con la esperanza como herramienta de conteo. Muchas preguntas piden más: la <b>varianza</b> (<i>variance</i>), que mide cuánto se aleja una variable de su esperanza; las <b>distribuciones</b> (<i>distributions</i>) con nombre propio, como la binomial (cuántos aciertos en <span class="math">n</span> intentos independientes), la geométrica (cuántos intentos hasta el primer acierto) o la de Poisson, a la que se acerca el número de pasajeros en su asiento; las desigualdades de concentración, que dicen que una suma de muchas variables independientes rara vez se aleja de su esperanza, y los espacios infinitos y continuos. Todo eso está en <a href="https://aaramirez.github.io/mate-probabilidad/temario.html" target="_blank" rel="noopener">Probabilidad</a>, y los algoritmos que usan el azar (el <i>quicksort</i> aleatorio, las pruebas de primalidad, las estructuras de datos probabilísticas) están en <a href="https://aaramirez.github.io/algoritmos-avanzados/temario.html" target="_blank" rel="noopener">Algoritmos avanzados</a>.</p><p>Una advertencia técnica cierra el capítulo. El azar de una computadora es casi siempre un <b>generador pseudoaleatorio</b> (<i>pseudorandom number generator</i>): una fórmula determinista que, a partir de una semilla, produce números que pasan las pruebas estadísticas. El módulo <code>random</code> de Python usa el algoritmo Mersenne Twister, excelente para simular y reproducible con la misma semilla, pero predecible: quien observe suficientes salidas puede reconstruir su estado y anticipar las siguientes. Para claves, contraseñas o sorteos que importan se usa el módulo <code>secrets</code>, que toma el azar del sistema operativo. Si la oficina de tránsito sorteara placas con <code>random</code>, un vecino con paciencia podría predecir la próxima.</p></div><div class="ml"><b>En la práctica</b><p><b>La linealidad en las pruebas A/B y en los sistemas.</b> Cuando una tienda en línea prueba dos versiones de una página, mide la esperanza de una suma (compras por visita) y usa la linealidad para combinar días y segmentos sin preocuparse por las dependencias. Los sistemas distribuidos usan el cumpleaños para elegir el tamaño de los identificadores: los UUID, los identificadores de <i>commit</i> de Git y las claves de caché tienen tantos bits como para que una colisión sea astronómicamente improbable. Y el método probabilístico tiene versiones algorítmicas: si el promedio de una construcción al azar es bueno, sortear unas pocas veces suele bastar, y el <b>método de las esperanzas condicionales</b> (<i>method of conditional expectations</i>) convierte el sorteo en un algoritmo determinista, como el del corte de <span class="math">m/2</span> aristas.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio"><p class="enunciado-t"><b>Ejercicio 14.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Una placa se elige al azar. ¿Qué probabilidad tiene de que sus tres cifras sumen 27? ¿Y de que la primera letra sea una vocal dado que las tres letras son iguales?</p></div><details class="pista"><summary>Pista</summary><p>Solo 999 suma 27. En la segunda, condicionar a «tres letras iguales» deja 26 tipos de letras igual de probables.</p></details><details class="solucion"><summary>Solución</summary><p>Solo la terminación 999 suma 27: <span class="math">1/1.000</span>. Dado que las tres letras son iguales, la letra es una de 26 con igual probabilidad, y 5 son vocales: <span class="math">5/26</span>.</p></details><div class="ejercicio"><p class="enunciado-t"><b>Ejercicio 14.2</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Se lanzan <span class="math">n</span> monedas. ¿Cuál es el número esperado de rachas, es decir, de bloques maximales de resultados iguales seguidos? (Por ejemplo, CCSCC tiene 3.)</p></div><details class="pista"><summary>Pista</summary><p>El número de rachas es 1 más el número de posiciones <span class="math">i</span> con resultado distinto del de la posición <span class="math">i + 1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Para <span class="math">i = 1, \dots, n - 1</span>, sea <span class="math">I_i</span> la indicadora de que las monedas <span class="math">i</span> e <span class="math">i + 1</span> difieren, con esperanza <span class="math">1/2</span>. Rachas <span class="math">= 1 + \sum I_i</span>, y por linealidad la esperanza es <span class="math">1 + (n - 1)/2 = (n + 1)/2</span>.</p></details><div class="ejercicio"><p class="enunciado-t"><b>Ejercicio 14.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">A</span> y <span class="math">B</span> son independientes, también lo son <span class="math">A</span> y el complemento de <span class="math">B</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">P(A) = P(A \cap B) + P(A \cap B^c)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P(A \cap B^c) = P(A) - P(A \cap B) = P(A) - P(A)P(B) = P(A)(1 - P(B)) = P(A)\,P(B^c)</span>.</p></details><div class="ejercicio"><p class="enunciado-t"><b>Ejercicio 14.4</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En un <b>torneo</b> de <span class="math">n</span> jugadores, cada par juega una vez y uno de los dos gana. Un <b>orden hamiltoniano</b> es un orden <span class="math">v_1, \dots, v_n</span> de los jugadores en el que cada <span class="math">v_i</span> le ganó a <span class="math">v_{i+1}</span>. Demuestra que existe un torneo de <span class="math">n</span> jugadores con al menos <span class="math">n!/2^{n-1}</span> órdenes hamiltonianos.</p></div><details class="pista"><summary>Pista</summary><p>Para cada una de las <span class="math">n!</span> permutaciones, la indicadora de «cada uno le ganó al siguiente» tiene esperanza <span class="math">2^{-(n-1)}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>En un torneo al azar, cada partido se decide con probabilidad <span class="math">1/2</span> independientemente. Un orden fijo exige <span class="math">n - 1</span> resultados concretos, con probabilidad <span class="math">2^{-(n-1)}</span>. Por linealidad, el número esperado de órdenes que funcionan es <span class="math">n!/2^{n-1}</span>, y por lo tanto algún torneo tiene al menos esa cantidad. (Szele lo probó en 1943, en uno de los primeros usos del método probabilístico.)</p></details></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Sobre un conjunto finito, la probabilidad es contar con pesos: casos favorables sobre casos posibles cuando todo es igual de probable. Saber algo restringe el espacio (probabilidad condicional), y Bayes invierte la condicional sin olvidar la proporción de partida. Una variable aleatoria es una función sobre los resultados y su esperanza, un promedio; la linealidad deja sumar esperanzas aunque las variables dependan entre sí, y con indicadoras resuelve los pasajeros, el cumpleaños y las colisiones de dispersión, que aparecen cerca de <span class="math">\sqrt N</span> y no de <span class="math">N</span>. Como algún resultado alcanza el promedio, un promedio favorable demuestra que un objeto existe: es el método probabilístico de Erdős. La esperanza de una suma es la suma de las esperanzas, aunque las variables dependan entre sí.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué probabilidad tiene una placa al azar de terminar en un número par?</summary><p>1/2: la última cifra es una de 10 igual de probables, y 5 son pares.</p></details><details><summary>¿Son independientes «la primera letra es A» y «la última cifra es 7» en una placa al azar?</summary><p>Sí: cada combinación de primera letra y última cifra aparece en el mismo número de placas, así que P(ambos) = (1/26)(1/10).</p></details><details><summary>Si el sensor de los semáforos diera falsas alarmas solo el 1 % de las veces, ¿qué probabilidad tendría una alarma de ser real?</summary><p>0,019 / (0,019 + 0,0098) ≈ 0,66: la tasa de falsas alarmas importa tanto como la de aciertos.</p></details><details><summary>¿Por qué el número esperado de pasajeros en su asiento es 1 aunque las indicadoras no sean independientes?</summary><p>Porque la linealidad de la esperanza no necesita independencia: es solo reordenar una suma finita.</p></details><details><summary>¿Cuántos pares en colisión se esperan con 1.000 claves en una tabla de 1.000.000 de casillas?</summary><p>C(1.000, 2)/10⁶ = 499.500/10⁶ ≈ 0,5.</p></details><details><summary>¿Qué asegura el teorema del corte en un grafo con 14 aristas, y cuánto vale el mejor corte de Ciudad Ejemplo?</summary><p>Que existe un corte con al menos 7 aristas; el mejor de la ciudad corta 10.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la desigualdad de Chebyshev y qué dice sobre cuánto se aleja una variable de su esperanza?<small>Pista: busca «Chebyshev inequality variance».</small></li><li>¿Qué es el lema local de Lovász y cómo mejora el método probabilístico cuando los eventos malos son casi independientes?<small>Pista: busca «Lovász local lemma Erdős 1975».</small></li><li>¿Qué es un filtro de Bloom y cómo usa varias funciones de dispersión para responder «quizás está» o «seguro que no»?<small>Pista: busca «Bloom filter false positive rate».</small></li><li>¿Cómo se reconstruye el estado del Mersenne Twister a partir de 624 salidas?<small>Pista: busca «Mersenne Twister untemper state recovery 624».</small></li><li>¿Qué es el problema del coleccionista de cupones y cuántas compras se esperan para completar un álbum?<small>Pista: busca «coupon collector problem harmonic number».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Probabilistic_method" target="_blank" rel="noopener">Probabilistic method (Wikipedia) <small>el método probabilístico, con la cota de Erdős (1947) para los números de Ramsey y la referencia a su artículo, en inglés</small></a><a class="vid" href="https://www.paulgraham.com/spam.html" target="_blank" rel="noopener">A Plan for Spam <small>el ensayo de Paul Graham (2002) sobre el filtro bayesiano, en inglés</small></a><a class="vid" href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf" target="_blank" rel="noopener">Mathematics for Computer Science <small>el libro libre de Lehman, Leighton y Meyer (MIT), parte de probabilidad, en inglés</small></a><a class="vid" href="https://docs.python.org/3/library/secrets.html" target="_blank" rel="noopener">Módulo secrets de Python <small>por qué no usar <code>random</code> para claves y sorteos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="14-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  const L=window.Lab;
+  const nIn=q('#c14l2-n'),vag=q('#c14l2-vagon');
+  const nf=(x,d=0)=>{const s=x.toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return s.join(',');};
+  let n=8,cuenta=[],rondas=0,suma=0,ultima=null;
+  function fact(k){let f=1;for(let i=2;i<=k;i++)f*=i;return f;}
+  // P(K=j) = (1/j!) * sum_{i=0}^{n-j} (-1)^i / i!
+  function exacta(j){if(j>n)return 0;let s=0;for(let i=0;i<=n-j;i++)s+=(i%2?-1:1)/fact(i);return s/fact(j);}
+  function permutar(){const a=Array.from({length:n},(_,i)=>i+1);for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  function registrar(p){let k=0;p.forEach((x,i)=>{if(x===i+1)k++;});cuenta[k]=(cuenta[k]||0)+1;rondas++;suma+=k;return k;}
+  function reiniciar(){n=+nIn.value;q('#c14l2-nv').textContent=n;cuenta=[];rondas=0;suma=0;ultima=null;pintar();}
+  function pintar(){
+    vag.innerHTML='';
+    for(let i=0;i<n;i++){const d=document.createElement('div');const x=ultima?ultima[i]:'·';
+      d.innerHTML=`<span>${i+1}</span><b>${x}</b>`;if(ultima&&x===i+1)d.className='ok';vag.appendChild(d);}
+    redraw();
+    const out=q('#c14l2-out');
+    const k=ultima?ultima.filter((x,i)=>x===i+1).length:null;
+    let h=ultima?`<span>Esta ronda: <b>${k}</b> pasajero${k===1?'':'s'} en su asiento.</span>`:'<span>Pulsa «Una ronda» para sentar a los pasajeros al azar.</span>';
+    if(rondas){const media=suma/rondas;
+      h+=`<span class="big">Promedio en ${nf(rondas)} rondas: ${nf(media,3)} pasajeros en su asiento (la linealidad dice 1, para cualquier n).</span>`;
+      h+=`<span>Nadie en su asiento: ${nf(100*(cuenta[0]||0)/rondas,1)} % en las rondas, ${nf(100*exacta(0),1)} % exacto (los desarreglos del capítulo 3; 1/e ≈ 36,8 %).</span>`;}
+    out.innerHTML=h;
+  }
+  const redraw=L.canvasWidget(q('#c14l2-cv'),w=>w<500?0.6:0.36,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const J=Math.min(n,7),pl=40,pr=10,pt=12,pb=26,pw=w-pl-pr,ph=h-pt-pb;
+    const ult=j=>j===J&&n>J;
+    const fr=j=>{if(!rondas)return 0;let c=0;for(let i=j;i<=(ult(j)?n:j);i++)c+=cuenta[i]||0;return c/rondas;};
+    const ex=j=>{let c=0;for(let i=j;i<=(ult(j)?n:j);i++)c+=exacta(i);return c;};
+    let ymax=0.45;for(let j=0;j<=J;j++)ymax=Math.max(ymax,ex(j),fr(j));
+    ymax=Math.ceil(ymax*10)/10;
+    const Y=y=>pt+ph*(1-y/ymax),bw=pw/(J+1);
+    ctx.font='11px '+L.tok('--f-mono');ctx.fillStyle=L.tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let y=0;y<=ymax+1e-9;y+=0.1){ctx.strokeStyle=L.tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pl,Y(y));ctx.lineTo(w-pr,Y(y));ctx.stroke();ctx.fillText(nf(y,1),pl-5,Y(y));}
+    ctx.textAlign='center';ctx.textBaseline='top';
+    for(let j=0;j<=J;j++){
+      const x=pl+j*bw;
+      if(rondas){const f=fr(j);ctx.fillStyle=L.tok('--c-red');ctx.globalAlpha=.75;ctx.fillRect(x+bw*0.18,Y(f),bw*0.42,Y(0)-Y(f));ctx.globalAlpha=1;}
+      const e=ex(j);ctx.fillStyle=L.tok('--c-fis');ctx.fillRect(x+bw*0.62,Y(e),bw*0.2,Y(0)-Y(e));
+      ctx.fillStyle=L.tok('--muted');ctx.fillText(ult(j)?j+'+':String(j),x+bw/2,Y(0)+6);
+    }
+  });
+  q('#c14l2-una').addEventListener('click',()=>{ultima=permutar();registrar(ultima);pintar();});
+  q('#c14l2-mil').addEventListener('click',()=>{for(let r=0;r<1000;r++){const p=permutar();registrar(p);ultima=p;}pintar();});
+  q('#c14l2-borrar').addEventListener('click',reiniciar);
+  nIn.addEventListener('input',reiniciar);
+  reiniciar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="14-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const L=window.Lab;
+  const kIn=q('#c14l1-k');
+  const nf=(x,d=0)=>{const s=x.toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return s.join(',');};
+  let N=365,sims=[];
+  const exacta=(k,N)=>{let p=1;for(let i=0;i<k;i++)p*=1-i/N;return 1-p;};
+  const aprox=(k,N)=>1-Math.exp(-k*(k-1)/(2*N));
+  function kmax(){return Math.max(20,Math.ceil(3.4*Math.sqrt(N)));}
+  function mitad(){let k=1;while(exacta(k,N)<0.5)k++;return k;}
+  function poner(n){N=n;sims=[];
+    raiz.querySelectorAll('#c14l1-N button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===N?'true':'false'));
+    kIn.max=kmax();kIn.value=Math.min(+kIn.value,kIn.max);if(N!==365)kIn.value=mitad();actualizar();}
+  function simular(){
+    const k=+kIn.value;let con=0;const vistos=new Uint32Array(N);let marca=0;
+    for(let g=0;g<1000;g++){marca++;let hay=false;
+      for(let i=0;i<k;i++){const v=Math.floor(Math.random()*N);if(vistos[v]===marca){hay=true;break;}vistos[v]=marca;}
+      if(hay)con++;}
+    sims=sims.filter(s=>s.k!==k);sims.push({k,f:con/1000});actualizar();
+  }
+  function actualizar(){
+    const k=+kIn.value;q('#c14l1-kv').textContent=k;redraw();
+    const pe=exacta(k,N),pa=aprox(k,N),m=mitad(),pares=k*(k-1)/2,s=sims.find(s=>s.k===k);
+    q('#c14l1-out').innerHTML=`<span class="big">Con k = ${k} entre N = ${nf(N)}: P(alguna coincidencia) = ${nf(100*pe,1)} %</span>`+
+      `<span>Aproximación: ${nf(100*pa,1)} % · pares posibles: C(${k}, 2) = ${nf(pares)} · pares que coinciden, en promedio: ${nf(pares/N,2)}</span>`+
+      (s?`<span>Simulación: ${s.f*1000} de 1.000 grupos tuvieron una coincidencia (${nf(100*s.f,1)} %). La diferencia con la exacta es ruido de muestreo, de unos ±3 puntos.</span>`:'<span>Pulsa «Simular 1.000 grupos» para sortear de verdad con este k.</span>')+
+      `<span>La curva cruza el 50 % en k = ${m}; √N = ${nf(Math.sqrt(N),1)} y 1,18·√N = ${nf(1.1774*Math.sqrt(N),1)}. Las coincidencias aparecen cerca de √N, no de N.</span>`;
+  }
+  const redraw=L.canvasWidget(q('#c14l1-cv'),w=>w<500?0.75:0.48,(ctx,w,h)=>{
+    const K=kmax();
+    const F=L.frame(ctx,w,h,{x0:0,x1:K,y0:0,y1:1,pad:{l:40,r:14,t:12,b:28}});
+    ctx.strokeStyle=L.tok('--muted');ctx.setLineDash([4,4]);ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0.5));ctx.lineTo(F.X(K),F.Y(0.5));ctx.stroke();
+    const m=mitad();ctx.beginPath();ctx.moveTo(F.X(m),F.Y(0));ctx.lineTo(F.X(m),F.Y(1));ctx.stroke();ctx.setLineDash([]);
+    L.curve(ctx,F,x=>aprox(x,N),L.tok('--c-fis'),2,[6,5]);
+    // exacta (escalonada en enteros, se dibuja como poligonal)
+    ctx.strokeStyle=L.tok('--c-tra');ctx.lineWidth=2.4;ctx.beginPath();
+    for(let k=0;k<=K;k++){const x=F.X(k),y=F.Y(exacta(k,N));k?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+    sims.forEach(s=>L.dot(ctx,F.X(s.k),F.Y(s.f),L.tok('--good'),5));
+    const k=+kIn.value;L.ring(ctx,F.X(k),F.Y(exacta(k,N)),L.tok('--c-tra'),L.tok('--card'));
+    L.label(ctx,'k = '+m,F.X(m)+5,F.Y(0.08),L.tok('--muted'));
+  });
+  raiz.querySelectorAll('#c14l1-N button').forEach(b=>b.addEventListener('click',()=>poner(+b.dataset.n)));
+  kIn.addEventListener('input',actualizar);
+  q('#c14l1-sim').addEventListener('click',simular);
+  q('#c14l1-borrar').addEventListener('click',()=>{sims=[];actualizar();});
+  kIn.max=kmax();actualizar();
+})();
+</script>
+</body>
+</html>

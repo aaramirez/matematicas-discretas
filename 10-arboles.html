@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Árboles · Matemáticas discretas · Matemáticas discretas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="arboles">
+<header class="topbar"><a class="brand" href="index.html">Matemáticas <b>discretas</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 14</span><h1>Árboles y árboles generadores</h1><p class="lede">Fibra Ejemplo quiere unir los ocho barrios de la ciudad con la menor cantidad de fibra posible. La respuesta es un árbol: el grafo conexo más austero que existe. Este capítulo demuestra las cinco caras de un árbol, encuentra la red de 19 km, cuenta los árboles posibles con la fórmula de Cayley y los vuelve a contar con un determinante.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Cinco definiciones equivalentes de árbol, demostradas</h2><div class="prose"><p>Fibra Ejemplo, el operador que da internet en Ciudad Ejemplo, va a tender fibra óptica por debajo de las avenidas para unir sus ocho barrios. No necesita fibra en las 14 avenidas: le basta que la señal pueda llegar de cualquier barrio a cualquier otro. Tampoco quiere fibra de más: si hay dos rutas entre dos barrios, una sobra. Lo que busca es un conjunto de avenidas que conecte todo <b>sin formar ningún ciclo</b>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un árbol genealógico de una sola línea de antepasados, o en las ramas de un árbol de verdad: desde el tronco se llega a cada hoja por un único recorrido, y no hay dos ramas que se vuelvan a juntar. Si cortas una rama, todo lo que cuelga de ella queda separado; si atas dos ramas con una cuerda, se forma un lazo cerrado.</p></div><div class="enunciado enunciado-definicion" id="c10-arbol"><p class="enunciado-t"><b>Definición 10.1</b> <span class="nombre">(árbol y bosque)</span></p><p>Un <b>árbol</b> (<i>tree</i>) es un grafo conexo y sin ciclos, también llamado <b>acíclico</b> (<i>acyclic</i>). Un <b>bosque</b> (<i>forest</i>) es un grafo sin ciclos: cada una de sus componentes conexas es un árbol. En un árbol, una <b>hoja</b> (<i>leaf</i>) es un vértice de grado 1.</p></div><div class="prose"><p>La Línea 1 del metro, como grafo con sus cinco estaciones, es un árbol: un camino. La ciudad completa no lo es, porque tiene ciclos como el triángulo C–M–V. Antes del teorema principal, dos lemas sobre hojas.</p></div><div class="enunciado enunciado-lema" id="c10-hojas"><p class="enunciado-t"><b>Lema 10.2</b></p><p>Todo árbol con <span class="math">n\ge2</span> vértices tiene al menos dos hojas, y si se le quita una hoja, lo que queda es un árbol con <span class="math">n-1</span> vértices.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-hojas">Lema 10.2</a></summary><p>Toma un camino <span class="math">u_0u_1\dots u_k</span> de largo máximo; como hay al menos una arista, <span class="math">k\ge1</span>. Si <span class="math">u_0</span> tuviera un vecino distinto de <span class="math">u_1</span>, ese vecino estaría en el camino (si no, el camino se alargaría) y se formaría un ciclo. Entonces <span class="math">\deg(u_0)=1</span>, y lo mismo vale para <span class="math">u_k</span>: son dos hojas distintas. Si se quita una hoja <span class="math">v</span>, el resto sigue sin ciclos, y sigue conexo: un camino entre dos vértices distintos de <span class="math">v</span> no pasa por <span class="math">v</span>, porque un vértice interior de un camino tiene grado al menos 2.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c10-equivalencias"><p class="enunciado-t"><b>Teorema 10.3</b> <span class="nombre">(cinco caras de un árbol)</span></p><p>Para un grafo simple <span class="math">T</span> con <span class="math">n</span> vértices, son equivalentes:</p><ol class="steps"><li><span><span class="math">T</span> es conexo y no tiene ciclos.</span></li><li><span><span class="math">T</span> es conexo y tiene <span class="math">n-1</span> aristas.</span></li><li><span><span class="math">T</span> no tiene ciclos y tiene <span class="math">n-1</span> aristas.</span></li><li><span>Entre cada par de vértices de <span class="math">T</span> hay un único camino.</span></li><li><span><span class="math">T</span> es conexo y cada arista es un <b>puente</b> (<i>bridge</i>): al quitarla, <span class="math">T</span> deja de ser conexo.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-equivalencias">Teorema 10.3</a></summary><p><b>Idea:</b> la definición (1) se conecta con las otras por cuatro caminos cortos: contar hojas, contar componentes, y una cadena (1) ⇒ (4) ⇒ (5) ⇒ (1).</p><p><b>(1) ⇒ (2) y (3).</b> Hay que ver que un árbol tiene <span class="math">n-1</span> aristas. Por inducción en <span class="math">n</span>: con <span class="math">n=1</span> no hay aristas. Si <span class="math">n\ge2</span>, quita una hoja con su arista; por el lema queda un árbol con <span class="math">n-1</span> vértices, que por hipótesis tiene <span class="math">n-2</span> aristas. Con la hoja, <span class="math">n-1</span>.</p><p><b>(2) ⇒ (1).</b> Mientras <span class="math">T</span> tenga un ciclo, quita una arista del ciclo: el grafo sigue conexo, porque cualquier camino que usaba esa arista puede dar la vuelta por el resto del ciclo. Cuando no quedan ciclos, lo que queda es un árbol con los mismos <span class="math">n</span> vértices y, por lo anterior, <span class="math">n-1</span> aristas. Como <span class="math">T</span> ya tenía <span class="math">n-1</span>, no se quitó ninguna: <span class="math">T</span> no tenía ciclos.</p><p><b>(3) ⇒ (1).</b> Sean <span class="math">T_1,\dots,T_c</span> las componentes de <span class="math">T</span>, con <span class="math">n_1,\dots,n_c</span> vértices. Cada una es conexa y sin ciclos, es decir, un árbol, y tiene <span class="math">n_i-1</span> aristas. Sumando: <span class="math">n-1=\sum_i(n_i-1)=n-c</span>, así que <span class="math">c=1</span> y <span class="math">T</span> es conexo.</p><p><b>(1) ⇒ (4).</b> Hay al menos un camino porque <span class="math">T</span> es conexo. Supón que hay dos caminos distintos <span class="math">P</span> y <span class="math">Q</span> de <span class="math">u</span> a <span class="math">v</span>. Recorriéndolos desde <span class="math">u</span>, sea <span class="math">x</span> el último vértice antes de que se separen, y sea <span class="math">y</span> el primer vértice de <span class="math">P</span> después de <span class="math">x</span> que también está en <span class="math">Q</span> (existe, porque los dos terminan en <span class="math">v</span>). Los tramos de <span class="math">P</span> y de <span class="math">Q</span> entre <span class="math">x</span> e <span class="math">y</span> no comparten vértices interiores, y juntos forman un ciclo. Contradicción.</p><p><b>(4) ⇒ (5).</b> <span class="math">T</span> es conexo porque hay caminos. Si al quitar una arista <span class="math">xy</span> el grafo siguiera conexo, habría un camino de <span class="math">x</span> a <span class="math">y</span> que no usa <span class="math">xy</span>; junto con el camino formado por la arista <span class="math">xy</span>, serían dos caminos distintos de <span class="math">x</span> a <span class="math">y</span>.</p><p><b>(5) ⇒ (1).</b> Si <span class="math">T</span> tuviera un ciclo, quitar una arista del ciclo no lo desconectaría (el argumento de (2) ⇒ (1)), y esa arista no sería un puente.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 420" style="min-width:640px" role="img" aria-label="Mapa de la demostración de las cinco definiciones de árbol. Arriba, la definición (a): conexo y sin ciclos. A los lados, (b) conexo con n menos 1 aristas y (c) sin ciclos con n menos 1 aristas, unidas a (a) con flechas de ida y vuelta: una se prueba contando hojas y la otra contando componentes. Hacia abajo, una cadena en morado: de (a) a (d), un único camino entre cada par, porque dos caminos distintos formarían un ciclo; de (d) a (e), conexo y con cada arista un puente, porque otro camino mostraría que la arista no es puente; y de (e) de vuelta a (a), porque un ciclo tendría una arista que no es puente. A la derecha, un árbol de ejemplo con 6 vértices y 5 aristas." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="c10d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">CINCO DEFINICIONES EQUIVALENTES DE ÁRBOL (n VÉRTICES)</text>
+<rect x="250" y="44" width="260" height="46" rx="10" class="c-enl"/>
+<text x="380" y="72" class="t t-s t-b" text-anchor="middle">(a) conexo y sin ciclos</text>
+<rect x="20" y="150" width="260" height="46" rx="10" class="caja"/>
+<text x="150" y="178" class="t t-s t-b" text-anchor="middle">(b) conexo, con n − 1 aristas</text>
+<rect x="480" y="150" width="260" height="46" rx="10" class="caja"/>
+<text x="610" y="178" class="t t-s t-b" text-anchor="middle">(c) sin ciclos, con n − 1 aristas</text>
+<rect x="250" y="256" width="260" height="46" rx="10" class="caja"/>
+<text x="380" y="284" class="t t-s t-b" text-anchor="middle">(d) un único camino entre cada par</text>
+<rect x="250" y="362" width="260" height="46" rx="10" class="caja"/>
+<text x="380" y="390" class="t t-s t-b" text-anchor="middle">(e) conexo, y cada arista es un puente</text>
+<path d="M330.0 90.0L150.0 150.0" class="ln" style="stroke-width:1.6" marker-end="url(#c10d1)"/>
+<path d="M170.0 150.0L350.0 90.0" class="ln" style="stroke-width:1.6" marker-end="url(#c10d1)"/>
+<path d="M450.0 90.0L610.0 150.0" class="ln" style="stroke-width:1.6" marker-end="url(#c10d1)"/>
+<path d="M590.0 150.0L430.0 90.0" class="ln" style="stroke-width:1.6" marker-end="url(#c10d1)"/>
+<text x="205" y="112" class="t t-xs t-m" text-anchor="end">contar hojas</text>
+<text x="560" y="112" class="t t-xs t-m">contar componentes</text>
+<path d="M380.0 90.0L380.0 254.0" class="ln s-tra" style="stroke-width:2" marker-end="url(#c10d1)"/>
+<text x="388" y="180" class="t t-xs k-tra">dos caminos ⇒ ciclo</text>
+<path d="M380.0 302.0L380.0 360.0" class="ln s-tra" style="stroke-width:2" marker-end="url(#c10d1)"/>
+<text x="388" y="336" class="t t-xs k-tra">otro camino ⇒ no es puente</text>
+<path d="M250 385 H8 V67 H248" class="ln s-tra" style="stroke-width:2;fill:none" marker-end="url(#c10d1)"/>
+<text x="16" y="240" class="t t-xs k-tra">ciclo ⇒ arista</text>
+<text x="16" y="254" class="t t-xs k-tra">que no es puente</text>
+<path d="M620.0 280.0L580.0 340.0" class="ln s-enl" style="stroke-width:2.2"/>
+<path d="M620.0 280.0L660.0 340.0" class="ln s-enl" style="stroke-width:2.2"/>
+<path d="M620.0 280.0L700.0 280.0" class="ln s-enl" style="stroke-width:2.2"/>
+<path d="M700.0 280.0L700.0 220.0" class="ln s-enl" style="stroke-width:2.2"/>
+<path d="M700.0 280.0L740.0 340.0" class="ln s-enl" style="stroke-width:2.2"/>
+<circle cx="620.0" cy="280.0" r="11" class="caja"/><text x="620" y="284" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="580.0" cy="340.0" r="11" class="caja"/><text x="580" y="344" class="t t-s t-b" text-anchor="middle">2</text>
+<circle cx="660.0" cy="340.0" r="11" class="caja"/><text x="660" y="344" class="t t-s t-b" text-anchor="middle">3</text>
+<circle cx="700.0" cy="280.0" r="11" class="caja"/><text x="700" y="284" class="t t-s t-b" text-anchor="middle">4</text>
+<circle cx="700.0" cy="220.0" r="11" class="caja"/><text x="700" y="224" class="t t-s t-b" text-anchor="middle">5</text>
+<circle cx="740.0" cy="340.0" r="11" class="caja"/><text x="740" y="344" class="t t-s t-b" text-anchor="middle">6</text>
+<text x="680" y="384" class="t t-xs t-m" text-anchor="middle">6 vértices, 5 aristas</text>
+</svg></div><figcaption><b>El mapa de la demostración.</b> La definición (a), conexo y sin ciclos, está en el centro. Las flechas de ida y vuelta con (b) y (c) se prueban contando: hojas en un sentido y componentes en el otro. La cadena morada, (a) ⇒ (d) ⇒ (e) ⇒ (a), cierra el círculo con caminos y puentes. A la derecha, un árbol con 6 vértices y 5 aristas: cumple las cinco a la vez.</figcaption></figure><div class="prose"><p>La forma (2) se usa para contar: si una red conecta <span class="math">n</span> sitios con exactamente <span class="math">n-1</span> enlaces, no tiene redundancia. La forma (5) se usa para diseñar: en un árbol, <b>cada enlace es un punto único de falla</b>. Por eso Fibra Ejemplo no deja su red troncal en forma de árbol: agrega enlaces de respaldo, a sabiendas de que forman ciclos. Y la forma (4) es la que usan los sistemas de archivos: hay una única ruta de la carpeta raíz a cada archivo.</p></div></section>
+<section><h2>Árboles con raíz, binarios y de decisión</h2><div class="prose"><p>En computación, la mayoría de los árboles tienen un vértice distinguido desde el que todo cuelga.</p></div><div class="enunciado enunciado-definicion" id="c10-raiz"><p class="enunciado-t"><b>Definición 10.4</b> <span class="nombre">(árbol con raíz)</span></p><p>Un <b>árbol con raíz</b> (<i>rooted tree</i>) es un árbol con un vértice elegido, la <b>raíz</b> (<i>root</i>). El <b>nivel</b> o <b>profundidad</b> (<i>depth</i>) de un vértice es su distancia a la raíz, y la <b>altura</b> (<i>height</i>) del árbol, el mayor nivel. Si <span class="math">uv</span> es una arista y <span class="math">u</span> está más cerca de la raíz, <span class="math">u</span> es el <b>padre</b> (<i>parent</i>) de <span class="math">v</span> y <span class="math">v</span>, un <b>hijo</b> (<i>child</i>) de <span class="math">u</span>. Un vértice sin hijos es una hoja; los demás son <b>internos</b> (<i>internal</i>). Un árbol es <b>binario</b> (<i>binary</i>) si cada vértice tiene a lo sumo dos hijos, y <b>binario completo</b> o <b>lleno</b> (<i>full binary tree</i>) si cada vértice interno tiene exactamente dos.</p></div><div class="prose"><p>Por la unicidad del camino, cada vértice distinto de la raíz tiene un único padre: el siguiente vértice en el camino hacia la raíz. Los árboles con raíz están en todas partes: el árbol de carpetas de un disco, el <b>DOM</b> (<i>Document Object Model</i>, modelo de objetos del documento) con que el navegador representa una página web, el <b>árbol de sintaxis abstracta</b> (<i>abstract syntax tree</i>) que construye un compilador al leer un programa, los árboles B de los índices de una base de datos (en <a href="https://aaramirez.github.io/bases-de-datos/temario.html" target="_blank" rel="noopener">Bases de datos</a>).</p></div><div class="enunciado enunciado-proposicion" id="c10-binario"><p class="enunciado-t"><b>Proposición 10.5</b></p><ol class="steps"><li><span>Un árbol binario lleno con <span class="math">i</span> vértices internos tiene <span class="math">i+1</span> hojas y <span class="math">2i+1</span> vértices.</span></li><li><span>Un árbol binario de altura <span class="math">h</span> tiene a lo sumo <span class="math">2^h</span> hojas.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-binario">Proposición 10.5</a></summary><ol class="steps"><li><span>Cada vértice interno tiene exactamente dos hijos y cada vértice salvo la raíz es hijo de exactamente uno: hay <span class="math">2i</span> hijos y, sumando la raíz, <span class="math">2i+1</span> vértices. Las hojas son los que no son internos: <span class="math">2i+1-i=i+1</span>.</span></li><li><span>Por inducción en <span class="math">h</span>. Con <span class="math">h=0</span>, el árbol es solo la raíz: una hoja. Si <span class="math">h\ge1</span>, la raíz tiene uno o dos hijos, y cada uno es la raíz de un subárbol binario de altura a lo sumo <span class="math">h-1</span>, con a lo sumo <span class="math">2^{h-1}</span> hojas. En total, a lo sumo <span class="math">2\cdot2^{h-1}=2^h</span>.</span></li></ol><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La segunda parte tiene una consecuencia famosa. Un algoritmo que ordena una lista solo comparando elementos de a dos se puede ver como un <b>árbol de decisión</b> (<i>decision tree</i>): cada vértice interno es una pregunta «¿<span class="math">a&lt;b</span>?», cada rama una respuesta y cada hoja un orden final. Como el algoritmo tiene que distinguir los <span class="math">n!</span> órdenes posibles de la entrada, el árbol necesita al menos <span class="math">n!</span> hojas, y su altura, que es el número de comparaciones en el peor caso, cumple <span class="math">2^h\ge n!</span>, es decir,</p><div class="math-display" id="eq:c10-cota-orden">h\ \ge\ \log_2 n!\ \ge\ \log_2\Big(\frac{n}{2}\Big)^{n/2}=\frac{n}{2}\log_2\frac{n}{2}.\tag{10.1}</div><p>La desigualdad del medio sale de que la mitad de los factores de <span class="math">n!</span> son al menos <span class="math">n/2</span>. Conclusión: <b>ningún algoritmo de ordenamiento por comparaciones puede hacer menos de unas <span class="math">\tfrac{n}{2}\log_2\tfrac{n}{2}</span> comparaciones en el peor caso</b>. Mergesort y heapsort alcanzan ese orden de magnitud; cómo lo hacen está en <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos</a>.</p></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 780 375" style="min-width:640px" role="img" aria-label="Dos árboles con raíz. A la izquierda, un árbol con raíz r en el nivel 0; sus hijos a y b en el nivel 1; c, d, e y f en el nivel 2; y g, hijo de d, en el nivel 3. Las hojas son c, e, f y g, y la altura es 3. A la derecha, el árbol de decisión para ordenar tres elementos a, b y c: cada nodo interno es una comparación, como a menor que b, con una rama para sí y otra para no, y cada una de las seis hojas es uno de los seis órdenes posibles. Como un árbol binario de altura h tiene a lo sumo 2 a la h hojas, hacen falta 3 comparaciones en el peor caso." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">UN ÁRBOL CON RAÍZ</text>
+<path d="M170.0 60.0L90.0 140.0" class="ln" style="stroke-width:2"/>
+<path d="M170.0 60.0L250.0 140.0" class="ln" style="stroke-width:2"/>
+<path d="M90.0 140.0L50.0 220.0" class="ln" style="stroke-width:2"/>
+<path d="M90.0 140.0L130.0 220.0" class="ln" style="stroke-width:2"/>
+<path d="M250.0 140.0L210.0 220.0" class="ln" style="stroke-width:2"/>
+<path d="M250.0 140.0L290.0 220.0" class="ln" style="stroke-width:2"/>
+<path d="M130.0 220.0L130.0 300.0" class="ln" style="stroke-width:2"/>
+<circle cx="170.0" cy="60.0" r="14" class="c-fis"/><text x="170" y="64" class="t t-b" text-anchor="middle">r</text>
+<circle cx="90.0" cy="140.0" r="14" class="caja"/><text x="90" y="144" class="t t-b" text-anchor="middle">a</text>
+<circle cx="250.0" cy="140.0" r="14" class="caja"/><text x="250" y="144" class="t t-b" text-anchor="middle">b</text>
+<circle cx="50.0" cy="220.0" r="14" class="c-enl"/><text x="50" y="224" class="t t-b" text-anchor="middle">c</text>
+<circle cx="130.0" cy="220.0" r="14" class="caja"/><text x="130" y="224" class="t t-b" text-anchor="middle">d</text>
+<circle cx="210.0" cy="220.0" r="14" class="c-enl"/><text x="210" y="224" class="t t-b" text-anchor="middle">e</text>
+<circle cx="290.0" cy="220.0" r="14" class="c-enl"/><text x="290" y="224" class="t t-b" text-anchor="middle">f</text>
+<circle cx="130.0" cy="300.0" r="14" class="c-enl"/><text x="130" y="304" class="t t-b" text-anchor="middle">g</text>
+<text x="196" y="56" class="t t-s k-fis">raíz (nivel 0)</text>
+<text x="300" y="144" class="t t-xs t-m">nivel 1</text>
+<text x="320" y="224" class="t t-xs t-m">nivel 2</text>
+<text x="160" y="304" class="t t-xs t-m">nivel 3</text>
+<text x="20" y="340" class="t t-s">a es el padre de c y d; c, e, f y g son hojas (verde).</text>
+<text x="20" y="358" class="t t-s">Altura: 3, el nivel más profundo.</text>
+<text x="390" y="24" class="t t-xs t-b t-m">ÁRBOL DE DECISIÓN: ORDENAR a, b, c CON COMPARACIONES</text>
+<path d="M560.0 60.0L460.0 140.0" class="ln" style="stroke-width:1.6"/>
+<text x="502" y="96" class="t t-xs k-enl" text-anchor="end">sí</text>
+<path d="M560.0 60.0L660.0 140.0" class="ln" style="stroke-width:1.6"/>
+<text x="618" y="96" class="t t-xs k-apl">no</text>
+<path d="M460.0 140.0L400.0 220.0" class="ln" style="stroke-width:1.6"/>
+<text x="422" y="176" class="t t-xs k-enl" text-anchor="end">sí</text>
+<path d="M460.0 140.0L520.0 220.0" class="ln" style="stroke-width:1.6"/>
+<text x="498" y="176" class="t t-xs k-apl">no</text>
+<path d="M660.0 140.0L600.0 220.0" class="ln" style="stroke-width:1.6"/>
+<text x="622" y="176" class="t t-xs k-enl" text-anchor="end">sí</text>
+<path d="M660.0 140.0L720.0 220.0" class="ln" style="stroke-width:1.6"/>
+<text x="698" y="176" class="t t-xs k-apl">no</text>
+<path d="M520.0 220.0L480.0 300.0" class="ln" style="stroke-width:1.6"/>
+<text x="492" y="256" class="t t-xs k-enl" text-anchor="end">sí</text>
+<path d="M520.0 220.0L560.0 300.0" class="ln" style="stroke-width:1.6"/>
+<text x="548" y="256" class="t t-xs k-apl">no</text>
+<path d="M720.0 220.0L680.0 300.0" class="ln" style="stroke-width:1.6"/>
+<text x="692" y="256" class="t t-xs k-enl" text-anchor="end">sí</text>
+<path d="M720.0 220.0L752.0 300.0" class="ln" style="stroke-width:1.6"/>
+<text x="744" y="256" class="t t-xs k-apl">no</text>
+<rect x="530" y="46" width="60" height="26" rx="8" class="c-tra"/>
+<text x="560" y="64" class="t t-s t-b t-mono" text-anchor="middle">a&lt;b?</text>
+<rect x="430" y="126" width="60" height="26" rx="8" class="c-tra"/>
+<text x="460" y="144" class="t t-s t-b t-mono" text-anchor="middle">b&lt;c?</text>
+<rect x="630" y="126" width="60" height="26" rx="8" class="c-tra"/>
+<text x="660" y="144" class="t t-s t-b t-mono" text-anchor="middle">a&lt;c?</text>
+<rect x="490" y="206" width="60" height="26" rx="8" class="c-tra"/>
+<text x="520" y="224" class="t t-s t-b t-mono" text-anchor="middle">a&lt;c?</text>
+<rect x="690" y="206" width="60" height="26" rx="8" class="c-tra"/>
+<text x="720" y="224" class="t t-s t-b t-mono" text-anchor="middle">b&lt;c?</text>
+<rect x="376" y="207" width="48" height="24" rx="6" class="c-enl"/>
+<text x="400" y="224" class="t t-s t-b t-mono" text-anchor="middle">abc</text>
+<rect x="456" y="287" width="48" height="24" rx="6" class="c-enl"/>
+<text x="480" y="304" class="t t-s t-b t-mono" text-anchor="middle">acb</text>
+<rect x="536" y="287" width="48" height="24" rx="6" class="c-enl"/>
+<text x="560" y="304" class="t t-s t-b t-mono" text-anchor="middle">cab</text>
+<rect x="576" y="207" width="48" height="24" rx="6" class="c-enl"/>
+<text x="600" y="224" class="t t-s t-b t-mono" text-anchor="middle">bac</text>
+<rect x="656" y="287" width="48" height="24" rx="6" class="c-enl"/>
+<text x="680" y="304" class="t t-s t-b t-mono" text-anchor="middle">bca</text>
+<rect x="728" y="287" width="48" height="24" rx="6" class="c-enl"/>
+<text x="752" y="304" class="t t-s t-b t-mono" text-anchor="middle">cba</text>
+<text x="390" y="340" class="t t-s">3! = 6 órdenes posibles = 6 hojas. Un árbol binario de</text>
+<text x="390" y="358" class="t t-s">altura h tiene a lo sumo 2ʰ hojas: hacen falta 3 preguntas.</text>
+</svg></div><figcaption><b>Árboles con raíz.</b> A la izquierda, un árbol con raíz <span class="math">r</span>, sus niveles, un padre con sus hijos y las hojas en verde. A la derecha, el árbol de decisión que ordena tres elementos: cada recuadro morado es una comparación, con la rama «sí» y la rama «no», y cada hoja verde es uno de los <span class="math">3!=6</span> órdenes posibles. Como 6 hojas no caben en un árbol binario de altura 2 (a lo sumo 4), el peor caso necesita 3 comparaciones.</figcaption></figure></section>
+<section><h2>Árboles generadores: la red de fibra mínima que une la ciudad</h2><div class="enunciado enunciado-definicion" id="c10-generador"><p class="enunciado-t"><b>Definición 10.6</b> <span class="nombre">(árbol generador)</span></p><p>Un <b>árbol generador</b> (<i>spanning tree</i>) de un grafo conexo <span class="math">G</span> es un subgrafo que es un árbol y contiene <b>todos</b> los vértices de <span class="math">G</span>. Si <span class="math">G</span> tiene pesos, un <b>árbol generador mínimo</b> (<i>minimum spanning tree</i>, MST) es uno de peso total mínimo.</p></div><div class="prose"><p>Todo grafo conexo tiene un árbol generador: mientras haya un ciclo, se quita una de sus aristas, que no desconecta nada, como en la demostración de (2) ⇒ (1). Lo que queda es conexo, sin ciclos y con todos los vértices. Por el teorema, cualquier árbol generador de la ciudad tiene exactamente 7 avenidas. La pregunta de Fibra Ejemplo es cuáles 7 suman menos kilómetros.</p><p>La herramienta para responderla es un <b>corte</b> (<i>cut</i>): una partición de los vértices en dos grupos, <span class="math">S</span> y <span class="math">V\setminus S</span>. Las aristas que <b>cruzan el corte</b> tienen un extremo en cada grupo. Toda red que conecte la ciudad tiene que usar al menos una arista que cruce cada corte, porque si no, los dos grupos quedarían separados.</p></div><div class="enunciado enunciado-teorema" id="c10-corte"><p class="enunciado-t"><b>Teorema 10.7</b> <span class="nombre">(propiedad del corte)</span></p><p>Sea <span class="math">G</span> conexo con pesos, sea <span class="math">(S,V\setminus S)</span> un corte y sea <span class="math">e</span> una arista de peso mínimo entre las que cruzan el corte. Entonces existe un árbol generador mínimo que contiene a <span class="math">e</span>. Si <span class="math">e</span> es la única de peso mínimo en el corte, todo árbol generador mínimo la contiene.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-corte">Teorema 10.7</a></summary><p><b>Idea:</b> un intercambio. Si un árbol mínimo no usa <span class="math">e</span>, se cambia por <span class="math">e</span> la arista que cruza el corte en su lugar, y el peso no sube.</p><p>Sea <span class="math">T</span> un árbol generador mínimo y supón que <span class="math">e=uv</span> no está en <span class="math">T</span>, con <span class="math">u\in S</span> y <span class="math">v\notin S</span>. Por la forma (4), en <span class="math">T</span> hay un único camino de <span class="math">u</span> a <span class="math">v</span>. Ese camino empieza en <span class="math">S</span> y termina fuera, así que alguna arista <span class="math">f</span> del camino cruza el corte. Sea <span class="math">T'=T-f+e</span>. Al quitar <span class="math">f</span>, <span class="math">T</span> se parte en dos pedazos, uno con <span class="math">u</span> y otro con <span class="math">v</span> (porque <span class="math">f</span> estaba en su único camino), y <span class="math">e</span> los vuelve a unir: <span class="math">T'</span> es conexo, tiene <span class="math">n-1</span> aristas y, por la forma (2), es un árbol generador. Su peso es <span class="math">w(T)-w(f)+w(e)\le w(T)</span>, porque <span class="math">e</span> es la más liviana del corte. Como <span class="math">T</span> era mínimo, <span class="math">T'</span> también lo es, y contiene a <span class="math">e</span>. Si <span class="math">e</span> es la única de peso mínimo, <span class="math">w(e)&lt;w(f)</span> y <span class="math">T'</span> pesaría menos que <span class="math">T</span>: imposible, así que todo árbol mínimo ya contenía a <span class="math">e</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Aplicada una y otra vez, la propiedad del corte construye el árbol. Las tres avenidas de 2 km (C–M, V–D y R–B) son cada una la más liviana de algún corte, y lo mismo pasa con las de 3 km (C–P, M–V y D–E). Las de 4 km C–V y P–M cerrarían un ciclo. Queda separar el grupo <span class="math">\{R,B\}</span> del resto: las avenidas que cruzan ese corte miden 4, 5, 6, 6 y 7, y la más liviana es V–R. El resultado:</p><div class="math-display">\underbrace{2+2+2}_{\text{C–M, V–D, R–B}}+\underbrace{3+3+3}_{\text{C–P, M–V, D–E}}+\underbrace{4}_{\text{V–R}}=19\ \text{km}.</div></div><figure class="fig fig-mapa" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 780 512" style="min-width:620px" role="img" aria-label="El árbol generador mínimo de Ciudad Ejemplo: siete avenidas en verde que unen los ocho barrios con 19 km, C–M de 2, V–D de 2, R–B de 2, C–P de 3, M–V de 3, D–E de 3 y V–R de 4. Las demás avenidas van punteadas. Una curva rosa encierra a San Rafael y Bellavista: es un corte. Las cinco avenidas que lo cruzan, V–R de 4, R–E de 5, P–B de 6, E–B de 6 y M–R de 7, están en rosa, y la más liviana, V–R, pertenece al árbol mínimo." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">LA RED DE FIBRA MÍNIMA: 7 AVENIDAS, 19 KM</text>
+<path d="M420 150 C540 140 640 160 640 240 C640 330 540 320 470 300 C420 285 400 200 420 150Z" class="ln ln-d s-apl" style="stroke-width:2;fill:none"/>
+<path d="M170.0 270.0L130.0 110.0" class="ln s-enl" style="stroke-width:4"/>
+<path d="M170.0 270.0L330.0 170.0" class="ln s-enl" style="stroke-width:4"/>
+<path d="M170.0 270.0L330.0 330.0" class="ln ln-d" style="stroke-width:1.3"/>
+<path d="M170.0 270.0L210.0 430.0" class="ln ln-d" style="stroke-width:1.3"/>
+<path d="M130.0 110.0L330.0 170.0" class="ln ln-d" style="stroke-width:1.3"/>
+<path d="M130.0 110.0L650.0 110.0" class="ln s-apl" style="stroke-width:2"/>
+<path d="M330.0 170.0L330.0 330.0" class="ln s-enl" style="stroke-width:4"/>
+<path d="M330.0 330.0L210.0 430.0" class="ln s-enl" style="stroke-width:4"/>
+<path d="M330.0 330.0L510.0 250.0" class="ln s-enl" style="stroke-width:4"/>
+<path d="M210.0 430.0L530.0 430.0" class="ln s-enl" style="stroke-width:4"/>
+<path d="M510.0 250.0L530.0 430.0" class="ln s-apl" style="stroke-width:2"/>
+<path d="M510.0 250.0L650.0 110.0" class="ln s-enl" style="stroke-width:4"/>
+<path d="M530.0 430.0L650.0 110.0" class="ln s-apl" style="stroke-width:2"/>
+<path d="M330.0 170.0L510.0 250.0" class="ln s-apl" style="stroke-width:2"/>
+<rect x="151.7" y="179.3" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="161" y="191" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="246.8" y="221.3" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="256" y="233" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="237.1" y="302.3" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="246" y="314" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="170.3" y="344.7" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="179" y="357" class="t t-s t-mono" text-anchor="middle">5</text>
+<rect x="217.8" y="142.5" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="227" y="155" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="381.0" y="113.0" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="390" y="125" class="t t-s t-mono" text-anchor="middle">6</text>
+<rect x="310.0" y="242.0" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="319" y="254" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="254.0" y="363.5" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="263" y="376" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="415.5" y="292.1" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="424" y="304" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="361.0" y="433.0" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="370" y="445" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="500.1" y="333.2" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="509" y="345" class="t t-s t-mono" text-anchor="middle">5</text>
+<rect x="578.8" y="179.8" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="588" y="192" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="591.3" y="265.9" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="600" y="278" class="t t-s t-mono" text-anchor="middle">6</text>
+<rect x="406.5" y="212.1" width="18" height="15" rx="4" class="caja" style="stroke:none"/><text x="416" y="224" class="t t-s t-mono" text-anchor="middle">7</text>
+<circle cx="130.0" cy="110.0" r="16" class="caja"/><text x="130" y="114" class="t t-b" text-anchor="middle">P</text>
+<circle cx="330.0" cy="170.0" r="16" class="caja"/><text x="330" y="174" class="t t-b" text-anchor="middle">M</text>
+<circle cx="650.0" cy="110.0" r="16" class="caja"/><text x="650" y="114" class="t t-b" text-anchor="middle">B</text>
+<circle cx="510.0" cy="250.0" r="16" class="caja"/><text x="510" y="254" class="t t-b" text-anchor="middle">R</text>
+<circle cx="170.0" cy="270.0" r="16" class="caja"/><text x="170" y="274" class="t t-b" text-anchor="middle">C</text>
+<circle cx="330.0" cy="330.0" r="16" class="caja"/><text x="330" y="334" class="t t-b" text-anchor="middle">V</text>
+<circle cx="210.0" cy="430.0" r="16" class="caja"/><text x="210" y="434" class="t t-b" text-anchor="middle">D</text>
+<circle cx="530.0" cy="430.0" r="16" class="caja"/><text x="530" y="434" class="t t-b" text-anchor="middle">E</text>
+<text x="650" y="250" class="t t-s t-b k-apl">corte:</text>
+<text x="650" y="267" class="t t-s k-apl">{R, B} y el resto</text>
+<text x="20" y="482" class="t t-s t-m">En verde, el árbol: C–M 2, V–D 2, R–B 2, C–P 3, M–V 3, D–E 3, V–R 4. En rosa, las aristas que cruzan el corte</text>
+<text x="20" y="500" class="t t-s t-m">(4, 5, 6, 6 y 7 km): la más liviana, V–R, está en el árbol mínimo, como dice la propiedad del corte.</text>
+</svg></div><figcaption><b>La red de fibra mínima de Ciudad Ejemplo.</b> En verde, las siete avenidas del árbol generador mínimo, que suman 19 km; las demás van punteadas. La curva rosa encierra a San Rafael y Bellavista: es un corte, y las cinco avenidas que lo cruzan están en rosa. La más liviana, V–R de 4 km, es la que entra al árbol.</figcaption></figure><div class="prose"><p>Fibra Ejemplo tiende entonces 19 km en lugar de los 56 de toda la red. Es un 34 % del total y, por la forma (5) del teorema, es también la red más frágil posible: un corte en la avenida V–R deja a San Rafael y Bellavista sin servicio. El mismo árbol aparece en lugares inesperados. El <b>protocolo de árbol generador</b> (<i>Spanning Tree Protocol</i>, STP), que diseñó Radia Perlman en 1985 y se estandarizó como IEEE 802.1D, hace que los conmutadores de una red Ethernet con enlaces redundantes elijan entre ellos un árbol generador y apaguen los demás enlaces, porque un ciclo en una red Ethernet hace circular las tramas sin fin. Si un enlace del árbol se cae, recalculan otro árbol con los enlaces de respaldo. Los detalles están en <a href="https://aaramirez.github.io/redes-de-computadoras/temario.html" target="_blank" rel="noopener">Redes de computadoras</a>.</p></div></section>
+<section><h2>La fórmula de Cayley: nⁿ⁻² árboles y los códigos de Prüfer</h2><div class="prose"><p>¿Cuántos árboles distintos se pueden formar con <span class="math">n</span> vértices numerados <span class="math">1,\dots,n</span>? Con 3 vértices hay 3 (el del medio puede ser cualquiera de los tres); con 4 hay 16, y con 5, 125. La sucesión 1, 3, 16, 125 es <span class="math">n^{n-2}</span>.</p></div><div class="enunciado enunciado-teorema" id="c10-cayley"><p class="enunciado-t"><b>Teorema 10.8</b> <span class="nombre">(fórmula de Cayley)</span></p><p>Hay exactamente <span class="math">n^{n-2}</span> árboles con vértices <span class="math">\{1,\dots,n\}</span>, para <span class="math">n\ge2</span>. Equivalentemente, el grafo completo <span class="math">K_n</span> tiene <span class="math">n^{n-2}</span> árboles generadores.</p></div><div class="prose"><p>Carl Borchardt la demostró en 1860 y Arthur Cayley la publicó en 1889; la demostración más bonita es de Heinz Prüfer, de 1918, y es un ejemplo perfecto de la idea del capítulo 2: <b>contar con una biyección</b>. Las sucesiones de largo <span class="math">n-2</span> con números de 1 a <span class="math">n</span> son fáciles de contar: hay <span class="math">n^{n-2}</span>, por la regla del producto. Basta una biyección entre árboles y sucesiones.</p></div><div class="enunciado enunciado-definicion" id="c10-prufer"><p class="enunciado-t"><b>Definición 10.9</b> <span class="nombre">(código de Prüfer)</span></p><p>El <b>código de Prüfer</b> (<i>Prüfer sequence</i>) de un árbol <span class="math">T</span> con vértices <span class="math">\{1,\dots,n\}</span>, <span class="math">n\ge2</span>, se obtiene así: mientras queden más de dos vértices, quita la hoja de menor número y anota el número de su vecino. El resultado es una sucesión <span class="math">(a_1,\dots,a_{n-2})</span>.</p></div><figure class="fig fig-flujo" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 780 420" style="min-width:640px" role="img" aria-label="El código de Prüfer de un árbol con vértices 1 a 6 y aristas 1–4, 2–4, 4–5, 3–5 y 5–6. Arriba, cinco etapas: se quita la hoja 1 y se anota su vecino 4; se quita la hoja 2 y se anota 4; se quita la hoja 3 y se anota 5; se quita la hoja 4 y se anota 5; quedan dos vértices y se termina. El código es 4, 4, 5, 5: tiene n menos 2 números y cada vértice aparece tantas veces como su grado menos uno. Abajo, la tabla para decodificar: con el código 4 4 5 5 se une el 1 con el 4; con 4 5 5, el 2 con el 4; con 5 5, el 3 con el 5; con 5, el 4 con el 5; y al final se unen los dos que quedan, 5 y 6." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">CODIFICAR: QUITAR SIEMPRE LA HOJA DE MENOR ETIQUETA Y ANOTAR SU VECINO</text>
+<rect x="20" y="36" width="140" height="150" rx="10" class="caja"/>
+<path d="M38.0 70.0L68.0 110.0" class="ln" style="stroke-width:2"/>
+<path d="M38.0 150.0L68.0 110.0" class="ln" style="stroke-width:2"/>
+<path d="M68.0 110.0L98.0 110.0" class="ln" style="stroke-width:2"/>
+<path d="M128.0 70.0L98.0 110.0" class="ln" style="stroke-width:2"/>
+<path d="M98.0 110.0L128.0 150.0" class="ln" style="stroke-width:2"/>
+<circle cx="38.0" cy="70.0" r="11" class="c-apl"/><text x="38" y="74" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="38.0" cy="150.0" r="11" class="caja"/><text x="38" y="154" class="t t-s t-b" text-anchor="middle">2</text>
+<circle cx="68.0" cy="110.0" r="11" class="caja"/><text x="68" y="114" class="t t-s t-b" text-anchor="middle">4</text>
+<circle cx="98.0" cy="110.0" r="11" class="caja"/><text x="98" y="114" class="t t-s t-b" text-anchor="middle">5</text>
+<circle cx="128.0" cy="70.0" r="11" class="caja"/><text x="128" y="74" class="t t-s t-b" text-anchor="middle">3</text>
+<circle cx="128.0" cy="150.0" r="11" class="caja"/><text x="128" y="154" class="t t-s t-b" text-anchor="middle">6</text>
+<text x="90" y="176" class="t t-xs t-b k-apl" text-anchor="middle">hoja 1 → anota 4</text>
+<rect x="170" y="36" width="140" height="150" rx="10" class="caja"/>
+<path d="M188.0 150.0L218.0 110.0" class="ln" style="stroke-width:2"/>
+<path d="M218.0 110.0L248.0 110.0" class="ln" style="stroke-width:2"/>
+<path d="M278.0 70.0L248.0 110.0" class="ln" style="stroke-width:2"/>
+<path d="M248.0 110.0L278.0 150.0" class="ln" style="stroke-width:2"/>
+<circle cx="188.0" cy="150.0" r="11" class="c-apl"/><text x="188" y="154" class="t t-s t-b" text-anchor="middle">2</text>
+<circle cx="218.0" cy="110.0" r="11" class="caja"/><text x="218" y="114" class="t t-s t-b" text-anchor="middle">4</text>
+<circle cx="248.0" cy="110.0" r="11" class="caja"/><text x="248" y="114" class="t t-s t-b" text-anchor="middle">5</text>
+<circle cx="278.0" cy="70.0" r="11" class="caja"/><text x="278" y="74" class="t t-s t-b" text-anchor="middle">3</text>
+<circle cx="278.0" cy="150.0" r="11" class="caja"/><text x="278" y="154" class="t t-s t-b" text-anchor="middle">6</text>
+<text x="240" y="176" class="t t-xs t-b k-apl" text-anchor="middle">hoja 2 → anota 4</text>
+<rect x="320" y="36" width="140" height="150" rx="10" class="caja"/>
+<path d="M368.0 110.0L398.0 110.0" class="ln" style="stroke-width:2"/>
+<path d="M428.0 70.0L398.0 110.0" class="ln" style="stroke-width:2"/>
+<path d="M398.0 110.0L428.0 150.0" class="ln" style="stroke-width:2"/>
+<circle cx="368.0" cy="110.0" r="11" class="caja"/><text x="368" y="114" class="t t-s t-b" text-anchor="middle">4</text>
+<circle cx="398.0" cy="110.0" r="11" class="caja"/><text x="398" y="114" class="t t-s t-b" text-anchor="middle">5</text>
+<circle cx="428.0" cy="70.0" r="11" class="c-apl"/><text x="428" y="74" class="t t-s t-b" text-anchor="middle">3</text>
+<circle cx="428.0" cy="150.0" r="11" class="caja"/><text x="428" y="154" class="t t-s t-b" text-anchor="middle">6</text>
+<text x="390" y="176" class="t t-xs t-b k-apl" text-anchor="middle">hoja 3 → anota 5</text>
+<rect x="470" y="36" width="140" height="150" rx="10" class="caja"/>
+<path d="M518.0 110.0L548.0 110.0" class="ln" style="stroke-width:2"/>
+<path d="M548.0 110.0L578.0 150.0" class="ln" style="stroke-width:2"/>
+<circle cx="518.0" cy="110.0" r="11" class="c-apl"/><text x="518" y="114" class="t t-s t-b" text-anchor="middle">4</text>
+<circle cx="548.0" cy="110.0" r="11" class="caja"/><text x="548" y="114" class="t t-s t-b" text-anchor="middle">5</text>
+<circle cx="578.0" cy="150.0" r="11" class="caja"/><text x="578" y="154" class="t t-s t-b" text-anchor="middle">6</text>
+<text x="540" y="176" class="t t-xs t-b k-apl" text-anchor="middle">hoja 4 → anota 5</text>
+<rect x="620" y="36" width="140" height="150" rx="10" class="caja"/>
+<path d="M698.0 110.0L728.0 150.0" class="ln" style="stroke-width:2"/>
+<circle cx="698.0" cy="110.0" r="11" class="caja"/><text x="698" y="114" class="t t-s t-b" text-anchor="middle">5</text>
+<circle cx="728.0" cy="150.0" r="11" class="caja"/><text x="728" y="154" class="t t-s t-b" text-anchor="middle">6</text>
+<text x="690" y="176" class="t t-xs t-b t-m" text-anchor="middle">quedan 2: fin</text>
+<text x="20" y="222" class="t t-s">Código de Prüfer: (4, 4, 5, 5). Tiene n − 2 = 4 números, y cada vértice aparece grado − 1 veces:</text>
+<text x="20" y="240" class="t t-s">el 4 y el 5 (grado 3) aparecen dos veces; las hojas 1, 2, 3 y 6 no aparecen.</text>
+<text x="20" y="276" class="t t-xs t-b t-m">DECODIFICAR: UNIR CADA NÚMERO CON EL MENOR VÉRTICE QUE YA NO APARECE MÁS ADELANTE</text>
+<text x="20" y="302" class="t t-s t-b">código que falta</text>
+<text x="190" y="302" class="t t-s t-b">menor vértice libre que no está en él</text>
+<text x="520" y="302" class="t t-s t-b">arista</text>
+<text x="20" y="324" class="t t-s t-mono">4 4 5 5</text>
+<text x="190" y="324" class="t t-s t-mono">1</text>
+<text x="520" y="324" class="t t-s t-mono">1–4</text>
+<text x="20" y="346" class="t t-s t-mono">4 5 5</text>
+<text x="190" y="346" class="t t-s t-mono">2</text>
+<text x="520" y="346" class="t t-s t-mono">2–4</text>
+<text x="20" y="368" class="t t-s t-mono">5 5</text>
+<text x="190" y="368" class="t t-s t-mono">3</text>
+<text x="520" y="368" class="t t-s t-mono">3–5</text>
+<text x="20" y="390" class="t t-s t-mono">5</text>
+<text x="190" y="390" class="t t-s t-mono">4</text>
+<text x="520" y="390" class="t t-s t-mono">4–5</text>
+<text x="20" y="412" class="t t-s t-mono">(vacío)</text>
+<text x="190" y="412" class="t t-s t-mono">quedan 5 y 6</text>
+<text x="520" y="412" class="t t-s t-mono">5–6</text>
+</svg></div><figcaption><b>Codificar y decodificar.</b> Arriba, el árbol con aristas 1–4, 2–4, 4–5, 3–5 y 5–6, y las cuatro hojas que se quitan en orden (en rosa), con el vecino que se anota: el código es <span class="math">(4,4,5,5)</span>. Abajo, el camino de vuelta: en cada paso se une el primer número del código con el menor vértice que no aparece en lo que falta del código y que todavía no se usó; al final se unen los dos vértices que quedan.</figcaption></figure><div class="prose"><p>El ejemplo muestra el hecho clave: <b>cada vértice <span class="math">v</span> aparece en el código exactamente <span class="math">\deg(v)-1</span> veces</b>. Cada vez que se anota <span class="math">v</span> se le quita un vecino, y <span class="math">v</span> se sigue anotando hasta que se vuelve hoja (y entonces se quita él, sin anotarse) o hasta que queda entre los dos últimos, con un vecino. En particular, <b>las hojas de <span class="math">T</span> son exactamente los vértices que no aparecen en el código</b>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-cayley">Teorema 10.8</a></summary><p><b>Idea:</b> el código determina la primera arista que se quita y el resto del código es el código de un árbol más chico; por inducción, el código determina el árbol y todo código viene de un árbol.</p><p>Probemos por inducción en <span class="math">n\ge2</span> que la función «árbol <span class="math">\mapsto</span> código» es una biyección entre los árboles con vértices en un conjunto <span class="math">V</span> de <span class="math">n</span> números y las sucesiones de largo <span class="math">n-2</span> con elementos de <span class="math">V</span>. (El mismo algoritmo funciona con cualquier conjunto de números en lugar de <span class="math">\{1,\dots,n\}</span>.) Con <span class="math">n=2</span> hay un solo árbol y una sola sucesión, la vacía.</p><p><i>El código determina el árbol.</i> Sea <span class="math">(a_1,\dots,a_{n-2})</span> el código de <span class="math">T</span>. Por el hecho clave, las hojas de <span class="math">T</span> son los vértices que no aparecen en el código, así que la primera hoja quitada es <span class="math">\ell=\min\big(V\setminus\{a_1,\dots,a_{n-2}\}\big)</span>, y la primera arista es <span class="math">\ell a_1</span>. Lo que el algoritmo hace después es exactamente calcular el código del árbol <span class="math">T-\ell</span>, con vértices <span class="math">V\setminus\{\ell\}</span>: ese código es <span class="math">(a_2,\dots,a_{n-2})</span>. Por hipótesis de inducción, <span class="math">(a_2,\dots,a_{n-2})</span> determina <span class="math">T-\ell</span>, y con la arista <span class="math">\ell a_1</span> queda determinado <span class="math">T</span>. Así, dos árboles distintos tienen códigos distintos.</p><p><i>Todo código viene de un árbol.</i> Dada una sucesión <span class="math">(a_1,\dots,a_{n-2})</span> en <span class="math">V</span>, define <span class="math">\ell</span> como el menor elemento de <span class="math">V</span> que no aparece en ella (existe, porque la sucesión tiene <span class="math">n-2</span> términos y <span class="math">V</span> tiene <span class="math">n</span> elementos). La sucesión <span class="math">(a_2,\dots,a_{n-2})</span> está en <span class="math">V\setminus\{\ell\}</span>, porque <span class="math">\ell</span> no aparece. Por hipótesis de inducción, es el código de un árbol <span class="math">T'</span> con vértices <span class="math">V\setminus\{\ell\}</span>. Agrega la hoja <span class="math">\ell</span> colgada de <span class="math">a_1</span> y llama <span class="math">T</span> al resultado. Al calcular el código de <span class="math">T</span>, las hojas de <span class="math">T</span> son los vértices que no aparecen en <span class="math">(a_1,\dots,a_{n-2})</span>, y <span class="math">\ell</span> es la menor de ellas: se quita primero, se anota <span class="math">a_1</span>, y lo que sigue es el código de <span class="math">T'</span>. El código de <span class="math">T</span> es la sucesión dada.</p><p>Como la función es biyectiva, hay tantos árboles como sucesiones: <span class="math">n^{n-2}</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El hecho clave da más que la fórmula: cuenta árboles con grados dados. Por ejemplo, el número de árboles con vértices <span class="math">1,\dots,n</span> en que el vértice 1 es una hoja es el número de sucesiones sin el 1, es decir, <span class="math">(n-1)^{n-2}</span>. Los códigos de Prüfer también se usan en la práctica para <b>generar árboles al azar</b> con probabilidad uniforme: se sortea una sucesión, que es fácil, y se decodifica. Así se producen casos de prueba para programas que trabajan con árboles.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Prüfer en las dos direcciones</h3></div><p class="hint">En «Dibuja un árbol», toca dos vértices para unirlos (o para quitar la arista que los une); cuando lo que dibujaste es un árbol, aparece su código y puedes ver la codificación paso a paso. En «Escribe un código», escribe una sucesión de <span class="math">n-2</span> números entre 1 y <span class="math">n</span> y aparece el árbol. Prueba un código con un solo número repetido: ¿qué forma tiene el árbol? ¿Y uno con todos los números distintos?</p><style>
+[id="10-lab-1"] svg.c10l1-g{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;user-select:none}
+[id="10-lab-1"] .c10l1-fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 .85rem var(--f-display);margin:6px 0}
+[id="10-lab-1"] .c10l1-fila select,[id="10-lab-1"] .c10l1-fila input[type=text]{width:auto;font:500 .95rem var(--f-mono);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="10-lab-1"] .c10l1-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="10-lab-1"] table{border-collapse:collapse;width:100%;font:500 .84rem var(--f-display)}
+[id="10-lab-1"] td,[id="10-lab-1"] th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left}
+[id="10-lab-1"] td.n{font-family:var(--f-mono)}
+[id="10-lab-1"] tr.hecho td{color:var(--muted)}
+[id="10-lab-1"] tr.ahora td{background:color-mix(in srgb,var(--c-apl) 16%,transparent);font-weight:700}
+[id="10-lab-1"] .c10l1-cod{font:700 1.15rem var(--f-mono);color:var(--c-tra)}
+</style>
+<div class="btns" role="group" aria-label="Dirección" id="c10l1-modo">
+  <button type="button" data-m="dib" aria-pressed="true">Dibuja un árbol → código</button>
+  <button type="button" data-m="cod" aria-pressed="false">Escribe un código → árbol</button>
+</div>
+<div class="c10l1-fila">
+  <label>Vértices <select id="c10l1-n"><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option></select></label>
+  <span id="c10l1-zona-cod" hidden><label>Código <input type="text" id="c10l1-in" size="16" value="4 4 5 5" aria-label="Código de Prüfer, números separados por espacios"></label>
+  <button type="button" id="c10l1-azar">Código al azar</button></span>
+  <button type="button" id="c10l1-borrar">Borrar aristas</button>
+</div>
+<div class="c10l1-dos">
+  <div>
+    <svg class="c10l1-g" id="c10l1-svg" viewBox="0 0 480 400" role="img" aria-label="El árbol: vértices numerados y sus aristas; en el paso elegido, la hoja quitada se resalta"></svg>
+    <div class="ctls"><div class="ctl"><label for="c10l1-k">Paso</label><input type="range" id="c10l1-k" min="0" max="4" value="0"><output id="c10l1-k-o">0</output></div></div>
+  </div>
+  <div><p style="margin:0 0 6px">Código de Prüfer: <span class="c10l1-cod" id="c10l1-cod">—</span></p><div id="c10l1-tab"></div></div>
+</div>
+<div class="readout texto" id="c10l1-out" aria-live="polite"></div></div></section>
+<section><h2>El teorema de la matriz-árbol de Kirchhoff</h2><div class="prose"><p>La fórmula de Cayley cuenta los árboles generadores de <span class="math">K_n</span>. ¿Y los de un grafo cualquiera, como la ciudad? Con 14 avenidas y árboles de 7, hay <span class="math">\binom{14}{7}=3.432</span> subconjuntos que revisar uno por uno. La respuesta, sorprendentemente, es un determinante. Gustav Kirchhoff la encontró en 1847 estudiando las corrientes en circuitos eléctricos.</p></div><div class="enunciado enunciado-definicion" id="c10-laplaciana"><p class="enunciado-t"><b>Definición 10.10</b> <span class="nombre">(matriz laplaciana)</span></p><p>La <b>matriz laplaciana</b> (<i>Laplacian matrix</i>) de un grafo <span class="math">G</span> con vértices <span class="math">v_1,\dots,v_n</span> es <span class="math">L=D-A</span>, donde <span class="math">D</span> es la matriz diagonal de los grados y <span class="math">A</span> la de adyacencia: <span class="math">L_{ii}=\deg(v_i)</span>, <span class="math">L_{ij}=-1</span> si <span class="math">v_iv_j\in E</span> y <span class="math">L_{ij}=0</span> en otro caso.</p></div><div class="enunciado enunciado-teorema" id="c10-kirchhoff"><p class="enunciado-t"><b>Teorema 10.11</b> <span class="nombre">(teorema de la matriz-árbol, Kirchhoff, 1847)</span></p><p>Sea <span class="math">L_0</span> la matriz que se obtiene de <span class="math">L</span> al borrar la fila y la columna de un vértice cualquiera. El número de árboles generadores de <span class="math">G</span> es <span class="math">\tau(G)=\det L_0</span>.</p></div><div class="prose"><p>La demostración usa una herramienta de álgebra lineal, la <b>fórmula de Cauchy-Binet</b> (<i>Cauchy-Binet formula</i>): si <span class="math">M</span> es una matriz de <span class="math">k\times m</span> con <span class="math">k\le m</span>, entonces <span class="math">\det(MM^{\mathsf T})=\sum_S\det(M_S)^2</span>, donde la suma recorre los conjuntos <span class="math">S</span> de <span class="math">k</span> columnas y <span class="math">M_S</span> es la submatriz cuadrada con esas columnas. Su demostración se ve en <a href="https://aaramirez.github.io/mate-algebra-lineal/temario.html" target="_blank" rel="noopener">Álgebra lineal</a>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-kirchhoff">Teorema 10.11</a></summary><p><b>Idea:</b> escribir <span class="math">L_0</span> como un producto <span class="math">BB^{\mathsf T}</span>, abrirlo con Cauchy-Binet en una suma sobre conjuntos de <span class="math">n-1</span> aristas y ver que cada sumando vale 1 si esas aristas forman un árbol y 0 si no.</p><p>Da a cada arista <span class="math">e=v_iv_j</span> una orientación cualquiera, de <span class="math">v_i</span> a <span class="math">v_j</span>. La <b>matriz de incidencia orientada</b> <span class="math">B</span>, de <span class="math">n\times m</span>, tiene en la columna de <span class="math">e</span> un <span class="math">+1</span> en la fila <span class="math">i</span>, un <span class="math">-1</span> en la fila <span class="math">j</span> y ceros en el resto. La entrada <span class="math">(i,k)</span> de <span class="math">BB^{\mathsf T}</span> es <span class="math">\sum_e B_{ie}B_{ke}</span>: si <span class="math">i=k</span>, cada arista que toca <span class="math">v_i</span> aporta <span class="math">(\pm1)^2=1</span>, y la suma es <span class="math">\deg(v_i)</span>; si <span class="math">i\ne k</span>, solo aporta la arista <span class="math">v_iv_k</span>, si existe, con <span class="math">(+1)(-1)=-1</span>. Entonces <span class="math">BB^{\mathsf T}=L</span>, y si <span class="math">B_0</span> es <span class="math">B</span> sin la fila del vértice borrado, <span class="math">B_0B_0^{\mathsf T}=L_0</span>. Por Cauchy-Binet,</p><div class="math-display">\det L_0=\sum_{S\subseteq E,\ |S|=n-1}\det(B_0[S])^2 .</div><p>Falta ver que <span class="math">\det B_0[S]=\pm1</span> si <span class="math">S</span> es un árbol generador y <span class="math">0</span> si no.</p><p><i>Si <span class="math">S</span> no es un árbol generador:</i> por la forma (2), un grafo con <span class="math">n</span> vértices y <span class="math">n-1</span> aristas que no es árbol no es conexo. Alguna componente de <span class="math">(V,S)</span> no contiene al vértice borrado. Suma las filas de <span class="math">B_0[S]</span> de los vértices de esa componente: en la columna de una arista dentro de la componente aparecen un <span class="math">+1</span> y un <span class="math">-1</span>, y en las demás columnas, nada. La suma es la fila cero, así que las filas son linealmente dependientes y el determinante es 0.</p><p><i>Si <span class="math">S</span> es un árbol generador:</i> por inducción en <span class="math">n</span>. Con <span class="math">n=2</span>, <span class="math">B_0[S]</span> es la matriz <span class="math">(\pm1)</span>. Si <span class="math">n\ge3</span>, el árbol tiene al menos dos hojas, así que tiene una hoja <span class="math">v</span> distinta del vértice borrado. La fila de <span class="math">v</span> en <span class="math">B_0[S]</span> tiene un solo elemento no nulo, <span class="math">\pm1</span>, en la columna de su única arista <span class="math">e</span>. Desarrollando el determinante por esa fila, <span class="math">\det B_0[S]=\pm\det B_0'</span>, donde <span class="math">B_0'</span> es la matriz del árbol <span class="math">S-e</span> en el grafo sin <span class="math">v</span>, que por hipótesis de inducción vale <span class="math">\pm1</span>.</p><p>Entonces cada árbol generador aporta <span class="math">(\pm1)^2=1</span> a la suma y los demás conjuntos aportan 0: <span class="math">\det L_0=\tau(G)</span>.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 780 370" style="min-width:640px" role="img" aria-label="El teorema de Kirchhoff en un ejemplo. A la izquierda, el grafo K4 sin la arista 2–4: cinco aristas, 1–2, 1–3, 1–4, 2–3 y 3–4. En el centro, su matriz laplaciana, con los grados 3, 2, 3, 2 en la diagonal y menos 1 donde hay arista; se borran la fila y la columna 1. A la derecha, el determinante de la matriz de 3 por 3 que queda, 2 por 5 menos 2, igual a 8. Abajo, los 8 árboles generadores dibujados uno por uno, con sus tres aristas resaltadas sobre las demás punteadas." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">K₄ SIN LA ARISTA 2–4</text>
+<path d="M70.0 70.0L190.0 70.0" class="ln" style="stroke-width:2.2"/>
+<path d="M70.0 70.0L190.0 190.0" class="ln" style="stroke-width:2.2"/>
+<path d="M70.0 70.0L70.0 190.0" class="ln" style="stroke-width:2.2"/>
+<path d="M190.0 70.0L190.0 190.0" class="ln" style="stroke-width:2.2"/>
+<path d="M190.0 190.0L70.0 190.0" class="ln" style="stroke-width:2.2"/>
+<circle cx="70.0" cy="70.0" r="15" class="caja"/><text x="70" y="74" class="t t-b" text-anchor="middle">1</text>
+<circle cx="190.0" cy="70.0" r="15" class="caja"/><text x="190" y="74" class="t t-b" text-anchor="middle">2</text>
+<circle cx="190.0" cy="190.0" r="15" class="caja"/><text x="190" y="194" class="t t-b" text-anchor="middle">3</text>
+<circle cx="70.0" cy="190.0" r="15" class="caja"/><text x="70" y="194" class="t t-b" text-anchor="middle">4</text>
+<text x="250" y="24" class="t t-xs t-b t-m">LAPLACIANA L = D − A</text>
+<rect x="260" y="46" width="44" height="36" class="caja" style="stroke-width:.6"/>
+<text x="282" y="69" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<rect x="304" y="46" width="44" height="36" class="caja" style="stroke-width:.6"/>
+<text x="326" y="69" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<rect x="348" y="46" width="44" height="36" class="caja" style="stroke-width:.6"/>
+<text x="370" y="69" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<rect x="392" y="46" width="44" height="36" class="caja" style="stroke-width:.6"/>
+<text x="414" y="69" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<rect x="260" y="82" width="44" height="36" class="caja" style="stroke-width:.6"/>
+<text x="282" y="105" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<rect x="304" y="82" width="44" height="36" class="c-tra" style="stroke-width:.6"/>
+<text x="326" y="105" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<rect x="348" y="82" width="44" height="36" class="c-tra" style="stroke-width:.6"/>
+<text x="370" y="105" class="t t-s t-mono t-b" text-anchor="middle">−1</text>
+<rect x="392" y="82" width="44" height="36" class="c-tra" style="stroke-width:.6"/>
+<text x="414" y="105" class="t t-s t-mono t-b" text-anchor="middle">0</text>
+<rect x="260" y="118" width="44" height="36" class="caja" style="stroke-width:.6"/>
+<text x="282" y="141" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<rect x="304" y="118" width="44" height="36" class="c-tra" style="stroke-width:.6"/>
+<text x="326" y="141" class="t t-s t-mono t-b" text-anchor="middle">−1</text>
+<rect x="348" y="118" width="44" height="36" class="c-tra" style="stroke-width:.6"/>
+<text x="370" y="141" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<rect x="392" y="118" width="44" height="36" class="c-tra" style="stroke-width:.6"/>
+<text x="414" y="141" class="t t-s t-mono t-b" text-anchor="middle">−1</text>
+<rect x="260" y="154" width="44" height="36" class="caja" style="stroke-width:.6"/>
+<text x="282" y="177" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<rect x="304" y="154" width="44" height="36" class="c-tra" style="stroke-width:.6"/>
+<text x="326" y="177" class="t t-s t-mono t-b" text-anchor="middle">0</text>
+<rect x="348" y="154" width="44" height="36" class="c-tra" style="stroke-width:.6"/>
+<text x="370" y="177" class="t t-s t-mono t-b" text-anchor="middle">−1</text>
+<rect x="392" y="154" width="44" height="36" class="c-tra" style="stroke-width:.6"/>
+<text x="414" y="177" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<text x="260" y="210" class="t t-s t-m">Se borra la fila y la columna 1 (gris).</text>
+<text x="460" y="60" class="t t-b">det</text>
+<text x="460" y="90" class="t t-mono">| 2 −1  0 |</text>
+<text x="460" y="110" class="t t-mono">|−1  3 −1 | = 2·5 − (−1)·(−2) = 8</text>
+<text x="460" y="130" class="t t-mono">| 0 −1  2 |</text>
+<text x="460" y="166" class="t t-s t-b k-tra">Kirchhoff: 8 árboles generadores</text>
+<text x="20" y="250" class="t t-xs t-b t-m">LOS 8 ÁRBOLES, UNO POR UNO</text>
+<rect x="20" y="266" width="86" height="86" rx="8" class="caja"/>
+<path d="M35.0 278.0L95.0 278.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M35.0 278.0L95.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M35.0 278.0L35.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M95.0 278.0L95.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M95.0 338.0L35.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M35.0 278.0L95.0 278.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M35.0 278.0L95.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M35.0 278.0L35.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<circle cx="35.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="95.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="95.0" cy="338.0" r="5" class="c-tra"/>
+<circle cx="35.0" cy="338.0" r="5" class="c-tra"/>
+<rect x="115" y="266" width="86" height="86" rx="8" class="caja"/>
+<path d="M130.0 278.0L190.0 278.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M130.0 278.0L190.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M130.0 278.0L130.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M190.0 278.0L190.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M190.0 338.0L130.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M130.0 278.0L190.0 278.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M130.0 278.0L190.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M190.0 338.0L130.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<circle cx="130.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="190.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="190.0" cy="338.0" r="5" class="c-tra"/>
+<circle cx="130.0" cy="338.0" r="5" class="c-tra"/>
+<rect x="210" y="266" width="86" height="86" rx="8" class="caja"/>
+<path d="M225.0 278.0L285.0 278.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M225.0 278.0L285.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M225.0 278.0L225.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M285.0 278.0L285.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M285.0 338.0L225.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M225.0 278.0L285.0 278.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M225.0 278.0L225.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M285.0 278.0L285.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<circle cx="225.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="285.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="285.0" cy="338.0" r="5" class="c-tra"/>
+<circle cx="225.0" cy="338.0" r="5" class="c-tra"/>
+<rect x="305" y="266" width="86" height="86" rx="8" class="caja"/>
+<path d="M320.0 278.0L380.0 278.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M320.0 278.0L380.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M320.0 278.0L320.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M380.0 278.0L380.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M380.0 338.0L320.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M320.0 278.0L380.0 278.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M320.0 278.0L320.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M380.0 338.0L320.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<circle cx="320.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="380.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="380.0" cy="338.0" r="5" class="c-tra"/>
+<circle cx="320.0" cy="338.0" r="5" class="c-tra"/>
+<rect x="400" y="266" width="86" height="86" rx="8" class="caja"/>
+<path d="M415.0 278.0L475.0 278.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M415.0 278.0L475.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M415.0 278.0L415.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M475.0 278.0L475.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M475.0 338.0L415.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M415.0 278.0L475.0 278.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M475.0 278.0L475.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M475.0 338.0L415.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<circle cx="415.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="475.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="475.0" cy="338.0" r="5" class="c-tra"/>
+<circle cx="415.0" cy="338.0" r="5" class="c-tra"/>
+<rect x="495" y="266" width="86" height="86" rx="8" class="caja"/>
+<path d="M510.0 278.0L570.0 278.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M510.0 278.0L570.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M510.0 278.0L510.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M570.0 278.0L570.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M570.0 338.0L510.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M510.0 278.0L570.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M510.0 278.0L510.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M570.0 278.0L570.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<circle cx="510.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="570.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="570.0" cy="338.0" r="5" class="c-tra"/>
+<circle cx="510.0" cy="338.0" r="5" class="c-tra"/>
+<rect x="590" y="266" width="86" height="86" rx="8" class="caja"/>
+<path d="M605.0 278.0L665.0 278.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M605.0 278.0L665.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M605.0 278.0L605.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M665.0 278.0L665.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M665.0 338.0L605.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M605.0 278.0L665.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M665.0 278.0L665.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M665.0 338.0L605.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<circle cx="605.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="665.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="665.0" cy="338.0" r="5" class="c-tra"/>
+<circle cx="605.0" cy="338.0" r="5" class="c-tra"/>
+<rect x="685" y="266" width="86" height="86" rx="8" class="caja"/>
+<path d="M700.0 278.0L760.0 278.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M700.0 278.0L760.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M700.0 278.0L700.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M760.0 278.0L760.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M760.0 338.0L700.0 338.0" class="ln ln-d" style="stroke-width:0.8"/>
+<path d="M700.0 278.0L700.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M760.0 278.0L760.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<path d="M760.0 338.0L700.0 338.0" class="ln s-tra" style="stroke-width:2.6"/>
+<circle cx="700.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="760.0" cy="278.0" r="5" class="c-tra"/>
+<circle cx="760.0" cy="338.0" r="5" class="c-tra"/>
+<circle cx="700.0" cy="338.0" r="5" class="c-tra"/>
+</svg></div><figcaption><b>Kirchhoff en un grafo pequeño.</b> El grafo es <span class="math">K_4</span> sin la arista 2–4. Su laplaciana tiene los grados en la diagonal y <span class="math">-1</span> donde hay arista. Al borrar la fila y la columna del vértice 1 queda una matriz de <span class="math">3\times3</span> con determinante 8. Abajo, los 8 árboles generadores, dibujados uno por uno: el determinante los contó sin listarlos.</figcaption></figure><div class="prose"><p>En la ciudad, el determinante de la laplaciana sin una fila y una columna da <b>1.122</b>: hay 1.122 formas distintas de unir los ocho barrios con 7 avenidas, y solo una de ellas mide 19 km. Aplicado a <span class="math">K_n</span>, el teorema da otra demostración de la fórmula de Cayley: los valores propios de su laplaciana son 0 y <span class="math">n</span> (este último <span class="math">n-1</span> veces), y el determinante de <span class="math">L_0</span> resulta <span class="math">n^{n-2}</span>. La laplaciana es hoy una pieza central de la <b>teoría espectral de grafos</b> (<i>spectral graph theory</i>): sus valores propios miden qué tan bien conectado está un grafo y son la base del <b>agrupamiento espectral</b> (<i>spectral clustering</i>) de <a href="https://aaramirez.github.io/aprendizaje-estadistico/temario.html" target="_blank" rel="noopener">Aprendizaje automático</a>.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cuenta árboles generadores</h3></div><p class="hint">Elige un grafo o dibuja uno: toca dos vértices para agregar o quitar una arista. El laboratorio cuenta los árboles generadores de dos maneras, revisando todos los subconjuntos de <span class="math">n-1</span> aristas y con el determinante de Kirchhoff, y muestra la matriz <span class="math">L_0</span>. Usa las flechas para recorrer los árboles uno por uno. Prueba a quitar una arista de la ciudad: ¿cuántos árboles se pierden?</p><style>
+[id="10-lab-2"] svg.c10l2-g{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;user-select:none}
+[id="10-lab-2"] .c10l2-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="10-lab-2"] .c10l2-mat{overflow-x:auto}
+[id="10-lab-2"] .c10l2-mat table{border-collapse:collapse;font:500 .8rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="10-lab-2"] .c10l2-mat td,[id="10-lab-2"] .c10l2-mat th{min-width:1.9em;height:1.8em;text-align:center;border:1px solid var(--line);padding:0 2px}
+[id="10-lab-2"] .c10l2-mat th{font-family:var(--f-display);color:var(--muted);background:var(--card)}
+[id="10-lab-2"] .c10l2-mat td.dg{background:color-mix(in srgb,var(--c-tra) 18%,transparent);font-weight:700}
+[id="10-lab-2"] .c10l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 4px}
+[id="10-lab-2"] .c10l2-nav{display:flex;gap:8px;align-items:center;font:500 .85rem var(--f-display);margin-top:6px;flex-wrap:wrap}
+</style>
+<div class="btns" role="group" aria-label="Grafo de partida" id="c10l2-pre">
+  <button type="button" data-p="k4e" aria-pressed="true">K₄ sin una arista</button>
+  <button type="button" data-p="k4" aria-pressed="false">K₄</button>
+  <button type="button" data-p="c5" aria-pressed="false">Ciclo de 5</button>
+  <button type="button" data-p="k23" aria-pressed="false">K₂,₃</button>
+  <button type="button" data-p="ciudad" aria-pressed="false">La ciudad</button>
+</div>
+<div class="c10l2-dos">
+  <div>
+    <svg class="c10l2-g" id="c10l2-svg" viewBox="0 0 640 440" role="img" aria-label="El grafo: toca dos vértices para agregar o quitar una arista; el árbol generador elegido se pinta encima"></svg>
+    <div class="c10l2-nav"><button type="button" id="c10l2-ant" aria-label="Árbol anterior">◀</button><span id="c10l2-cual">—</span><button type="button" id="c10l2-sig" aria-label="Árbol siguiente">▶</button></div>
+  </div>
+  <div><span class="c10l2-rot">L₀: la laplaciana sin la fila ni la columna del primer vértice</span><div class="c10l2-mat" id="c10l2-mat"></div></div>
+</div>
+<div class="readout texto" id="c10l2-out" aria-live="polite"></div></div></section>
+<section><h2>Kruskal y Prim como algoritmos están en Algoritmos</h2><div class="prose"><p>La propiedad del corte sostiene los dos algoritmos clásicos para el árbol generador mínimo, y los dos son <b>voraces</b> (<i>greedy</i>): en cada paso toman la mejor opción local y nunca se arrepienten.</p><ul><li><b>Kruskal</b> (Joseph Kruskal, 1956) ordena todas las aristas de menor a mayor peso y las agrega una a una, saltando las que cerrarían un ciclo. Cada arista que agrega es la más liviana del corte que separa una de las componentes formadas hasta ese momento del resto, así que la propiedad del corte garantiza que no se equivoca.</li><li><b>Prim</b> (Robert Prim, 1957; antes, Vojtěch Jarník, 1930) hace crecer un solo árbol desde un vértice: en cada paso agrega la arista más liviana que sale del árbol. Es la propiedad del corte aplicada al corte entre el árbol y el resto.</li></ul><p>Un tercero, aún más antiguo, es el de Otakar Borůvka (1926), que lo inventó para diseñar la red eléctrica de Moravia, en la actual República Checa.</p></div><figure class="fig fig-flujo" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 780 320" style="min-width:640px" role="img" aria-label="Kruskal y Prim sobre la ciudad. Arriba, Kruskal recorre las 14 avenidas de menor a mayor: entran C–M, V–D y R–B de 2 km, C–P, M–V y D–E de 3 km; C–V y P–M de 4 km se saltan porque cierran un ciclo; entra V–R de 4 km y con ella ya hay 7 aristas; el resto se descarta. Suman 19 km. Abajo, Prim desde Centro agrega, en orden, C–M 2, C–P 3, M–V 3, V–D 2, D–E 3, V–R 4 y R–B 2: el mismo árbol de 19 km." xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="24" class="t t-xs t-b t-m">KRUSKAL: LAS AVENIDAS DE MENOR A MAYOR, SALTANDO LAS QUE CIERRAN CICLO</text>
+<rect x="20" y="40" width="98" height="52" rx="8" class="c-enl"/>
+<text x="69" y="62" class="t t-s t-b t-mono" text-anchor="middle">C–M · 2</text>
+<text x="69" y="80" class="t t-xs k-enl t-b" text-anchor="middle">entra</text>
+<rect x="126" y="40" width="98" height="52" rx="8" class="c-enl"/>
+<text x="175" y="62" class="t t-s t-b t-mono" text-anchor="middle">V–D · 2</text>
+<text x="175" y="80" class="t t-xs k-enl t-b" text-anchor="middle">entra</text>
+<rect x="232" y="40" width="98" height="52" rx="8" class="c-enl"/>
+<text x="281" y="62" class="t t-s t-b t-mono" text-anchor="middle">R–B · 2</text>
+<text x="281" y="80" class="t t-xs k-enl t-b" text-anchor="middle">entra</text>
+<rect x="338" y="40" width="98" height="52" rx="8" class="c-enl"/>
+<text x="387" y="62" class="t t-s t-b t-mono" text-anchor="middle">C–P · 3</text>
+<text x="387" y="80" class="t t-xs k-enl t-b" text-anchor="middle">entra</text>
+<rect x="444" y="40" width="98" height="52" rx="8" class="c-enl"/>
+<text x="493" y="62" class="t t-s t-b t-mono" text-anchor="middle">M–V · 3</text>
+<text x="493" y="80" class="t t-xs k-enl t-b" text-anchor="middle">entra</text>
+<rect x="550" y="40" width="98" height="52" rx="8" class="c-enl"/>
+<text x="599" y="62" class="t t-s t-b t-mono" text-anchor="middle">D–E · 3</text>
+<text x="599" y="80" class="t t-xs k-enl t-b" text-anchor="middle">entra</text>
+<rect x="656" y="40" width="98" height="52" rx="8" class="caja"/>
+<text x="705" y="62" class="t t-s t-b t-mono" text-anchor="middle">C–V · 4</text>
+<text x="705" y="80" class="t t-xs t-m" text-anchor="middle">ciclo: no</text>
+<rect x="20" y="102" width="98" height="52" rx="8" class="caja"/>
+<text x="69" y="124" class="t t-s t-b t-mono" text-anchor="middle">P–M · 4</text>
+<text x="69" y="142" class="t t-xs t-m" text-anchor="middle">ciclo: no</text>
+<rect x="126" y="102" width="98" height="52" rx="8" class="c-enl"/>
+<text x="175" y="124" class="t t-s t-b t-mono" text-anchor="middle">V–R · 4</text>
+<text x="175" y="142" class="t t-xs k-enl t-b" text-anchor="middle">entra</text>
+<rect x="232" y="102" width="98" height="52" rx="8" class="caja"/>
+<text x="281" y="124" class="t t-s t-b t-mono" text-anchor="middle">R–E · 5</text>
+<text x="281" y="142" class="t t-xs t-m" text-anchor="middle">ya hay 7</text>
+<rect x="338" y="102" width="98" height="52" rx="8" class="caja"/>
+<text x="387" y="124" class="t t-s t-b t-mono" text-anchor="middle">C–D · 5</text>
+<text x="387" y="142" class="t t-xs t-m" text-anchor="middle">ya hay 7</text>
+<rect x="444" y="102" width="98" height="52" rx="8" class="caja"/>
+<text x="493" y="124" class="t t-s t-b t-mono" text-anchor="middle">P–B · 6</text>
+<text x="493" y="142" class="t t-xs t-m" text-anchor="middle">ya hay 7</text>
+<rect x="550" y="102" width="98" height="52" rx="8" class="caja"/>
+<text x="599" y="124" class="t t-s t-b t-mono" text-anchor="middle">E–B · 6</text>
+<text x="599" y="142" class="t t-xs t-m" text-anchor="middle">ya hay 7</text>
+<rect x="656" y="102" width="98" height="52" rx="8" class="caja"/>
+<text x="705" y="124" class="t t-s t-b t-mono" text-anchor="middle">M–R · 7</text>
+<text x="705" y="142" class="t t-xs t-m" text-anchor="middle">ya hay 7</text>
+<text x="20" y="190" class="t t-s">Siete avenidas entran (verde) y suman 2+2+2+3+3+3+4 = 19 km; después de V–R ya hay n − 1 = 7.</text>
+<text x="20" y="226" class="t t-xs t-b t-m">PRIM DESDE CENTRO: SIEMPRE LA AVENIDA MÁS LIVIANA QUE SALE DEL ÁRBOL</text>
+<rect x="20" y="242" width="98" height="40" rx="8" class="c-enl"/>
+<text x="69" y="267" class="t t-s t-b t-mono" text-anchor="middle">C–M 2</text>
+<path d="M118.0 262.0L126.0 262.0" class="ln" style="stroke-width:1.4"/>
+<rect x="126" y="242" width="98" height="40" rx="8" class="c-enl"/>
+<text x="175" y="267" class="t t-s t-b t-mono" text-anchor="middle">C–P 3</text>
+<path d="M224.0 262.0L232.0 262.0" class="ln" style="stroke-width:1.4"/>
+<rect x="232" y="242" width="98" height="40" rx="8" class="c-enl"/>
+<text x="281" y="267" class="t t-s t-b t-mono" text-anchor="middle">M–V 3</text>
+<path d="M330.0 262.0L338.0 262.0" class="ln" style="stroke-width:1.4"/>
+<rect x="338" y="242" width="98" height="40" rx="8" class="c-enl"/>
+<text x="387" y="267" class="t t-s t-b t-mono" text-anchor="middle">V–D 2</text>
+<path d="M436.0 262.0L444.0 262.0" class="ln" style="stroke-width:1.4"/>
+<rect x="444" y="242" width="98" height="40" rx="8" class="c-enl"/>
+<text x="493" y="267" class="t t-s t-b t-mono" text-anchor="middle">D–E 3</text>
+<path d="M542.0 262.0L550.0 262.0" class="ln" style="stroke-width:1.4"/>
+<rect x="550" y="242" width="98" height="40" rx="8" class="c-enl"/>
+<text x="599" y="267" class="t t-s t-b t-mono" text-anchor="middle">V–R 4</text>
+<path d="M648.0 262.0L656.0 262.0" class="ln" style="stroke-width:1.4"/>
+<rect x="656" y="242" width="98" height="40" rx="8" class="c-enl"/>
+<text x="705" y="267" class="t t-s t-b t-mono" text-anchor="middle">R–B 2</text>
+<text x="20" y="306" class="t t-s t-m">Otro orden, el mismo árbol de 19 km: en la ciudad, el árbol generador mínimo es único.</text>
+</svg></div><figcaption><b>Kruskal y Prim sobre la ciudad.</b> Arriba, Kruskal recorre las 14 avenidas ordenadas por largo: entran las tres de 2 km y las tres de 3 km; C–V y P–M, de 4 km, se saltan porque cerrarían un ciclo; entra V–R y con ella ya hay 7 aristas. Abajo, Prim crece desde Centro, agregando siempre la avenida más corta que sale del árbol. Los dos llegan al mismo árbol de 19 km.</figcaption></figure><div class="prose"><p>Lo que corresponde a la matemática discreta es la demostración de que el resultado es óptimo, que es la propiedad del corte. Cómo se programan (Kruskal con una estructura de <b>unión-búsqueda</b>, <i>union-find</i>; Prim con un <b>montículo</b>, <i>heap</i>) y cuánto tardan, del orden de <span class="math">m\log m</span> pasos, es tema de <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La red de fibra mínima y los 1.122 árboles</h3></div><p>Vas a calcular el árbol generador mínimo con Kruskal y con Prim, contar los árboles generadores de la ciudad a la fuerza y con Kirchhoff, ver el código de Prüfer de la red mínima y comprobar la fórmula de Cayley para <span class="math">n</span> de 3 a 7. Entra a <code>discretas</code>, activa el entorno y verifica que está <code>ciudad.py</code> del capítulo 8.</p><ol class="steps"><li><span>Guarda este programa como <code>arboles.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Árboles generadores de Ciudad Ejemplo: la red de fibra mínima, cuántos árboles hay y los códigos de Prüfer.</span>
+<span class="ln"></span>
+<span class="ln">Usa el grafo de ciudad.py (capítulo 8). Uso: python arboles.py</span>
+<span class="ln">"""</span>
+<span class="ln">import itertools</span>
+<span class="ln">import networkx as nx</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">from ciudad import G</span>
+<span class="ln"></span>
+<span class="ln"># 1. La red de fibra mínima, con los dos algoritmos clásicos</span>
+<span class="ln">for alg in ("kruskal", "prim"):</span>
+<span class="ln">    T = nx.minimum_spanning_tree(G, weight="km", algorithm=alg)</span>
+<span class="ln">    print(alg, sorted(T.edges(data="km")), "-&gt;", T.size(weight="km"), "km")</span>
+<span class="ln"></span>
+<span class="ln"># 2. Cuántos árboles generadores tiene la ciudad: a la fuerza y con Kirchhoff</span>
+<span class="ln">n = G.number_of_nodes()</span>
+<span class="ln">arboles = 0</span>
+<span class="ln">for S in itertools.combinations(G.edges(), n - 1):</span>
+<span class="ln">    H = nx.Graph(S)</span>
+<span class="ln">    if H.number_of_nodes() == n and nx.is_connected(H):</span>
+<span class="ln">        arboles += 1</span>
+<span class="ln">print("Subconjuntos de 7 avenidas revisados:", len(list(itertools.combinations(G.edges(), n - 1))))</span>
+<span class="ln">print("Árboles generadores (fuerza bruta):", arboles)</span>
+<span class="ln">A = nx.to_numpy_array(G, weight=None)</span>
+<span class="ln">L = np.diag(A.sum(axis=1)) - A                     # la matriz laplaciana: grados menos adyacencia</span>
+<span class="ln">print("Kirchhoff, determinante de L sin una fila y una columna:", round(np.linalg.det(L[1:, 1:])))</span>
+<span class="ln"></span>
+<span class="ln"># 3. Código de Prüfer de la red mínima (networkx numera los vértices 0..n-1)</span>
+<span class="ln">orden = list("CPMVDREB")</span>
+<span class="ln">T = nx.minimum_spanning_tree(G, weight="km")</span>
+<span class="ln">T0 = nx.relabel_nodes(T, {v: i for i, v in enumerate(orden)})</span>
+<span class="ln">codigo = nx.to_prufer_sequence(T0)</span>
+<span class="ln">print("Prüfer de la red mínima:", codigo, "=", [orden[i] for i in codigo])</span>
+<span class="ln">vuelta = nx.from_prufer_sequence(codigo)</span>
+<span class="ln">print("¿El código devuelve el mismo árbol?", sorted(map(sorted, vuelta.edges())) == sorted(map(sorted, T0.edges())))</span>
+<span class="ln"></span>
+<span class="ln"># 4. Cayley: árboles con n vértices etiquetados, contados a la fuerza</span>
+<span class="ln">for k in range(3, 8):</span>
+<span class="ln">    K = nx.complete_graph(k)</span>
+<span class="ln">    total = sum(1 for S in itertools.combinations(K.edges(), k - 1) if nx.is_tree(nx.Graph(S)) and len(nx.Graph(S)) == k)</span>
+<span class="ln">    print(f"n = {k}: {total} árboles; n^(n-2) = {k ** (k - 2)}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 41 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python arboles.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 arboles.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> Kruskal y Prim devuelven las mismas 7 avenidas, que suman 19 km. De los 3.432 subconjuntos de 7 avenidas, 1.122 son árboles generadores, y el determinante de Kirchhoff da el mismo número sin revisar ninguno. El código de Prüfer de la red mínima tiene 6 números; con los barrios numerados C = 0, P = 1, M = 2 y así, sale <span class="math">(0,2,3,4,3,5)</span>, es decir, C, M, V, D, V, R: La Vega aparece dos veces porque tiene grado 3 en el árbol, y Puerto, Los Cedros y Bellavista no aparecen porque son hojas. La última parte cuenta los árboles de <span class="math">K_n</span> y coincide con <span class="math">n^{n-2}</span> hasta <span class="math">n=7</span> (16.807); para <span class="math">n=7</span> tarda unos segundos, porque revisa más de 54.000 subconjuntos.</p></div><div class="ml"><b>En la práctica</b><p><b>El árbol que evita una tormenta.</b> En una red Ethernet, si dos conmutadores quedan unidos por dos caminos, una trama de difusión (<i>broadcast</i>) puede dar vueltas para siempre y multiplicarse hasta saturar la red: es una <b>tormenta de difusión</b> (<i>broadcast storm</i>). Las redes de oficina se construyen con enlaces redundantes a propósito, para que un cable cortado no deje a nadie sin red, y el protocolo de árbol generador resuelve la contradicción: elige un conmutador raíz, calcula un árbol generador con los costos de los enlaces y bloquea los puertos que cerrarían ciclos. Cuando un enlace del árbol falla, el protocolo desbloquea un enlace de respaldo. Su versión rápida, RSTP (IEEE 802.1w), reconfigura la red en pocos segundos o menos. Es la propiedad (5) del teorema de este capítulo, convertida en configuración de equipos.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c10-ej-bosque"><p class="enunciado-t"><b>Ejercicio 10.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Un bosque tiene <span class="math">n</span> vértices y <span class="math">c</span> componentes. ¿Cuántas aristas tiene?</p></div><details class="solucion"><summary>Solución</summary><p>Cada componente es un árbol con <span class="math">n_i</span> vértices y <span class="math">n_i-1</span> aristas. Sumando, <span class="math">\sum(n_i-1)=n-c</span>.</p></details><div class="ejercicio" id="c10-ej-hojas"><p class="enunciado-t"><b>Ejercicio 10.2</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que un árbol con un vértice de grado <span class="math">k</span> tiene al menos <span class="math">k</span> hojas.</p></div><details class="pista"><summary>Pista</summary><p>Usa el lema del apretón de manos con <span class="math">m=n-1</span> y separa el vértice de grado <span class="math">k</span>, las hojas y el resto.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">\ell</span> el número de hojas. La suma de grados es <span class="math">2(n-1)</span>. El vértice de grado <span class="math">k</span> aporta <span class="math">k</span>, las hojas aportan <span class="math">\ell</span> y los otros <span class="math">n-1-\ell</span> vértices aportan al menos 2 cada uno: <span class="math">2n-2\ge k+\ell+2(n-1-\ell)</span>, de donde <span class="math">\ell\ge k</span>.</p></details><div class="ejercicio" id="c10-ej-prufer"><p class="enunciado-t"><b>Ejercicio 10.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Decodifica el código de Prüfer <span class="math">(3,3,3,3)</span> con <span class="math">n=6</span> y el código <span class="math">(1,2,3,4)</span> con <span class="math">n=6</span>. ¿Qué forma tienen los dos árboles?</p></div><details class="solucion"><summary>Solución</summary><p><span class="math">(3,3,3,3)</span>: el 3 aparece cuatro veces, así que tiene grado 5 y los demás son hojas: es una estrella con centro 3. <span class="math">(1,2,3,4)</span>: cada número aparece una vez, así que 1, 2, 3 y 4 tienen grado 2, y 5 y 6 son hojas; las aristas son 5–1, 1–2, 2–3, 3–4 y 4–6: un camino 5–1–2–3–4–6.</p></details><div class="ejercicio" id="c10-ej-maximal"><p class="enunciado-t"><b>Ejercicio 10.4</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra una sexta caracterización: <span class="math">T</span> es un árbol si y solo si no tiene ciclos y agregar cualquier arista que falte crea exactamente un ciclo.</p></div><details class="solucion"><summary>Solución</summary><p>Si <span class="math">T</span> es un árbol y <span class="math">uv</span> no es arista, el único camino de <span class="math">u</span> a <span class="math">v</span> más la arista <span class="math">uv</span> forma un ciclo, y cualquier ciclo nuevo debe usar <span class="math">uv</span> y, quitándola, sería un camino de <span class="math">u</span> a <span class="math">v</span>: como ese camino es único, el ciclo también. Recíprocamente, si <span class="math">T</span> no tiene ciclos y agregar cualquier arista crea un ciclo, <span class="math">T</span> es conexo: si <span class="math">u</span> y <span class="math">v</span> estuvieran en componentes distintas, agregar <span class="math">uv</span> no crearía ningún ciclo, porque <span class="math">uv</span> sería un puente del grafo nuevo.</p></details><div class="ejercicio" id="c10-ej-kirchhoff"><p class="enunciado-t"><b>Ejercicio 10.5</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Usa el teorema de Kirchhoff para calcular el número de árboles generadores del ciclo <span class="math">C_n</span> y comprueba el resultado con un argumento directo.</p></div><details class="solucion"><summary>Solución</summary><p>Directo: un árbol generador de <span class="math">C_n</span> tiene <span class="math">n-1</span> de sus <span class="math">n</span> aristas, y quitar cualquiera de ellas deja un camino: hay <span class="math">n</span>. Con Kirchhoff: <span class="math">L_0</span> es la matriz tridiagonal de <span class="math">(n-1)\times(n-1)</span> con 2 en la diagonal y <span class="math">-1</span> al lado; su determinante <span class="math">d_k</span> cumple <span class="math">d_k=2d_{k-1}-d_{k-2}</span> con <span class="math">d_1=2</span>, <span class="math">d_2=3</span>, así que <span class="math">d_k=k+1</span> y <span class="math">d_{n-1}=n</span>.</p></details><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Practicar Prüfer</h3></div><div class="code-copia"><pre><code>Dame tres árboles con 7 vértices numerados, uno con forma de estrella, uno con forma de camino y uno mixto. Para cada uno pídeme el código de Prüfer, espera mi respuesta y después corrígela paso a paso, mostrando qué hoja se quita en cada paso.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un árbol es el grafo conexo más austero: quitar una arista lo rompe y agregar una crea un ciclo. Esa idea tiene cinco caras equivalentes (conexo y sin ciclos, conexo con <span class="math">n-1</span> aristas, sin ciclos con <span class="math">n-1</span> aristas, un único camino entre cada par y todas sus aristas puentes), y cada una sirve para algo distinto: contar, diseñar, recorrer. El árbol generador mínimo de la ciudad, la red de fibra de 19 km, se encuentra con la propiedad del corte, que justifica a la vez los algoritmos de Kruskal y Prim. Y contar árboles tiene dos respuestas exactas: <span class="math">n^{n-2}</span> para <span class="math">K_n</span>, demostrada con la biyección de Prüfer, y el determinante de Kirchhoff para cualquier grafo, que da 1.122 para la ciudad.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>Un grafo tiene 10 vértices, 9 aristas y es conexo. ¿Puede tener un ciclo?</summary><p>No. Por la forma (2) del teorema, un grafo conexo con n − 1 aristas es un árbol, y un árbol no tiene ciclos.</p></details><details><summary>¿Por qué todo árbol con al menos dos vértices tiene al menos dos hojas?</summary><p>Porque los extremos de un camino de largo máximo son hojas: si un extremo tuviera otro vecino, o el camino se alargaría o se formaría un ciclo.</p></details><details><summary>¿Cuántas comparaciones necesita, en el peor caso, cualquier algoritmo que ordene 4 elementos comparando de a dos?</summary><p>Al menos 5: el árbol de decisión necesita 4! = 24 hojas y 2⁴ = 16 no alcanza, pero 2⁵ = 32 sí.</p></details><details><summary>En la ciudad, ¿por qué la avenida V–R está en la red de fibra mínima y M–R no?</summary><p>Porque, en el corte que separa {R, B} del resto, V–R (4 km) es la arista más liviana; M–R (7 km) cruza el mismo corte y es la más pesada.</p></details><details><summary>¿Cuántos árboles con vértices 1 a 5 hay, y cuántos tienen al 1 como hoja?</summary><p>5³ = 125 en total. El 1 es hoja si no aparece en el código de Prüfer: 4³ = 64.</p></details><details><summary>¿Qué cuenta el determinante de la laplaciana sin una fila y una columna, y cuánto vale en la ciudad?</summary><p>El número de árboles generadores del grafo. En la ciudad vale 1.122.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la aproximación de Stirling para <span class="math">n!</span> y qué dice sobre <span class="math">\log_2 n!</span> cuando <span class="math">n</span> es grande?<small>Pista: busca «fórmula de Stirling logaritmo factorial».</small></li><li>¿Cómo funciona la estructura de unión-búsqueda y por qué su costo por operación es casi constante?<small>Pista: busca «union-find inverse Ackermann».</small></li><li>¿Qué es el árbol de Steiner y por qué es mucho más difícil que el árbol generador mínimo?<small>Pista: busca «Steiner tree problem NP-hard».</small></li><li>¿Cómo genera el algoritmo de Wilson un árbol generador al azar con probabilidad uniforme usando paseos aleatorios?<small>Pista: busca «Wilson's algorithm uniform spanning tree loop-erased random walk».</small></li><li>¿Por qué el protocolo de árbol generador original tardaba del orden de 30 a 50 segundos en reconfigurar una red?<small>Pista: busca «STP convergence time listening learning forward delay».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://networkx.org/documentation/stable/reference/algorithms/tree.html" target="_blank" rel="noopener">Algoritmos de árboles en networkx <small>árboles generadores, códigos de Prüfer y reconocimiento de árboles y bosques, en inglés</small></a><a class="vid" href="https://diestel-graph-theory.com/" target="_blank" rel="noopener">Graph Theory, de Reinhard Diestel <small>el capítulo 1 trae las caracterizaciones de los árboles, en inglés</small></a><a class="vid" href="https://link.springer.com/book/10.1007/978-3-662-57265-8" target="_blank" rel="noopener">Proofs from THE BOOK (Springer) <small>el libro de Aigner y Ziegler dedica un capítulo a cuatro demostraciones de la fórmula de Cayley, en inglés</small></a><a class="vid" href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/" target="_blank" rel="noopener">Mathematics for Computer Science <small>el curso del MIT con su parte de árboles y árboles generadores, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="10-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const svg=q('#c10l1-svg'),NS='http://www.w3.org/2000/svg';
+  let modo='dib',n=6,E=[],sel=null;
+  const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e;};
+  const clave=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);
+  function esArbol(){if(E.length!==n-1)return false;const p=[...Array(n+1).keys()];const f=x=>p[x]===x?x:(p[x]=f(p[x]));
+    for(const [a,b] of E){const x=f(a),y=f(b);if(x===y)return false;p[x]=y;}return true;}
+  function codificar(){ // pasos: [hoja, vecino]
+    const ady={};for(let v=1;v<=n;v++)ady[v]=new Set();E.forEach(([a,b])=>{ady[a].add(b);ady[b].add(a);});
+    const vivos=new Set([...Array(n).keys()].map(i=>i+1)),pasos=[];
+    while(vivos.size>2){let h=Math.min(...[...vivos].filter(v=>ady[v].size===1));const w=[...ady[h]][0];pasos.push([h,w]);ady[w].delete(h);vivos.delete(h);}
+    return pasos;}
+  function decodificar(cod){const pasos=[],usado=new Set();
+    for(let i=0;i<cod.length;i++){const resto=new Set(cod.slice(i));let l=1;while(usado.has(l)||resto.has(l))l++;pasos.push([l,cod[i]]);usado.add(l);}
+    const q2=[];for(let v=1;v<=n;v++)if(!usado.has(v))q2.push(v);pasos.push([q2[0],q2[1]]);return pasos;}
+  function posCirculo(){const P={};for(let v=1;v<=n;v++)P[v]=[240+150*Math.cos(2*Math.PI*(v-1)/n-Math.PI/2),200+150*Math.sin(2*Math.PI*(v-1)/n-Math.PI/2)];return P;}
+  function posArbol(){ // árbol con raíz en n, dibujado por subárboles
+    const ady={};for(let v=1;v<=n;v++)ady[v]=[];E.forEach(([a,b])=>{ady[a].push(b);ady[b].push(a);});
+    const hijos={},prof={},ancho={};const r=n;
+    (function dfs(v,p,d){prof[v]=d;hijos[v]=ady[v].filter(w=>w!==p).sort((a,b)=>a-b);hijos[v].forEach(w=>dfs(w,v,d+1));ancho[v]=Math.max(1,hijos[v].reduce((s,w)=>s+ancho[w],0));})(r,0,0);
+    const H=Math.max(...Object.values(prof)),P={},paso=440/ancho[r],dy=H?320/H:0;
+    (function ub(v,x0){P[v]=[20+(x0+ancho[v]/2)*paso,40+prof[v]*dy];let x=x0;hijos[v].forEach(w=>{ub(w,x);x+=ancho[w];});})(r,0);
+    return P;}
+  function dibujar(){
+    const arbol=esArbol();let pasos=null,cod=null;
+    if(modo==='cod'){cod=leer();if(cod){pasos=decodificar(cod);E=pasos.map(([a,b])=>[a,b]);}else E=[];}
+    else if(arbol){pasos=codificar();cod=pasos.map(p=>p[1]);}
+    const kmax=pasos?pasos.length:0,ks=q('#c10l1-k');ks.max=kmax;if(+ks.value>kmax)ks.value=kmax;const k=+ks.value;q('#c10l1-k-o').textContent=k;
+    const P=(modo==='cod'&&cod)?posArbol():posCirculo();
+    svg.textContent='';
+    // qué mostrar en el paso k
+    const quitadas=new Set(),aristaPaso=pasos&&k>0?pasos[k-1]:null;
+    if(modo==='dib'&&pasos)for(let i=0;i<k&&i<pasos.length;i++)quitadas.add(pasos[i][0]);
+    const visibles=modo==='cod'&&pasos?(k===0?pasos:pasos.slice(0,k)):E;
+    visibles.forEach(([a,b])=>{const ahora=aristaPaso&&clave(a,b)===clave(aristaPaso[0],aristaPaso[1]);const off=quitadas.has(a)||quitadas.has(b);
+      svg.appendChild(el('line',{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1],style:`stroke:${ahora?'var(--c-apl)':'var(--c-enl)'};stroke-width:${ahora?6:3.5};opacity:${off&&!ahora?.25:1}`}));});
+    for(let v=1;v<=n;v++){const p=P[v],g=el('g',{'data-v':v,style:'cursor:pointer'});const off=quitadas.has(v)&&!(aristaPaso&&aristaPaso[0]===v);
+      const hoja=aristaPaso&&aristaPaso[0]===v;
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:22,style:`fill:${hoja?'var(--c-apl)':'var(--card)'};stroke:${sel===v?'var(--c-fis)':'var(--c-tra)'};stroke-width:${sel===v?5:3};opacity:${off?.3:1}`}));
+      g.appendChild(el('text',{x:p[0],y:p[1]+8,'text-anchor':'middle',style:`font:700 22px var(--f-display);fill:${hoja?'var(--card)':'var(--c-tra)'};pointer-events:none;opacity:${off?.3:1}`},String(v)));
+      svg.appendChild(g);}
+    q('#c10l1-cod').textContent=cod?'('+cod.join(', ')+')':'—';
+    if(pasos){
+      const enc=modo==='dib';
+      let h='<table><tr><th>Paso</th><th>'+(enc?'Hoja menor que se quita':'Menor vértice libre')+'</th><th>'+(enc?'Se anota su vecino':'Se une con')+'</th></tr>';
+      pasos.forEach((p,i)=>{const cls=i+1===k?'ahora':(i+1<k?'hecho':'');h+=`<tr class="${cls}"><td class="n">${i+1}</td><td class="n">${p[0]}</td><td class="n">${p[1]}${!enc&&i===pasos.length-1?' (los dos últimos)':''}</td></tr>`;});
+      q('#c10l1-tab').innerHTML=h+'</table>';
+      const gr={};for(let v=1;v<=n;v++)gr[v]=0;E.forEach(([a,b])=>{gr[a]++;gr[b]++;});
+      const hojas=Object.keys(gr).filter(v=>gr[v]===1);
+      q('#c10l1-out').innerHTML='<span>'+(enc?'Es un árbol: '+n+' vértices y '+(n-1)+' aristas, conexo. ':'El código tiene '+(n-2)+' números: el árbol tiene '+(n-1)+' aristas. ')+
+        'Hojas: <b>'+hojas.join(', ')+'</b>, justo los números que <b>no</b> aparecen en el código. Cada vértice aparece tantas veces como su grado menos 1. Mueve «Paso» para ver el algoritmo.</span>';
+    }else{
+      q('#c10l1-tab').innerHTML='';
+      if(modo==='dib')q('#c10l1-out').innerHTML='<span>Toca dos vértices para unirlos. Llevas <b>'+E.length+'</b> aristas; un árbol con '+n+' vértices necesita <b>'+(n-1)+'</b>, sin ciclos.'+(E.length>=n-1&&!arbol?' Lo que dibujaste tiene un ciclo o no es conexo.':'')+'</span>';
+      else q('#c10l1-out').innerHTML='<span>Escribe '+(n-2)+' números entre 1 y '+n+', separados por espacios.</span>';
+    }
+  }
+  function leer(){const t=q('#c10l1-in').value.trim().split(/[\s,;]+/).filter(Boolean).map(Number);
+    if(t.length!==n-2||t.some(x=>!Number.isInteger(x)||x<1||x>n))return null;return t;}
+  svg.addEventListener('click',e=>{if(modo!=='dib')return;const g=e.target.closest('[data-v]');if(!g)return;const v=+g.getAttribute('data-v');
+    if(sel===null){sel=v;}else{if(sel!==v){const i=E.findIndex(([a,b])=>clave(a,b)===clave(sel,v));if(i>=0)E.splice(i,1);else E.push([sel,v]);}sel=null;}
+    q('#c10l1-k').value=0;dibujar();});
+  q('#c10l1-modo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;modo=b.dataset.m;
+    q('#c10l1-modo').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    q('#c10l1-zona-cod').hidden=modo!=='cod';q('#c10l1-borrar').hidden=modo==='cod';
+    if(modo==='dib'){E=[];}q('#c10l1-k').value=0;sel=null;dibujar();});
+  q('#c10l1-n').addEventListener('change',()=>{n=+q('#c10l1-n').value;E=[];sel=null;if(modo==='cod')azar();q('#c10l1-k').value=0;dibujar();});
+  function azar(){const c=[];for(let i=0;i<n-2;i++)c.push(1+Math.floor(Math.random()*n));q('#c10l1-in').value=c.join(' ');}
+  q('#c10l1-azar').addEventListener('click',()=>{azar();q('#c10l1-k').value=0;dibujar();});
+  q('#c10l1-in').addEventListener('input',()=>{q('#c10l1-k').value=0;dibujar();});
+  q('#c10l1-k').addEventListener('input',dibujar);
+  q('#c10l1-borrar').addEventListener('click',()=>{E=[];sel=null;q('#c10l1-k').value=0;dibujar();});
+  // árbol de partida en modo dibujo: el del capítulo
+  E=[[1,4],[2,4],[4,5],[3,5],[5,6]];
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="10-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  const svg=q('#c10l2-svg'),NS='http://www.w3.org/2000/svg';
+  const PRE={
+    k4e:{pos:{1:[180,90],2:[460,90],3:[460,350],4:[180,350]},ar:'12 13 14 23 34'},
+    k4:{pos:{1:[180,90],2:[460,90],3:[460,350],4:[180,350]},ar:'12 13 14 23 24 34'},
+    c5:{pos:null,n:5,ar:'12 23 34 45 51'},
+    k23:{pos:{a:[200,120],b:[200,320],1:[440,70],2:[440,220],3:[440,370]},ar:'a1 a2 a3 b1 b2 b3'},
+    ciudad:{pos:{C:[140,240],P:[110,90],M:[290,140],V:[290,295],D:[180,385],R:[450,215],E:[470,385],B:[580,80]},ar:'CP CM CV CD PM PB MV VD VR DE RE RB EB MR'}
+  };
+  PRE.c5.pos={};for(let i=0;i<5;i++)PRE.c5.pos[i+1]=[320+165*Math.cos(2*Math.PI*i/5-Math.PI/2),220+165*Math.sin(2*Math.PI*i/5-Math.PI/2)];
+  let pos,V,E,sel=null,arboles=[],idx=0,demas=false;
+  const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e;};
+  const clave=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+  function cargar(k){const p=PRE[k];pos=JSON.parse(JSON.stringify(p.pos));V=Object.keys(pos);E=p.ar.split(' ').map(s=>[s[0],s[1]]);
+    raiz.querySelectorAll('#c10l2-pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));sel=null;calcular();}
+  function binom(a,b){let r=1;for(let i=1;i<=b;i++)r=r*(a-b+i)/i;return Math.round(r);}
+  function calcular(){
+    const n=V.length,m=E.length,k=n-1;arboles=[];idx=0;demas=false;
+    if(m>=k&&binom(m,k)<=400000){const comb=[...Array(k).keys()];
+      const idxV=Object.fromEntries(V.map((v,i)=>[v,i]));
+      while(true){const p=[...Array(n).keys()];const f=x=>{while(p[x]!==x){p[x]=p[p[x]];x=p[x];}return x;};let ok=true;
+        for(const i of comb){const a=f(idxV[E[i][0]]),b=f(idxV[E[i][1]]);if(a===b){ok=false;break;}p[a]=b;}
+        if(ok)arboles.push(comb.slice());
+        let i=k-1;while(i>=0&&comb[i]===m-k+i)i--;if(i<0)break;comb[i]++;for(let j=i+1;j<k;j++)comb[j]=comb[j-1]+1;}
+    }else if(m>=k)demas=true;
+    dibujar();
+  }
+  function laplaciana(){const n=V.length,L=V.map(()=>V.map(()=>0)),I=Object.fromEntries(V.map((v,i)=>[v,i]));
+    E.forEach(([a,b])=>{const i=I[a],j=I[b];L[i][i]++;L[j][j]++;L[i][j]--;L[j][i]--;});return L;}
+  function det(M){const A=M.map(r=>r.slice()),n=A.length;let d=1;
+    for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;
+      if(Math.abs(A[p][c])<1e-12)return 0;if(p!==c){[A[p],A[c]]=[A[c],A[p]];d=-d;}d*=A[c][c];
+      for(let r=c+1;r<n;r++){const f=A[r][c]/A[c][c];for(let j=c;j<n;j++)A[r][j]-=f*A[c][j];}}
+    return Math.round(d);}
+  function dibujar(){
+    svg.textContent='';const arb=arboles.length?new Set(arboles[idx].map(i=>clave(E[i][0],E[i][1]))):new Set();
+    E.forEach(([a,b])=>{const on=arb.has(clave(a,b));svg.appendChild(el('line',{x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1],style:on?'stroke:var(--c-tra);stroke-width:6':'stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5'}));});
+    V.forEach(v=>{const p=pos[v],g=el('g',{'data-v':v,style:'cursor:pointer'});
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:24,style:`fill:var(--card);stroke:${sel===v?'var(--c-fis)':'var(--c-tra)'};stroke-width:${sel===v?6:3}`}));
+      g.appendChild(el('text',{x:p[0],y:p[1]+8,'text-anchor':'middle',style:'font:700 22px var(--f-display);fill:var(--c-tra);pointer-events:none'},v));svg.appendChild(g);});
+    const L=laplaciana(),L0=L.slice(1).map(r=>r.slice(1)),D=V.length>1?det(L0):1;
+    let h='<table><tr><th></th>'+V.slice(1).map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+    L0.forEach((r,i)=>{h+='<tr><th>'+V[i+1]+'</th>'+r.map((x,j)=>'<td class="'+(i===j?'dg':'')+'">'+String(x).replace('-','−')+'</td>').join('')+'</tr>';});
+    q('#c10l2-mat').innerHTML=h+'</table>';
+    q('#c10l2-cual').textContent=arboles.length?'árbol '+(idx+1)+' de '+arboles.length:(demas?'demasiados subconjuntos para listarlos':'no hay árboles generadores');
+    const n=V.length,m=E.length;
+    let t=`<b>${n}</b> vértices y <b>${m}</b> aristas; cada árbol generador usa <b>${n-1}</b>. `;
+    if(m>=n-1)t+=demas?`Hay ${binom(m,n-1).toLocaleString('es')} subconjuntos de ${n-1} aristas: demasiados para revisarlos aquí. `:
+      `Revisando los <b>${binom(m,n-1).toLocaleString('es')}</b> subconjuntos de ${n-1} aristas: <b>${arboles.length}</b> son árboles. `;
+    t+=`Kirchhoff, det L₀ = <b>${D.toLocaleString('es')}</b>`+(demas?'.':(D===arboles.length?': coinciden.':'.'))+(D===0?' El grafo no es conexo: no hay árbol generador.':'');
+    q('#c10l2-out').innerHTML='<span>'+t+'</span>';
+  }
+  svg.addEventListener('click',e=>{const g=e.target.closest('[data-v]');if(!g)return;const v=g.getAttribute('data-v');
+    if(sel===null){sel=v;dibujar();return;}
+    if(sel!==v){const i=E.findIndex(([a,b])=>clave(a,b)===clave(sel,v));if(i>=0)E.splice(i,1);else E.push([sel,v]);}
+    sel=null;calcular();});
+  q('#c10l2-ant').addEventListener('click',()=>{if(arboles.length){idx=(idx-1+arboles.length)%arboles.length;dibujar();}});
+  q('#c10l2-sig').addEventListener('click',()=>{if(arboles.length){idx=(idx+1)%arboles.length;dibujar();}});
+  q('#c10l2-pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)cargar(b.dataset.p);});
+  cargar('k4e');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Congruencias · Matemáticas discretas · Matemáticas discretas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="congruencias">
+<header class="topbar"><a class="brand" href="index.html">Matemáticas <b>discretas</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 13 DE 14</span><h1>Aritmética modular y congruencias</h1><p class="lede">Un tren de la Línea 1 que va y viene entre Puerto y Bellavista vuelve a empezar cada ocho tramos: para saber dónde está después de 2.026 tramos solo importa el resto. Este capítulo convierte esa idea en una aritmética completa, con inversos, los teoremas de Fermat, de Euler y chino del resto, la potencia rápida, los dígitos de control y la cuenta que hace funcionar a RSA.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Congruencias y la aritmética del reloj</h2><div class="prose"><p>La Línea 1 del metro de Ciudad Ejemplo tiene cinco estaciones: Puerto, Centro, Mirador, San Rafael y Bellavista. Un tren sale de Puerto, llega a Bellavista y vuelve, sin parar nunca. Cada recorrido de ida y vuelta tiene ocho tramos (cuatro de ida y cuatro de vuelta), así que después de 8, 16 o 800 tramos el tren está otra vez en Puerto. ¿Dónde está después de 2.026 tramos? Como <span class="math">2.026 = 253 \cdot 8 + 2</span>, está donde estaba después de 2 tramos: en Mirador. Lo único que importa es el resto de dividir por 8.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un reloj de agujas no distingue las 3 de la tarde de hoy de las 3 de la tarde de ayer: solo muestra la hora dentro de un ciclo de 12. Si son las 9 y pasan 5 horas, el reloj marca las 2, porque 9 + 5 = 14 y 14 deja resto 2 al dividir por 12. La aritmética modular es la aritmética de ese reloj, con un ciclo de cualquier largo.</p></div><div class="enunciado enunciado-definicion" id="def-congruencia"><p class="enunciado-t"><b>Definición 13.1</b> <span class="nombre">(congruencia)</span></p><p>Sea <span class="math">n \ge 1</span>. Dos enteros <span class="math">a</span> y <span class="math">b</span> son <b>congruentes módulo <span class="math">n</span></b> (<i>congruent modulo n</i>), y se escribe <span class="math">a \equiv b \pmod n</span>, si <span class="math">n \mid a - b</span>. El número <span class="math">n</span> es el <b>módulo</b> (<i>modulus</i>).</p></div><div class="prose"><p>Carl Friedrich Gauss introdujo esta notación en 1801, en sus <i>Disquisitiones Arithmeticae</i>. Que <span class="math">a \equiv b \pmod n</span> equivale a que <span class="math">a</span> y <span class="math">b</span> dejan el mismo resto al dividir por <span class="math">n</span>: si <span class="math">a = qn + r</span> y <span class="math">b = q'n + r'</span>, entonces <span class="math">a - b = (q - q')n + (r - r')</span> con <span class="math">|r - r'| &lt; n</span>, que es múltiplo de <span class="math">n</span> solo si <span class="math">r = r'</span>. Así, <span class="math">2.026 \equiv 2 \pmod 8</span>, <span class="math">-17 \equiv 3 \pmod 5</span> y <span class="math">14 \equiv 2 \pmod{12}</span>.</p><p>La congruencia es una <b>relación de equivalencia</b> (capítulo 6): es reflexiva (<span class="math">n \mid 0</span>), simétrica (si <span class="math">n \mid a - b</span>, entonces <span class="math">n \mid b - a</span>) y transitiva (si <span class="math">n \mid a - b</span> y <span class="math">n \mid b - c</span>, entonces <span class="math">n</span> divide a la suma, <span class="math">a - c</span>). Sus clases son las <b>clases de restos</b> (<i>residue classes</i>) <span class="math">[0], [1], \dots, [n-1]</span>, y el conjunto de las <span class="math">n</span> clases se escribe <span class="math">\mathbb{Z}_n</span> o <span class="math">\mathbb{Z}/n\mathbb{Z}</span>. Lo que hace útil a esta partición es que respeta las operaciones.</p></div><div class="enunciado enunciado-proposicion" id="prop-compatible"><p class="enunciado-t"><b>Proposición 13.2</b> <span class="nombre">(compatibilidad con las operaciones)</span></p><p>Si <span class="math">a \equiv a' \pmod n</span> y <span class="math">b \equiv b' \pmod n</span>, entonces <span class="math">a + b \equiv a' + b' \pmod n</span> y <span class="math">ab \equiv a'b' \pmod n</span>. En particular, <span class="math">a^k \equiv a'^k \pmod n</span> para todo <span class="math">k \ge 0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prop-compatible">Proposición 13.2</a></summary><p>Sean <span class="math">a' = a + sn</span> y <span class="math">b' = b + tn</span>. Entonces <span class="math">a' + b' = (a + b) + (s + t)n</span> y <span class="math">a'b' = ab + (at + bs + stn)n</span>. La afirmación sobre potencias sale por inducción sobre <span class="math">k</span> aplicando la del producto.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Esta proposición permite reemplazar cualquier número por su resto en mitad de una cuenta. ¿En qué cifra termina <span class="math">7^{2.026}</span>? Se trabaja módulo 10: <span class="math">7^2 = 49 \equiv 9</span>, <span class="math">7^4 \equiv 81 \equiv 1</span>. Como <span class="math">2.026 = 4 \cdot 506 + 2</span>, queda <span class="math">7^{2.026} = (7^4)^{506} \cdot 7^2 \equiv 1 \cdot 49 \equiv 9 \pmod{10}</span>. El número tiene más de 1.700 cifras y nunca hizo falta escribirlo.</p></div><figure class="fig fig-esquema" id="13-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 372" style="min-width:660px" role="img" aria-label="La Línea 1 del metro dibujada como un reloj de ocho posiciones: 0 Puerto, 1 Centro, 2 Mirador, 3 San Rafael, 4 Bellavista y de vuelta 5 San Rafael, 6 Mirador y 7 Centro. A la derecha, la posición después de k tramos es k módulo 8: 2.026 tramos llevan a Mirador y 1.000 a Puerto. Debajo, la tabla de sumar módulo 8, donde los ceros forman una diagonal.">
+<defs><marker id="c13d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c13d1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">LA LÍNEA 1 IDA Y VUELTA: UN RELOJ DE 8 TRAMOS</text>
+<circle cx="200" cy="200" r="120" class="ln" style="stroke-width:2"/>
+<circle cx="200.0" cy="80.0" r="16" class="c-enl" style="stroke-width:1.6"/>
+<text x="200" y="85" class="t t-b t-mono" text-anchor="middle">0</text>
+<text x="200" y="50" class="t t-s" text-anchor="middle">Puerto</text>
+<circle cx="284.9" cy="115.1" r="16" class="caja" style="stroke-width:1.6"/>
+<text x="284.853" y="120.147" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="301.823" y="95.1056" class="t t-s" text-anchor="start">Centro</text>
+<circle cx="320.0" cy="200.0" r="16" class="c-red" style="stroke-width:1.6"/>
+<text x="320" y="205" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="344" y="204" class="t t-s" text-anchor="start">Mirador</text>
+<circle cx="284.9" cy="284.9" r="16" class="caja" style="stroke-width:1.6"/>
+<text x="284.853" y="289.853" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="301.823" y="312.894" class="t t-s" text-anchor="start">San Rafael</text>
+<circle cx="200.0" cy="320.0" r="16" class="c-fis" style="stroke-width:1.6"/>
+<text x="200" y="325" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="200" y="358" class="t t-s" text-anchor="middle">Bellavista</text>
+<circle cx="115.1" cy="284.9" r="16" class="caja" style="stroke-width:1.6"/>
+<text x="115.147" y="289.853" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="98.1766" y="312.894" class="t t-s" text-anchor="end">San Rafael</text>
+<circle cx="80.0" cy="200.0" r="16" class="caja" style="stroke-width:1.6"/>
+<text x="80" y="205" class="t t-b t-mono" text-anchor="middle">6</text>
+<text x="56" y="204" class="t t-s" text-anchor="end">Mirador</text>
+<circle cx="115.1" cy="115.1" r="16" class="caja" style="stroke-width:1.6"/>
+<text x="115.147" y="120.147" class="t t-b t-mono" text-anchor="middle">7</text>
+<text x="98.1766" y="95.1056" class="t t-s" text-anchor="end">Centro</text>
+<path d="M223.4 109.0A94 94 0 0 1 247.8 119.1" class="ln" marker-end="url(#c13d1-muted)"/>
+<path d="M280.9 152.2A94 94 0 0 1 291.0 176.6" class="ln" marker-end="url(#c13d1-muted)"/>
+<path d="M291.0 223.4A94 94 0 0 1 280.9 247.8" class="ln" marker-end="url(#c13d1-muted)"/>
+<path d="M247.8 280.9A94 94 0 0 1 223.4 291.0" class="ln" marker-end="url(#c13d1-muted)"/>
+<path d="M176.6 291.0A94 94 0 0 1 152.2 280.9" class="ln" marker-end="url(#c13d1-muted)"/>
+<path d="M119.1 247.8A94 94 0 0 1 109.0 223.4" class="ln" marker-end="url(#c13d1-muted)"/>
+<path d="M109.0 176.6A94 94 0 0 1 119.1 152.2" class="ln" marker-end="url(#c13d1-muted)"/>
+<path d="M152.2 119.1A94 94 0 0 1 176.6 109.0" class="ln" marker-end="url(#c13d1-muted)"/>
+<text x="200" y="194" class="t t-s t-m" text-anchor="middle">ida: 0 → 4</text>
+<text x="200" y="212" class="t t-s t-m" text-anchor="middle">vuelta: 4 → 8 ≡ 0</text>
+<rect x="430" y="48" width="450" height="118" rx="8" class="caja"/>
+<text x="444" y="72" class="t t-xs t-b t-m">DÓNDE ESTÁ DESPUÉS DE k TRAMOS</text>
+<text x="444" y="98" class="t t-mono t-b">posición = k mód 8</text>
+<text x="444" y="122" class="t t-s t-mono k-red t-b">2.026 = 253 · 8 + 2  →  posición 2: Mirador</text>
+<text x="444" y="146" class="t t-s t-mono k-enl t-b">1.000 = 125 · 8 + 0  →  posición 0: Puerto</text>
+<rect x="430" y="180" width="450" height="178" rx="8" class="caja"/>
+<text x="444" y="202" class="t t-xs t-b t-m">SUMAR MÓDULO 8 (FILA + COLUMNA)</text>
+<text x="496" y="222" class="t t-s t-mono t-b t-m" text-anchor="middle">0</text>
+<text x="542" y="222" class="t t-s t-mono t-b t-m" text-anchor="middle">1</text>
+<text x="588" y="222" class="t t-s t-mono t-b t-m" text-anchor="middle">2</text>
+<text x="634" y="222" class="t t-s t-mono t-b t-m" text-anchor="middle">3</text>
+<text x="680" y="222" class="t t-s t-mono t-b t-m" text-anchor="middle">4</text>
+<text x="726" y="222" class="t t-s t-mono t-b t-m" text-anchor="middle">5</text>
+<text x="772" y="222" class="t t-s t-mono t-b t-m" text-anchor="middle">6</text>
+<text x="818" y="222" class="t t-s t-mono t-b t-m" text-anchor="middle">7</text>
+<path d="M482 228L482 350" class="ln"/>
+<path d="M462 228L846 228" class="ln"/>
+<text x="470" y="239" class="t t-s t-mono t-b t-m" text-anchor="middle">0</text>
+<text x="496" y="239" class="t t-s t-mono k-enl t-b" text-anchor="middle">0</text>
+<text x="542" y="239" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="588" y="239" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="634" y="239" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="680" y="239" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="726" y="239" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="772" y="239" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="818" y="239" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="470" y="254" class="t t-s t-mono t-b t-m" text-anchor="middle">1</text>
+<text x="496" y="254" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="542" y="254" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="588" y="254" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="634" y="254" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="680" y="254" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="726" y="254" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="772" y="254" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="818" y="254" class="t t-s t-mono k-enl t-b" text-anchor="middle">0</text>
+<text x="470" y="269" class="t t-s t-mono t-b t-m" text-anchor="middle">2</text>
+<text x="496" y="269" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="542" y="269" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="588" y="269" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="634" y="269" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="680" y="269" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="726" y="269" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="772" y="269" class="t t-s t-mono k-enl t-b" text-anchor="middle">0</text>
+<text x="818" y="269" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="470" y="284" class="t t-s t-mono t-b t-m" text-anchor="middle">3</text>
+<text x="496" y="284" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="542" y="284" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="588" y="284" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="634" y="284" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="680" y="284" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="726" y="284" class="t t-s t-mono k-enl t-b" text-anchor="middle">0</text>
+<text x="772" y="284" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="818" y="284" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="470" y="299" class="t t-s t-mono t-b t-m" text-anchor="middle">4</text>
+<text x="496" y="299" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="542" y="299" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="588" y="299" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="634" y="299" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="680" y="299" class="t t-s t-mono k-enl t-b" text-anchor="middle">0</text>
+<text x="726" y="299" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="772" y="299" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="818" y="299" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="470" y="314" class="t t-s t-mono t-b t-m" text-anchor="middle">5</text>
+<text x="496" y="314" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="542" y="314" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="588" y="314" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="634" y="314" class="t t-s t-mono k-enl t-b" text-anchor="middle">0</text>
+<text x="680" y="314" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="726" y="314" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="772" y="314" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="818" y="314" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="470" y="329" class="t t-s t-mono t-b t-m" text-anchor="middle">6</text>
+<text x="496" y="329" class="t t-s t-mono" text-anchor="middle">6</text>
+<text x="542" y="329" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="588" y="329" class="t t-s t-mono k-enl t-b" text-anchor="middle">0</text>
+<text x="634" y="329" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="680" y="329" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="726" y="329" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="772" y="329" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="818" y="329" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="470" y="344" class="t t-s t-mono t-b t-m" text-anchor="middle">7</text>
+<text x="496" y="344" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="542" y="344" class="t t-s t-mono k-enl t-b" text-anchor="middle">0</text>
+<text x="588" y="344" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="634" y="344" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="680" y="344" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="726" y="344" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="772" y="344" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="818" y="344" class="t t-s t-mono" text-anchor="middle">6</text>
+</svg></div><figcaption><b>La Línea 1 como un reloj de ocho posiciones.</b> Las cinco estaciones quedan en un círculo de ocho tramos: 0 Puerto, 1 Centro, 2 Mirador, 3 San Rafael, 4 Bellavista, y de vuelta 5 San Rafael, 6 Mirador y 7 Centro. Después de <span class="math">k</span> tramos el tren está en la posición <span class="math">k \bmod 8</span>. A la derecha, la cuenta para 2.026 tramos y la tabla de sumar módulo 8, donde cada fila es la anterior corrida un lugar.</figcaption></figure><div class="prose"><p>Las congruencias están en todas partes donde algo se repite: los días de la semana (módulo 7), las horas (módulo 24), los ángulos (módulo 360), los índices de un <b>búfer circular</b> (<i>ring buffer</i>) en un programa, que avanza con <code>i = (i + 1) % n</code>, y las tablas de dispersión, que guardan una clave en la posición <code>hash(clave) % n</code>. Los procesadores suman enteros de 64 bits módulo <span class="math">2^{64}</span>: cuando una suma se pasa, el resultado da la vuelta, y eso es un <b>desbordamiento</b> (<i>overflow</i>).</p></div></section>
+<section><h2>Inversos modulares y cuándo existen</h2><div class="prose"><p>En <span class="math">\mathbb{Z}_n</span> se suma, se resta y se multiplica. ¿Se puede dividir? Dividir por <span class="math">a</span> es multiplicar por un número <span class="math">x</span> con <span class="math">ax \equiv 1 \pmod n</span>.</p></div><div class="enunciado enunciado-definicion" id="def-inverso"><p class="enunciado-t"><b>Definición 13.3</b> <span class="nombre">(inverso modular)</span></p><p>Un <b>inverso de <span class="math">a</span> módulo <span class="math">n</span></b> (<i>modular inverse</i>) es un entero <span class="math">x</span> con <span class="math">ax \equiv 1 \pmod n</span>. Se escribe <span class="math">a^{-1} \bmod n</span>.</p></div><div class="prose"><p>Módulo 26, el número de letras del alfabeto de las placas, el inverso de 7 es 15, porque <span class="math">7 \cdot 15 = 105 = 4 \cdot 26 + 1</span>. En cambio, 4 no tiene inverso módulo 26: <span class="math">4x</span> es siempre par y <span class="math">4x - 1</span> es impar, así que nunca es múltiplo de 26.</p></div><div class="enunciado enunciado-teorema" id="teo-inverso"><p class="enunciado-t"><b>Teorema 13.4</b> <span class="nombre">(existencia del inverso)</span></p><p><span class="math">a</span> tiene inverso módulo <span class="math">n</span> si y solo si <span class="math">\gcd(a, n) = 1</span>. En ese caso el inverso es único módulo <span class="math">n</span> y se calcula con el algoritmo de Euclides extendido.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-inverso">Teorema 13.4</a></summary><p>Si <span class="math">ax \equiv 1 \pmod n</span>, existe <span class="math">y</span> con <span class="math">ax + ny = 1</span>. Todo divisor común de <span class="math">a</span> y <span class="math">n</span> divide a 1, así que <span class="math">\gcd(a, n) = 1</span>. Recíprocamente, si <span class="math">\gcd(a, n) = 1</span>, Bézout (capítulo 12) da <span class="math">x, y</span> con <span class="math">ax + ny = 1</span>, es decir <span class="math">ax \equiv 1 \pmod n</span>; Euclides extendido calcula ese <span class="math">x</span>. Si <span class="math">x</span> y <span class="math">x'</span> son inversos, <span class="math">x \equiv x(ax') = (xa)x' \equiv x' \pmod n</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="cor-cuerpo"><p class="enunciado-t"><b>Corolario 13.5</b> <span class="nombre">(módulo un primo)</span></p><p>Si <span class="math">p</span> es primo, todo <span class="math">a \not\equiv 0 \pmod p</span> tiene inverso: en <span class="math">\mathbb{Z}_p</span> se puede dividir por cualquier clase distinta de cero.</p></div><div class="prose"><p>Un conjunto con suma y producto donde se puede dividir por todo lo que no es cero se llama <b>cuerpo</b> (<i>field</i>). <span class="math">\mathbb{Z}_p</span> es un cuerpo finito, y sobre esos cuerpos se construyen los códigos que corrigen errores en un código QR, el cifrado AES y las curvas elípticas. <span class="math">\mathbb{Z}_{n}</span> con <span class="math">n</span> compuesto no lo es: tiene <b>divisores de cero</b> (<i>zero divisors</i>), como <span class="math">2 \cdot 5 \equiv 0 \pmod{10}</span>.</p></div><figure class="fig fig-comparacion" id="13-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 286" style="min-width:680px" role="img" aria-label="Dos diagramas de flechas módulo 10. A la izquierda, multiplicar por 3 lleva cada resto de 0 a 9 a un resto distinto: es una permutación, y la flecha que llega al 1 sale del 7, el inverso de 3. A la derecha, multiplicar por 4 solo llega a los restos pares, dos flechas a cada uno, y ninguna llega al 1: 4 no tiene inverso módulo 10.">
+<defs><marker id="c13d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c13d2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c13d2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c13d2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">MULTIPLICAR POR 3 Y POR 4 MÓDULO 10</text>
+<text x="20" y="54" class="t t-b k-red">× 3 (gcd(3, 10) = 1): permuta</text>
+<path d="M34 98L34 204" class="ln" marker-end="url(#c13d2-red)" style="stroke:var(--c-red);stroke-width:1.3"/>
+<path d="M74 98L154 204" class="ln" marker-end="url(#c13d2-red)" style="stroke:var(--c-red);stroke-width:1.3"/>
+<path d="M114 98L274 204" class="ln" marker-end="url(#c13d2-red)" style="stroke:var(--c-red);stroke-width:1.3"/>
+<path d="M154 98L394 204" class="ln" marker-end="url(#c13d2-red)" style="stroke:var(--c-red);stroke-width:1.3"/>
+<path d="M194 98L114 204" class="ln" marker-end="url(#c13d2-red)" style="stroke:var(--c-red);stroke-width:1.3"/>
+<path d="M234 98L234 204" class="ln" marker-end="url(#c13d2-red)" style="stroke:var(--c-red);stroke-width:1.3"/>
+<path d="M274 98L354 204" class="ln" marker-end="url(#c13d2-red)" style="stroke:var(--c-red);stroke-width:1.3"/>
+<path d="M314 98L74 204" class="ln" marker-end="url(#c13d2-enl)" style="stroke:var(--c-enl);stroke-width:2.8"/>
+<path d="M354 98L194 204" class="ln" marker-end="url(#c13d2-red)" style="stroke:var(--c-red);stroke-width:1.3"/>
+<path d="M394 98L314 204" class="ln" marker-end="url(#c13d2-red)" style="stroke:var(--c-red);stroke-width:1.3"/>
+<circle cx="34" cy="84" r="13" class="caja"/>
+<text x="34" y="88" class="t t-s t-b t-mono" text-anchor="middle">0</text>
+<circle cx="34" cy="220" r="13" class="caja"/>
+<text x="34" y="224" class="t t-s t-b t-mono" text-anchor="middle">0</text>
+<circle cx="74" cy="84" r="13" class="caja"/>
+<text x="74" y="88" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="74" cy="220" r="13" class="caja"/>
+<text x="74" y="224" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="114" cy="84" r="13" class="caja"/>
+<text x="114" y="88" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="114" cy="220" r="13" class="caja"/>
+<text x="114" y="224" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="154" cy="84" r="13" class="caja"/>
+<text x="154" y="88" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="154" cy="220" r="13" class="caja"/>
+<text x="154" y="224" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="194" cy="84" r="13" class="caja"/>
+<text x="194" y="88" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="194" cy="220" r="13" class="caja"/>
+<text x="194" y="224" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="234" cy="84" r="13" class="caja"/>
+<text x="234" y="88" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<circle cx="234" cy="220" r="13" class="caja"/>
+<text x="234" y="224" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<circle cx="274" cy="84" r="13" class="caja"/>
+<text x="274" y="88" class="t t-s t-b t-mono" text-anchor="middle">6</text>
+<circle cx="274" cy="220" r="13" class="caja"/>
+<text x="274" y="224" class="t t-s t-b t-mono" text-anchor="middle">6</text>
+<circle cx="314" cy="84" r="13" class="caja"/>
+<text x="314" y="88" class="t t-s t-b t-mono" text-anchor="middle">7</text>
+<circle cx="314" cy="220" r="13" class="caja"/>
+<text x="314" y="224" class="t t-s t-b t-mono" text-anchor="middle">7</text>
+<circle cx="354" cy="84" r="13" class="caja"/>
+<text x="354" y="88" class="t t-s t-b t-mono" text-anchor="middle">8</text>
+<circle cx="354" cy="220" r="13" class="caja"/>
+<text x="354" y="224" class="t t-s t-b t-mono" text-anchor="middle">8</text>
+<circle cx="394" cy="84" r="13" class="caja"/>
+<text x="394" y="88" class="t t-s t-b t-mono" text-anchor="middle">9</text>
+<circle cx="394" cy="220" r="13" class="caja"/>
+<text x="394" y="224" class="t t-s t-b t-mono" text-anchor="middle">9</text>
+<text x="20" y="252" class="t t-s">cada resto recibe exactamente una flecha;</text>
+<text x="20" y="270" class="t t-s">la verde sale de 7: 3 · 7 = 21 ≡ 1, así que 3<tspan dy="-5" style="font-size:.72em">−1</tspan><tspan dy="5"> ≡ 7</tspan></text>
+<text x="470" y="54" class="t t-b k-apl">× 4 (gcd(4, 10) = 2): aplasta</text>
+<path d="M484 98L484 204" class="ln" marker-end="url(#c13d2-apl)" style="stroke:var(--c-apl);stroke-width:1.3"/>
+<path d="M524 98L644 204" class="ln" marker-end="url(#c13d2-apl)" style="stroke:var(--c-apl);stroke-width:1.3"/>
+<path d="M564 98L804 204" class="ln" marker-end="url(#c13d2-apl)" style="stroke:var(--c-apl);stroke-width:1.3"/>
+<path d="M604 98L564 204" class="ln" marker-end="url(#c13d2-apl)" style="stroke:var(--c-apl);stroke-width:1.3"/>
+<path d="M644 98L724 204" class="ln" marker-end="url(#c13d2-apl)" style="stroke:var(--c-apl);stroke-width:1.3"/>
+<path d="M684 98L484 204" class="ln" marker-end="url(#c13d2-apl)" style="stroke:var(--c-apl);stroke-width:1.3"/>
+<path d="M724 98L644 204" class="ln" marker-end="url(#c13d2-apl)" style="stroke:var(--c-apl);stroke-width:1.3"/>
+<path d="M764 98L804 204" class="ln" marker-end="url(#c13d2-apl)" style="stroke:var(--c-apl);stroke-width:1.3"/>
+<path d="M804 98L564 204" class="ln" marker-end="url(#c13d2-apl)" style="stroke:var(--c-apl);stroke-width:1.3"/>
+<path d="M844 98L724 204" class="ln" marker-end="url(#c13d2-apl)" style="stroke:var(--c-apl);stroke-width:1.3"/>
+<circle cx="484" cy="84" r="13" class="caja"/>
+<text x="484" y="88" class="t t-s t-b t-mono" text-anchor="middle">0</text>
+<circle cx="484" cy="220" r="13" class="caja"/>
+<text x="484" y="224" class="t t-s t-b t-mono" text-anchor="middle">0</text>
+<circle cx="524" cy="84" r="13" class="caja"/>
+<text x="524" y="88" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="524" cy="220" r="13" class="caja" style="stroke-dasharray:3 3;opacity:.55"/>
+<text x="524" y="224" class="t t-s t-b t-mono t-m" text-anchor="middle">1</text>
+<circle cx="564" cy="84" r="13" class="caja"/>
+<text x="564" y="88" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="564" cy="220" r="13" class="caja"/>
+<text x="564" y="224" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="604" cy="84" r="13" class="caja"/>
+<text x="604" y="88" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="604" cy="220" r="13" class="caja" style="stroke-dasharray:3 3;opacity:.55"/>
+<text x="604" y="224" class="t t-s t-b t-mono t-m" text-anchor="middle">3</text>
+<circle cx="644" cy="84" r="13" class="caja"/>
+<text x="644" y="88" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="644" cy="220" r="13" class="caja"/>
+<text x="644" y="224" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="684" cy="84" r="13" class="caja"/>
+<text x="684" y="88" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<circle cx="684" cy="220" r="13" class="caja" style="stroke-dasharray:3 3;opacity:.55"/>
+<text x="684" y="224" class="t t-s t-b t-mono t-m" text-anchor="middle">5</text>
+<circle cx="724" cy="84" r="13" class="caja"/>
+<text x="724" y="88" class="t t-s t-b t-mono" text-anchor="middle">6</text>
+<circle cx="724" cy="220" r="13" class="caja"/>
+<text x="724" y="224" class="t t-s t-b t-mono" text-anchor="middle">6</text>
+<circle cx="764" cy="84" r="13" class="caja"/>
+<text x="764" y="88" class="t t-s t-b t-mono" text-anchor="middle">7</text>
+<circle cx="764" cy="220" r="13" class="caja" style="stroke-dasharray:3 3;opacity:.55"/>
+<text x="764" y="224" class="t t-s t-b t-mono t-m" text-anchor="middle">7</text>
+<circle cx="804" cy="84" r="13" class="caja"/>
+<text x="804" y="88" class="t t-s t-b t-mono" text-anchor="middle">8</text>
+<circle cx="804" cy="220" r="13" class="caja"/>
+<text x="804" y="224" class="t t-s t-b t-mono" text-anchor="middle">8</text>
+<circle cx="844" cy="84" r="13" class="caja"/>
+<text x="844" y="88" class="t t-s t-b t-mono" text-anchor="middle">9</text>
+<circle cx="844" cy="220" r="13" class="caja" style="stroke-dasharray:3 3;opacity:.55"/>
+<text x="844" y="224" class="t t-s t-b t-mono t-m" text-anchor="middle">9</text>
+<text x="470" y="252" class="t t-s">solo llega a los pares, dos flechas a cada uno;</text>
+<text x="470" y="270" class="t t-s">nadie llega al 1 (círculo punteado): 4 no tiene inverso</text>
+<text x="10" y="88" class="t t-s t-m">x</text>
+<text x="10" y="224" class="t t-s t-m">ax</text>
+</svg></div><figcaption><b>Multiplicar por 3 y por 4 módulo 10.</b> Cada flecha lleva un resto <span class="math">x</span> (arriba) a <span class="math">3x \bmod 10</span> o a <span class="math">4x \bmod 10</span> (abajo). Multiplicar por 3, que es coprimo con 10, <b>permuta</b> los diez restos: ninguno se repite, y el 7 es el que va a parar al 1, así que <span class="math">3^{-1} \equiv 7</span>. Multiplicar por 4 <b>aplasta</b>: solo llega a los pares, dos restos van a cada uno y nadie llega al 1, así que 4 no tiene inverso.</figcaption></figure><div class="prose"><p>La figura muestra la razón profunda. Si <span class="math">\gcd(a, n) = 1</span>, multiplicar por <span class="math">a</span> es una biyección de <span class="math">\mathbb{Z}_n</span>: si <span class="math">ax \equiv ay</span>, entonces <span class="math">n \mid a(x - y)</span> y, por el lema de Euclides, <span class="math">n \mid x - y</span>. Como es inyectiva en un conjunto finito, también es sobreyectiva (el palomar del capítulo 3), y alguien llega al 1.</p><p>Con inversos se resuelven <b>congruencias lineales</b> (<i>linear congruences</i>) <span class="math">ax \equiv b \pmod n</span>. Si <span class="math">\gcd(a, n) = 1</span>, la solución es única módulo <span class="math">n</span>: <span class="math">x \equiv a^{-1} b</span>. Si <span class="math">d = \gcd(a, n) &gt; 1</span>, hay solución solo si <span class="math">d \mid b</span>, y entonces hay <span class="math">d</span> soluciones módulo <span class="math">n</span>. Por ejemplo, <span class="math">6x \equiv 4 \pmod{10}</span>: como <span class="math">\gcd(6, 10) = 2</span> divide a 4, se divide todo por 2, <span class="math">3x \equiv 2 \pmod 5</span>, se multiplica por <span class="math">3^{-1} \equiv 2</span> y sale <span class="math">x \equiv 4 \pmod 5</span>: módulo 10, <span class="math">x \in \{4, 9\}</span>.</p></div><div class="lab" id="13-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El reloj modular: elige n y a, y mira la tabla de multiplicar y qué elementos tienen inverso</h3></div><p class="hint">Elige <span class="math">n</span> y <span class="math">a</span>. En el reloj, cada flecha lleva <span class="math">x</span> a <span class="math">a \cdot x \bmod n</span>; en la tabla, la fila de <span class="math">a</span> queda resaltada y las celdas con un 1 marcan los pares de inversos. Prueba <span class="math">n = 10</span> con <span class="math">a = 3</span> y con <span class="math">a = 4</span>. Después elige un primo, como 7 u 11, y cuenta cuántas filas tienen un 1. ¿Qué tienen en común las filas sin 1?</p><style>
+[id="13-lab-1"] .c13l1-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="13-lab-1"] canvas{width:100%;display:block;border-radius:8px}
+[id="13-lab-1"] table{border-collapse:collapse;margin:0 auto;font:600 .7rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="13-lab-1"] th,[id="13-lab-1"] td{width:1.55rem;height:1.45rem;text-align:center;border:1px solid var(--line);padding:0}
+[id="13-lab-1"] th{background:var(--paper);color:var(--muted)}
+[id="13-lab-1"] th.c13l1-u{color:var(--good)}
+[id="13-lab-1"] td.c13l1-fila{background:var(--accent-soft)}
+[id="13-lab-1"] td.c13l1-uno{background:var(--good-soft);color:var(--good);font-weight:800}
+[id="13-lab-1"] td.c13l1-cero{color:var(--muted)}
+[id="13-lab-1"] td.c13l1-sel{outline:2px solid var(--warm);outline-offset:-2px}
+[id="13-lab-1"] .c13l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="c13l1-n">Módulo n</label><input type="range" id="c13l1-n" min="2" max="16" step="1" value="10"><output id="c13l1-nv">10</output></div>
+  <div class="ctl"><label for="c13l1-a">Multiplicar por a</label><input type="range" id="c13l1-a" min="0" max="9" step="1" value="3"><output id="c13l1-av">3</output></div>
+</div>
+<div class="c13l1-dos">
+  <div><span class="c13l1-rot">El reloj: x → a · x mód n</span><canvas id="c13l1-cv" aria-label="Reloj con los restos de 0 a n menos 1 y flechas de cada x a a por x módulo n"></canvas></div>
+  <div><span class="c13l1-rot">Tabla de multiplicar mód n (toca una celda)</span><div class="tbl"><table id="c13l1-tb" aria-label="Tabla de multiplicar módulo n"></table></div></div>
+</div>
+<div class="readout texto" id="c13l1-out" aria-live="polite"></div></div></section>
+<section><h2>El pequeño teorema de Fermat y el teorema de Euler con la función φ</h2><div class="prose"><p>Si se calculan las potencias de 3 módulo 7, aparece un ciclo: 3, 2, 6, 4, 5, 1, y vuelta a empezar. La sexta potencia da 1. Con 2 módulo 7, el ciclo es 2, 4, 1, más corto, pero también <span class="math">2^6 = (2^3)^2 \equiv 1</span>. Pierre de Fermat enunció el fenómeno en una carta de 1640, sin demostración; Leonhard Euler la demostró en 1736.</p></div><div class="enunciado enunciado-teorema" id="teo-fermat"><p class="enunciado-t"><b>Teorema 13.6</b> <span class="nombre">(pequeño teorema de Fermat)</span></p><p>Si <span class="math">p</span> es primo y <span class="math">p \nmid a</span>, entonces <span class="math">a^{p-1} \equiv 1 \pmod p</span>. En consecuencia, <span class="math">a^p \equiv a \pmod p</span> para todo entero <span class="math">a</span>.</p></div><div class="prose"><p>La idea: multiplicar por <span class="math">a</span> solo cambia de lugar los restos no nulos, así que su producto no cambia.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-fermat">Teorema 13.6</a></summary><p>Los números <span class="math">a, 2a, \dots, (p-1)a</span> son distintos módulo <span class="math">p</span>: si <span class="math">ia \equiv ja</span>, como <span class="math">a</span> tiene inverso módulo <span class="math">p</span>, <span class="math">i \equiv j</span>. Ninguno es <span class="math">\equiv 0</span>, porque <span class="math">p \nmid i</span> y <span class="math">p \nmid a</span>. Son entonces <span class="math">p - 1</span> restos distintos entre <span class="math">1, \dots, p-1</span>: son esos mismos restos en otro orden. Multiplicando las dos listas,</p><div class="math-display">a^{p-1} \cdot (p-1)! \equiv (p-1)! \pmod p.</div><p>Como <span class="math">(p-1)!</span> es producto de números invertibles módulo <span class="math">p</span>, es invertible; cancelándolo, <span class="math">a^{p-1} \equiv 1</span>. Multiplicando por <span class="math">a</span> sale <span class="math">a^p \equiv a</span>, que vale también si <span class="math">p \mid a</span>, porque entonces los dos lados son <span class="math">\equiv 0</span>.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="13-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 262" style="min-width:680px" role="img" aria-label="Arriba, los restos 1 a 6; abajo, los mismos restos, y flechas de cada x a 3x módulo 7: 1 va a 3, 2 a 6, 3 a 2, 4 a 5, 5 a 1 y 6 a 4. Es una permutación. A la derecha, multiplicando cada fila se obtiene 3 a la sexta por 6 factorial congruente con 6 factorial, y cancelando, 3 a la sexta igual a 729, congruente con 1 módulo 7.">
+<defs><marker id="c13d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c13d3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">LA DEMOSTRACIÓN DE FERMAT CON p = 7 Y a = 3</text>
+<text x="20" y="76" class="t t-b t-mono">x</text>
+<text x="20" y="200" class="t t-b t-mono">3x mód 7</text>
+<path d="M120 88L268 178" class="ln" marker-end="url(#c13d3-tra)" style="stroke:var(--c-tra);stroke-width:1.5"/>
+<path d="M194 88L490 178" class="ln" marker-end="url(#c13d3-tra)" style="stroke:var(--c-tra);stroke-width:1.5"/>
+<path d="M268 88L194 178" class="ln" marker-end="url(#c13d3-tra)" style="stroke:var(--c-tra);stroke-width:1.5"/>
+<path d="M342 88L416 178" class="ln" marker-end="url(#c13d3-tra)" style="stroke:var(--c-tra);stroke-width:1.5"/>
+<path d="M416 88L120 178" class="ln" marker-end="url(#c13d3-tra)" style="stroke:var(--c-tra);stroke-width:1.5"/>
+<path d="M490 88L342 178" class="ln" marker-end="url(#c13d3-tra)" style="stroke:var(--c-tra);stroke-width:1.5"/>
+<rect x="104" y="56" width="32" height="30" rx="8" class="c-red"/>
+<text x="120" y="77" class="t t-b t-mono k-red" text-anchor="middle">1</text>
+<rect x="104" y="180" width="32" height="30" rx="8" class="c-enl"/>
+<text x="120" y="201" class="t t-b t-mono k-enl" text-anchor="middle">1</text>
+<rect x="178" y="56" width="32" height="30" rx="8" class="c-red"/>
+<text x="194" y="77" class="t t-b t-mono k-red" text-anchor="middle">2</text>
+<rect x="178" y="180" width="32" height="30" rx="8" class="c-enl"/>
+<text x="194" y="201" class="t t-b t-mono k-enl" text-anchor="middle">2</text>
+<rect x="252" y="56" width="32" height="30" rx="8" class="c-red"/>
+<text x="268" y="77" class="t t-b t-mono k-red" text-anchor="middle">3</text>
+<rect x="252" y="180" width="32" height="30" rx="8" class="c-enl"/>
+<text x="268" y="201" class="t t-b t-mono k-enl" text-anchor="middle">3</text>
+<rect x="326" y="56" width="32" height="30" rx="8" class="c-red"/>
+<text x="342" y="77" class="t t-b t-mono k-red" text-anchor="middle">4</text>
+<rect x="326" y="180" width="32" height="30" rx="8" class="c-enl"/>
+<text x="342" y="201" class="t t-b t-mono k-enl" text-anchor="middle">4</text>
+<rect x="400" y="56" width="32" height="30" rx="8" class="c-red"/>
+<text x="416" y="77" class="t t-b t-mono k-red" text-anchor="middle">5</text>
+<rect x="400" y="180" width="32" height="30" rx="8" class="c-enl"/>
+<text x="416" y="201" class="t t-b t-mono k-enl" text-anchor="middle">5</text>
+<rect x="474" y="56" width="32" height="30" rx="8" class="c-red"/>
+<text x="490" y="77" class="t t-b t-mono k-red" text-anchor="middle">6</text>
+<rect x="474" y="180" width="32" height="30" rx="8" class="c-enl"/>
+<text x="490" y="201" class="t t-b t-mono k-enl" text-anchor="middle">6</text>
+<text x="124" y="118" class="t t-xs t-m" text-anchor="middle">3·1=3</text>
+<text x="198" y="132" class="t t-xs t-m" text-anchor="middle">3·2=6</text>
+<text x="272" y="118" class="t t-xs t-m" text-anchor="middle">3·3=9</text>
+<text x="346" y="132" class="t t-xs t-m" text-anchor="middle">3·4=12</text>
+<text x="420" y="118" class="t t-xs t-m" text-anchor="middle">3·5=15</text>
+<text x="494" y="132" class="t t-xs t-m" text-anchor="middle">3·6=18</text>
+<rect x="580" y="56" width="300" height="160" rx="8" class="caja"/>
+<text x="594" y="80" class="t t-xs t-b t-m">MULTIPLICANDO CADA FILA</text>
+<text x="594" y="104" class="t t-s t-mono">arriba: 1·2·…·6 = 6!</text>
+<text x="594" y="124" class="t t-s t-mono">abajo: (3·1)(3·2)⋯(3·6) = 3<tspan dy="-5" style="font-size:.72em">6</tspan><tspan dy="5">·6!</tspan></text>
+<text x="594" y="144" class="t t-s">son los mismos restos, así que</text>
+<text x="594" y="164" class="t t-s t-mono t-b">3<tspan dy="-5" style="font-size:.72em">6</tspan><tspan dy="5"> · 6!  ≡  6!   (mód 7)</tspan></text>
+<text x="594" y="186" class="t t-s">y cancelando 6! = 720:</text>
+<text x="594" y="206" class="t t-s t-mono t-b k-enl">3<tspan dy="-5" style="font-size:.72em">6</tspan><tspan dy="5"> = 729 ≡ 1  (mód 7)</tspan></text>
+<text x="20" y="244" class="t t-s">Abajo aparecen 3, 6, 2, 5, 1, 4: los mismos seis restos en otro orden, porque multiplicar por 3 no repite ninguno.</text>
+</svg></div><figcaption><b>La demostración de Fermat con <span class="math">p = 7</span> y <span class="math">a = 3</span>.</b> Arriba, los restos 1 a 6; abajo, sus triples módulo 7: 3, 6, 2, 5, 1, 4. Las flechas muestran que es una permutación: cada resto aparece una vez. Multiplicando cada fila, <span class="math">3^6 \cdot 6! \equiv 6!</span>, y cancelando <span class="math">6! = 720</span> queda <span class="math">3^6 = 729 \equiv 1 \pmod 7</span>.</figcaption></figure><div class="prose"><p>Para un módulo compuesto, la potencia que da 1 depende de cuántos restos son invertibles.</p></div><div class="enunciado enunciado-definicion" id="def-phi"><p class="enunciado-t"><b>Definición 13.7</b> <span class="nombre">(función φ de Euler)</span></p><p>La <b>función φ de Euler</b> (<i>Euler's totient function</i>) cuenta los enteros entre 1 y <span class="math">n</span> coprimos con <span class="math">n</span>: <span class="math">\varphi(n) = |\{1 \le k \le n : \gcd(k, n) = 1\}|</span>.</p></div><div class="prose"><p>Así, <span class="math">\varphi(10) = 4</span> (son 1, 3, 7 y 9), <span class="math">\varphi(26) = 12</span> y <span class="math">\varphi(p) = p - 1</span> para <span class="math">p</span> primo. Para una potencia de primo, los no coprimos con <span class="math">p^k</span> son los múltiplos de <span class="math">p</span>, que son <span class="math">p^{k-1}</span>, así que <span class="math">\varphi(p^k) = p^k - p^{k-1}</span>. En la sección siguiente se demuestra que <span class="math">\varphi(mn) = \varphi(m)\varphi(n)</span> cuando <span class="math">\gcd(m, n) = 1</span>; con eso,</p><div class="math-display" id="eq:phi">\varphi(n) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right).\tag{13.1}</div><p>Por ejemplo, <span class="math">\varphi(17.576.000) = 17.576.000 \cdot \tfrac12 \cdot \tfrac45 \cdot \tfrac{12}{13} = 6.489.600</span>.</p></div><div class="enunciado enunciado-teorema" id="teo-euler"><p class="enunciado-t"><b>Teorema 13.8</b> <span class="nombre">(teorema de Euler)</span></p><p>Si <span class="math">\gcd(a, n) = 1</span>, entonces <span class="math">a^{\varphi(n)} \equiv 1 \pmod n</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-euler">Teorema 13.8</a></summary><p>Es la demostración de Fermat con los restos invertibles en lugar de todos los no nulos. Sean <span class="math">r_1, \dots, r_{\varphi(n)}</span> los restos entre 1 y <span class="math">n</span> coprimos con <span class="math">n</span>. Los productos <span class="math">ar_1, \dots, ar_{\varphi(n)}</span> son coprimos con <span class="math">n</span> (un primo que divida a <span class="math">n</span> y a <span class="math">ar_i</span> dividiría a <span class="math">a</span> o a <span class="math">r_i</span>) y distintos módulo <span class="math">n</span> (porque <span class="math">a</span> es invertible). Son, por lo tanto, los mismos <span class="math">r_i</span> en otro orden. Multiplicando, <span class="math">a^{\varphi(n)} R \equiv R \pmod n</span> con <span class="math">R = r_1 \cdots r_{\varphi(n)}</span> invertible; cancelando <span class="math">R</span>, queda <span class="math">a^{\varphi(n)} \equiv 1</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Euler publicó esta generalización en 1763. Una consecuencia práctica: si <span class="math">\gcd(a, n) = 1</span>, entonces <span class="math">a^{-1} \equiv a^{\varphi(n) - 1} \pmod n</span>, otra forma de calcular inversos.</p><p>Fermat sugiere una prueba de primalidad: si <span class="math">a^{n-1} \not\equiv 1 \pmod n</span> para algún <span class="math">a</span> coprimo con <span class="math">n</span>, entonces <span class="math">n</span> es compuesto, sin haber encontrado ningún factor. La implicación contraria falla. El número <span class="math">561 = 3 \cdot 11 \cdot 17</span> cumple <span class="math">a^{560} \equiv 1 \pmod{561}</span> para todo <span class="math">a</span> coprimo con él, y no es primo. Los compuestos con esa propiedad se llaman <b>números de Carmichael</b> (<i>Carmichael numbers</i>), por Robert Carmichael, que publicó 561 en 1910. En 1994, William Alford, Andrew Granville y Carl Pomerance demostraron que hay infinitos. Por eso las bibliotecas usan pruebas más finas, como la de Miller-Rabin.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Inversos, Fermat y el número 561</h3></div><p>Vas a calcular inversos con <code>pow</code>, comprobar Fermat y Euler y ver cómo 561 engaña a la prueba de Fermat. Entra a la carpeta <code>discretas</code> y activa el entorno (la creaste en el capítulo 12; si no, sigue sus pasos):</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>fermat.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Inversos modulares, Fermat, Euler y los numeros de Carmichael."""</span>
+<span class="ln">from math import gcd</span>
+<span class="ln">from sympy import totient, isprime</span>
+<span class="ln"></span>
+<span class="ln">print("7^-1 mod 26 =", pow(7, -1, 26))</span>
+<span class="ln">try:</span>
+<span class="ln">    pow(4, -1, 26)</span>
+<span class="ln">except ValueError as e:</span>
+<span class="ln">    print("4^-1 mod 26:", e)</span>
+<span class="ln"></span>
+<span class="ln">print("Potencias de 3 mod 7:", [pow(3, k, 7) for k in range(1, 13)])</span>
+<span class="ln">phi26 = int(totient(26))</span>
+<span class="ln">print("phi(26) =", phi26, " 5^phi(26) mod 26 =", pow(5, phi26, 26))</span>
+<span class="ln">print("phi(17576000) =", totient(17_576_000))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def pasa_fermat(n, bases=(2, 3, 5, 7)):</span>
+<span class="ln">    return all(pow(a, n - 1, n) == 1 for a in bases if gcd(a, n) == 1)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">solo_2 = [n for n in range(3, 10_000, 2) if pasa_fermat(n, (2,)) and not isprime(n)]</span>
+<span class="ln">print(f"Compuestos impares &lt; 10.000 que pasan Fermat con la base 2: {len(solo_2)}, el primero {solo_2[0]}")</span>
+<span class="ln">falsos = [n for n in range(3, 10_000, 2) if pasa_fermat(n) and not isprime(n)]</span>
+<span class="ln">print("Compuestos impares &lt; 10.000 que pasan Fermat con 2, 3, 5 y 7:", falsos)</span>
+<span class="ln">print("561: 2^560 mod 561 =", pow(2, 560, 561), " y 3 * 11 * 17 =", 3 * 11 * 17)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 25 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python fermat.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 fermat.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> <code>pow(7, -1, 26)</code> da 15, y con 4 Python avisa que el inverso no existe, como dice <a class="ref" href="#teo-inverso">Teorema 13.4</a>. Las potencias de 3 módulo 7 se repiten cada 6, como predice Fermat. <span class="math">5^{12} \bmod 26 = 1</span> (Euler) y <span class="math">\varphi(17.576.000) = 6.489.600</span>, como en <a class="ref" href="#eq:phi">(13.1)</a>. Con la base 2 sola se cuelan 22 compuestos impares, el primero <span class="math">341 = 11 \cdot 31</span>. Con las cuatro bases quedan siete, y son exactamente los números de Carmichael menores que 10.000: 561, 1.105, 1.729, 2.465, 2.821, 6.601 y 8.911. Ninguna cantidad de bases coprimas los delata.</p></div></section>
+<section><h2>El teorema chino del resto: los buses de dos líneas que coinciden</h2><div class="prose"><p>Dos líneas de bus paran en la estación Centro. Desde las 6:00, el bus A pasa en los minutos 2, 11, 20, … (cada 9 minutos) y el bus B en los minutos 5, 19, 33, … (cada 14). ¿Cuándo coinciden por primera vez? Hay que encontrar un minuto <span class="math">x</span> con</p><div class="math-display">x \equiv 2 \pmod 9, \qquad x \equiv 5 \pmod{14}.</div><p>Los minutos del bus A son <span class="math">x = 2 + 9k</span>. Para que también sea del bus B, <span class="math">2 + 9k \equiv 5 \pmod{14}</span>, es decir <span class="math">9k \equiv 3 \pmod{14}</span>. El inverso de 9 módulo 14 es 11 (<span class="math">9 \cdot 11 = 99 = 7 \cdot 14 + 1</span>), así que <span class="math">k \equiv 33 \equiv 5 \pmod{14}</span> y <span class="math">x = 2 + 45 = 47</span>. Coinciden a las 6:47 y después cada <span class="math">\operatorname{lcm}(9, 14) = 126</span> minutos: a las 8:53, a las 10:59, y así.</p><p>El problema es antiguo. El <i>Sunzi Suanjing</i>, un manual chino escrito entre los siglos III y V, pregunta por un número que deja resto 2 al dividir por 3, resto 3 al dividir por 5 y resto 2 al dividir por 7. La respuesta, 23, da nombre al teorema.</p></div><div class="enunciado enunciado-teorema" id="teo-chino"><p class="enunciado-t"><b>Teorema 13.9</b> <span class="nombre">(teorema chino del resto)</span></p><p>Sean <span class="math">n_1, \dots, n_k</span> enteros positivos coprimos dos a dos y <span class="math">N = n_1 \cdots n_k</span>. Para cualesquiera <span class="math">a_1, \dots, a_k</span>, el sistema</p><div class="math-display">x \equiv a_1 \pmod{n_1}, \quad \dots, \quad x \equiv a_k \pmod{n_k}</div><p>tiene solución, y dos soluciones cualesquiera son congruentes módulo <span class="math">N</span>.</p></div><div class="prose"><p>La demostración construye la solución con piezas que valen 1 en un módulo y 0 en los demás.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-chino">Teorema 13.9</a></summary><p><i>Existencia.</i> Sea <span class="math">N_i = N / n_i</span>, el producto de los otros módulos. Como <span class="math">n_i</span> es coprimo con cada <span class="math">n_j</span>, <span class="math">j \ne i</span>, es coprimo con su producto <span class="math">N_i</span> (un primo que dividiera a <span class="math">n_i</span> y a <span class="math">N_i</span> dividiría a algún <span class="math">n_j</span>). Entonces <span class="math">N_i</span> tiene un inverso <span class="math">M_i</span> módulo <span class="math">n_i</span>. Sea</p><div class="math-display">x = \sum_{i=1}^{k} a_i N_i M_i.</div><p>Módulo <span class="math">n_j</span>, todos los términos con <span class="math">i \ne j</span> son <span class="math">\equiv 0</span>, porque <span class="math">n_j \mid N_i</span>; el término <span class="math">j</span> es <span class="math">a_j N_j M_j \equiv a_j \cdot 1</span>. Así <span class="math">x \equiv a_j \pmod{n_j}</span> para cada <span class="math">j</span>.</p><p><i>Unicidad.</i> Si <span class="math">x</span> y <span class="math">x'</span> son soluciones, cada <span class="math">n_i</span> divide a <span class="math">x - x'</span>. Como los <span class="math">n_i</span> son coprimos dos a dos, su producto <span class="math">N</span> divide a <span class="math">x - x'</span> (por el ejercicio 12.2 y una inducción sobre <span class="math">k</span>).</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="13-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 344" style="min-width:680px" role="img" aria-label="Franja de tiempo de las 6:00 a las 9:00. En la fila A, una marca azul cada 9 minutos desde el minuto 2; en la fila B, una marca morada cada 14 minutos desde el minuto 5. Las marcas coinciden a las 6:47 y a las 8:53, separadas por 126 minutos, el mínimo común múltiplo de 9 y 14. Abajo, la resolución: x igual a 2 más 9k, 9k congruente con 3 módulo 14, el inverso de 9 es 11, k igual a 5 y x igual a 47.">
+<defs><marker id="c13d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">LOS BUSES A Y B EN LA ESTACIÓN CENTRO, DE 6:00 A 9:00</text>
+<rect x="258.111" y="48" width="12" height="96" rx="3" class="c-enl"/>
+<rect x="832.111" y="48" width="12" height="96" rx="3" class="c-enl"/>
+<text x="18" y="74" class="t t-b k-red">A</text>
+<text x="18" y="126" class="t t-b k-tra">B</text>
+<path d="M50 70L870 70" class="ln"/>
+<path d="M50 122L870 122" class="ln"/>
+<path d="M59.1111 56L59.1111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M100.111 56L100.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M141.111 56L141.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M182.111 56L182.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M223.111 56L223.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M264.111 56L264.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M305.111 56L305.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M346.111 56L346.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M387.111 56L387.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M428.111 56L428.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M469.111 56L469.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M510.111 56L510.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M551.111 56L551.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M592.111 56L592.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M633.111 56L633.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M674.111 56L674.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M715.111 56L715.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M756.111 56L756.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M797.111 56L797.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M838.111 56L838.111 84" class="ln" style="stroke:var(--c-red);stroke-width:2.4"/>
+<path d="M72.7778 108L72.7778 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M136.556 108L136.556 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M200.333 108L200.333 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M264.111 108L264.111 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M327.889 108L327.889 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M391.667 108L391.667 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M455.444 108L455.444 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M519.222 108L519.222 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M583 108L583 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M646.778 108L646.778 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M710.556 108L710.556 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M774.333 108L774.333 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M838.111 108L838.111 136" class="ln" style="stroke:var(--c-tra);stroke-width:2.4"/>
+<path d="M50 144L50 150" class="ln"/>
+<text x="50" y="164" class="t t-s t-mono" text-anchor="middle">6:00</text>
+<path d="M186.667 144L186.667 150" class="ln"/>
+<text x="186.667" y="164" class="t t-s t-mono" text-anchor="middle">6:30</text>
+<path d="M323.333 144L323.333 150" class="ln"/>
+<text x="323.333" y="164" class="t t-s t-mono" text-anchor="middle">7:00</text>
+<path d="M460 144L460 150" class="ln"/>
+<text x="460" y="164" class="t t-s t-mono" text-anchor="middle">7:30</text>
+<path d="M596.667 144L596.667 150" class="ln"/>
+<text x="596.667" y="164" class="t t-s t-mono" text-anchor="middle">8:00</text>
+<path d="M733.333 144L733.333 150" class="ln"/>
+<text x="733.333" y="164" class="t t-s t-mono" text-anchor="middle">8:30</text>
+<path d="M870 144L870 150" class="ln"/>
+<text x="870" y="164" class="t t-s t-mono" text-anchor="middle">9:00</text>
+<text x="264.111" y="40" class="t t-s t-b k-enl" text-anchor="middle">6:47</text>
+<text x="838.111" y="40" class="t t-s t-b k-enl" text-anchor="middle">8:53</text>
+<path d="M264.1111111111111 178H838.1111111111111" class="ln" marker-end="url(#c13d4-muted)" style="stroke-width:1.4"/>
+<path d="M838.1111111111111 178H264.1111111111111" class="ln" marker-end="url(#c13d4-muted)" style="stroke-width:1.4"/>
+<text x="551.111" y="194" class="t t-s t-m" text-anchor="middle">126 minutos = lcm(9, 14)</text>
+<rect x="20" y="222" width="860" height="108" rx="8" class="caja"/>
+<text x="36" y="246" class="t t-mono t-b">x ≡ 2 (mód 9)  y  x ≡ 5 (mód 14)</text>
+<text x="36" y="270" class="t t-s t-mono">x = 2 + 9k  →  9k ≡ 3 (mód 14)  →  9<tspan dy="-5" style="font-size:.72em">−1</tspan><tspan dy="5"> ≡ 11 (mód 14)  →  k ≡ 33 ≡ 5</tspan></text>
+<text x="36" y="294" class="t t-s t-mono k-enl t-b">x = 2 + 9 · 5 = 47   (comprobación: 47 = 5 · 9 + 2 = 3 · 14 + 5)</text>
+<text x="36" y="316" class="t t-s t-m">Como gcd(9, 14) = 1, la solución es única módulo 9 · 14 = 126.</text>
+</svg></div><figcaption><b>Los buses A y B en la estación Centro, de 6:00 a 9:00.</b> Cada marca es un paso del bus A (azul, cada 9 minutos desde el minuto 2) o del bus B (morado, cada 14 desde el minuto 5). Las dos franjas coinciden en el minuto 47 y otra vez en el 173: la distancia entre coincidencias es <span class="math">\operatorname{lcm}(9, 14) = 126</span>. Abajo, la resolución del sistema con el inverso de 9 módulo 14.</figcaption></figure><div class="prose"><p>Si los módulos no son coprimos, puede no haber solución. Si el bus A pasa cada 10 minutos desde el minuto 1 y el bus B cada 15 desde el minuto 4, los minutos de A terminan en 1 (1, 11, 21, …) y los de B en 4 o en 9 (4, 19, 34, …): módulo 5, A deja siempre resto 1 y B resto 4. En general, el sistema <span class="math">x \equiv a \pmod m</span>, <span class="math">x \equiv b \pmod n</span> tiene solución si y solo si <span class="math">\gcd(m, n) \mid a - b</span>, y entonces es única módulo <span class="math">\operatorname{lcm}(m, n)</span>. Aquí <span class="math">\gcd(10, 15) = 5</span> no divide a <span class="math">1 - 4 = -3</span>: nunca coinciden.</p></div><div class="lab" id="13-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El teorema chino del resto: dos líneas de bus con frecuencias distintas y el próximo minuto en que coinciden</h3></div><p class="hint">Mueve las frecuencias y los minutos de la primera salida. La franja muestra tres horas de pasos de cada bus y marca las coincidencias. Lee abajo el sistema de congruencias y su solución. Prueba frecuencias coprimas (9 y 14) y frecuencias con un factor común (10 y 15): ¿cuándo deja de haber coincidencias y por qué la diferencia de las salidas es la que decide?</p><style>
+[id="13-lab-2"] canvas{width:100%;display:block;border-radius:8px}
+[id="13-lab-2"] .c13l2-ley{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="13-lab-2"] .c13l2-ley i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="c13l2-fa">Bus A: pasa cada (min)</label><input type="range" id="c13l2-fa" min="2" max="30" step="1" value="9"><output id="c13l2-fav">9</output></div>
+  <div class="ctl"><label for="c13l2-oa">Bus A: primera pasada (min)</label><input type="range" id="c13l2-oa" min="0" max="8" step="1" value="2"><output id="c13l2-oav">2</output></div>
+  <div class="ctl"><label for="c13l2-fb">Bus B: pasa cada (min)</label><input type="range" id="c13l2-fb" min="2" max="30" step="1" value="14"><output id="c13l2-fbv">14</output></div>
+  <div class="ctl"><label for="c13l2-ob">Bus B: primera pasada (min)</label><input type="range" id="c13l2-ob" min="0" max="13" step="1" value="5"><output id="c13l2-obv">5</output></div>
+</div>
+<div class="btns" role="group" aria-label="Ejemplos">
+  <button type="button" data-v="9,2,14,5">9 y 14 (coprimos)</button>
+  <button type="button" data-v="10,1,15,4">10 y 15, salidas 1 y 4</button>
+  <button type="button" data-v="10,1,15,6">10 y 15, salidas 1 y 6</button>
+</div>
+<canvas id="c13l2-cv" aria-label="Franja de tres horas con los pasos de los buses A y B y sus coincidencias"></canvas>
+<div class="c13l2-ley" aria-hidden="true"><span><i style="background:var(--c-red)"></i>Bus A</span><span><i style="background:var(--c-tra)"></i>Bus B</span><span><i style="background:var(--good)"></i>Coinciden</span></div>
+<div class="readout texto" id="c13l2-out" aria-live="polite"></div></div><div class="prose"><p>El teorema dice algo más fuerte que «el sistema tiene solución»: la función <span class="math">x \bmod N \mapsto (x \bmod n_1, \dots, x \bmod n_k)</span> es una <b>biyección</b> entre <span class="math">\mathbb{Z}_N</span> y el producto <span class="math">\mathbb{Z}_{n_1} \times \cdots \times \mathbb{Z}_{n_k}</span>, y respeta sumas y productos. Un número módulo <span class="math">N</span> es lo mismo que su lista de restos. De ahí sale la fórmula de <span class="math">\varphi</span>.</p></div><div class="enunciado enunciado-corolario" id="cor-phi-mult"><p class="enunciado-t"><b>Corolario 13.10</b> <span class="nombre">(φ es multiplicativa)</span></p><p>Si <span class="math">\gcd(m, n) = 1</span>, entonces <span class="math">\varphi(mn) = \varphi(m)\varphi(n)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cor-phi-mult">Corolario 13.10</a></summary><p>Por el teorema chino, <span class="math">x \bmod mn</span> corresponde a un par <span class="math">(x \bmod m, x \bmod n)</span> de manera biyectiva. Además <span class="math">\gcd(x, mn) = 1</span> si y solo si <span class="math">\gcd(x, m) = 1</span> y <span class="math">\gcd(x, n) = 1</span>. Así, los restos invertibles módulo <span class="math">mn</span> corresponden a los pares de restos invertibles módulo <span class="math">m</span> y módulo <span class="math">n</span>, que son <span class="math">\varphi(m)\varphi(n)</span>. Aplicándolo a la factorización <span class="math">n = \prod p_i^{a_i}</span> y usando <span class="math">\varphi(p^a) = p^a(1 - 1/p)</span> se obtiene <a class="ref" href="#eq:phi">(13.1)</a>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La correspondencia también acelera cuentas. Para calcular con números enormes, se calcula por separado módulo varios primos chicos y se reconstruye al final; las bibliotecas de álgebra computacional lo hacen para multiplicar polinomios y matrices de enteros. RSA usa la misma idea para descifrar unas cuatro veces más rápido, trabajando módulo <span class="math">p</span> y módulo <span class="math">q</span> por separado.</p></div></section>
+<section><h2>Exponenciación rápida por cuadrados</h2><div class="prose"><p>RSA y Fermat piden potencias como <span class="math">a^e \bmod n</span> con exponentes de cientos de cifras. Multiplicar <span class="math">a</span> por sí mismo <span class="math">e - 1</span> veces es imposible: con <span class="math">e \approx 2^{2048}</span> no alcanzaría la edad del universo. La salida es escribir el exponente en binario.</p><p>Para <span class="math">3^{13} \bmod 100</span>: <span class="math">13 = 8 + 4 + 1</span>, que en binario es <span class="math">1101</span>. Elevando al cuadrado se obtienen <span class="math">3^1 = 3</span>, <span class="math">3^2 = 9</span>, <span class="math">3^4 = 81</span>, <span class="math">3^8 = 6.561 \equiv 61</span>. Entonces <span class="math">3^{13} = 3^8 \cdot 3^4 \cdot 3^1 \equiv 61 \cdot 81 \cdot 3 \pmod{100}</span>; <span class="math">61 \cdot 81 = 4.941 \equiv 41</span>, y <span class="math">41 \cdot 3 = 123 \equiv 23</span>. Cinco multiplicaciones en lugar de doce, y ningún número intermedio mayor que <span class="math">99^2</span>.</p></div><div class="enunciado enunciado-teorema" id="teo-potencia"><p class="enunciado-t"><b>Teorema 13.11</b> <span class="nombre">(exponenciación rápida)</span></p><p>El siguiente algoritmo calcula <span class="math">a^e \bmod n</span> con a lo sumo <span class="math">2\lfloor \log_2 e \rfloor + 2</span> multiplicaciones módulo <span class="math">n</span>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def potencia(a, e, n):</span>
+<span class="ln">    resultado, base = 1, a % n</span>
+<span class="ln">    while e &gt; 0:</span>
+<span class="ln">        if e % 2 == 1:</span>
+<span class="ln">            resultado = resultado * base % n</span>
+<span class="ln">        base = base * base % n</span>
+<span class="ln">        e //= 2</span>
+<span class="ln">    return resultado</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-potencia">Teorema 13.11</a></summary><p>Sean <span class="math">a_0, e_0</span> los valores iniciales. El invariante del ciclo es <span class="math">\text{resultado} \cdot \text{base}^e \equiv a_0^{e_0} \pmod n</span>. Al empezar vale, porque <span class="math">\text{resultado} = 1</span> y <span class="math">\text{base} \equiv a_0</span>. Si <span class="math">e</span> es par, <span class="math">e = 2m</span>, la vuelta deja <span class="math">\text{base}' = \text{base}^2</span> y <span class="math">e' = m</span>, y <span class="math">(\text{base}^2)^m = \text{base}^e</span>. Si <span class="math">e = 2m + 1</span>, la vuelta deja <span class="math">\text{resultado}' = \text{resultado} \cdot \text{base}</span>, <span class="math">\text{base}' = \text{base}^2</span> y <span class="math">e' = m</span>, y <span class="math">\text{resultado} \cdot \text{base} \cdot \text{base}^{2m} = \text{resultado} \cdot \text{base}^e</span>. En los dos casos el invariante se mantiene. Cuando <span class="math">e = 0</span>, dice <span class="math">\text{resultado} \equiv a_0^{e_0}</span>. El ciclo da una vuelta por cada cifra binaria de <span class="math">e_0</span>, que son <span class="math">\lfloor \log_2 e_0 \rfloor + 1</span>, con a lo sumo dos multiplicaciones por vuelta.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="13-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 306" style="min-width:680px" role="img" aria-label="Tabla de cuatro vueltas para calcular 3 a la 13 módulo 100 con el exponente 13 en binario, 1101, leído de derecha a izquierda. La base pasa por 3, 9, 81 y 61; el resultado se multiplica por la base cuando el bit es 1 y vale 3, 3, 43 y 23. A la derecha, 5 multiplicaciones frente a 12, y para un exponente de 2.048 bits unas 3.000 frente a 2 a la 2.048.">
+<defs><marker id="c13d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c13d5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c13d5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">3<tspan dy="-5" style="font-size:.72em">13</tspan><tspan dy="5"> MÓD 100 CON EL EXPONENTE EN BINARIO: 13 = 1101₂</tspan></text>
+<text x="36" y="60" class="t t-xs t-b t-m">VUELTA</text>
+<text x="100" y="60" class="t t-xs t-b t-m">BIT</text>
+<text x="190" y="60" class="t t-xs t-b t-m">BASE (AL CUADRADO)</text>
+<text x="370" y="60" class="t t-xs t-b t-m">RESULTADO (× BASE SI EL BIT ES 1)</text>
+<rect x="20" y="70" width="560" height="38" rx="8" class="caja"/>
+<text x="48" y="94" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="100" y="78" width="28" height="24" rx="6" class="c-fis"/>
+<text x="114" y="95" class="t t-b t-mono k-fis" text-anchor="middle">1</text>
+<text x="190" y="94" class="t t-s t-mono k-tra t-b">3<tspan dy="-5" style="font-size:.72em">1</tspan><tspan dy="5"> ≡ 3</tspan></text>
+<text x="370" y="94" class="t t-s t-mono k-red t-b">1 · 3 = 3 ≡ 3</text>
+<rect x="20" y="116" width="560" height="38" rx="8" class="caja"/>
+<text x="48" y="140" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="100" y="124" width="28" height="24" rx="6" class="caja"/>
+<text x="114" y="141" class="t t-b t-mono t-m" text-anchor="middle">0</text>
+<text x="190" y="140" class="t t-s t-mono k-tra t-b">3<tspan dy="-5" style="font-size:.72em">2</tspan><tspan dy="5"> ≡ 9</tspan></text>
+<text x="370" y="140" class="t t-s t-mono t-m">3  (no se multiplica)</text>
+<rect x="20" y="162" width="560" height="38" rx="8" class="caja"/>
+<text x="48" y="186" class="t t-b t-mono" text-anchor="middle">3</text>
+<rect x="100" y="170" width="28" height="24" rx="6" class="c-fis"/>
+<text x="114" y="187" class="t t-b t-mono k-fis" text-anchor="middle">1</text>
+<text x="190" y="186" class="t t-s t-mono k-tra t-b">3<tspan dy="-5" style="font-size:.72em">4</tspan><tspan dy="5"> ≡ 81</tspan></text>
+<text x="370" y="186" class="t t-s t-mono k-red t-b">3 · 81 = 243 ≡ 43</text>
+<rect x="20" y="208" width="560" height="38" rx="8" class="caja"/>
+<text x="48" y="232" class="t t-b t-mono" text-anchor="middle">4</text>
+<rect x="100" y="216" width="28" height="24" rx="6" class="c-fis"/>
+<text x="114" y="233" class="t t-b t-mono k-fis" text-anchor="middle">1</text>
+<text x="190" y="232" class="t t-s t-mono k-tra t-b">3<tspan dy="-5" style="font-size:.72em">8</tspan><tspan dy="5"> ≡ 61</tspan></text>
+<text x="370" y="232" class="t t-s t-mono k-red t-b">43 · 61 = 2.623 ≡ 23</text>
+<text x="20" y="290" class="t t-s">La base se eleva al cuadrado en cada vuelta: 3 → 9 → 81 → 6.561 ≡ 61. Resultado final: 3<tspan dy="-5" style="font-size:.72em">13</tspan><tspan dy="5"> ≡ 23 (mód 100).</tspan></text>
+<rect x="610" y="70" width="270" height="180" rx="10" class="c-red"/>
+<text x="624" y="94" class="t t-b k-red">Cuántas multiplicaciones</text>
+<text x="624" y="120" class="t t-s t-mono">ingenuo: 3·3·…·3 → 12</text>
+<text x="624" y="142" class="t t-s t-mono t-b">por cuadrados: 3 + 2 = 5</text>
+<text x="624" y="172" class="t t-s">exponente de 2.048 bits:</text>
+<text x="624" y="192" class="t t-s t-mono t-b">≈ 3.000 multiplicaciones</text>
+<text x="624" y="212" class="t t-s">frente a ≈ 2<tspan dy="-5" style="font-size:.72em">2048</tspan><tspan dy="5"> del método</tspan></text>
+<text x="624" y="230" class="t t-s">ingenuo</text>
+</svg></div><figcaption><b>Elevar al cuadrado y multiplicar, para <span class="math">3^{13} \bmod 100</span>.</b> El exponente 13 se lee en binario de derecha a izquierda: 1, 0, 1, 1. En cada vuelta la base se eleva al cuadrado (3, 9, 81, 61) y, si la cifra es 1, se multiplica por el resultado (1, 3, 3, 43, 23). La cifra 0 de la segunda vuelta salta la multiplicación. A la derecha, la cuenta de operaciones: 5 multiplicaciones útiles frente a 12 del método ingenuo; para un exponente de 2.048 bits, unas 3.000 frente a <span class="math">2^{2048}</span>.</figcaption></figure><div class="prose"><p>La función <code>pow(a, e, n)</code> de Python hace exactamente esto, con mejoras como procesar varios bits por vuelta. Las bibliotecas criptográficas usan una variante, la <b>escalera de Montgomery</b> (<i>Montgomery ladder</i>), que hace las mismas operaciones con cada bit, sea 0 o 1. Así el tiempo de cálculo no delata los bits del exponente secreto: un atacante que mide con precisión cuánto tarda el algoritmo de arriba puede deducir dónde hay unos y dónde ceros, un <b>ataque de canal lateral</b> (<i>side-channel attack</i>).</p></div></section>
+<section><h2>Dígitos de control: cédulas, tarjetas y códigos de barras</h2><div class="prose"><p>Muchos números que se tipean a mano llevan al final un <b>dígito de control</b> (<i>check digit</i>): una cifra calculada con las demás, que permite detectar los errores de tipeo más comunes. Jacobus Verhoeff clasificó en 1969 miles de errores reales al copiar números: la gran mayoría eran de una sola cifra, y el segundo tipo más común, alrededor de uno de cada diez, era el intercambio de dos cifras vecinas. Un buen dígito de control detecta los dos tipos, y la aritmética modular dice cuáles lo logran.</p></div><div class="enunciado enunciado-definicion" id="def-control"><p class="enunciado-t"><b>Definición 13.12</b> <span class="nombre">(código de control ponderado)</span></p><p>Un <b>código de control ponderado módulo <span class="math">m</span></b> fija pesos <span class="math">w_1, \dots, w_k</span> y acepta la cadena de cifras <span class="math">d_1 d_2 \cdots d_k</span> si y solo si <span class="math">\sum_{i} w_i d_i \equiv 0 \pmod m</span>. El dígito de control es la cifra que se elige para cumplir esa condición.</p></div><div class="enunciado enunciado-teorema" id="teo-control"><p class="enunciado-t"><b>Teorema 13.13</b> <span class="nombre">(qué errores se detectan)</span></p><p>En un código de control ponderado módulo <span class="math">m</span> con cifras entre 0 y 9:</p><ol class="steps"><li><span>Si <span class="math">m \ge 10</span> y cada peso <span class="math">w_i</span> es coprimo con <span class="math">m</span>, se detecta todo error en una sola cifra.</span></li><li><span>Se detecta todo intercambio de las cifras distintas de las posiciones <span class="math">i</span> y <span class="math">j</span> si y solo si <span class="math">(w_i - w_j)(d_i - d_j) \not\equiv 0 \pmod m</span> para todo par de cifras distintas. Si <span class="math">m</span> es primo mayor que 9 y <span class="math">w_i \not\equiv w_j</span>, se detectan todos.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-control">Teorema 13.13</a></summary><p>(1) Si la cifra <span class="math">d_i</span> cambia por <span class="math">d_i' \ne d_i</span>, la suma cambia en <span class="math">w_i(d_i' - d_i)</span>. Como <span class="math">w_i</span> es invertible módulo <span class="math">m</span>, esto es <span class="math">\equiv 0</span> solo si <span class="math">d_i' \equiv d_i \pmod m</span>; con <span class="math">m \ge 10</span> y cifras entre 0 y 9, eso obliga a <span class="math">d_i' = d_i</span>. (2) Al intercambiar <span class="math">d_i</span> y <span class="math">d_j</span>, la suma cambia en <span class="math">w_i d_j + w_j d_i - w_i d_i - w_j d_j = -(w_i - w_j)(d_i - d_j)</span>, y el error pasa inadvertido exactamente cuando ese número es <span class="math">\equiv 0</span>. Si <span class="math">m</span> es primo, <span class="math">w_i - w_j \not\equiv 0</span> y <span class="math">0 &lt; |d_i - d_j| \le 9 &lt; m</span>, el producto de dos números no divisibles por <span class="math">m</span> no es divisible por <span class="math">m</span> (lema de Euclides).</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El teorema explica las decisiones de los sistemas reales:</p><ul><li>El <b>ISBN-10</b> (<i>International Standard Book Number</i>, número internacional normalizado del libro), usado hasta 2007, trabaja módulo 11 con pesos 10, 9, …, 1. Como 11 es primo y los pesos son distintos, detecta todos los errores de una cifra y <b>todos</b> los intercambios, vecinos o no. El precio: el dígito de control puede valer 10, y se escribe X. El libro 0-306-40615-2 es válido: <span class="math">10 \cdot 0 + 9 \cdot 3 + 8 \cdot 0 + 7 \cdot 6 + 6 \cdot 4 + 5 \cdot 0 + 4 \cdot 6 + 3 \cdot 1 + 2 \cdot 5 + 1 \cdot 2 = 132 = 12 \cdot 11</span>.</li><li>El <b>EAN-13</b> (<i>European Article Number</i>, el código de barras de los productos) trabaja módulo 10 con pesos 1, 3, 1, 3, … Los dos pesos son coprimos con 10, así que detecta todo error de una cifra, pero <span class="math">w_i - w_j = \pm 2</span> no es invertible módulo 10: un intercambio de vecinas que difieren en 5 (como 16 por 61) pasa inadvertido.</li><li>El <b>algoritmo de Luhn</b>, que patentó Hans Peter Luhn, de IBM, en 1960, protege los números de las tarjetas de pago (norma ISO/IEC 7812) y muchos números de identificación. Duplica una cifra de cada dos, empezando por la penúltima, y si el doble pasa de 9 le resta 9. Esa función, <span class="math">0, 1, \dots, 9 \mapsto 0, 2, 4, 6, 8, 1, 3, 5, 7, 9</span>, es una permutación, y por eso detecta todo error de una cifra. Detecta todos los intercambios de vecinas salvo el de 09 por 90.</li><li>Las cédulas y los números de identificación tributaria de muchos países latinoamericanos usan variantes de módulo 10 o de módulo 11, y el <b>IBAN</b> (<i>International Bank Account Number</i>, número internacional de cuenta bancaria) usa módulo 97 (norma ISO 7064), que detecta casi todos los errores comunes.</li></ul></div><figure class="fig fig-flujo" id="13-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 314" style="min-width:680px" role="img" aria-label="Las once cifras de 79927398713 en recuadros. Una de cada dos, desde la penúltima, se duplica: 1 da 2, 8 da 16 que se reduce a 7, 3 da 6, 2 da 4 y 9 da 18 que se reduce a 9. La suma de los aportes es 70, múltiplo de 10, así que el número es válido. Abajo, el mismo número con la penúltima cifra cambiada por 7 suma 73 y el error se detecta.">
+<defs><marker id="c13d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">EL ALGORITMO DE LUHN SOBRE 79927398713</text>
+<text x="20" y="68" class="t t-s t-m">cifra</text>
+<text x="20" y="132" class="t t-s t-m">aporte</text>
+<rect x="60" y="48" width="44" height="32" rx="8" class="caja"/>
+<text x="82" y="70" class="t t-b t-mono" text-anchor="middle">7</text>
+<path d="M82 84L82 116" class="ln" marker-end="url(#c13d6-muted)"/>
+<text x="82" y="136" class="t t-b t-mono" text-anchor="middle">7</text>
+<rect x="126" y="48" width="44" height="32" rx="8" class="c-fis"/>
+<text x="148" y="70" class="t t-b t-mono k-fis" text-anchor="middle">9</text>
+<text x="148" y="100" class="t t-xs t-mono k-fis" text-anchor="middle">2·9=18→9</text>
+<path d="M148 104L148 116" class="ln" marker-end="url(#c13d6-muted)"/>
+<text x="148" y="136" class="t t-b t-mono" text-anchor="middle">9</text>
+<rect x="192" y="48" width="44" height="32" rx="8" class="caja"/>
+<text x="214" y="70" class="t t-b t-mono" text-anchor="middle">9</text>
+<path d="M214 84L214 116" class="ln" marker-end="url(#c13d6-muted)"/>
+<text x="214" y="136" class="t t-b t-mono" text-anchor="middle">9</text>
+<rect x="258" y="48" width="44" height="32" rx="8" class="c-fis"/>
+<text x="280" y="70" class="t t-b t-mono k-fis" text-anchor="middle">2</text>
+<text x="280" y="100" class="t t-xs t-mono k-fis" text-anchor="middle">2·2=4</text>
+<path d="M280 104L280 116" class="ln" marker-end="url(#c13d6-muted)"/>
+<text x="280" y="136" class="t t-b t-mono" text-anchor="middle">4</text>
+<rect x="324" y="48" width="44" height="32" rx="8" class="caja"/>
+<text x="346" y="70" class="t t-b t-mono" text-anchor="middle">7</text>
+<path d="M346 84L346 116" class="ln" marker-end="url(#c13d6-muted)"/>
+<text x="346" y="136" class="t t-b t-mono" text-anchor="middle">7</text>
+<rect x="390" y="48" width="44" height="32" rx="8" class="c-fis"/>
+<text x="412" y="70" class="t t-b t-mono k-fis" text-anchor="middle">3</text>
+<text x="412" y="100" class="t t-xs t-mono k-fis" text-anchor="middle">2·3=6</text>
+<path d="M412 104L412 116" class="ln" marker-end="url(#c13d6-muted)"/>
+<text x="412" y="136" class="t t-b t-mono" text-anchor="middle">6</text>
+<rect x="456" y="48" width="44" height="32" rx="8" class="caja"/>
+<text x="478" y="70" class="t t-b t-mono" text-anchor="middle">9</text>
+<path d="M478 84L478 116" class="ln" marker-end="url(#c13d6-muted)"/>
+<text x="478" y="136" class="t t-b t-mono" text-anchor="middle">9</text>
+<rect x="522" y="48" width="44" height="32" rx="8" class="c-fis"/>
+<text x="544" y="70" class="t t-b t-mono k-fis" text-anchor="middle">8</text>
+<text x="544" y="100" class="t t-xs t-mono k-fis" text-anchor="middle">2·8=16→7</text>
+<path d="M544 104L544 116" class="ln" marker-end="url(#c13d6-muted)"/>
+<text x="544" y="136" class="t t-b t-mono" text-anchor="middle">7</text>
+<rect x="588" y="48" width="44" height="32" rx="8" class="caja"/>
+<text x="610" y="70" class="t t-b t-mono" text-anchor="middle">7</text>
+<path d="M610 84L610 116" class="ln" marker-end="url(#c13d6-muted)"/>
+<text x="610" y="136" class="t t-b t-mono" text-anchor="middle">7</text>
+<rect x="654" y="48" width="44" height="32" rx="8" class="c-fis"/>
+<text x="676" y="70" class="t t-b t-mono k-fis" text-anchor="middle">1</text>
+<text x="676" y="100" class="t t-xs t-mono k-fis" text-anchor="middle">2·1=2</text>
+<path d="M676 104L676 116" class="ln" marker-end="url(#c13d6-muted)"/>
+<text x="676" y="136" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="720" y="48" width="44" height="32" rx="8" class="c-enl"/>
+<text x="742" y="70" class="t t-b t-mono" text-anchor="middle">3</text>
+<path d="M742 84L742 116" class="ln" marker-end="url(#c13d6-muted)"/>
+<text x="742" y="136" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="742" y="160" class="t t-xs k-enl t-b" text-anchor="middle">control</text>
+<rect x="20" y="176" width="860" height="56" rx="10" class="c-enl"/>
+<text x="36" y="200" class="t t-b k-enl">Suma = 70 ≡ 0 (mód 10): el número es válido.</text>
+<text x="36" y="220" class="t t-s">Las cifras ámbar (una de cada dos, empezando por la penúltima) se duplican; si el doble pasa de 9, se le resta 9.</text>
+<rect x="20" y="244" width="860" height="56" rx="10" class="c-apl"/>
+<text x="36" y="268" class="t t-b k-apl">Error de tipeo: 79927398773 (el 1 de la penúltima posición cambiado por 7)</text>
+<text x="36" y="288" class="t t-s">ese 7 se duplica: 14 → 5 en lugar de 2; la suma da 73, que no es múltiplo de 10: el error se detecta.</text>
+</svg></div><figcaption><b>El algoritmo de Luhn sobre 7992739871 y su dígito de control 3.</b> De derecha a izquierda, las cifras en posición par (contando el dígito de control como la primera) se duplican; si el doble pasa de 9 se le resta 9 (16 → 7, 18 → 9). Se suman todas: 70. Como 70 ≡ 0 (mód 10), el número 79927398713 es válido. Abajo, el mismo número con el 1 de la penúltima posición cambiado por un 7: ese 7 se duplica (14 → 5), la suma da 73 y el error se detecta.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Valida dígitos de control y busca los errores que no se detectan</h3></div><p>Vas a programar Luhn, EAN-13 e ISBN-10 y buscar por fuerza bruta los intercambios de vecinas que cada uno deja pasar. Usa la carpeta <code>discretas</code> con el entorno activado.</p><ol class="steps"><li><span>Guarda este programa como <code>control.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Digitos de control: Luhn, EAN-13 e ISBN-10, y los intercambios que no detectan."""</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def luhn(s):</span>
+<span class="ln">    total = 0</span>
+<span class="ln">    for i, c in enumerate(reversed(s)):</span>
+<span class="ln">        d = int(c)</span>
+<span class="ln">        if i % 2 == 1:</span>
+<span class="ln">            d = 2 * d - 9 if d &gt; 4 else 2 * d</span>
+<span class="ln">        total += d</span>
+<span class="ln">    return total % 10</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def ean13(s):</span>
+<span class="ln">    return sum(int(c) * (1 if i % 2 == 0 else 3) for i, c in enumerate(s)) % 10</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def isbn10(s):</span>
+<span class="ln">    valores = [10 if c == "X" else int(c) for c in s]</span>
+<span class="ln">    return sum(w * v for w, v in zip(range(10, 0, -1), valores)) % 11</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">casos = [("Luhn", luhn, "79927398713"), ("EAN-13", ean13, "4006381333931"), ("ISBN-10", isbn10, "0306406152")]</span>
+<span class="ln">for nombre, resto, numero in casos:</span>
+<span class="ln">    print(f"{nombre}: {numero} valido? {resto(numero) == 0}")</span>
+<span class="ln">    pasan = set()</span>
+<span class="ln">    for i in range(len(numero) - 1):</span>
+<span class="ln">        for x in "0123456789":</span>
+<span class="ln">            for y in "0123456789":</span>
+<span class="ln">                if x != y:</span>
+<span class="ln">                    s = numero[:i] + x + y + numero[i + 2:]</span>
+<span class="ln">                    t = numero[:i] + y + x + numero[i + 2:]</span>
+<span class="ln">                    if resto(s) == resto(t):</span>
+<span class="ln">                        pasan.add("".join(sorted(x + y)))</span>
+<span class="ln">    print(f"   pares vecinos cuyo intercambio no detecta: {sorted(pasan) or 'ninguno'}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 35 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python control.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 control.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> los tres números de ejemplo son válidos. El programa prueba, en cada par de posiciones vecinas, todos los pares de cifras distintas y anota los que dejan igual el resto de la suma de control: si una de las dos cadenas es válida, la otra también. Luhn deja pasar solo el par 09, como dice el texto. EAN-13 deja pasar los pares que difieren en 5 (05, 16, 27, 38, 49), porque <span class="math">(w_i - w_j)(d_i - d_j) = \pm 2 \cdot \pm 5 \equiv 0 \pmod{10}</span>. ISBN-10 no deja pasar ninguno, porque 11 es primo.</p></div></section>
+<section><h2>Un adelanto de RSA; la criptografía completa está en Criptografía</h2><div class="prose"><p>Todo lo anterior se junta en el sistema de <b>clave pública</b> (<i>public-key cryptography</i>) más conocido: <b>RSA</b>, por Ron Rivest, Adi Shamir y Leonard Adleman, que lo presentaron en 1977. Clifford Cocks había llegado a la misma idea en 1973 en el GCHQ británico, pero su trabajo fue secreto hasta 1997. En un sistema de clave pública, cualquiera puede cifrar con una clave que se publica, y solo el dueño de la clave privada puede descifrar.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un candado abierto que cualquiera puede cerrar apretándolo, pero que solo abre la llave de su dueño. El dueño reparte copias del candado abierto por toda la ciudad (la clave pública) y guarda la llave (la clave privada). Quien quiera mandarle algo lo mete en una caja, la cierra con uno de esos candados y la envía. Nadie en el camino puede abrirla, ni siquiera el que la cerró.</p></div><div class="prose"><p>Las tres operaciones son:</p><ol class="steps"><li><span><b>Generar las claves.</b> Se eligen dos primos grandes <span class="math">p \ne q</span>, se calcula <span class="math">n = pq</span> y <span class="math">\varphi(n) = (p-1)(q-1)</span>. Se elige <span class="math">e</span> coprimo con <span class="math">\varphi(n)</span> y se calcula <span class="math">d = e^{-1} \bmod \varphi(n)</span> con Euclides extendido. La clave pública es <span class="math">(n, e)</span>; la privada, <span class="math">d</span>.</span></li><li><span><b>Cifrar</b> un mensaje <span class="math">m</span>, con <span class="math">0 \le m &lt; n</span>: <span class="math">c = m^e \bmod n</span>, con exponenciación rápida.</span></li><li><span><b>Descifrar</b>: <span class="math">m = c^d \bmod n</span>.</span></li></ol><p>Con los primos de juguete <span class="math">p = 61</span> y <span class="math">q = 53</span>: <span class="math">n = 3.233</span>, <span class="math">\varphi(n) = 60 \cdot 52 = 3.120</span>, <span class="math">e = 17</span> y <span class="math">d = 2.753</span>, porque <span class="math">17 \cdot 2.753 = 46.801 = 15 \cdot 3.120 + 1</span>. El mensaje <span class="math">m = 65</span> se cifra como <span class="math">65^{17} \bmod 3.233 = 2.790</span>, y <span class="math">2.790^{2.753} \bmod 3.233 = 65</span>. Que esto funcione siempre es un teorema de este capítulo.</p></div><div class="enunciado enunciado-teorema" id="teo-rsa"><p class="enunciado-t"><b>Teorema 13.14</b> <span class="nombre">(corrección de RSA)</span></p><p>Sean <span class="math">p \ne q</span> primos, <span class="math">n = pq</span> y <span class="math">ed \equiv 1 \pmod{(p-1)(q-1)}</span>. Entonces <span class="math">m^{ed} \equiv m \pmod n</span> para todo entero <span class="math">m</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-rsa">Teorema 13.14</a></summary><p>Escribimos <span class="math">ed = 1 + k(p-1)(q-1)</span> con <span class="math">k \ge 0</span>. Veamos primero que <span class="math">m^{ed} \equiv m \pmod p</span>. Si <span class="math">p \mid m</span>, los dos lados son <span class="math">\equiv 0</span>. Si no, por Fermat <span class="math">m^{p-1} \equiv 1 \pmod p</span>, y</p><div class="math-display">m^{ed} = m \cdot \left(m^{p-1}\right)^{k(q-1)} \equiv m \cdot 1 = m \pmod p.</div><p>Del mismo modo, <span class="math">m^{ed} \equiv m \pmod q</span>. Entonces <span class="math">p</span> y <span class="math">q</span> dividen a <span class="math">m^{ed} - m</span>, y como son primos distintos, <span class="math">pq = n</span> lo divide (por la unicidad del teorema chino).</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La demostración vale también para los <span class="math">m</span> que comparten un factor con <span class="math">n</span>, que el teorema de Euler solo no cubriría. La seguridad descansa en que, conociendo <span class="math">n</span> y <span class="math">e</span>, calcular <span class="math">d</span> parece exigir <span class="math">\varphi(n)</span>, y calcular <span class="math">\varphi(n)</span> equivale a factorizar <span class="math">n</span>: si se conocen <span class="math">n</span> y <span class="math">\varphi(n)</span>, entonces <span class="math">p + q = n - \varphi(n) + 1</span>, y <span class="math">p</span> y <span class="math">q</span> son las raíces de <span class="math">x^2 - (p+q)x + n</span>. Con primos de más de 1.000 bits, nadie sabe factorizar <span class="math">n</span> en un tiempo razonable.</p></div><figure class="fig fig-flujo" id="13-diagrama-7"><div class="lienzo"><svg viewBox="0 0 900 444" style="min-width:680px" role="img" aria-label="Diagrama de secuencia de RSA con tres líneas de vida: receptor, canal público y emisor. El receptor genera las claves con p igual a 61 y q igual a 53, n igual a 3.233, phi igual a 3.120, e igual a 17 y d igual a 2.753, y publica n y e. El emisor cifra el mensaje 65 y obtiene 2.790, que envía por el canal. El receptor descifra con d y recupera 65. Abajo, qué resultado usa cada paso.">
+<defs><marker id="c13d7-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c13d7-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c13d7-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c13d7-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">RSA CON NÚMEROS DE JUGUETE: GENERAR, CIFRAR, DESCIFRAR</text>
+<rect x="20" y="44" width="250" height="40" rx="10" class="c-red"/>
+<text x="145" y="69" class="t t-b k-red" text-anchor="middle">Receptor</text>
+<rect x="630" y="44" width="250" height="40" rx="10" class="c-tra"/>
+<text x="755" y="69" class="t t-b k-tra" text-anchor="middle">Emisor</text>
+<text x="450" y="60" class="t t-s t-m" text-anchor="middle">canal público</text>
+<text x="450" y="76" class="t t-xs t-m" text-anchor="middle">(cualquiera lo lee)</text>
+<path d="M145 84L145 360" class="vida"/>
+<path d="M755 84L755 360" class="vida"/>
+<path d="M450 84L450 360" class="vida"/>
+<rect x="30" y="96" width="230" height="100" rx="8" class="caja"/>
+<text x="42" y="116" class="t t-b k-red">① Genera las claves</text>
+<text x="42" y="136" class="t t-s t-mono">p = 61, q = 53, n = 3.233</text>
+<text x="42" y="154" class="t t-s t-mono">φ(n) = 60 · 52 = 3.120</text>
+<text x="42" y="172" class="t t-s t-mono">e = 17, d = 17<tspan dy="-5" style="font-size:.72em">−1</tspan><tspan dy="5"> mód 3.120</tspan></text>
+<text x="42" y="188" class="t t-s t-mono">  = 2.753 (Euclides ext.)</text>
+<path d="M262 150L748 150" class="ln" marker-end="url(#c13d7-enl)" style="stroke:var(--c-enl);stroke-width:2"/>
+<text x="500" y="142" class="t t-s k-enl t-b" text-anchor="middle">② publica (n, e) = (3.233, 17)</text>
+<text x="145" y="214" class="t t-s k-red" text-anchor="middle">guarda d = 2.753 en secreto</text>
+<rect x="640" y="222" width="230" height="64" rx="8" class="caja"/>
+<text x="652" y="242" class="t t-b k-tra">③ Cifra m = 65</text>
+<text x="652" y="262" class="t t-s t-mono">c = 65<tspan dy="-5" style="font-size:.72em">17</tspan><tspan dy="5"> mód 3.233</tspan></text>
+<text x="652" y="278" class="t t-s t-mono">  = 2.790 (potencia rápida)</text>
+<path d="M638 300L152 300" class="ln" marker-end="url(#c13d7-tra)" style="stroke:var(--c-tra);stroke-width:2"/>
+<text x="400" y="292" class="t t-s k-tra t-b" text-anchor="middle">④ envía c = 2.790</text>
+<rect x="30" y="312" width="230" height="48" rx="8" class="caja"/>
+<text x="42" y="332" class="t t-b k-red">⑤ Descifra</text>
+<text x="42" y="350" class="t t-s t-mono">2.790<tspan dy="-5" style="font-size:.72em">2753</tspan><tspan dy="5"> mód 3.233 = 65</tspan></text>
+<rect x="20" y="376" width="860" height="54" rx="8" class="caja"/>
+<text x="36" y="398" class="t t-s">Qué usa cada paso: ① Euclides extendido (cap. 12) · ③ y ⑤ exponenciación rápida</text>
+<text x="36" y="418" class="t t-s">⑤ funciona por el teorema de Fermat módulo p y módulo q, juntados con el teorema chino del resto</text>
+</svg></div><figcaption><b>RSA en tres momentos, con los números de juguete.</b> Tres líneas de vida: el receptor (izquierda), el canal público (centro) y el emisor (derecha). ① El receptor genera las claves: elige <span class="math">p = 61</span> y <span class="math">q = 53</span>, calcula <span class="math">n = 3.233</span> y $ arphi(n) = 3.120$, elige <span class="math">e = 17</span> y obtiene <span class="math">d = 2.753</span> con Euclides extendido. ② Publica <span class="math">(n, e)</span> (flecha verde) y guarda <span class="math">d</span> en secreto. ③ El emisor cifra <span class="math">m = 65</span> con exponenciación rápida y ④ envía <span class="math">c = 2.790</span> por el canal, que cualquiera puede leer. ⑤ El receptor descifra con <span class="math">d</span> y recupera 65. Abajo, qué resultado usa cada paso.</figcaption></figure><div class="lab" id="13-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>RSA de juguete: elige dos primos pequeños, cifra un mensaje y descífralo</h3></div><p class="hint">Elige dos primos y un exponente <span class="math">e</span> (la lista solo ofrece los coprimos con <span class="math">\varphi(n)</span>). Escribe una palabra en mayúsculas: cada letra se cifra por separado con su código ASCII. Mira la tabla de cifrado y descifrado, y prueba «Atacar»: con números tan chicos, factorizar <span class="math">n</span> por tanteo toma pocos pasos y revela <span class="math">d</span>. ¿Qué pasa con dos letras iguales?</p><style>
+[id="13-lab-3"] .c13l3-sel{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+[id="13-lab-3"] .c13l3-sel label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="13-lab-3"] .c13l3-sel select,[id="13-lab-3"] .c13l3-sel input{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 .92rem var(--f-mono)}
+[id="13-lab-3"] .c13l3-sel input{width:11em;text-transform:uppercase}
+[id="13-lab-3"] .c13l3-claves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+[id="13-lab-3"] .c13l3-clave{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);font:500 .85rem var(--f-mono)}
+[id="13-lab-3"] .c13l3-clave b{display:block;font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+[id="13-lab-3"] .c13l3-pub{border-color:var(--good)} [id="13-lab-3"] .c13l3-pub b{color:var(--good)}
+[id="13-lab-3"] .c13l3-priv{border-color:var(--warm)} [id="13-lab-3"] .c13l3-priv b{color:var(--warm)}
+[id="13-lab-3"] table{border-collapse:collapse;width:100%;font:500 .82rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="13-lab-3"] th,[id="13-lab-3"] td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;white-space:nowrap}
+[id="13-lab-3"] th{font:700 .74rem var(--f-display);color:var(--muted);letter-spacing:.03em}
+[id="13-lab-3"] td.c13l3-c{color:var(--c-tra);font-weight:700}
+[id="13-lab-3"] tr.c13l3-rep td{background:var(--warm-soft)}
+</style>
+<div class="c13l3-sel">
+  <label for="c13l3-p">Primo p<select id="c13l3-p"></select></label>
+  <label for="c13l3-q">Primo q<select id="c13l3-q"></select></label>
+  <label for="c13l3-e">Exponente público e<select id="c13l3-e"></select></label>
+  <label for="c13l3-m">Mensaje (A–Z)<input id="c13l3-m" maxlength="12" value="METRO"></label>
+</div>
+<div class="c13l3-claves">
+  <div class="c13l3-clave"><b>Cálculos</b><span id="c13l3-calc"></span></div>
+  <div class="c13l3-clave c13l3-pub"><b>Clave pública (se publica)</b><span id="c13l3-pub"></span></div>
+  <div class="c13l3-clave c13l3-priv"><b>Clave privada (se guarda)</b><span id="c13l3-priv"></span></div>
+</div>
+<div class="tbl"><table aria-label="Cifrado y descifrado letra por letra"><thead><tr><th style="text-align:left">Letra</th><th>m (ASCII)</th><th>c = mᵉ mód n</th><th>cᵈ mód n</th><th style="text-align:left">Vuelve</th></tr></thead><tbody id="c13l3-tb"></tbody></table></div>
+<div class="btns"><button type="button" id="c13l3-at">Atacar: factorizar n por tanteo</button></div>
+<div class="readout texto" id="c13l3-out" aria-live="polite"></div></div><div class="prose"><p>Lo que el laboratorio muestra con las letras repetidas es una de las razones por las que este «RSA de libro de texto» no se usa tal cual. El RSA real cifra con relleno aleatorio (el esquema OAEP), elige primos de más de 1.000 bits con pruebas de primalidad y suele cifrar solo una clave simétrica, que luego protege el mensaje. Todo eso, las firmas digitales y por qué RSA va cediendo terreno a las curvas elípticas están en <a href="https://aaramirez.github.io/criptografia/temario.html" target="_blank" rel="noopener">Criptografía</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>La aritmética modular en una conexión HTTPS.</b> Al abrir un sitio seguro, el navegador y el servidor acuerdan claves con aritmética modular: el intercambio de Diffie-Hellman eleva números a exponentes secretos módulo un primo o sobre una curva elíptica, y las firmas del certificado del sitio usan RSA o curvas elípticas. Bibliotecas como OpenSSL, BoringSSL y la de Go implementan la exponenciación con la escalera de Montgomery y la multiplicación modular con la <b>reducción de Montgomery</b>, que evita las divisiones lentas. Los dígitos de control trabajan en otro rincón: cada vez que una tienda en línea marca en rojo un número de tarjeta mal escrito antes de enviarlo, corrió Luhn en el navegador.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio"><p class="enunciado-t"><b>Ejercicio 13.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">2^{100} \bmod 7</span> y la última cifra de <span class="math">3^{2.026}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Busca el ciclo de las potencias: <span class="math">2^3 \equiv 1 \pmod 7</span> y <span class="math">3^4 \equiv 1 \pmod{10}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">100 = 3 \cdot 33 + 1</span>, así que <span class="math">2^{100} = (2^3)^{33} \cdot 2 \equiv 2 \pmod 7</span>. <span class="math">2.026 = 4 \cdot 506 + 2</span>, así que <span class="math">3^{2.026} \equiv 3^2 = 9 \pmod{10}</span>: termina en 9.</p></details><div class="ejercicio"><p class="enunciado-t"><b>Ejercicio 13.2</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Resuelve <span class="math">x \equiv 2 \pmod 3</span>, <span class="math">x \equiv 3 \pmod 5</span>, <span class="math">x \equiv 2 \pmod 7</span> (el problema del <i>Sunzi Suanjing</i>) con la fórmula de la demostración del teorema chino.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">N = 105</span>, <span class="math">N_1 = 35</span>, <span class="math">N_2 = 21</span>, <span class="math">N_3 = 15</span>. Calcula el inverso de cada <span class="math">N_i</span> módulo <span class="math">n_i</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">35 \equiv 2 \pmod 3</span>, con inverso 2; <span class="math">21 \equiv 1 \pmod 5</span>, con inverso 1; <span class="math">15 \equiv 1 \pmod 7</span>, con inverso 1. Entonces <span class="math">x = 2 \cdot 35 \cdot 2 + 3 \cdot 21 \cdot 1 + 2 \cdot 15 \cdot 1 = 140 + 63 + 30 = 233 \equiv 23 \pmod{105}</span>.</p></details><div class="ejercicio"><p class="enunciado-t"><b>Ejercicio 13.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">p</span> es primo, las únicas soluciones de <span class="math">x^2 \equiv 1 \pmod p</span> son <span class="math">x \equiv \pm 1</span>. Muestra que módulo 8 hay cuatro.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">x^2 - 1 = (x - 1)(x + 1)</span> y el lema de Euclides.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">p \mid (x-1)(x+1)</span>, por el lema de Euclides <span class="math">p \mid x - 1</span> o <span class="math">p \mid x + 1</span>. Módulo 8, <span class="math">1^2, 3^2, 5^2, 7^2</span> son todos <span class="math">\equiv 1</span>, porque <span class="math">9, 25, 49 \equiv 1 \pmod 8</span>. Este hecho es la base de la prueba de Miller-Rabin.</p></details><div class="ejercicio"><p class="enunciado-t"><b>Ejercicio 13.4</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En RSA con <span class="math">n = 3.233</span> y <span class="math">e = 17</span>, alguien descubre que <span class="math">\varphi(n) = 3.120</span>. Recupera <span class="math">p</span> y <span class="math">q</span> sin probar divisores.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">p + q = n - \varphi(n) + 1</span> y <span class="math">pq = n</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">p + q = 3.233 - 3.120 + 1 = 114</span>. Las raíces de <span class="math">x^2 - 114x + 3.233 = 0</span> son <span class="math">x = (114 \pm \sqrt{114^2 - 4 \cdot 3.233})/2 = (114 \pm \sqrt{64})/2</span>, es decir 61 y 53.</p></details></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una congruencia <span class="math">a \equiv b \pmod n</span> dice que <span class="math">a</span> y <span class="math">b</span> dejan el mismo resto, y como la suma y el producto la respetan, se puede reemplazar cada número por su resto en mitad de la cuenta. Un número tiene inverso módulo <span class="math">n</span> exactamente cuando es coprimo con <span class="math">n</span>, y Euclides extendido lo calcula. Fermat y Euler dicen cuándo una potencia vuelve a 1; el teorema chino del resto dice que un número módulo <span class="math">N</span> es lo mismo que su lista de restos módulo factores coprimos; la exponenciación por cuadrados calcula potencias gigantes en pocos pasos; los dígitos de control detectan errores gracias a los inversos, y RSA junta todo en una demostración de media página. Trabajar módulo n mantiene los números pequeños y conserva las operaciones.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿En qué estación está un tren de la Línea 1 que salió de Puerto después de 1.003 tramos?</summary><p>1.003 = 125 · 8 + 3: en la posición 3, San Rafael (de ida).</p></details><details><summary>¿Cuál es el inverso de 3 módulo 10 y por qué 5 no tiene inverso módulo 10?</summary><p>7, porque 3 · 7 = 21 ≡ 1. El 5 no tiene inverso porque gcd(5, 10) = 5 ≠ 1: 5x módulo 10 solo vale 0 o 5.</p></details><details><summary>¿Cuánto vale <span class="math">\varphi(26)</span> y qué dice el teorema de Euler para <span class="math">a = 3</span>?</summary><p><span class="math">\varphi(26) = 26 \cdot \tfrac12 \cdot \tfrac{12}{13} = 12</span>, y <span class="math">3^{12} \equiv 1 \pmod{26}</span>.</p></details><details><summary>¿Por qué el sistema <span class="math">x \equiv 1 \pmod{10}</span>, <span class="math">x \equiv 4 \pmod{15}</span> no tiene solución?</summary><p>Porque gcd(10, 15) = 5 no divide a 1 − 4 = −3: módulo 5, la primera dice x ≡ 1 y la segunda x ≡ 4.</p></details><details><summary>¿Cuántas multiplicaciones hace la exponenciación rápida para <span class="math">a^{1.000}</span>?</summary><p>1.000 en binario es 1111101000: diez cifras, seis de ellas unos. A lo sumo diez cuadrados y seis productos, 16 multiplicaciones, frente a 999.</p></details><details><summary>¿Por qué el ISBN-10 detecta todos los intercambios y el EAN-13 no?</summary><p>Porque el ISBN-10 trabaja módulo 11, que es primo, con pesos distintos; el EAN-13 trabaja módulo 10 con pesos 1 y 3, cuya diferencia 2 no es invertible módulo 10.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la prueba de Miller-Rabin y por qué ningún número de Carmichael la engaña para todas las bases?<small>Pista: busca «Miller-Rabin strong pseudoprime witnesses».</small></li><li>¿Qué es la reducción de Montgomery y cómo evita la división en la multiplicación modular?<small>Pista: busca «Montgomery modular multiplication REDC».</small></li><li>¿Qué es el relleno OAEP y qué ataques evita en RSA?<small>Pista: busca «RSA-OAEP Bellare Rogaway 1994».</small></li><li>¿Qué es el algoritmo de Verhoeff y por qué detecta todos los intercambios de vecinas con solo cifras del 0 al 9?<small>Pista: busca «Verhoeff check digit dihedral group D5».</small></li><li>¿Qué es el logaritmo discreto y por qué Diffie-Hellman depende de que sea difícil?<small>Pista: busca «discrete logarithm problem Diffie-Hellman 1976».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://people.csail.mit.edu/rivest/Rsapaper.pdf" target="_blank" rel="noopener">A Method for Obtaining Digital Signatures and Public-Key Cryptosystems <small>el artículo original de RSA (1978), en inglés</small></a><a class="vid" href="https://cp-algorithms.com/algebra/binary-exp.html" target="_blank" rel="noopener">Binary Exponentiation <small>la exponenciación rápida con código y aplicaciones, en inglés</small></a><a class="vid" href="https://cp-algorithms.com/algebra/chinese-remainder-theorem.html" target="_blank" rel="noopener">Chinese Remainder Theorem <small>el teorema chino del resto con su algoritmo, en inglés</small></a><a class="vid" href="https://docs.python.org/3/library/functions.html#pow" target="_blank" rel="noopener">Función pow de Python <small>la documentación de <code>pow(a, e, n)</code> y del inverso con exponente −1, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="13-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const L=window.Lab;
+  const nIn=q('#c13l1-n'),aIn=q('#c13l1-a'),tb=q('#c13l1-tb'),out=q('#c13l1-out');
+  const gcd=(x,y)=>{while(y){[x,y]=[y,x%y];}return x;};
+  let n=10,a=3;
+  function leer(){
+    n=+nIn.value;aIn.max=n-1;if(+aIn.value>n-1)aIn.value=n-1;a=+aIn.value;
+    q('#c13l1-nv').textContent=n;q('#c13l1-av').textContent=a;
+    tabla();redraw();leer2();
+  }
+  function tabla(){
+    let h='<tr><th>×</th>';
+    for(let j=0;j<n;j++)h+=`<th class="${gcd(j,n)===1?'c13l1-u':''}">${j}</th>`;
+    h+='</tr>';
+    for(let i=0;i<n;i++){
+      h+=`<tr><th class="${gcd(i,n)===1?'c13l1-u':''}">${i}</th>`;
+      for(let j=0;j<n;j++){const v=i*j%n;
+        const cl=[i===a?'c13l1-fila':'',v===1?'c13l1-uno':'',v===0?'c13l1-cero':''].join(' ');
+        h+=`<td class="${cl}" data-i="${i}" data-j="${j}" title="${i}·${j} ≡ ${v}">${v}</td>`;}
+      h+='</tr>';
+    }
+    tb.innerHTML=h;
+  }
+  tb.addEventListener('click',e=>{const td=e.target.closest('td');if(!td)return;
+    aIn.value=td.dataset.i;leer();
+    const c=tb.querySelector(`td[data-i="${td.dataset.i}"][data-j="${td.dataset.j}"]`);if(c)c.classList.add('c13l1-sel');
+    const i=+td.dataset.i,j=+td.dataset.j;
+    out.insertAdjacentHTML('afterbegin',`<span>Celda: ${i} · ${j} = ${i*j} ≡ <b>${i*j%n}</b> (mód ${n})${i*j%n===1?' → '+i+' y '+j+' son inversos':''}.</span>`);
+  });
+  const redraw=L.canvasWidget(q('#c13l1-cv'),1,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const cx=w/2,cy=h/2,R=Math.min(w,h)/2-26;
+    const P=k=>{const t=-Math.PI/2+2*Math.PI*k/n;return [cx+R*Math.cos(t),cy+R*Math.sin(t)];};
+    ctx.strokeStyle=L.tok('--line');ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,R,0,2*Math.PI);ctx.stroke();
+    const inv=gcd(a,n)===1;
+    const col=L.tok(inv?'--c-red':'--c-apl');
+    const llegan=new Array(n).fill(0);for(let x=0;x<n;x++)llegan[a*x%n]++;
+    for(let x=0;x<n;x++){
+      const y=a*x%n;const [x0,y0]=P(x),[x1,y1]=P(y);
+      if(x===y){ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.beginPath();const [ox,oy]=[(x0-cx)/R,(y0-cy)/R];ctx.arc(x0+ox*11,y0+oy*11,7,0,2*Math.PI);ctx.stroke();continue;}
+      // curva hacia el centro
+      const mx=(x0+x1)/2,my=(y0+y1)/2,kx=cx+(mx-cx)*0.35,ky=cy+(my-cy)*0.35;
+      ctx.strokeStyle=y===1?L.tok('--good'):col;ctx.globalAlpha=y===1?1:.75;ctx.lineWidth=y===1?2.6:1.5;
+      ctx.beginPath();ctx.moveTo(x0,y0);ctx.quadraticCurveTo(kx,ky,x1,y1);ctx.stroke();
+      // punta de flecha
+      const t=0.9,bx=(1-t)*(1-t)*x0+2*(1-t)*t*kx+t*t*x1,by=(1-t)*(1-t)*y0+2*(1-t)*t*ky+t*t*y1;
+      const ang=Math.atan2(y1-by,x1-bx);ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();
+      const px=x1-Math.cos(ang)*9,py=y1-Math.sin(ang)*9;
+      ctx.moveTo(px,py);ctx.lineTo(px-Math.cos(ang-0.45)*8,py-Math.sin(ang-0.45)*8);ctx.lineTo(px-Math.cos(ang+0.45)*8,py-Math.sin(ang+0.45)*8);ctx.closePath();ctx.fill();
+      ctx.globalAlpha=1;
+    }
+    for(let k=0;k<n;k++){const [x,y]=P(k);
+      const u=gcd(k,n)===1,vacio=llegan[k]===0;
+      ctx.beginPath();ctx.arc(x,y,12,0,2*Math.PI);ctx.fillStyle=vacio?L.tok('--paper'):L.tok('--card');ctx.fill();
+      ctx.lineWidth=2;ctx.strokeStyle=u?L.tok('--good'):L.tok('--line');ctx.setLineDash(vacio?[3,3]:[]);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=vacio?L.tok('--muted'):L.tok('--ink');ctx.font='700 12px '+L.tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(k,x,y+1);}
+  });
+  function leer2(){
+    const g=gcd(a,n);const imagen=new Set();for(let x=0;x<n;x++)imagen.add(a*x%n);
+    const unid=[];for(let k=1;k<n;k++)if(gcd(k,n)===1)unid.push(k);
+    let inv=null;for(let x=0;x<n;x++)if(a*x%n===1){inv=x;break;}
+    const primo=unid.length===n-1&&n>1;
+    out.innerHTML=(g===1
+      ?`<span class="big">gcd(${a}, ${n}) = 1: multiplicar por ${a} permuta los ${n} restos, y ${a}⁻¹ ≡ ${inv} (mód ${n}), porque ${a}·${inv} = ${a*inv} ≡ 1.</span>`
+      :`<span class="big"><span class="warn">gcd(${a}, ${n}) = ${g}</span>: multiplicar por ${a} aplasta los ${n} restos en ${imagen.size} (solo los múltiplos de ${g}); nadie llega al 1 y ${a} no tiene inverso.</span>`)+
+      `<span>Restos con inverso (en verde): ${unid.join(', ')||'ninguno'} → φ(${n}) = ${unid.length}.${primo?' Como '+n+' es primo, todos los restos no nulos tienen inverso: ℤ<sub>'+n+'</sub> es un cuerpo.':''}</span>`;
+  }
+  nIn.addEventListener('input',leer);aIn.addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="13-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  const L=window.Lab;
+  const gcd=(x,y)=>{while(y){[x,y]=[y,x%y];}return x;};
+  const inv=(a,m)=>{let [r0,r1,s0,s1]=[a%m,m,1,0];while(r1){const k=Math.floor(r0/r1);[r0,r1]=[r1,r0-k*r1];[s0,s1]=[s1,s0-k*s1];}return ((s0%m)+m)%m;};
+  const hora=m=>{const h=6+Math.floor(m/60),mm=m%60;return h+':'+String(mm).padStart(2,'0');};
+  const T=180;
+  let fa,oa,fb,ob,sol=null;
+  function leer(){
+    fa=+q('#c13l2-fa').value;fb=+q('#c13l2-fb').value;
+    q('#c13l2-oa').max=fa-1;q('#c13l2-ob').max=fb-1;
+    if(+q('#c13l2-oa').value>fa-1)q('#c13l2-oa').value=fa-1;
+    if(+q('#c13l2-ob').value>fb-1)q('#c13l2-ob').value=fb-1;
+    oa=+q('#c13l2-oa').value;ob=+q('#c13l2-ob').value;
+    ['fa','oa','fb','ob'].forEach(k=>q('#c13l2-'+k+'v').textContent=q('#c13l2-'+k).value);
+    resolver();redraw();
+  }
+  function resolver(){
+    const g=gcd(fa,fb),l=fa/g*fb,out=q('#c13l2-out');
+    let h=`<span>Sistema: x ≡ ${oa} (mód ${fa}) y x ≡ ${ob} (mód ${fb}). gcd(${fa}, ${fb}) = ${g}${g===1?' (coprimos)':''}.</span>`;
+    if((ob-oa)%g!==0){
+      sol=null;
+      h+=`<span class="big"><span class="warn">Nunca coinciden.</span> ${g} no divide a ${ob} − ${oa} = ${ob-oa}: módulo ${g}, el bus A deja siempre resto ${oa%g} y el B resto ${ob%g}.</span>`;
+    }else{
+      const m1=fa/g,n1=fb/g,c=((ob-oa)/g%n1+n1)%n1,iv=n1===1?0:inv(m1%n1,n1),k=n1===1?0:(c*iv)%n1;
+      sol=(oa+fa*k)%l;
+      h+=`<span>Los minutos de A son x = ${oa} + ${fa}k. Se pide ${oa} + ${fa}k ≡ ${ob} (mód ${fb})`+(g>1?`; se divide por ${g}: ${m1}k ≡ ${c} (mód ${n1})`:`, es decir ${fa}k ≡ ${((ob-oa)%fb+fb)%fb} (mód ${fb})`)+
+        (n1>1?`. El inverso de ${m1%n1} módulo ${n1} es ${iv}, así que k ≡ ${k}.`:'. Cualquier k sirve.')+`</span>`;
+      h+=`<span class="big">Coinciden en el minuto ${sol} (las ${hora(sol)}) y después cada lcm(${fa}, ${fb}) = ${l} minutos.</span>`;
+      const lista=[];for(let x=sol;x<T;x+=l)lista.push(hora(x));
+      h+=`<span>En la franja de 6:00 a 9:00: ${lista.length?lista.join(', '):'ninguna coincidencia (la primera cae después de las 9:00)'}.</span>`;
+    }
+    out.innerHTML=h;
+  }
+  const redraw=L.canvasWidget(q('#c13l2-cv'),w=>w<500?0.42:0.26,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const pl=26,pr=12,X=m=>pl+(w-pl-pr)*m/T;
+    const yA=h*0.28,yB=h*0.58,alto=h*0.16;
+    ctx.font='600 12px '+L.tok('--f-display');ctx.textBaseline='middle';ctx.textAlign='left';
+    ctx.fillStyle=L.tok('--muted');ctx.fillText('A',4,yA);ctx.fillText('B',4,yB);
+    ctx.strokeStyle=L.tok('--line');ctx.lineWidth=1;
+    [yA,yB].forEach(y=>{ctx.beginPath();ctx.moveTo(X(0),y);ctx.lineTo(X(T),y);ctx.stroke();});
+    if(sol!==null){const l=fa/gcd(fa,fb)*fb;
+      for(let x=sol;x<T;x+=l){ctx.fillStyle=L.tok('--good-soft');ctx.fillRect(X(x)-5,yA-alto-6,10,yB-yA+2*alto+12);
+        ctx.strokeStyle=L.tok('--good');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(x),yA-alto-6);ctx.lineTo(X(x),yB+alto+6);ctx.stroke();}}
+    ctx.lineWidth=2.2;
+    ctx.strokeStyle=L.tok('--c-red');for(let x=oa;x<T;x+=fa){ctx.beginPath();ctx.moveTo(X(x),yA-alto);ctx.lineTo(X(x),yA+alto);ctx.stroke();}
+    ctx.strokeStyle=L.tok('--c-tra');for(let x=ob;x<T;x+=fb){ctx.beginPath();ctx.moveTo(X(x),yB-alto);ctx.lineTo(X(x),yB+alto);ctx.stroke();}
+    ctx.fillStyle=L.tok('--muted');ctx.font='500 11px '+L.tok('--f-mono');ctx.textAlign='center';
+    for(let m=0;m<=T;m+=30){ctx.fillText(hora(m),X(m),h-10);ctx.strokeStyle=L.tok('--line');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(m),yB+alto+8);ctx.lineTo(X(m),yB+alto+14);ctx.stroke();}
+  });
+  ['fa','oa','fb','ob'].forEach(k=>q('#c13l2-'+k).addEventListener('input',leer));
+  raiz.querySelectorAll('button[data-v]').forEach(b=>b.addEventListener('click',()=>{
+    const [a1,a2,b1,b2]=b.dataset.v.split(',');q('#c13l2-fa').value=a1;q('#c13l2-fb').value=b1;
+    q('#c13l2-oa').max=a1-1;q('#c13l2-ob').max=b1-1;q('#c13l2-oa').value=a2;q('#c13l2-ob').value=b2;leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="13-lab-3"]');
+  const q=s=>raiz.querySelector(s);
+  const PR=[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+  const gcd=(x,y)=>{while(y){[x,y]=[y,x%y];}return x;};
+  const nf=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  function pot(b,e,m){let r=1;b%=m;while(e>0){if(e&1)r=r*b%m;b=b*b%m;e=Math.floor(e/2);}return r;}
+  function inv(a,m){let [r0,r1,s0,s1]=[a,m,1,0];while(r1){const k=Math.floor(r0/r1);[r0,r1]=[r1,r0-k*r1];[s0,s1]=[s1,s0-k*s1];}return ((s0%m)+m)%m;}
+  const selP=q('#c13l3-p'),selQ=q('#c13l3-q'),selE=q('#c13l3-e'),inM=q('#c13l3-m');
+  PR.forEach(p=>{selP.add(new Option(p,p));selQ.add(new Option(p,p));});
+  selP.value=61;selQ.value=53;
+  function opcionesE(){
+    const p=+selP.value,qq=+selQ.value,phi=(p-1)*(qq-1),antes=+selE.value||17;
+    selE.innerHTML='';let n=0;
+    for(let e=3;e<phi&&n<40;e+=2)if(gcd(e,phi)===1){selE.add(new Option(e,e));n++;}
+    if([...selE.options].some(o=>+o.value===antes))selE.value=antes;
+  }
+  function calcular(){
+    const p=+selP.value,qq=+selQ.value,out=q('#c13l3-out');
+    if(p===qq){q('#c13l3-calc').textContent='p y q deben ser distintos';q('#c13l3-pub').textContent='—';q('#c13l3-priv').textContent='—';q('#c13l3-tb').innerHTML='';out.innerHTML='<span class="warn">Elige dos primos distintos: con p = q, φ(n) no es (p − 1)(q − 1).</span>';return;}
+    const n=p*qq,phi=(p-1)*(qq-1),e=+selE.value,d=inv(e,phi);
+    q('#c13l3-calc').innerHTML=`n = ${p}·${qq} = ${nf(n)}<br>φ(n) = ${p-1}·${qq-1} = ${nf(phi)}<br>e·d = ${nf(e*d)} ≡ ${(e*d)%phi} (mód φ)`;
+    q('#c13l3-pub').innerHTML=`n = ${nf(n)}<br>e = ${e}`;
+    q('#c13l3-priv').innerHTML=`d = e⁻¹ mód φ(n) = ${nf(d)}<br>(y p, q, φ(n))`;
+    const txt=(inM.value.toUpperCase().replace(/[^A-Z]/g,'')||'A');
+    const vistos={};let h='',reps=0;
+    for(const ch of txt){const m=ch.charCodeAt(0),c=pot(m,e,n),m2=pot(c,d,n);
+      const rep=vistos[ch];if(rep)reps++;vistos[ch]=1;
+      h+=`<tr class="${rep?'c13l3-rep':''}"><td style="text-align:left">${ch}</td><td>${m}</td><td class="c13l3-c">${nf(c)}</td><td>${m2}</td><td style="text-align:left">${String.fromCharCode(m2)}${m2===m?' ✓':' ✗'}</td></tr>`;}
+    q('#c13l3-tb').innerHTML=h;
+    out.innerHTML=`<span>El mensaje cifrado que viaja es: <b>${[...txt].map(ch=>nf(pot(ch.charCodeAt(0),e,n))).join(' · ')}</b></span>`+
+      (reps?`<span class="warn">Letras repetidas dan el mismo número cifrado (filas ámbar): quien mire el canal ve el patrón del mensaje aunque no lo lea. El RSA real agrega relleno aleatorio.</span>`:'<span>Escribe una palabra con letras repetidas (por ejemplo «PALABRA») y mira la columna morada.</span>');
+  }
+  q('#c13l3-at').addEventListener('click',()=>{
+    const p=+selP.value,qq=+selQ.value;if(p===qq)return;
+    const n=p*qq,e=+selE.value;let k=2,pasos=0;
+    while(n%k!==0){k++;pasos++;}
+    pasos++;
+    const f1=k,f2=n/k,phi=(f1-1)*(f2-1),d=inv(e,phi);
+    const c0=pot(inM.value.toUpperCase().replace(/[^A-Z]/g,'')[0]?.charCodeAt(0)||65,e,n);
+    const bits=Math.log2(n).toFixed(1).replace('.',',');
+    q('#c13l3-out').innerHTML=`<span class="big">Atacante: dividió n = ${nf(n)} por 2, 3, 4, … y en ${pasos} divisiones encontró ${f1} · ${f2}.</span>`+
+      `<span>Con los factores calcula φ(n) = ${nf(phi)} y d = ${e}⁻¹ mód φ(n) = ${nf(d)}: la misma clave privada. Descifra el primer número, ${nf(c0)}, y obtiene ${pot(c0,d,n)}.</span>`+
+      `<span>Aquí n tiene ${bits} bits. Con n de 2.048 bits, el tanteo necesitaría del orden de 2¹⁰²⁴ divisiones, y el mejor algoritmo conocido tampoco termina en un tiempo razonable.</span>`;
+  });
+  [selP,selQ].forEach(s=>s.addEventListener('change',()=>{opcionesE();calcular();}));
+  selE.addEventListener('change',calcular);inM.addEventListener('input',calcular);
+  opcionesE();selE.value=17;calcular();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conteo · Matemáticas discretas · Matemáticas discretas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="conteo">
+<header class="topbar"><a class="brand" href="index.html">Matemáticas <b>discretas</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 14</span><h1>Conteo: permutaciones y combinaciones</h1><p class="lede">¿Cuántas placas puede emitir Ciudad Ejemplo? ¿De cuántas maneras se eligen tres barrios para un plan piloto? Contar sin enumerar uno por uno es el oficio de la combinatoria, y se apoya en pocas reglas: la del producto, la de la suma, la del cociente y una idea más poderosa que todas, encontrar una biyección.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Las placas de la ciudad: la regla del producto</h2><div class="prose"><p>Las placas de los vehículos de Ciudad Ejemplo tienen tres letras y tres dígitos, como <code>MVR-207</code>. La oficina de tránsito quiere saber si le alcanzan para los próximos veinte años. Escribirlas todas en una hoja de cálculo sería absurdo: hay millones. Pero contarlas es fácil si se piensa la placa como una sucesión de seis decisiones: la primera letra (26 opciones), la segunda (26), la tercera (26), el primer dígito (10), el segundo (10) y el tercero (10).</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un menú del día con 3 entradas, 4 platos de fondo y 2 postres. Cada almuerzo es una elección de cada columna, y por cada entrada hay 4 fondos posibles, y por cada par entrada-fondo, 2 postres: <span class="math">3 \cdot 4 \cdot 2 = 24</span> almuerzos distintos. No hace falta escribirlos: las elecciones independientes se multiplican.</p></div><div class="prose"><p>La <b>combinatoria</b> (<i>combinatorics</i>) es la rama de la matemática que cuenta, ordena y construye configuraciones finitas. Su primera herramienta formaliza el menú. Escribimos <span class="math">|A|</span> para el <b>cardinal</b> (<i>cardinality</i>) de un conjunto finito <span class="math">A</span>, su número de elementos, y <span class="math">A \times B</span> para el <b>producto cartesiano</b> (<i>Cartesian product</i>), el conjunto de los pares <span class="math">(a, b)</span> con <span class="math">a \in A</span> y <span class="math">b \in B</span>.</p></div><div class="enunciado enunciado-teorema" id="c2-producto"><p class="enunciado-t"><b>Teorema 2.1</b> <span class="nombre">(regla del producto)</span></p><p>Si <span class="math">A_1, \dots, A_k</span> son conjuntos finitos, entonces</p><div class="math-display">|A_1 \times A_2 \times \dots \times A_k| = |A_1| \cdot |A_2| \cdots |A_k|.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c2-producto">Teorema 2.1</a></summary><p>Primero, <span class="math">|A \times B| = |A| \cdot |B|</span> por inducción sobre <span class="math">|A|</span>. Si <span class="math">|A| = 0</span>, <span class="math">A \times B</span> es vacío. Si <span class="math">A = A' \cup \{a\}</span> con <span class="math">a \notin A'</span>, entonces <span class="math">A \times B</span> es la unión disjunta de <span class="math">A' \times B</span> y <span class="math">\{a\} \times B</span>; el segundo tiene <span class="math">|B|</span> elementos (uno por cada <span class="math">b</span>), y por hipótesis el primero tiene <span class="math">|A'| \cdot |B|</span>. En total, <span class="math">(|A'| + 1)|B| = |A| \cdot |B|</span>. Para <span class="math">k</span> conjuntos, por inducción sobre <span class="math">k</span>, usando que <span class="math">A_1 \times \dots \times A_k</span> se identifica con <span class="math">(A_1 \times \dots \times A_{k-1}) \times A_k</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la regla, el número de placas es</p><div class="math-display">26 \cdot 26 \cdot 26 \cdot 10 \cdot 10 \cdot 10 = 26^3 \cdot 10^3 = 17.576.000.</div><p>En la práctica se usa una versión más flexible: si una tarea se hace en <span class="math">k</span> pasos y el paso <span class="math">i</span> tiene <span class="math">n_i</span> opciones <b>sea cual sea</b> lo elegido antes, la tarea se hace de <span class="math">n_1 n_2 \cdots n_k</span> maneras. Las opciones pueden cambiar, pero no su número. Si la ciudad prohibiera repetir letras y dígitos dentro de una placa, habría <span class="math">26 \cdot 25 \cdot 24 \cdot 10 \cdot 9 \cdot 8 = 11.232.000</span> placas: la segunda letra tiene 25 opciones, cualesquiera que sean, porque la primera ya no está.</p></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 360" style="min-width:640px" role="img" aria-label="La regla del producto en las placas: tres letras de 26 opciones y tres dígitos de 10 dan 17.576.000 placas; un árbol de decisiones con una letra entre A, B y C y un dígito entre 0 y 1 tiene 6 hojas; sin repetir hay 11.232.000">
+<defs><marker id="c2d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="28" class="t t-xs t-b k-tra">UNA PLACA = SEIS ELECCIONES</text>
+<rect x="20" y="42" width="70" height="56" rx="8" class="c-tra"/>
+<text x="55" y="66" class="t t-b" text-anchor="middle">26</text>
+<text x="55" y="86" class="t t-s" text-anchor="middle">letra</text>
+<text x="102" y="76" class="t t-b t-m" text-anchor="middle">×</text>
+<rect x="114" y="42" width="70" height="56" rx="8" class="c-tra"/>
+<text x="149" y="66" class="t t-b" text-anchor="middle">26</text>
+<text x="149" y="86" class="t t-s" text-anchor="middle">letra</text>
+<text x="196" y="76" class="t t-b t-m" text-anchor="middle">×</text>
+<rect x="208" y="42" width="70" height="56" rx="8" class="c-tra"/>
+<text x="243" y="66" class="t t-b" text-anchor="middle">26</text>
+<text x="243" y="86" class="t t-s" text-anchor="middle">letra</text>
+<text x="290" y="76" class="t t-b t-m" text-anchor="middle">×</text>
+<rect x="302" y="42" width="70" height="56" rx="8" class="c-red"/>
+<text x="337" y="66" class="t t-b" text-anchor="middle">10</text>
+<text x="337" y="86" class="t t-s" text-anchor="middle">dígito</text>
+<text x="384" y="76" class="t t-b t-m" text-anchor="middle">×</text>
+<rect x="396" y="42" width="70" height="56" rx="8" class="c-red"/>
+<text x="431" y="66" class="t t-b" text-anchor="middle">10</text>
+<text x="431" y="86" class="t t-s" text-anchor="middle">dígito</text>
+<text x="478" y="76" class="t t-b t-m" text-anchor="middle">×</text>
+<rect x="490" y="42" width="70" height="56" rx="8" class="c-red"/>
+<text x="525" y="66" class="t t-b" text-anchor="middle">10</text>
+<text x="525" y="86" class="t t-s" text-anchor="middle">dígito</text>
+<text x="580" y="76" class="t t-b">= 17.576.000</text>
+<text x="20" y="132" class="t t-xs t-b k-tra">EN PEQUEÑO: UNA LETRA (A, B, C) Y UN DÍGITO (0, 1)</text>
+<circle cx="60" cy="240" r="16" class="caja"/>
+<text x="60" y="245" class="t t-b" text-anchor="middle">·</text>
+<path d="M76 240L152 180" class="ln" marker-end="url(#c2d1-m)"/>
+<circle cx="170" cy="180" r="16" class="c-tra"/>
+<text x="170" y="185" class="t t-b" text-anchor="middle">A</text>
+<path d="M186 180L262 166" class="ln" marker-end="url(#c2d1-m)"/>
+<rect x="266" y="155" width="46" height="22" rx="6" class="c-red"/>
+<text x="289" y="170" class="t t-s t-b t-mono" text-anchor="middle">A0</text>
+<path d="M186 180L262 194" class="ln" marker-end="url(#c2d1-m)"/>
+<rect x="266" y="183" width="46" height="22" rx="6" class="c-red"/>
+<text x="289" y="198" class="t t-s t-b t-mono" text-anchor="middle">A1</text>
+<path d="M76 240L152 240" class="ln" marker-end="url(#c2d1-m)"/>
+<circle cx="170" cy="240" r="16" class="c-tra"/>
+<text x="170" y="245" class="t t-b" text-anchor="middle">B</text>
+<path d="M186 240L262 226" class="ln" marker-end="url(#c2d1-m)"/>
+<rect x="266" y="215" width="46" height="22" rx="6" class="c-red"/>
+<text x="289" y="230" class="t t-s t-b t-mono" text-anchor="middle">B0</text>
+<path d="M186 240L262 254" class="ln" marker-end="url(#c2d1-m)"/>
+<rect x="266" y="243" width="46" height="22" rx="6" class="c-red"/>
+<text x="289" y="258" class="t t-s t-b t-mono" text-anchor="middle">B1</text>
+<path d="M76 240L152 300" class="ln" marker-end="url(#c2d1-m)"/>
+<circle cx="170" cy="300" r="16" class="c-tra"/>
+<text x="170" y="305" class="t t-b" text-anchor="middle">C</text>
+<path d="M186 300L262 286" class="ln" marker-end="url(#c2d1-m)"/>
+<rect x="266" y="275" width="46" height="22" rx="6" class="c-red"/>
+<text x="289" y="290" class="t t-s t-b t-mono" text-anchor="middle">C0</text>
+<path d="M186 300L262 314" class="ln" marker-end="url(#c2d1-m)"/>
+<rect x="266" y="303" width="46" height="22" rx="6" class="c-red"/>
+<text x="289" y="318" class="t t-s t-b t-mono" text-anchor="middle">C1</text>
+<text x="60" y="352" class="t t-s t-m" text-anchor="middle">3 opciones</text>
+<text x="170" y="352" class="t t-s t-m" text-anchor="middle">× 2 cada una</text>
+<text x="289" y="352" class="t t-s t-b" text-anchor="middle">= 6 hojas</text>
+<rect x="370" y="150" width="395" height="190" rx="12" class="caja"/>
+<text x="386" y="174" class="t t-xs t-b k-warm">SIN REPETIR LETRAS NI DÍGITOS</text>
+<rect x="390" y="190" width="46" height="44" rx="6" class="c-tra"/>
+<text x="413" y="217" class="t t-b" text-anchor="middle">26</text>
+<rect x="450" y="190" width="46" height="44" rx="6" class="c-tra"/>
+<text x="473" y="217" class="t t-b" text-anchor="middle">25</text>
+<rect x="510" y="190" width="46" height="44" rx="6" class="c-tra"/>
+<text x="533" y="217" class="t t-b" text-anchor="middle">24</text>
+<rect x="570" y="190" width="46" height="44" rx="6" class="c-red"/>
+<text x="593" y="217" class="t t-b" text-anchor="middle">10</text>
+<rect x="630" y="190" width="46" height="44" rx="6" class="c-red"/>
+<text x="653" y="217" class="t t-b" text-anchor="middle">9</text>
+<rect x="690" y="190" width="46" height="44" rx="6" class="c-red"/>
+<text x="713" y="217" class="t t-b" text-anchor="middle">8</text>
+<text x="567" y="262" class="t t-b" text-anchor="middle">26 · 25 · 24 · 10 · 9 · 8 = 11.232.000</text>
+<text x="567" y="290" class="t t-s t-m" text-anchor="middle">la segunda letra tiene 25 opciones,</text>
+<text x="567" y="308" class="t t-s t-m" text-anchor="middle">sea cual sea la primera: el número no cambia</text>
+</svg></div><figcaption><b>La regla del producto en las placas.</b> Arriba, las seis casillas de una placa, con cuántas opciones tiene cada una: 26 para cada letra y 10 para cada dígito; el producto da 17.576.000. Abajo, la misma regla en pequeño, como un <b>árbol de decisiones</b> (<i>decision tree</i>): una placa de juguete con una letra entre A, B y C y un dígito entre 0 y 1. Cada camino de la raíz a una hoja es una placa, y hay <span class="math">3 \cdot 2 = 6</span> hojas. A la derecha, la variante sin repetición: la segunda letra tiene 25 opciones porque la primera ya se usó.</figcaption></figure><div class="prose"><p>La regla del producto mide el tamaño de todos los espacios de identificadores de la tecnología. Una dirección IPv4 son 32 bits: <span class="math">2^{32} = 4.294.967.296</span> direcciones, y por eso se agotaron. Una dirección IPv6 tiene 128 bits. Un identificador UUID de la versión 4 tiene 122 bits al azar. Una contraseña de 8 caracteres elegidos entre 62 (letras mayúsculas, minúsculas y dígitos) admite <span class="math">62^8 \approx 2{,}18 \cdot 10^{14}</span> valores; con 12 caracteres, <span class="math">62^{12} \approx 3{,}2 \cdot 10^{21}</span>. Cada carácter extra multiplica por 62 el trabajo de quien intenta adivinarla.</p></div></section>
+<section><h2>La regla de la suma y la del cociente</h2><div class="prose"><p>Supongamos que la oficina de tránsito decide emitir también placas para motos con dos letras y tres dígitos. Una placa es de auto <b>o</b> de moto, nunca las dos cosas, y los dos formatos se distinguen por su largo. El total es la suma.</p></div><div class="enunciado enunciado-teorema" id="c2-suma"><p class="enunciado-t"><b>Teorema 2.2</b> <span class="nombre">(regla de la suma)</span></p><p>Si <span class="math">A_1, \dots, A_k</span> son conjuntos finitos disjuntos dos a dos, entonces <span class="math">|A_1 \cup \dots \cup A_k| = |A_1| + \dots + |A_k|</span>.</p></div><div class="prose"><p>Es casi la definición de contar: se cuentan los elementos de cada parte y no hay ninguno contado dos veces. (Formalmente, se demuestra por inducción sobre <span class="math">k</span> a partir del caso de dos conjuntos.) Con los dos formatos habría <span class="math">26^3 \cdot 10^3 + 26^2 \cdot 10^3 = 17.576.000 + 676.000 = 18.252.000</span> placas. Si los conjuntos se solapan, la suma cuenta dos veces lo común y hay que corregir: es la inclusión-exclusión del capítulo siguiente.</p><p>La tercera regla sirve cuando se cuenta de más, pero de una manera controlada. Una <b>función</b> <span class="math">f : A \to B</span> es <b>sobreyectiva</b> (<i>surjective</i>) si todo elemento de <span class="math">B</span> es imagen de alguno de <span class="math">A</span>.</p></div><div class="enunciado enunciado-teorema" id="c2-cociente"><p class="enunciado-t"><b>Teorema 2.3</b> <span class="nombre">(regla del cociente)</span></p><p>Si <span class="math">f : A \to B</span> es sobreyectiva y cada <span class="math">b \in B</span> es imagen de exactamente <span class="math">d</span> elementos de <span class="math">A</span>, entonces <span class="math">|B| = |A| / d</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c2-cociente">Teorema 2.3</a></summary><p>Los conjuntos <span class="math">f^{-1}(b) = \{a \in A : f(a) = b\}</span>, para <span class="math">b \in B</span>, son disjuntos dos a dos y su unión es <span class="math">A</span>. Por la regla de la suma, <span class="math">|A| = \sum_{b \in B} |f^{-1}(b)| = \sum_{b \in B} d = d \cdot |B|</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c2-ej-mesa"><p class="enunciado-t"><b>Ejemplo 2.4</b> <span class="nombre">(la mesa redonda de los barrios)</span></p><p>Los representantes de los ocho barrios se sientan en una mesa redonda. Dos distribuciones son la misma si una es una rotación de la otra (lo que importa es quién tiene a quién a cada lado). Hay <span class="math">8!</span> maneras de sentarlos en sillas numeradas, y cada distribución circular corresponde a exactamente 8 de ellas, una por rotación. Hay <span class="math">8!/8 = 7! = 5.040</span> distribuciones circulares.</p></div><figure class="fig fig-comparacion" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 320" style="min-width:660px" role="img" aria-label="Las tres reglas básicas: la suma de conjuntos disjuntos, el producto como una cuadrícula de pares y el cociente, donde las 8 rotaciones de una mesa redonda cuentan como una sola distribución">
+<defs><marker id="c2d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="15" y="15" width="250" height="290" rx="12" class="caja"/>
+<text x="30" y="38" class="t t-xs t-b k-tra">REGLA DE LA SUMA</text>
+<rect x="277" y="15" width="250" height="290" rx="12" class="caja"/>
+<text x="292" y="38" class="t t-xs t-b k-tra">REGLA DEL PRODUCTO</text>
+<rect x="539" y="15" width="250" height="290" rx="12" class="caja"/>
+<text x="554" y="38" class="t t-xs t-b k-tra">REGLA DEL COCIENTE</text>
+<ellipse cx="90" cy="130" rx="58" ry="66" class="c-tra"/>
+<ellipse cx="210" cy="140" rx="42" ry="46" class="c-red"/>
+<text x="90" y="125" class="t t-s t-b" text-anchor="middle">autos</text>
+<text x="90" y="143" class="t t-s" text-anchor="middle">17.576.000</text>
+<text x="210" y="135" class="t t-s t-b" text-anchor="middle">motos</text>
+<text x="210" y="153" class="t t-s" text-anchor="middle">676.000</text>
+<text x="140" y="232" class="t t-s t-m" text-anchor="middle">sin nada en común:</text>
+<text x="140" y="254" class="t t-b t-mono" text-anchor="middle">|A ∪ B| = |A| + |B|</text>
+<text x="140" y="280" class="t t-s t-b" text-anchor="middle">= 18.252.000</text>
+<text x="308" y="92" class="t t-b k-tra" text-anchor="middle">a</text>
+<rect x="320" y="76" width="36" height="30" rx="4" class="c-red"/>
+<text x="338" y="96" class="t t-s t-mono" text-anchor="middle">a1</text>
+<rect x="360" y="76" width="36" height="30" rx="4" class="c-red"/>
+<text x="378" y="96" class="t t-s t-mono" text-anchor="middle">a2</text>
+<rect x="400" y="76" width="36" height="30" rx="4" class="c-red"/>
+<text x="418" y="96" class="t t-s t-mono" text-anchor="middle">a3</text>
+<rect x="440" y="76" width="36" height="30" rx="4" class="c-red"/>
+<text x="458" y="96" class="t t-s t-mono" text-anchor="middle">a4</text>
+<text x="308" y="128" class="t t-b k-tra" text-anchor="middle">b</text>
+<rect x="320" y="112" width="36" height="30" rx="4" class="c-red"/>
+<text x="338" y="132" class="t t-s t-mono" text-anchor="middle">b1</text>
+<rect x="360" y="112" width="36" height="30" rx="4" class="c-red"/>
+<text x="378" y="132" class="t t-s t-mono" text-anchor="middle">b2</text>
+<rect x="400" y="112" width="36" height="30" rx="4" class="c-red"/>
+<text x="418" y="132" class="t t-s t-mono" text-anchor="middle">b3</text>
+<rect x="440" y="112" width="36" height="30" rx="4" class="c-red"/>
+<text x="458" y="132" class="t t-s t-mono" text-anchor="middle">b4</text>
+<text x="308" y="164" class="t t-b k-tra" text-anchor="middle">c</text>
+<rect x="320" y="148" width="36" height="30" rx="4" class="c-red"/>
+<text x="338" y="168" class="t t-s t-mono" text-anchor="middle">c1</text>
+<rect x="360" y="148" width="36" height="30" rx="4" class="c-red"/>
+<text x="378" y="168" class="t t-s t-mono" text-anchor="middle">c2</text>
+<rect x="400" y="148" width="36" height="30" rx="4" class="c-red"/>
+<text x="418" y="168" class="t t-s t-mono" text-anchor="middle">c3</text>
+<rect x="440" y="148" width="36" height="30" rx="4" class="c-red"/>
+<text x="458" y="168" class="t t-s t-mono" text-anchor="middle">c4</text>
+<text x="338" y="68" class="t t-b k-red" text-anchor="middle">1</text>
+<text x="378" y="68" class="t t-b k-red" text-anchor="middle">2</text>
+<text x="418" y="68" class="t t-b k-red" text-anchor="middle">3</text>
+<text x="458" y="68" class="t t-b k-red" text-anchor="middle">4</text>
+<text x="402" y="232" class="t t-s t-m" text-anchor="middle">cada celda es un par:</text>
+<text x="402" y="254" class="t t-b t-mono" text-anchor="middle">|A × B| = |A| · |B|</text>
+<text x="402" y="280" class="t t-s t-b" text-anchor="middle">= 3 · 4 = 12</text>
+<circle cx="600" cy="125" r="36" class="caja"/>
+<circle cx="600" cy="63" r="13" class="c-red"/>
+<text x="600" y="67" class="t t-s t-b" text-anchor="middle">C</text>
+<circle cx="643.841" cy="81.1594" r="13" class="c-red"/>
+<text x="643.841" y="85.1594" class="t t-s t-b" text-anchor="middle">P</text>
+<circle cx="662" cy="125" r="13" class="c-red"/>
+<text x="662" y="129" class="t t-s t-b" text-anchor="middle">M</text>
+<circle cx="643.841" cy="168.841" r="13" class="c-red"/>
+<text x="643.841" y="172.841" class="t t-s t-b" text-anchor="middle">V</text>
+<circle cx="600" cy="187" r="13" class="c-red"/>
+<text x="600" y="191" class="t t-s t-b" text-anchor="middle">D</text>
+<circle cx="556.159" cy="168.841" r="13" class="c-red"/>
+<text x="556.159" y="172.841" class="t t-s t-b" text-anchor="middle">R</text>
+<circle cx="538" cy="125" r="13" class="c-red"/>
+<text x="538" y="129" class="t t-s t-b" text-anchor="middle">E</text>
+<circle cx="556.159" cy="81.1594" r="13" class="c-red"/>
+<text x="556.159" y="85.1594" class="t t-s t-b" text-anchor="middle">B</text>
+<path d="M630 33 A 96 96 0 0 1 692 99" class="ln" style="stroke-width:1.6" marker-end="url(#c2d2-m)"/>
+<text x="680" y="47" class="t t-s t-m">rotar</text>
+<text x="603" y="130" class="t t-s t-m" text-anchor="middle">mesa</text>
+<text x="665" y="232" class="t t-s t-m" text-anchor="middle">8 rotaciones, una mesa:</text>
+<text x="665" y="254" class="t t-b t-mono" text-anchor="middle">|B| = |A| / d</text>
+<text x="665" y="280" class="t t-s t-b" text-anchor="middle">8! / 8 = 7! = 5.040</text>
+</svg></div><figcaption><b>Las tres reglas básicas.</b> A la izquierda, la suma: dos conjuntos disjuntos (placas de auto y de moto) y el total, sin nada contado dos veces. En el centro, el producto: una cuadrícula en la que cada fila es una opción del primer paso y cada columna una del segundo, y cada celda es un par. A la derecha, el cociente: las 8 rotaciones de una misma mesa redonda se cuentan como una sola distribución, así que se divide por 8.</figcaption></figure></section>
+<section><h2>Permutaciones: con y sin repetición</h2><div class="prose"><p>¿En cuántos órdenes puede un inspector visitar los ocho barrios, uno por día? El primero se elige entre 8, el segundo entre los 7 restantes, y así hasta el último: <span class="math">8 \cdot 7 \cdots 1 = 8! = 40.320</span> órdenes.</p></div><div class="enunciado enunciado-definicion" id="c2-def-perm"><p class="enunciado-t"><b>Definición 2.5</b> <span class="nombre">(permutaciones)</span></p><p>Una <b>permutación</b> (<i>permutation</i>) de un conjunto de <span class="math">n</span> elementos es una lista ordenada de todos ellos, sin repetir. Una <b><span class="math">k</span>-permutación</b> o variación es una lista ordenada de <span class="math">k</span> elementos distintos del conjunto.</p></div><div class="enunciado enunciado-proposicion" id="c2-perm"><p class="enunciado-t"><b>Proposición 2.6</b> <span class="nombre">(número de permutaciones)</span></p><p>Un conjunto de <span class="math">n</span> elementos tiene <span class="math">n!</span> permutaciones y</p><div class="math-display">P(n, k) = n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}</div><p><span class="math">k</span>-permutaciones, para <span class="math">0 \le k \le n</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c2-perm">Proposición 2.6</a></summary><p>Por la regla del producto en su forma flexible: el primer lugar tiene <span class="math">n</span> opciones; elegido el primero, el segundo tiene <span class="math">n - 1</span>, sea cual sea el primero; …; el lugar <span class="math">k</span> tiene <span class="math">n - k + 1</span>. El producto es <span class="math">n(n-1)\cdots(n-k+1)</span>, y multiplicando y dividiendo por <span class="math">(n-k)!</span> queda <span class="math">n!/(n-k)!</span>. Con <span class="math">k = n</span> se obtiene <span class="math">n!</span>, porque <span class="math">0! = 1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Si los elementos <b>se pueden repetir</b>, cada uno de los <span class="math">k</span> lugares tiene <span class="math">n</span> opciones y hay <span class="math">n^k</span> listas: es el caso de las placas, donde la letra A puede aparecer tres veces. Las listas con repetición también se llaman <b><span class="math">k</span>-tuplas</b> (<i>k-tuples</i>).</p><p>El tercer caso aparece cuando los objetos que se ordenan tienen repetidos <b>dentro</b>. ¿Cuántas palabras distintas, con o sin sentido, se forman reordenando las letras de BELLAVISTA? Son 10 letras, pero la L y la A aparecen dos veces cada una.</p></div><div class="enunciado enunciado-proposicion" id="c2-multiconjunto"><p class="enunciado-t"><b>Proposición 2.7</b> <span class="nombre">(permutaciones con objetos repetidos)</span></p><p>El número de órdenes distintos de <span class="math">n</span> objetos, de los cuales <span class="math">n_1</span> son de un tipo, <span class="math">n_2</span> de otro, …, <span class="math">n_r</span> del último (<span class="math">n_1 + \dots + n_r = n</span>), y los de un mismo tipo son indistinguibles, es</p><div class="math-display">\binom{n}{n_1, n_2, \dots, n_r} = \frac{n!}{n_1!\, n_2! \cdots n_r!}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c2-multiconjunto">Proposición 2.7</a></summary><p>Etiquetamos los objetos repetidos para hacerlos distintos (<span class="math">L_1, L_2, A_1, A_2</span>, …): hay <span class="math">n!</span> órdenes de los objetos etiquetados. La función que borra las etiquetas manda cada orden etiquetado a uno sin etiquetas, y cada orden sin etiquetas viene de exactamente <span class="math">n_1! \cdots n_r!</span> etiquetados (las maneras de reordenar las etiquetas dentro de cada tipo). Por la regla del cociente, hay <span class="math">n!/(n_1! \cdots n_r!)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para BELLAVISTA: <span class="math">10!/(2!\,2!) = 3.628.800 / 4 = 907.200</span> palabras. El número de la proposición se llama <b>coeficiente multinomial</b> (<i>multinomial coefficient</i>).</p></div></section>
+<section><h2>Combinaciones y el coeficiente binomial</h2><div class="prose"><p>La alcaldía elige 3 de los 8 barrios para un plan piloto de semáforos inteligentes. Aquí el orden no importa: el grupo {Centro, Mirador, La Vega} es el mismo grupo que {La Vega, Centro, Mirador}.</p></div><div class="enunciado enunciado-definicion" id="c2-def-comb"><p class="enunciado-t"><b>Definición 2.8</b> <span class="nombre">(combinación y coeficiente binomial)</span></p><p>Una <b>combinación</b> (<i>combination</i>) de <span class="math">k</span> elementos de un conjunto de <span class="math">n</span> es un subconjunto de <span class="math">k</span> elementos. Su número se escribe <span class="math">\binom{n}{k}</span> y se lee «<span class="math">n</span> sobre <span class="math">k</span>» o «<span class="math">n</span> en <span class="math">k</span>»; se llama <b>coeficiente binomial</b> (<i>binomial coefficient</i>). Se toma <span class="math">\binom{n}{k} = 0</span> si <span class="math">k &lt; 0</span> o <span class="math">k &gt; n</span>.</p></div><div class="enunciado enunciado-teorema" id="c2-comb"><p class="enunciado-t"><b>Teorema 2.9</b> <span class="nombre">(fórmula del coeficiente binomial)</span></p><p>Para <span class="math">0 \le k \le n</span>,</p><div class="math-display" id="eq:c2-binom">\binom{n}{k} = \frac{n!}{k!\,(n-k)!}.\tag{2.1}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c2-comb">Teorema 2.9</a></summary><p>Sea <span class="math">A</span> el conjunto de las <span class="math">k</span>-permutaciones de un conjunto de <span class="math">n</span> elementos y <span class="math">B</span> el de sus subconjuntos de <span class="math">k</span> elementos. La función que manda cada lista ordenada al conjunto de sus elementos es sobreyectiva, y cada subconjunto es la imagen de exactamente <span class="math">k!</span> listas, sus órdenes posibles. Por la regla del cociente, <span class="math">\binom{n}{k} = P(n,k)/k! = n!/(k!(n-k)!)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para el plan piloto hay <span class="math">\binom{8}{3} = 56</span> grupos posibles. Y de la fórmula se sigue la <b>simetría</b> <span class="math">\binom{n}{k} = \binom{n}{n-k}</span>: elegir los 3 barrios del piloto equivale a elegir los 5 que quedan fuera. Con 8 barrios hay <span class="math">\binom{8}{2} = 28</span> pares posibles; la ciudad tiene 14 avenidas principales, así que exactamente la mitad de los pares de barrios están unidos por una avenida.</p></div><figure class="fig fig-comparacion" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:620px" role="img" aria-label="Las cuatro maneras de elegir 3 de 8 barrios: con orden y con repetición 512, con orden y sin repetición 336, sin orden y sin repetición 56, sin orden y con repetición 120">
+<defs><marker id="c2d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="300" y="36" class="t t-xs t-b k-tra" text-anchor="middle">SE PUEDE REPETIR</text>
+<text x="580" y="36" class="t t-xs t-b k-tra" text-anchor="middle">NO SE PUEDE REPETIR</text>
+<text x="80" y="120" class="t t-xs t-b k-tra" text-anchor="middle">IMPORTA</text>
+<text x="80" y="136" class="t t-xs t-b k-tra" text-anchor="middle">EL ORDEN</text>
+<text x="80" y="240" class="t t-xs t-b k-tra" text-anchor="middle">NO IMPORTA</text>
+<text x="80" y="256" class="t t-xs t-b k-tra" text-anchor="middle">EL ORDEN</text>
+<rect x="170" y="60" width="260" height="104" rx="12" class="c-red"/>
+<text x="184" y="82" class="t t-s t-b">listas (k-tuplas)</text>
+<text x="184" y="108" class="t t-b t-mono">nᵏ</text>
+<text x="416" y="108" class="t t-b" text-anchor="end">8³ = 512</text>
+<text x="184" y="140" class="t t-s t-mono t-m">CCC, CPM, MPC…</text>
+<rect x="450" y="60" width="260" height="104" rx="12" class="c-red"/>
+<text x="464" y="82" class="t t-s t-b">permutaciones de k</text>
+<text x="464" y="108" class="t t-b t-mono">n! / (n − k)!</text>
+<text x="696" y="108" class="t t-b" text-anchor="end">8·7·6 = 336</text>
+<text x="464" y="140" class="t t-s t-mono t-m">CPM, CMP, MPC…</text>
+<rect x="170" y="180" width="260" height="104" rx="12" class="c-enl"/>
+<text x="184" y="202" class="t t-s t-b">multiconjuntos</text>
+<text x="184" y="228" class="t t-b t-mono">C(n + k − 1, k)</text>
+<text x="416" y="228" class="t t-b" text-anchor="end">C(10, 3) = 120</text>
+<text x="184" y="260" class="t t-s t-mono t-m">CCC, CCP, CPM…</text>
+<rect x="450" y="180" width="260" height="104" rx="12" class="c-enl"/>
+<text x="464" y="202" class="t t-s t-b">combinaciones</text>
+<text x="464" y="228" class="t t-b t-mono">C(n, k)</text>
+<text x="696" y="228" class="t t-b" text-anchor="end">C(8, 3) = 56</text>
+<text x="464" y="260" class="t t-s t-mono t-m">{C,P,M}, {C,P,V}…</text>
+<path d="M580 166 L 580 178" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#c2d3-a)"/>
+<text x="596" y="176" class="t t-s t-b k-apl">÷ 3! = 6 órdenes</text>
+<text x="380" y="312" class="t t-s t-m" text-anchor="middle">n = 8 barrios, k = 3 elegidos · C(n, k) = n! / (k! (n − k)!)</text>
+</svg></div><figcaption><b>Las cuatro maneras de elegir <span class="math">k</span> de <span class="math">n</span>.</b> Una tabla de dos por dos: en las filas, si importa el orden; en las columnas, si se puede repetir. En cada celda, la fórmula y el número para elegir <span class="math">k = 3</span> de los <span class="math">n = 8</span> barrios: listas con repetición, <span class="math">8^3 = 512</span>; listas sin repetición, <span class="math">8 \cdot 7 \cdot 6 = 336</span>; grupos sin repetición, <span class="math">\binom{8}{3} = 56</span>; grupos con repetición, <span class="math">\binom{10}{3} = 120</span>. Las flechas muestran de dónde sale cada una: se pasa de 336 a 56 dividiendo por los <span class="math">3! = 6</span> órdenes.</figcaption></figure><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La calculadora de conteo: elige si importa el orden y si se repite, y mira la fórmula y la lista de casos</h3></div><p class="hint">Elige cuántos barrios hay para elegir (<span class="math">n</span>) y cuántos se eligen (<span class="math">k</span>), y marca si importa el orden y si se puede repetir. La calculadora muestra la fórmula, el número y la lista de los casos, con las iniciales de los barrios. Compara las cuatro celdas con los mismos <span class="math">n</span> y <span class="math">k</span>.</p><style>
+[id="02-lab-1"] .d2l1-lista{font:500 .86rem var(--f-mono);line-height:1.7;word-spacing:.3em;max-height:230px;overflow:auto;background:var(--paper);border-radius:8px;padding:10px 12px}
+[id="02-lab-1"] .d2l1-tab{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font:500 .84rem var(--f-display)}
+[id="02-lab-1"] .d2l1-tab div{padding:6px 8px;border-radius:6px;background:var(--paper)}
+[id="02-lab-1"] .d2l1-tab .h{background:none;color:var(--muted);font-weight:600}
+[id="02-lab-1"] .d2l1-tab .on{background:var(--accent);color:var(--card);font-weight:700}
+[id="02-lab-1"] .d2l1-tab b{font-family:var(--f-mono)}
+</style>
+<div class="ctls">
+  <label class="ctl">Barrios para elegir, n <output id="d2l1-n-o"></output>
+    <input id="d2l1-n" type="range" min="1" max="8" step="1" value="8"></label>
+  <label class="ctl">Se eligen, k <output id="d2l1-k-o"></output>
+    <input id="d2l1-k" type="range" min="0" max="6" step="1" value="3"></label>
+</div>
+<div class="btns"><button type="button" id="d2l1-ord" aria-pressed="true">Importa el orden</button><button type="button" id="d2l1-rep" aria-pressed="false">Se puede repetir</button></div>
+<div class="readout" id="d2l1-out" aria-live="polite"></div>
+<div class="d2l1-tab" id="d2l1-tab" aria-label="Las cuatro celdas con los mismos n y k"></div>
+<div class="d2l1-lista" id="d2l1-lista" aria-label="Lista de los casos"></div>
+<p class="hint">Iniciales: C Centro, P Puerto, M Mirador, V La Vega, D El Prado, R San Rafael, E Los Cedros, B Bellavista.</p></div><div class="prose"><p>El coeficiente binomial también cuenta caminos. Supongamos que el centro histórico de Ciudad Ejemplo es un damero de calles: para ir de una esquina a otra que está 4 cuadras al este y 3 al norte por un camino más corto, hay que dar 7 pasos, 4 hacia el este (E) y 3 hacia el norte (N), en algún orden. Cada camino es una palabra como <code>EENENNE</code>, y elegir el camino es elegir en qué 3 de los 7 pasos se va al norte: hay <span class="math">\binom{7}{3} = 35</span> caminos. En general, en una cuadrícula de <span class="math">m</span> por <span class="math">n</span> cuadras hay <span class="math">\binom{m+n}{n}</span> caminos más cortos.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Rutas en la cuadrícula de calles: cuenta los caminos más cortos entre dos esquinas y compara con C(m+n, n)</h3></div><p class="hint">Cambia el tamaño del damero. Cada esquina muestra cuántos caminos más cortos llegan a ella: la suma de los que llegan desde el oeste y desde el sur. Toca una cuadra para cerrarla por obras y mira cómo cambia el conteo; «Otra ruta» dibuja una ruta al azar y escribe su palabra de E y N.</p><style>
+[id="02-lab-2"] canvas{cursor:pointer;touch-action:manipulation}
+</style>
+<div class="ctls">
+  <label class="ctl">Cuadras hacia el este, m <output id="d2l2-m-o"></output>
+    <input id="d2l2-m" type="range" min="1" max="8" step="1" value="4"></label>
+  <label class="ctl">Cuadras hacia el norte, n <output id="d2l2-n-o"></output>
+    <input id="d2l2-n" type="range" min="1" max="6" step="1" value="3"></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="d2l2-ruta">Otra ruta</button><button type="button" id="d2l2-abrir">Abrir todas las cuadras</button></div>
+<canvas id="d2l2-c" role="img" aria-label="Un damero de calles; en cada esquina, el número de caminos más cortos que llegan a ella desde la esquina de salida; las cuadras cerradas se marcan en rojo"></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>salida (abajo a la izquierda)</span><span><i style="background:var(--accent)"></i>llegada (arriba a la derecha)</span><span><i style="background:var(--warm)"></i>cuadra cerrada</span><span><i style="background:var(--c-tra)"></i>una ruta al azar</span></div>
+<div class="readout" id="d2l2-out" aria-live="polite"></div></div></section>
+<section><h2>Estrellas y barras: repartir objetos iguales</h2><div class="prose"><p>La empresa de transporte recibe 10 buses nuevos, todos iguales, y los reparte entre los 8 barrios; un barrio puede no recibir ninguno. ¿De cuántas maneras? Lo que importa es cuántos recibe cada barrio, no cuáles, porque los buses son indistinguibles. Un reparto es una solución de</p><div class="math-display">x_1 + x_2 + \dots + x_8 = 10, \qquad x_i \in \mathbb{N}.</div><p>El truco es una biyección con algo que ya sabemos contar. Pongamos los 10 buses en fila, como estrellas, y separemos los barrios con 7 barras: lo que queda antes de la primera barra es del Centro, lo que queda entre la primera y la segunda es de Puerto, y así. La fila <code>★★|★||★★★|…</code> dice «2 al primero, 1 al segundo, 0 al tercero, 3 al cuarto…».</p></div><div class="enunciado enunciado-teorema" id="c2-estrellas"><p class="enunciado-t"><b>Teorema 2.10</b> <span class="nombre">(estrellas y barras)</span></p><p>El número de soluciones de <span class="math">x_1 + \dots + x_k = n</span> con <span class="math">x_i \in \mathbb{N}</span> es</p><div class="math-display">\binom{n + k - 1}{k - 1}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c2-estrellas">Teorema 2.10</a></summary><p>A cada solución le asignamos la palabra de <span class="math">n + k - 1</span> símbolos formada por <span class="math">x_1</span> estrellas, una barra, <span class="math">x_2</span> estrellas, una barra, …, una barra y <span class="math">x_k</span> estrellas: tiene <span class="math">n</span> estrellas y <span class="math">k - 1</span> barras. Recíprocamente, cada palabra con <span class="math">n</span> estrellas y <span class="math">k - 1</span> barras define una solución: <span class="math">x_i</span> es el número de estrellas entre la barra <span class="math">i-1</span> y la barra <span class="math">i</span> (con barras imaginarias al principio y al final). Las dos asignaciones son inversas, así que es una <b>biyección</b> (<i>bijection</i>). Una palabra así queda determinada por las <span class="math">k - 1</span> posiciones de las barras entre las <span class="math">n + k - 1</span>, y hay <span class="math">\binom{n+k-1}{k-1}</span> maneras de elegirlas. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para los buses: <span class="math">\binom{17}{7} = 19.448</span> repartos. Si cada barrio debe recibir al menos uno, se le da uno a cada barrio de entrada y se reparten los 2 restantes: <span class="math">\binom{2 + 7}{7} = 36</span> repartos.</p></div><figure class="fig fig-esquema" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 320" style="min-width:620px" role="img" aria-label="Estrellas y barras: el reparto de 7 buses entre 4 barrios, 2, 1, 0 y 4, se escribe como una fila de 7 estrellas y 3 barras; elegir dónde van las 3 barras entre 10 lugares da C(10,3) = 120 repartos">
+<text x="20" y="30" class="t t-xs t-b k-tra">UN REPARTO DE 7 BUSES IGUALES</text>
+<rect x="30" y="44" width="160" height="60" rx="10" class="c-red"/>
+<text x="110" y="66" class="t t-s t-b" text-anchor="middle">Centro</text>
+<text x="110" y="92" class="t t-b k-fis" text-anchor="middle">★★</text>
+<rect x="210" y="44" width="160" height="60" rx="10" class="c-red"/>
+<text x="290" y="66" class="t t-s t-b" text-anchor="middle">Puerto</text>
+<text x="290" y="92" class="t t-b k-fis" text-anchor="middle">★</text>
+<rect x="390" y="44" width="160" height="60" rx="10" class="c-red"/>
+<text x="470" y="66" class="t t-s t-b" text-anchor="middle">Mirador</text>
+<text x="470" y="92" class="t t-s t-m" text-anchor="middle">(ninguno)</text>
+<rect x="570" y="44" width="160" height="60" rx="10" class="c-red"/>
+<text x="650" y="66" class="t t-s t-b" text-anchor="middle">La Vega</text>
+<text x="650" y="92" class="t t-b k-fis" text-anchor="middle">★★★★</text>
+<text x="20" y="146" class="t t-xs t-b k-tra">LA MISMA INFORMACIÓN COMO UNA FILA DE 10 SÍMBOLOS</text>
+<rect x="60" y="160" width="52" height="52" rx="8" class="c-fis"/>
+<text x="86" y="194" class="t t-b" text-anchor="middle">★</text>
+<text x="86" y="230" class="t t-xs t-m" text-anchor="middle">1</text>
+<rect x="124" y="160" width="52" height="52" rx="8" class="c-fis"/>
+<text x="150" y="194" class="t t-b" text-anchor="middle">★</text>
+<text x="150" y="230" class="t t-xs t-m" text-anchor="middle">2</text>
+<rect x="188" y="160" width="52" height="52" rx="8" class="c-tra"/>
+<text x="214" y="194" class="t t-b" text-anchor="middle">|</text>
+<text x="214" y="230" class="t t-xs t-m" text-anchor="middle">3</text>
+<rect x="252" y="160" width="52" height="52" rx="8" class="c-fis"/>
+<text x="278" y="194" class="t t-b" text-anchor="middle">★</text>
+<text x="278" y="230" class="t t-xs t-m" text-anchor="middle">4</text>
+<rect x="316" y="160" width="52" height="52" rx="8" class="c-tra"/>
+<text x="342" y="194" class="t t-b" text-anchor="middle">|</text>
+<text x="342" y="230" class="t t-xs t-m" text-anchor="middle">5</text>
+<rect x="380" y="160" width="52" height="52" rx="8" class="c-tra"/>
+<text x="406" y="194" class="t t-b" text-anchor="middle">|</text>
+<text x="406" y="230" class="t t-xs t-m" text-anchor="middle">6</text>
+<rect x="444" y="160" width="52" height="52" rx="8" class="c-fis"/>
+<text x="470" y="194" class="t t-b" text-anchor="middle">★</text>
+<text x="470" y="230" class="t t-xs t-m" text-anchor="middle">7</text>
+<rect x="508" y="160" width="52" height="52" rx="8" class="c-fis"/>
+<text x="534" y="194" class="t t-b" text-anchor="middle">★</text>
+<text x="534" y="230" class="t t-xs t-m" text-anchor="middle">8</text>
+<rect x="572" y="160" width="52" height="52" rx="8" class="c-fis"/>
+<text x="598" y="194" class="t t-b" text-anchor="middle">★</text>
+<text x="598" y="230" class="t t-xs t-m" text-anchor="middle">9</text>
+<rect x="636" y="160" width="52" height="52" rx="8" class="c-fis"/>
+<text x="662" y="194" class="t t-b" text-anchor="middle">★</text>
+<text x="662" y="230" class="t t-xs t-m" text-anchor="middle">10</text>
+<text x="380" y="262" class="t t-s" text-anchor="middle">las barras están en los lugares 3, 5 y 6; dos barras seguidas: Mirador recibe 0</text>
+<rect x="150" y="276" width="460" height="34" rx="10" class="c-enl"/>
+<text x="380" y="298" class="t t-s t-b" text-anchor="middle">repartos = maneras de ubicar 3 barras en 10 lugares = C(10, 3) = 120</text>
+</svg></div><figcaption><b>Estrellas y barras.</b> Arriba, un reparto de 7 buses entre 4 barrios (Centro, Puerto, Mirador y La Vega): 2, 1, 0 y 4. En el medio, la misma información como una fila de 7 estrellas y 3 barras; las dos barras seguidas dicen que Mirador no recibe ninguno. Abajo, la cuenta: una fila de 10 símbolos queda definida por dónde van las 3 barras, así que hay <span class="math">\binom{10}{3} = 120</span> repartos. Cambiar de reparto es mover las barras.</figcaption></figure><div class="prose"><p>El mismo número cuenta las <b>combinaciones con repetición</b> (<i>combinations with repetition</i>), o multiconjuntos: elegir <span class="math">k</span> objetos de <span class="math">n</span> tipos, sin orden y pudiendo repetir el tipo, equivale a decir cuántos se toman de cada tipo, <span class="math">x_1 + \dots + x_n = k</span>, y hay <span class="math">\binom{n + k - 1}{k}</span> maneras. Por ejemplo, al lanzar tres dados iguales hay <span class="math">\binom{6 + 3 - 1}{3} = 56</span> resultados distinguibles, no <span class="math">6^3 = 216</span>.</p></div></section>
+<section><h2>El triángulo de Pascal y el teorema del binomio</h2><div class="prose"><p>Si se escriben los coeficientes binomiales en filas, <span class="math">\binom{0}{0}</span> arriba, luego <span class="math">\binom{1}{0}, \binom{1}{1}</span>, luego <span class="math">\binom{2}{0}, \binom{2}{1}, \binom{2}{2}</span>, y así, cada número es la suma de los dos que tiene encima. Esa tabla se llama <b>triángulo de Pascal</b> (<i>Pascal's triangle</i>) por el <i>Tratado del triángulo aritmético</i> de Blaise Pascal (1654), aunque se conocía siglos antes en la India, en Persia y en China, donde Yang Hui lo publicó en 1261.</p></div><div class="enunciado enunciado-teorema" id="c2-pascal"><p class="enunciado-t"><b>Teorema 2.11</b> <span class="nombre">(identidad de Pascal)</span></p><p>Para <span class="math">n \ge 1</span> y todo entero <span class="math">k</span>, <span class="math">\displaystyle \binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c2-pascal">Teorema 2.11</a></summary><p>Contamos de dos maneras los subconjuntos de <span class="math">k</span> elementos de <span class="math">\{1, \dots, n\}</span>. Por definición, son <span class="math">\binom{n}{k}</span>. Por otro lado, se separan en dos clases disjuntas: los que contienen a <span class="math">n</span>, que se forman eligiendo los otros <span class="math">k - 1</span> elementos entre <span class="math">\{1, \dots, n-1\}</span>, y son <span class="math">\binom{n-1}{k-1}</span>; y los que no contienen a <span class="math">n</span>, que son subconjuntos de <span class="math">k</span> elementos de <span class="math">\{1, \dots, n-1\}</span>, y son <span class="math">\binom{n-1}{k}</span>. Por la regla de la suma, las dos cuentas coinciden. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 400" style="min-width:620px" role="img" aria-label="El triángulo de Pascal, filas 0 a 7: cada número es la suma de los dos de arriba, como 10 = 4 + 6; cada fila suma una potencia de 2; la fila 4 da los coeficientes de (x + y) a la cuarta">
+<defs><marker id="c2d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="24" y="41" class="t t-s t-m">n = 0</text>
+<rect x="306" y="22" width="48" height="28" rx="8" class="c-red"/>
+<text x="330" y="41" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="700" y="41" class="t t-s t-m" text-anchor="middle">suma 1</text>
+<text x="24" y="79" class="t t-s t-m">n = 1</text>
+<rect x="274" y="60" width="48" height="28" rx="8" class="c-red"/>
+<text x="298" y="79" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="338" y="60" width="48" height="28" rx="8" class="c-red"/>
+<text x="362" y="79" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="700" y="79" class="t t-s t-m" text-anchor="middle">suma 2</text>
+<text x="24" y="117" class="t t-s t-m">n = 2</text>
+<rect x="242" y="98" width="48" height="28" rx="8" class="c-red"/>
+<text x="266" y="117" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="306" y="98" width="48" height="28" rx="8" class="c-red"/>
+<text x="330" y="117" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="370" y="98" width="48" height="28" rx="8" class="c-red"/>
+<text x="394" y="117" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="700" y="117" class="t t-s t-m" text-anchor="middle">suma 4</text>
+<text x="24" y="155" class="t t-s t-m">n = 3</text>
+<rect x="210" y="136" width="48" height="28" rx="8" class="c-red"/>
+<text x="234" y="155" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="274" y="136" width="48" height="28" rx="8" class="c-red"/>
+<text x="298" y="155" class="t t-s t-b" text-anchor="middle">3</text>
+<rect x="338" y="136" width="48" height="28" rx="8" class="c-red"/>
+<text x="362" y="155" class="t t-s t-b" text-anchor="middle">3</text>
+<rect x="402" y="136" width="48" height="28" rx="8" class="c-red"/>
+<text x="426" y="155" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="700" y="155" class="t t-s t-m" text-anchor="middle">suma 8</text>
+<text x="24" y="193" class="t t-s t-m">n = 4</text>
+<rect x="178" y="174" width="48" height="28" rx="8" class="c-enl"/>
+<text x="202" y="193" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="242" y="174" width="48" height="28" rx="8" class="c-apl"/>
+<text x="266" y="193" class="t t-s t-b" text-anchor="middle">4</text>
+<rect x="306" y="174" width="48" height="28" rx="8" class="c-apl"/>
+<text x="330" y="193" class="t t-s t-b" text-anchor="middle">6</text>
+<rect x="370" y="174" width="48" height="28" rx="8" class="c-enl"/>
+<text x="394" y="193" class="t t-s t-b" text-anchor="middle">4</text>
+<rect x="434" y="174" width="48" height="28" rx="8" class="c-enl"/>
+<text x="458" y="193" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="700" y="193" class="t t-s t-m" text-anchor="middle">suma 16</text>
+<text x="24" y="231" class="t t-s t-m">n = 5</text>
+<rect x="146" y="212" width="48" height="28" rx="8" class="c-red"/>
+<text x="170" y="231" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="210" y="212" width="48" height="28" rx="8" class="c-red"/>
+<text x="234" y="231" class="t t-s t-b" text-anchor="middle">5</text>
+<rect x="274" y="212" width="48" height="28" rx="8" class="c-tra"/>
+<text x="298" y="231" class="t t-s t-b" text-anchor="middle">10</text>
+<rect x="338" y="212" width="48" height="28" rx="8" class="c-red"/>
+<text x="362" y="231" class="t t-s t-b" text-anchor="middle">10</text>
+<rect x="402" y="212" width="48" height="28" rx="8" class="c-red"/>
+<text x="426" y="231" class="t t-s t-b" text-anchor="middle">5</text>
+<rect x="466" y="212" width="48" height="28" rx="8" class="c-red"/>
+<text x="490" y="231" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="700" y="231" class="t t-s t-m" text-anchor="middle">suma 32</text>
+<text x="24" y="269" class="t t-s t-m">n = 6</text>
+<rect x="114" y="250" width="48" height="28" rx="8" class="c-red"/>
+<text x="138" y="269" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="178" y="250" width="48" height="28" rx="8" class="c-red"/>
+<text x="202" y="269" class="t t-s t-b" text-anchor="middle">6</text>
+<rect x="242" y="250" width="48" height="28" rx="8" class="c-red"/>
+<text x="266" y="269" class="t t-s t-b" text-anchor="middle">15</text>
+<rect x="306" y="250" width="48" height="28" rx="8" class="c-red"/>
+<text x="330" y="269" class="t t-s t-b" text-anchor="middle">20</text>
+<rect x="370" y="250" width="48" height="28" rx="8" class="c-red"/>
+<text x="394" y="269" class="t t-s t-b" text-anchor="middle">15</text>
+<rect x="434" y="250" width="48" height="28" rx="8" class="c-red"/>
+<text x="458" y="269" class="t t-s t-b" text-anchor="middle">6</text>
+<rect x="498" y="250" width="48" height="28" rx="8" class="c-red"/>
+<text x="522" y="269" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="700" y="269" class="t t-s t-m" text-anchor="middle">suma 64</text>
+<text x="24" y="307" class="t t-s t-m">n = 7</text>
+<rect x="82" y="288" width="48" height="28" rx="8" class="c-red"/>
+<text x="106" y="307" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="146" y="288" width="48" height="28" rx="8" class="c-red"/>
+<text x="170" y="307" class="t t-s t-b" text-anchor="middle">7</text>
+<rect x="210" y="288" width="48" height="28" rx="8" class="c-red"/>
+<text x="234" y="307" class="t t-s t-b" text-anchor="middle">21</text>
+<rect x="274" y="288" width="48" height="28" rx="8" class="c-red"/>
+<text x="298" y="307" class="t t-s t-b" text-anchor="middle">35</text>
+<rect x="338" y="288" width="48" height="28" rx="8" class="c-red"/>
+<text x="362" y="307" class="t t-s t-b" text-anchor="middle">35</text>
+<rect x="402" y="288" width="48" height="28" rx="8" class="c-red"/>
+<text x="426" y="307" class="t t-s t-b" text-anchor="middle">21</text>
+<rect x="466" y="288" width="48" height="28" rx="8" class="c-red"/>
+<text x="490" y="307" class="t t-s t-b" text-anchor="middle">7</text>
+<rect x="530" y="288" width="48" height="28" rx="8" class="c-red"/>
+<text x="554" y="307" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="700" y="307" class="t t-s t-m" text-anchor="middle">suma 128</text>
+<path d="M272 202L292 211" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#c2d5-a)"/>
+<path d="M324 202L304 211" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#c2d5-a)"/>
+<text x="536" y="231" class="t t-s t-b k-apl">← 4 + 6 = 10</text>
+<rect x="70" y="345" width="620" height="40" rx="10" class="c-enl"/>
+<text x="380" y="371" class="t t-b t-mono" text-anchor="middle">fila 4:  (x + y)⁴ = 1·x⁴ + 4·x³y + 6·x²y² + 4·xy³ + 1·y⁴</text>
+</svg></div><figcaption><b>El triángulo de Pascal, filas 0 a 7.</b> Cada número es la suma de los dos de arriba; en morado, <span class="math">\binom{5}{2} = 10 = 4 + 6</span>. A la derecha de cada fila, su suma: 1, 2, 4, 8…, las potencias de 2. Abajo, la fila 4 leída como los coeficientes de <span class="math">(x + y)^4 = x^4 + 4x^3y + 6x^2y^2 + 4xy^3 + y^4</span>.</figcaption></figure><div class="enunciado enunciado-teorema" id="c2-binomio"><p class="enunciado-t"><b>Teorema 2.12</b> <span class="nombre">(teorema del binomio)</span></p><p>Para todo <span class="math">n \in \mathbb{N}</span> y todos <span class="math">x, y</span> (números, o elementos de cualquier anillo conmutativo),</p><div class="math-display" id="eq:c2-binomio">(x + y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k.\tag{2.2}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c2-binomio">Teorema 2.12</a></summary><p>Al desarrollar el producto <span class="math">(x+y)(x+y)\cdots(x+y)</span> de <span class="math">n</span> factores se elige, en cada factor, <span class="math">x</span> o <span class="math">y</span>, y se multiplican las elecciones: hay <span class="math">2^n</span> productos. Un producto vale <span class="math">x^{n-k}y^k</span> exactamente cuando se eligió <span class="math">y</span> en <span class="math">k</span> factores, y hay <span class="math">\binom{n}{k}</span> maneras de elegir esos <span class="math">k</span> factores entre los <span class="math">n</span>. Agrupando los términos iguales queda <a class="ref" href="#eq:c2-binomio">(2.2)</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dos consecuencias inmediatas: con <span class="math">x = y = 1</span>, <span class="math">\sum_k \binom{n}{k} = 2^n</span> (la suma de cada fila); con <span class="math">x = 1</span>, <span class="math">y = -1</span> y <span class="math">n \ge 1</span>, <span class="math">\sum_k (-1)^k \binom{n}{k} = 0</span>: en cada fila, los de lugar par suman lo mismo que los de lugar impar. Esta segunda identidad es la que hace funcionar la inclusión-exclusión del capítulo 3.</p><p>El triángulo esconde dibujos. Si se pintan los números impares, aparece el <b>triángulo de Sierpinski</b>, el fractal que el matemático polaco Wacław Sierpiński describió en 1915. La razón es un resultado de Édouard Lucas (1878), que en su caso más simple se demuestra con el teorema del binomio.</p></div><div class="enunciado enunciado-proposicion" id="c2-lucas"><p class="enunciado-t"><b>Proposición 2.13</b> <span class="nombre">(Lucas, módulo 2)</span></p><p><span class="math">\binom{n}{k}</span> es impar si y solo si cada bit que vale 1 en la escritura binaria de <span class="math">k</span> también vale 1 en la de <span class="math">n</span>. En consecuencia, la fila <span class="math">n</span> tiene <span class="math">2^{s(n)}</span> números impares, donde <span class="math">s(n)</span> es la cantidad de unos de <span class="math">n</span> en binario.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c2-lucas">Proposición 2.13</a></summary><p>Trabajamos con polinomios con coeficientes módulo 2. Por el teorema del binomio, <span class="math">(1+x)^2 = 1 + 2x + x^2 \equiv 1 + x^2</span>, y aplicándolo repetidamente, <span class="math">(1+x)^{2^j} \equiv 1 + x^{2^j}</span>. Si <span class="math">n = 2^{j_1} + \dots + 2^{j_s}</span> con exponentes distintos, entonces</p><div class="math-display">(1+x)^n = \prod_{i=1}^{s} (1+x)^{2^{j_i}} \equiv \prod_{i=1}^{s} \big(1 + x^{2^{j_i}}\big).</div><p>Al desarrollar el último producto, cada término es <span class="math">x^k</span> con <span class="math">k</span> igual a la suma de una parte de las potencias <span class="math">2^{j_i}</span>, y cada <span class="math">k</span> así aparece una sola vez (la escritura binaria es única). Comparando con <span class="math">(1+x)^n = \sum_k \binom{n}{k} x^k</span>, el coeficiente <span class="math">\binom{n}{k}</span> es impar exactamente cuando los unos de <span class="math">k</span> están entre los de <span class="math">n</span>, y hay <span class="math">2^s</span> subconjuntos de las <span class="math">s</span> potencias. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El triángulo de Pascal que se colorea: marca los impares y aparece el triángulo de Sierpinski</h3></div><p class="hint">Mueve el número de filas y elige el módulo: con 2 se pintan los impares; con 3, 5 o 7, se colorea según el resto de dividir por ese número. Toca una fila para ver cuántos números no son múltiplos del módulo y compara, con módulo 2, con la fórmula <span class="math">2^{s(n)}</span>.</p><style>
+[id="02-lab-3"] canvas{cursor:pointer}
+</style>
+<div class="opciones">
+  <label>Módulo
+    <select id="d2l3-mod">
+      <option value="2" selected>2 (pares e impares)</option>
+      <option value="3">3</option>
+      <option value="5">5</option>
+      <option value="7">7</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Filas <output id="d2l3-f-o"></output>
+    <input id="d2l3-f" type="range" min="8" max="128" step="1" value="32"></label>
+  <label class="ctl">Fila elegida, n <output id="d2l3-n-o"></output>
+    <input id="d2l3-n" type="range" min="0" max="31" step="1" value="12"></label>
+</div>
+<canvas id="d2l3-c" role="img" aria-label="El triángulo de Pascal coloreado según el resto de cada número al dividir por el módulo; los múltiplos quedan en blanco y aparece un fractal"></canvas>
+<div class="legend" id="d2l3-ley"></div>
+<div class="readout" id="d2l3-out" aria-live="polite"></div></div></section>
+<section><h2>Demostraciones combinatorias: contar lo mismo de dos maneras</h2><div class="prose"><p>La demostración de la identidad de Pascal no hizo ninguna cuenta: contó un mismo conjunto de dos maneras y concluyó que los dos resultados son iguales. Es una <b>demostración por doble conteo</b> (<i>double counting</i>). Su prima es la <b>demostración biyectiva</b> (<i>bijective proof</i>): para ver que dos conjuntos tienen el mismo tamaño, se construye una biyección entre ellos, como la de estrellas y barras o la de los caminos y las palabras de E y N. Las dos son más que trucos: explican <b>por qué</b> vale una identidad, cosa que una manipulación algebraica rara vez hace.</p></div><div class="enunciado enunciado-proposicion" id="c2-presidente"><p class="enunciado-t"><b>Proposición 2.14</b> <span class="nombre">(comité con presidente)</span></p><p>Para <span class="math">1 \le k \le n</span>, <span class="math">\displaystyle k\binom{n}{k} = n\binom{n-1}{k-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c2-presidente">Proposición 2.14</a></summary><p>Contamos las maneras de formar, entre <span class="math">n</span> vecinos, un comité de <span class="math">k</span> personas con una de ellas como presidente. Primera manera: se elige el comité, <span class="math">\binom{n}{k}</span>, y dentro de él al presidente, <span class="math">k</span>. Segunda manera: se elige primero al presidente, <span class="math">n</span>, y después a los otros <span class="math">k - 1</span> miembros entre los <span class="math">n - 1</span> restantes, <span class="math">\binom{n-1}{k-1}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c2-vandermonde"><p class="enunciado-t"><b>Teorema 2.15</b> <span class="nombre">(identidad de Vandermonde)</span></p><p>Para <span class="math">m, n, k \in \mathbb{N}</span>,</p><div class="math-display">\binom{m+n}{k} = \sum_{j=0}^{k} \binom{m}{j}\binom{n}{k-j}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c2-vandermonde">Teorema 2.15</a></summary><p>Una comisión de <span class="math">k</span> personas se elige entre <span class="math">m</span> vecinos del Centro y <span class="math">n</span> de Puerto. Contada de una vez, son <span class="math">\binom{m+n}{k}</span>. Clasificada según cuántos miembros son del Centro, digamos <span class="math">j</span>, la comisión se arma eligiendo <span class="math">j</span> del Centro y <span class="math">k - j</span> de Puerto, de <span class="math">\binom{m}{j}\binom{n}{k-j}</span> maneras. Las clases para <span class="math">j = 0, \dots, k</span> son disjuntas y cubren todas las comisiones; por la regla de la suma, la cuenta total es la suma. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">m = n = k</span> y la simetría, Vandermonde da <span class="math">\sum_{j} \binom{n}{j}^2 = \binom{2n}{n}</span>: la suma de los cuadrados de una fila del triángulo es el número central de la fila del doble. Para la fila 4: <span class="math">1 + 16 + 36 + 16 + 1 = 70 = \binom{8}{4}</span>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Contar con itertools y comprobar con las fórmulas</h3></div><p>Vas a generar con el módulo <code>itertools</code> de Python las cuatro maneras de elegir 3 de los 8 barrios, a contarlas y a compararlas con las fórmulas, y a verificar las identidades del capítulo. Entra a la carpeta <code>discretas</code> y activa el entorno, como en el capítulo 1.</p><ol class="steps"><li><span>Guarda este programa como <code>conteo.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Las cuatro maneras de elegir k de n, generadas con itertools y contadas con fórmulas.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python conteo.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import product, permutations, combinations, combinations_with_replacement</span>
+<span class="ln">from math import comb, perm, factorial</span>
+<span class="ln"></span>
+<span class="ln">barrios = "CPMVDREB"          # Centro, Puerto, Mirador, La Vega, El Prado, San Rafael, Los Cedros, Bellavista</span>
+<span class="ln">n, k = len(barrios), 3</span>
+<span class="ln"></span>
+<span class="ln">casos = {</span>
+<span class="ln">    "orden, con repetición  n^k": (list(product(barrios, repeat=k)), n**k),</span>
+<span class="ln">    "orden, sin repetición  P(n,k)": (list(permutations(barrios, k)), perm(n, k)),</span>
+<span class="ln">    "grupo, sin repetición  C(n,k)": (list(combinations(barrios, k)), comb(n, k)),</span>
+<span class="ln">    "grupo, con repetición  C(n+k-1,k)": (list(combinations_with_replacement(barrios, k)), comb(n + k - 1, k)),</span>
+<span class="ln">}</span>
+<span class="ln">for nombre, (lista, formula) in casos.items():</span>
+<span class="ln">    muestra = " ".join("".join(t) for t in lista[:6])</span>
+<span class="ln">    print(f"{nombre:36} {len(lista):&gt;4} = {formula:&lt;4} ej.: {muestra} ...")</span>
+<span class="ln"></span>
+<span class="ln">print("Placas:", 26**3 * 10**3, " sin repetir:", perm(26, 3) * perm(10, 3))</span>
+<span class="ln">print("BELLAVISTA:", factorial(10) // (factorial(2) * factorial(2)), "=",</span>
+<span class="ln">      len(set(permutations("BELLAVISTA"))), "(contadas una por una)")</span>
+<span class="ln">print("Buses:", comb(17, 7), " con al menos uno por barrio:", comb(9, 7))</span>
+<span class="ln">fila4 = [comb(4, j) for j in range(5)]</span>
+<span class="ln">print("Fila 4:", fila4, " suma de cuadrados:", sum(c * c for c in fila4), "= C(8,4) =", comb(8, 4))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 26 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python conteo.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 conteo.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> las cuatro listas tienen 512, 336, 56 y 120 elementos, lo mismo que dan las fórmulas de la tabla. En las muestras se ve la diferencia: <code>CCC</code> aparece solo con repetición, y <code>CPM</code> y <code>CMP</code> son dos casos distintos en las listas con orden, pero uno solo en los grupos. Para BELLAVISTA, Python genera las <span class="math">10! = 3.628.800</span> permutaciones de las letras y, al quitar las repetidas con <code>set</code>, quedan 907.200, como dice la fórmula (esa línea tarda un poco más que las otras: es contar enumerando, justo lo que la fórmula evita).</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Sierpinski en la terminal y el binomio con SymPy</h3></div><p>Vas a dibujar con caracteres las primeras 32 filas del triángulo de Pascal módulo 2 y a desarrollar un binomio con SymPy. En la carpeta <code>discretas</code>, con el entorno activo:</p><ol class="steps"><li><span>Guarda este programa como <code>pascal.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El triángulo de Pascal módulo 2 (Sierpinski) y el teorema del binomio.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python pascal.py</span>
+<span class="ln">"""</span>
+<span class="ln">from math import comb</span>
+<span class="ln">from sympy import symbols, expand</span>
+<span class="ln"></span>
+<span class="ln">FILAS = 32</span>
+<span class="ln">for n in range(FILAS):</span>
+<span class="ln">    linea = " ".join("#" if comb(n, k) % 2 else "." for k in range(n + 1))</span>
+<span class="ln">    print(" " * (FILAS - n) + linea)</span>
+<span class="ln"></span>
+<span class="ln"># Lucas: la fila n tiene 2^(unos de n) impares</span>
+<span class="ln">for n in (5, 6, 7, 8, 31):</span>
+<span class="ln">    impares = sum(comb(n, k) % 2 for k in range(n + 1))</span>
+<span class="ln">    unos = bin(n).count("1")</span>
+<span class="ln">    print(f"fila {n:&gt;2} = {bin(n)[2:]:&gt;5} en binario: {impares:&gt;2} impares, 2^{unos} = {2**unos}")</span>
+<span class="ln"></span>
+<span class="ln">x, y = symbols("x y")</span>
+<span class="ln">print("(x + y)^5 =", expand((x + y) ** 5))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo con <code>python pascal.py</code> (en Windows) o <code>python3 pascal.py</code> (en macOS y Linux). Si las líneas se cortan, agranda la ventana de la terminal.</span></li></ol><p><b>Qué observar:</b> los <code>#</code> forman triángulos dentro de triángulos: las filas 0 a 31 son tres copias de las filas 0 a 15, que a su vez son tres copias de las 0 a 7. Las filas de la forma <span class="math">2^j - 1</span>, como la 7 y la 31, son todas de <code>#</code>, porque todos sus bits son 1; la fila 8 (<code>1000</code>) tiene solo 2 impares, los extremos. SymPy escribe <span class="math">(x+y)^5</span> con los coeficientes 1, 5, 10, 10, 5, 1 de la fila 5.</p></div><div class="caso"><b>Un caso real</b><p>Las loterías de números son el ejemplo público más claro del coeficiente binomial. En una lotería del tipo «6 de 49», como la Lotto 6/49 de Canadá, el jugador elige 6 números entre 1 y 49 sin orden, y hay <span class="math">\binom{49}{6} = 13.983.816</span> combinaciones: con un boleto, la probabilidad de acertar los seis es de una en casi catorce millones. En 1992 un grupo de inversionistas australianos intentó comprar todas las combinaciones de la lotería de Virginia, en Estados Unidos, que era un «6 de 44» con <span class="math">\binom{44}{6} = 7.059.052</span> combinaciones a un dólar cada una, cuando el premio acumulado superaba los 27 millones de dólares. Alcanzaron a comprar unos cinco millones de boletos antes del sorteo, y ganaron. Después de ese caso, muchas loterías cambiaron sus reglas para impedir compras masivas.</p></div><div class="ml"><b>En la práctica</b><p><b>Contar antes de probar.</b> Antes de escribir un programa que prueba todos los casos (todos los subconjuntos de barrios, todas las rutas, todas las contraseñas), un ingeniero cuenta cuántos son. Los 256 subconjuntos de 8 barrios se recorren en un instante; los <span class="math">2^{40} \approx 1{,}1</span> billones de subconjuntos de 40 elementos, no. Las bibliotecas estándar traen las herramientas: <code>itertools</code> y <code>math.comb</code> en Python, <code>std::next_permutation</code> en C++, y los sistemas de álgebra como SymPy o Mathematica cuentan con fórmulas cerradas. La complejidad de los algoritmos que recorren estos espacios se estudia en <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos</a>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c2-ejr-1"><p class="enunciado-t"><b>Ejercicio 2.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuántas placas de Ciudad Ejemplo tienen al menos una letra repetida o al menos un dígito repetido?</p></div><details class="pista"><summary>Pista</summary><p>Cuenta el complemento: las placas sin ninguna repetición.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">17.576.000 - 11.232.000 = 6.344.000</span>.</p></details><div class="ejercicio" id="c2-ejr-2"><p class="enunciado-t"><b>Ejercicio 2.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿De cuántas maneras se eligen un barrio para la nueva estación de bomberos y otros dos, distintos de él, para dos bases de ambulancias iguales?</p></div><details class="pista"><summary>Pista</summary><p>Primero la estación de bomberos, después el par de bases, sin orden.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">8 \cdot \binom{7}{2} = 8 \cdot 21 = 168</span>.</p></details><div class="ejercicio" id="c2-ejr-3"><p class="enunciado-t"><b>Ejercicio 2.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Cuántas soluciones tiene <span class="math">x_1 + x_2 + x_3 + x_4 = 12</span> con <span class="math">x_i \ge 2</span> enteros?</p></div><details class="pista"><summary>Pista</summary><p>Cambia <span class="math">y_i = x_i - 2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">y_1 + \dots + y_4 = 4</span> con <span class="math">y_i \ge 0</span>: <span class="math">\binom{4 + 3}{3} = 35</span>.</p></details><div class="ejercicio" id="c2-ejr-4"><p class="enunciado-t"><b>Ejercicio 2.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra con un doble conteo que <span class="math">\sum_{k=0}^{n} k\binom{n}{k} = n\,2^{n-1}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Cuenta los pares (comité, presidente) entre <span class="math">n</span> personas, con comités de cualquier tamaño.</p></details><details class="solucion"><summary>Solución</summary><p>Eligiendo primero el comité de tamaño <span class="math">k</span> y luego su presidente: <span class="math">\sum_k k\binom{n}{k}</span>. Eligiendo primero al presidente (<span class="math">n</span>) y luego cualquier subconjunto de los otros <span class="math">n-1</span> como resto del comité: <span class="math">n\,2^{n-1}</span>.</p></details><div class="ejercicio" id="c2-ejr-5"><p class="enunciado-t"><b>Ejercicio 2.5</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra la identidad del palo de hockey: <span class="math">\sum_{i=k}^{n} \binom{i}{k} = \binom{n+1}{k+1}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Clasifica los subconjuntos de <span class="math">k+1</span> elementos de <span class="math">\{1, \dots, n+1\}</span> según su elemento más grande.</p></details><details class="solucion"><summary>Solución</summary><p>Si el mayor elemento es <span class="math">i + 1</span>, los otros <span class="math">k</span> se eligen entre <span class="math">\{1, \dots, i\}</span>: <span class="math">\binom{i}{k}</span> maneras, con <span class="math">i</span> entre <span class="math">k</span> y <span class="math">n</span>. Sumando sobre todas las clases se obtienen todos los subconjuntos de <span class="math">k+1</span> elementos de <span class="math">\{1, \dots, n+1\}</span>.</p></details></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Para contar sin enumerar hay tres reglas: las elecciones sucesivas se multiplican, los casos disjuntos se suman y lo que se cuenta repetido un número fijo de veces se divide. De ellas salen las cuatro maneras de elegir <span class="math">k</span> de <span class="math">n</span>: <span class="math">n^k</span>, <span class="math">n!/(n-k)!</span>, <span class="math">\binom{n}{k}</span> y <span class="math">\binom{n+k-1}{k}</span>, según importe el orden y se pueda repetir. Los coeficientes binomiales forman el triángulo de Pascal, son los coeficientes de <span class="math">(x+y)^n</span> y cuentan caminos en una cuadrícula y repartos con estrellas y barras. Las mejores demostraciones de este capítulo no hacen cuentas: cuentan lo mismo de dos maneras o ponen en correspondencia dos conjuntos. Contar es encontrar una biyección con algo que ya se sabe contar.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuántas placas hay y por qué se multiplica?</summary><p><span class="math">26^3 \cdot 10^3 = 17.576.000</span>: la placa es una sucesión de seis elecciones independientes, y por la regla del producto el número de sucesiones es el producto del número de opciones.</p></details><details><summary>¿Qué diferencia hay entre <span class="math">P(8,3)</span> y <span class="math">\binom{8}{3}</span>?</summary><p><span class="math">P(8,3) = 336</span> cuenta listas ordenadas de 3 barrios distintos; <span class="math">\binom{8}{3} = 56</span> cuenta grupos sin orden. Cada grupo corresponde a <span class="math">3! = 6</span> listas.</p></details><details><summary>¿Cuántos caminos más cortos hay en un damero de 4 por 3 cuadras?</summary><p><span class="math">\binom{7}{3} = 35</span>: cada camino es una palabra de 4 letras E y 3 letras N.</p></details><details><summary>¿Cuántas maneras hay de repartir 5 buses iguales entre 3 barrios?</summary><p><span class="math">\binom{5 + 2}{2} = 21</span>, por estrellas y barras.</p></details><details><summary>¿Por qué cada fila del triángulo de Pascal suma una potencia de 2?</summary><p>Porque la fila <span class="math">n</span> cuenta los subconjuntos de un conjunto de <span class="math">n</span> elementos según su tamaño, y en total hay <span class="math">2^n</span> subconjuntos; también sale del binomio con <span class="math">x = y = 1</span>.</p></details><details><summary>¿Qué es una demostración por doble conteo?</summary><p>Contar un mismo conjunto de dos maneras distintas; como el conjunto es el mismo, las dos expresiones son iguales.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dice la fórmula de Stirling y qué tan buena es para aproximar <span class="math">n!</span>?<small>Pista: busca «fórmula de Stirling error relativo».</small></li><li>¿Cuántas direcciones tiene IPv6 y por qué se usa la notación hexadecimal para escribirlas?<small>Pista: busca «IPv6 128 bits notación».</small></li><li>¿Qué cuentan los números de Catalan en una cuadrícula y qué relación tienen con los caminos que no cruzan la diagonal?<small>Pista: busca «caminos de Dyck números de Catalan».</small></li><li>¿Qué es el teorema de Lucas para un primo <span class="math">p</span> cualquiera y qué dibujo aparece en el triángulo de Pascal módulo 3?<small>Pista: busca «teorema de Lucas coeficientes binomiales módulo p».</small></li><li>¿Qué es la entropía de una contraseña y cómo se mide en bits?<small>Pista: busca «entropía de contraseñas bits NIST».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://discrete.openmathbooks.org/dmoi3/ch_counting.html" target="_blank" rel="noopener">Discrete Mathematics: An Open Introduction <small>el capítulo de conteo del libro abierto de Oscar Levin, con estrellas y barras y demostraciones combinatorias, en inglés</small></a><a class="vid" href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf" target="_blank" rel="noopener">Mathematics for Computer Science <small>el libro del MIT, con un capítulo sobre las reglas de conteo y el doble conteo, en inglés</small></a><a class="vid" href="https://docs.python.org/es/3/library/itertools.html" target="_blank" rel="noopener">itertools <small>la documentación del módulo de Python de las prácticas, en español</small></a><a class="vid" href="https://oeis.org/A001316" target="_blank" rel="noopener">Sucesión A001316 en la OEIS <small>el número de impares en cada fila del triángulo de Pascal, <span class="math">2^{s(n)}</span>, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Combinatorial_proof" target="_blank" rel="noopener">Combinatorial proof <small>el artículo de Wikipedia sobre las demostraciones por doble conteo y por biyección, con ejemplos y la referencia al libro de Benjamin y Quinn, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const B='CPMVDREB',TOPE=240;
+  const fact=m=>{let r=1;for(let i=2;i<=m;i++)r*=i;return r;};
+  const C=(a,b)=>b<0||b>a?0:Math.round(fact(a)/(fact(b)*fact(a-b)));
+  const P=(a,b)=>b>a?0:Math.round(fact(a)/fact(a-b));
+  const nf=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const cuenta=(n,k,o,r)=>o?(r?Math.pow(n,k):P(n,k)):(r?C(n+k-1,k):C(n,k));
+  function generar(n,k,o,r){
+    const out=[],letras=B.slice(0,n).split('');
+    (function rec(pref,desde,usados){
+      if(out.length>=TOPE)return;
+      if(pref.length===k){out.push(pref.join(''));return;}
+      for(let i=o?0:desde;i<n;i++){
+        if(!r&&usados[i])continue;
+        usados[i]=true;pref.push(letras[i]);
+        rec(pref,r?i:i+1,usados);
+        pref.pop();usados[i]=false;
+        if(out.length>=TOPE)return;
+      }
+    })([],0,[]);
+    return out;
+  }
+  function leer(){
+    const n=+$('#d2l1-n').value,k=+$('#d2l1-k').value,o=$('#d2l1-ord').getAttribute('aria-pressed')==='true',r=$('#d2l1-rep').getAttribute('aria-pressed')==='true';
+    $('#d2l1-n-o').textContent=n;$('#d2l1-k-o').textContent=k;
+    const total=cuenta(n,k,o,r);
+    const formula=o?(r?'nᵏ = '+n+'^'+k:'n! / (n − k)! = '+n+'! / '+Math.max(0,n-k)+'!'):(r?'C(n + k − 1, k) = C('+(n+k-1)+', '+k+')':'C(n, k) = '+n+'! / ('+k+'! · '+Math.max(0,n-k)+'!)');
+    const nombre=o?(r?'listas con repetición (k-tuplas)':'permutaciones de k (sin repetición)'):(r?'multiconjuntos (combinaciones con repetición)':'combinaciones (subconjuntos)');
+    let txt='<span>'+nombre+'</span><span class="big">'+formula+' = '+nf(total)+'</span>';
+    if(!r&&k>n)txt+='<span class="warn">Sin repetición no se pueden elegir '+k+' de '+n+': no hay casos.</span>';
+    if(!o&&!r&&k<=n&&k>0)txt+='<span>Cada grupo corresponde a '+k+'! = '+fact(k)+' listas ordenadas: '+nf(P(n,k))+' ÷ '+fact(k)+' = '+nf(total)+'.</span>';
+    if(!o&&r&&k>0)txt+='<span>Estrellas y barras: '+k+' estrellas y '+(n-1)+' barras en '+(n+k-1)+' lugares.</span>';
+    $('#d2l1-out').innerHTML=txt;
+    const cel=(oo,rr)=>'<div class="'+(oo===o&&rr===r?'on':'')+'">'+(oo?(rr?'nᵏ':'n!/(n−k)!'):(rr?'C(n+k−1,k)':'C(n,k)'))+' = <b>'+nf(cuenta(n,k,oo,rr))+'</b></div>';
+    $('#d2l1-tab').innerHTML='<div class="h"></div><div class="h">con repetición</div><div class="h">sin repetición</div><div class="h">con orden</div>'+cel(true,true)+cel(true,false)+'<div class="h">sin orden</div>'+cel(false,true)+cel(false,false);
+    const lista=generar(n,k,o,r);
+    let l=k===0?'(un solo caso: no elegir nada)':lista.map(w=>o?w:'{'+w.split('').join(',')+'}').join(' ');
+    if(total>lista.length&&k>0)l+=' <i>… y '+nf(total-lista.length)+' más</i>';
+    if(total===0)l='(ningún caso)';
+    $('#d2l1-lista').innerHTML=l;
+  }
+  ['#d2l1-ord','#d2l1-rep'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');leer();}));
+  ['#d2l1-n','#d2l1-k'].forEach(s=>$(s).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  let cerradas=new Set(),ruta=null,geo=null;
+  const M=()=>+$('#d2l2-m').value,N=()=>+$('#d2l2-n').value;
+  const fact=k=>{let r=1;for(let i=2;i<=k;i++)r*=i;return r;};
+  const C=(a,b)=>Math.round(fact(a)/(fact(b)*fact(a-b)));
+  function contar(){
+    const m=M(),n=N(),T=[];
+    for(let i=0;i<=m;i++){T.push([]);for(let j=0;j<=n;j++){
+      if(i===0&&j===0){T[i][j]=1;continue;}
+      let v=0;
+      if(i>0&&!cerradas.has('h,'+(i-1)+','+j))v+=T[i-1][j];
+      if(j>0&&!cerradas.has('v,'+i+','+(j-1)))v+=T[i][j-1];
+      T[i][j]=v;}}
+    return T;
+  }
+  function rutaAzar(T){
+    let i=M(),j=N();if(!T[i][j])return null;const pasos=[];
+    while(i>0||j>0){
+      const a=(i>0&&!cerradas.has('h,'+(i-1)+','+j))?T[i-1][j]:0,b=(j>0&&!cerradas.has('v,'+i+','+(j-1)))?T[i][j-1]:0;
+      if(Math.random()*(a+b)<a){pasos.push('E');i--;}else{pasos.push('N');j--;}
+    }
+    return pasos.reverse().join('');
+  }
+  const dibujar=canvasWidget($('#d2l2-c'),w=>{const m=M(),n=N();return Math.min(1,(n+1.2)/(m+1.2));},(ctx,w,h)=>{
+    const m=M(),n=N(),T=contar();
+    const pad=30,cw=(w-2*pad)/m,ch=(h-2*pad)/n,s=Math.min(cw,ch),ox=(w-s*m)/2,oy=h-(h-s*n)/2;
+    geo={ox,oy,s};
+    const X=i=>ox+i*s,Y=j=>oy-j*s;
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle=tok('--grid');
+    for(let i=0;i<m;i++)for(let j=0;j<n;j++)ctx.fillRect(X(i)+6,Y(j+1)+6,s-12,s-12);
+    ctx.lineCap='round';
+    for(let i=0;i<=m;i++)for(let j=0;j<=n;j++){
+      if(i<m){const c=cerradas.has('h,'+i+','+j);ctx.strokeStyle=c?tok('--warm'):tok('--muted');ctx.lineWidth=c?5:2;ctx.setLineDash(c?[6,5]:[]);ctx.beginPath();ctx.moveTo(X(i),Y(j));ctx.lineTo(X(i+1),Y(j));ctx.stroke();}
+      if(j<n){const c=cerradas.has('v,'+i+','+j);ctx.strokeStyle=c?tok('--warm'):tok('--muted');ctx.lineWidth=c?5:2;ctx.setLineDash(c?[6,5]:[]);ctx.beginPath();ctx.moveTo(X(i),Y(j));ctx.lineTo(X(i),Y(j+1));ctx.stroke();}
+    }
+    ctx.setLineDash([]);
+    if(ruta){ctx.strokeStyle=tok('--c-tra');ctx.lineWidth=5;ctx.globalAlpha=.75;ctx.beginPath();let i=0,j=0;ctx.moveTo(X(0),Y(0));
+      for(const p of ruta){if(p==='E')i++;else j++;ctx.lineTo(X(i),Y(j));}ctx.stroke();ctx.globalAlpha=1;}
+    const fs=Math.max(9,Math.min(13,s*.3));
+    ctx.font='600 '+fs+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let i=0;i<=m;i++)for(let j=0;j<=n;j++){
+      const ini=i===0&&j===0,fin=i===m&&j===n,r=Math.max(fs*.95,9);
+      ctx.beginPath();ctx.arc(X(i),Y(j),r,0,7);ctx.fillStyle=ini?tok('--good'):fin?tok('--accent'):tok('--card');ctx.fill();
+      ctx.lineWidth=1.2;ctx.strokeStyle=tok('--line');ctx.stroke();
+      ctx.fillStyle=ini||fin?tok('--card'):(T[i][j]?tok('--ink'):tok('--warm'));
+      const v=String(T[i][j]);ctx.font='600 '+(v.length>3?fs*.8:fs)+'px '+tok('--f-mono');ctx.fillText(v,X(i),Y(j)+.5);
+    }
+  });
+  function leer(){
+    const m=M(),n=N(),T=contar(),tot=T[m][n],f=C(m+n,n);
+    $('#d2l2-m-o').textContent=m;$('#d2l2-n-o').textContent=n;
+    let r='<span>Caminos más cortos de la salida a la llegada: <b class="big">'+tot+'</b></span>';
+    r+='<span>Sin cuadras cerradas: C(m + n, n) = C('+(m+n)+', '+n+') = '+f+' (elegir cuáles '+n+' de los '+(m+n)+' pasos van al norte)</span>';
+    if(cerradas.size)r+=tot?'<span class="warn">'+cerradas.size+' cuadra(s) cerrada(s): se pierden '+(f-tot)+' caminos ('+Math.round(100*(f-tot)/f)+' %).</span>':'<span class="warn">Las cuadras cerradas cortan todos los caminos más cortos.</span>';
+    else r+='<span class="ok">Cada esquina suma lo que llega del oeste y del sur: es la identidad de Pascal.</span>';
+    if(ruta){const e=(ruta.match(/E/g)||[]).length;r+='<span>Ruta al azar: '+ruta+' ('+e+' E y '+(ruta.length-e)+' N)</span>';}
+    else if(tot)r+='<span>Pulsa «Otra ruta» o toca una cuadra para cerrarla.</span>';
+    $('#d2l2-out').innerHTML=r;
+    dibujar();
+  }
+  function nueva(){ruta=rutaAzar(contar());leer();}
+  $('#d2l2-c').addEventListener('click',ev=>{
+    if(!geo)return;const rc=ev.currentTarget.getBoundingClientRect(),x=ev.clientX-rc.left,y=ev.clientY-rc.top;
+    const fi=(x-geo.ox)/geo.s,fj=(geo.oy-y)/geo.s,m=M(),n=N();
+    let mejor=null,dist=.28;
+    // cuadra horizontal: y cerca de una fila entera, x entre dos esquinas
+    const jh=Math.round(fj),ih=Math.floor(fi);if(ih>=0&&ih<m&&jh>=0&&jh<=n&&Math.abs(fj-jh)<dist){mejor='h,'+ih+','+jh;dist=Math.abs(fj-jh);}
+    const iv=Math.round(fi),jv=Math.floor(fj);if(jv>=0&&jv<n&&iv>=0&&iv<=m&&Math.abs(fi-iv)<dist){mejor='v,'+iv+','+jv;}
+    if(!mejor)return;
+    if(cerradas.has(mejor))cerradas.delete(mejor);else cerradas.add(mejor);
+    ruta=null;leer();
+  });
+  $('#d2l2-ruta').addEventListener('click',nueva);
+  $('#d2l2-abrir').addEventListener('click',()=>{cerradas.clear();ruta=null;leer();});
+  ['#d2l2-m','#d2l2-n'].forEach(s=>$(s).addEventListener('input',()=>{cerradas.clear();ruta=null;leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const COL=['--accent','--warm','--good','--c-tra','--c-apl','--c-fis'];
+  let T=[],filas=32,p=2;
+  function calcular(){filas=+$('#d2l3-f').value;p=+$('#d2l3-mod').value;T=[[1]];
+    for(let n=1;n<filas;n++){const f=[1];for(let k=1;k<n;k++)f.push((T[n-1][k-1]+T[n-1][k])%p);f.push(1);T.push(f);}}
+  calcular();
+  const dibujar=canvasWidget($('#d2l3-c'),.75,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const sel=+$('#d2l3-n').value,c=Math.min(w/filas,(h-8)/(filas*.866)),cx=w/2;
+    for(let n=0;n<filas;n++){const y=4+n*c*.866;
+      if(n===sel){ctx.fillStyle=tok('--mark');ctx.fillRect(0,y-1,w,c*.866+2);}
+      for(let k=0;k<=n;k++){const v=T[n][k];const x=cx+(k-n/2)*c-c/2;
+        if(v){ctx.fillStyle=tok(COL[(v-1)%COL.length]);ctx.fillRect(x+.4,y,Math.max(1,c-.8),Math.max(1,c*.866-.4));}
+        else if(c>5){ctx.fillStyle=tok('--grid');ctx.fillRect(x+.4,y,Math.max(1,c-.8),Math.max(1,c*.866-.4));}
+      }}
+  });
+  function base(n,b){if(n===0)return '0';let s='';while(n){s=(n%b)+s;n=Math.floor(n/b);}return s;}
+  function leer(){
+    calcular();
+    const nIn=$('#d2l3-n');nIn.max=filas-1;if(+nIn.value>filas-1)nIn.value=filas-1;
+    const n=+nIn.value;
+    $('#d2l3-f-o').textContent=filas;$('#d2l3-n-o').textContent=n;
+    $('#d2l3-ley').innerHTML='<span><i style="background:var(--grid)"></i>múltiplo de '+p+'</span>'+Array.from({length:p-1},(_,r)=>'<span><i style="background:var('+COL[r%COL.length]+')"></i>resto '+(r+1)+'</span>').join('');
+    const nz=T[n].filter(v=>v).length,dig=base(n,p);
+    const lucas=dig.split('').reduce((a,d)=>a*(+d+1),1);
+    let tot=0,nzt=0;T.forEach(f=>f.forEach(v=>{tot++;if(v)nzt++;}));
+    let r='<span>Fila '+n+': '+(n+1)+' números, <b class="big">'+nz+'</b> no son múltiplos de '+p+'.</span>';
+    r+='<span>n = '+n+' en base '+p+' es '+dig+(p===2?' ('+(dig.split('1').length-1)+' unos): 2^'+(dig.split('1').length-1)+' = '+lucas:': producto de (dígito + 1) = '+dig.split('').map(d=>'('+d+'+1)').join('·')+' = '+lucas)+(lucas===nz?' <span class="ok">✓ coincide (Lucas)</span>':'')+'</span>';
+    r+='<span>En las '+filas+' filas: '+nzt+' de '+tot+' números no son múltiplos ('+Math.round(100*nzt/tot)+' %). Con más filas, el porcentaje sigue bajando: el fractal tiene «área» cero.</span>';
+    $('#d2l3-out').innerHTML=r;dibujar();
+  }
+  $('#d2l3-c').addEventListener('click',ev=>{const rc=ev.currentTarget.getBoundingClientRect(),w=rc.width,h=rc.height;const c=Math.min(w/filas,(h-8)/(filas*.866));
+    const n=Math.floor((ev.clientY-rc.top-4)/(c*.866));if(n>=0&&n<filas){$('#d2l3-n').value=n;leer();}});
+  ['#d2l3-f','#d2l3-n'].forEach(s=>$(s).addEventListener('input',leer));
+  $('#d2l3-mod').addEventListener('change',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

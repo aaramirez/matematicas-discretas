@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teoría de números · Matemáticas discretas · Matemáticas discretas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="teoria-de-numeros">
+<header class="topbar"><a class="brand" href="index.html">Matemáticas <b>discretas</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 14</span><h1>Divisibilidad, primos y el algoritmo de Euclides</h1><p class="lede">Las 17.576.000 placas de Ciudad Ejemplo se escriben como 2⁶ · 5³ · 13³, y esa escritura es única. Este capítulo demuestra por qué, cuenta los primos con la criba de Eratóstenes y calcula el máximo común divisor sin factorizar nada, con un algoritmo de hace 2.300 años que da muy pocos pasos.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Divisibilidad y el algoritmo de la división</h2><div class="prose"><p>La oficina de tránsito de Ciudad Ejemplo reparte las placas en lotes. Hay 26³ · 10³ = 17.576.000 placas posibles (el capítulo 2 las contó con la regla del producto). Si las reparte en lotes de 1.000, no sobra ninguna: 17.576.000 = 17.576 · 1.000. Si las reparte en lotes de 7.000, sobran 6.000. Esa diferencia, sobrar o no sobrar, es el tema de este capítulo y del siguiente: la <b>teoría de números</b> (<i>number theory</i>), la parte de la matemática que estudia los enteros y sus divisiones.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en guardar huevos en cartones de 12. Con 60 huevos, llenas 5 cartones y no sobra nada: 12 divide a 60. Con 64, llenas 5 y sobran 4. El número de cartones llenos es el cociente y los huevos sueltos son el resto. Nunca sobran 12 o más, porque con 12 sueltos llenarías otro cartón.</p></div><div class="enunciado enunciado-definicion" id="def-divide"><p class="enunciado-t"><b>Definición 12.1</b> <span class="nombre">(divisibilidad)</span></p><p>Sean <span class="math">a, b \in \mathbb{Z}</span>. Decimos que <span class="math">a</span> <b>divide</b> a <span class="math">b</span> (<i>a divides b</i>), y escribimos <span class="math">a \mid b</span>, si existe un entero <span class="math">k</span> con <span class="math">b = ka</span>. Entonces <span class="math">a</span> es un <b>divisor</b> (<i>divisor</i>) de <span class="math">b</span> y <span class="math">b</span> es un <b>múltiplo</b> (<i>multiple</i>) de <span class="math">a</span>.</p></div><div class="prose"><p>Así, <span class="math">7 \mid 21</span> porque <span class="math">21 = 3 \cdot 7</span>, y <span class="math">7 \nmid 22</span>. Todo entero divide a <span class="math">0</span>, porque <span class="math">0 = 0 \cdot a</span>; en cambio, <span class="math">0</span> solo divide a <span class="math">0</span>. Las propiedades que siguen se usan en todo el capítulo, casi siempre sin nombrarlas.</p></div><div class="enunciado enunciado-proposicion" id="prop-divide"><p class="enunciado-t"><b>Proposición 12.2</b> <span class="nombre">(propiedades de la divisibilidad)</span></p><p>Para enteros <span class="math">a, b, c, x, y</span>:</p><ol class="steps"><li><span>Si <span class="math">a \mid b</span> y <span class="math">b \mid c</span>, entonces <span class="math">a \mid c</span>.</span></li><li><span>Si <span class="math">a \mid b</span> y <span class="math">a \mid c</span>, entonces <span class="math">a \mid bx + cy</span>.</span></li><li><span>Si <span class="math">a \mid b</span> y <span class="math">b \neq 0</span>, entonces <span class="math">|a| \le |b|</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#prop-divide">Proposición 12.2</a></summary><p>(1) Si <span class="math">b = ka</span> y <span class="math">c = lb</span>, entonces <span class="math">c = (lk)a</span>. (2) Si <span class="math">b = ka</span> y <span class="math">c = la</span>, entonces <span class="math">bx + cy = (kx + ly)a</span>. (3) Si <span class="math">b = ka</span> con <span class="math">b \ne 0</span>, entonces <span class="math">k \ne 0</span>, así que <span class="math">|k| \ge 1</span> y <span class="math">|b| = |k|\,|a| \ge |a|</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La propiedad 2 dice que los múltiplos de <span class="math">a</span> son cerrados bajo sumas y restas con coeficientes enteros. Es la pieza que hace funcionar el algoritmo de Euclides.</p></div><div class="enunciado enunciado-teorema" id="teo-division"><p class="enunciado-t"><b>Teorema 12.3</b> <span class="nombre">(algoritmo de la división)</span></p><p>Sean <span class="math">a, b \in \mathbb{Z}</span> con <span class="math">b &gt; 0</span>. Existen enteros únicos <span class="math">q</span> y <span class="math">r</span> con</p><div class="math-display" id="eq:division">a = qb + r, \qquad 0 \le r &lt; b.\tag{12.1}</div><p><span class="math">q</span> se llama <b>cociente</b> (<i>quotient</i>) y <span class="math">r</span>, <b>resto</b> (<i>remainder</i>).</p></div><div class="prose"><p>La idea de la demostración: el resto es el menor de los números <span class="math">a - qb</span> que no son negativos, y el principio del buen orden del capítulo 1 garantiza que ese menor existe.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-division">Teorema 12.3</a></summary><p><i>Existencia.</i> Sea <span class="math">S = \{a - kb : k \in \mathbb{Z},\ a - kb \ge 0\}</span>. <span class="math">S</span> no es vacío: con <span class="math">k = -|a|</span> queda <span class="math">a + |a|b \ge a + |a| \ge 0</span>, porque <span class="math">b \ge 1</span>. Por el principio del buen orden, <span class="math">S</span> tiene un mínimo <span class="math">r = a - qb</span>. Por construcción <span class="math">r \ge 0</span>. Si fuera <span class="math">r \ge b</span>, el número <span class="math">r - b = a - (q+1)b</span> también estaría en <span class="math">S</span> y sería menor que <span class="math">r</span>, lo que contradice que <span class="math">r</span> es el mínimo. Luego <span class="math">0 \le r &lt; b</span>.</p><p><i>Unicidad.</i> Si <span class="math">a = qb + r = q'b + r'</span> con <span class="math">0 \le r, r' &lt; b</span>, restando queda <span class="math">(q - q')b = r' - r</span>. Entonces <span class="math">b</span> divide a <span class="math">r' - r</span>, y <span class="math">|r' - r| &lt; b</span>. Por la propiedad 3 de <a class="ref" href="#prop-divide">Proposición 12.2</a>, el único múltiplo de <span class="math">b</span> con valor absoluto menor que <span class="math">b</span> es <span class="math">0</span>: <span class="math">r = r'</span>, y entonces <span class="math">q = q'</span>.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 262" style="min-width:640px" role="img" aria-label="Recta numérica de −25 a 25 con los múltiplos de 5 marcados. Para a = 23 el múltiplo de la izquierda es 20 y el resto 3; para a = −17 el múltiplo de la izquierda es −20 y el resto también es 3. Abajo, la diferencia entre Python, que da resto 3, y C, Java o JavaScript, que dan −2.">
+<defs><marker id="c12d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c12d1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c12d1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">EL ALGORITMO DE LA DIVISIÓN: a = q·b + r CON 0 ≤ r &lt; b (AQUÍ b = 5)</text>
+<path d="M32 110L873 110" class="ln"/>
+<path d="M40 101L40 119" class="ln" style="stroke-width:2"/>
+<text x="40" y="136" class="t t-s t-mono" text-anchor="middle">−25</text>
+<path d="M56.5 106L56.5 114" class="ln"/>
+<path d="M73 106L73 114" class="ln"/>
+<path d="M89.5 106L89.5 114" class="ln"/>
+<path d="M106 106L106 114" class="ln"/>
+<path d="M122.5 101L122.5 119" class="ln" style="stroke-width:2"/>
+<text x="122.5" y="136" class="t t-s t-mono" text-anchor="middle">−20</text>
+<path d="M139 106L139 114" class="ln"/>
+<path d="M155.5 106L155.5 114" class="ln"/>
+<path d="M172 106L172 114" class="ln"/>
+<path d="M188.5 106L188.5 114" class="ln"/>
+<path d="M205 101L205 119" class="ln" style="stroke-width:2"/>
+<text x="205" y="136" class="t t-s t-mono" text-anchor="middle">−15</text>
+<path d="M221.5 106L221.5 114" class="ln"/>
+<path d="M238 106L238 114" class="ln"/>
+<path d="M254.5 106L254.5 114" class="ln"/>
+<path d="M271 106L271 114" class="ln"/>
+<path d="M287.5 101L287.5 119" class="ln" style="stroke-width:2"/>
+<text x="287.5" y="136" class="t t-s t-mono" text-anchor="middle">−10</text>
+<path d="M304 106L304 114" class="ln"/>
+<path d="M320.5 106L320.5 114" class="ln"/>
+<path d="M337 106L337 114" class="ln"/>
+<path d="M353.5 106L353.5 114" class="ln"/>
+<path d="M370 101L370 119" class="ln" style="stroke-width:2"/>
+<text x="370" y="136" class="t t-s t-mono" text-anchor="middle">−5</text>
+<path d="M386.5 106L386.5 114" class="ln"/>
+<path d="M403 106L403 114" class="ln"/>
+<path d="M419.5 106L419.5 114" class="ln"/>
+<path d="M436 106L436 114" class="ln"/>
+<path d="M452.5 101L452.5 119" class="ln" style="stroke-width:2"/>
+<text x="452.5" y="136" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M469 106L469 114" class="ln"/>
+<path d="M485.5 106L485.5 114" class="ln"/>
+<path d="M502 106L502 114" class="ln"/>
+<path d="M518.5 106L518.5 114" class="ln"/>
+<path d="M535 101L535 119" class="ln" style="stroke-width:2"/>
+<text x="535" y="136" class="t t-s t-mono" text-anchor="middle">5</text>
+<path d="M551.5 106L551.5 114" class="ln"/>
+<path d="M568 106L568 114" class="ln"/>
+<path d="M584.5 106L584.5 114" class="ln"/>
+<path d="M601 106L601 114" class="ln"/>
+<path d="M617.5 101L617.5 119" class="ln" style="stroke-width:2"/>
+<text x="617.5" y="136" class="t t-s t-mono" text-anchor="middle">10</text>
+<path d="M634 106L634 114" class="ln"/>
+<path d="M650.5 106L650.5 114" class="ln"/>
+<path d="M667 106L667 114" class="ln"/>
+<path d="M683.5 106L683.5 114" class="ln"/>
+<path d="M700 101L700 119" class="ln" style="stroke-width:2"/>
+<text x="700" y="136" class="t t-s t-mono" text-anchor="middle">15</text>
+<path d="M716.5 106L716.5 114" class="ln"/>
+<path d="M733 106L733 114" class="ln"/>
+<path d="M749.5 106L749.5 114" class="ln"/>
+<path d="M766 106L766 114" class="ln"/>
+<path d="M782.5 101L782.5 119" class="ln" style="stroke-width:2"/>
+<text x="782.5" y="136" class="t t-s t-mono" text-anchor="middle">20</text>
+<path d="M799 106L799 114" class="ln"/>
+<path d="M815.5 106L815.5 114" class="ln"/>
+<path d="M832 106L832 114" class="ln"/>
+<path d="M848.5 106L848.5 114" class="ln"/>
+<path d="M865 101L865 119" class="ln" style="stroke-width:2"/>
+<text x="865" y="136" class="t t-s t-mono" text-anchor="middle">25</text>
+<path d="M782.5 94L832.0 94" class="ln" style="stroke:var(--c-red);stroke-width:4"/>
+<circle cx="832.0" cy="110" r="6" style="fill:var(--c-red)"/>
+<text x="832" y="58" class="t t-b k-red" text-anchor="middle">a = 23</text>
+<text x="807.25" y="84" class="t t-s k-red" text-anchor="middle">r = 3</text>
+<text x="617.5" y="58" class="t t-s t-m" text-anchor="middle">q = 4: el múltiplo 4·5 = 20</text>
+<path d="M686.8 64L775.9 96" class="ln" marker-end="url(#c12d1-muted)"/>
+<path d="M122.5 94L172.0 94" class="ln" style="stroke:var(--c-apl);stroke-width:4"/>
+<circle cx="172.0" cy="110" r="6" style="fill:var(--c-apl)"/>
+<text x="172" y="58" class="t t-b k-apl" text-anchor="middle">a = −17</text>
+<text x="147.25" y="84" class="t t-s k-apl" text-anchor="middle">r = 3</text>
+<text x="353.5" y="58" class="t t-s t-m" text-anchor="middle">q = −4: el múltiplo −20</text>
+<path d="M287.5 64L129.1 96" class="ln" marker-end="url(#c12d1-muted)"/>
+<rect x="20" y="160" width="860" height="86" rx="8" class="caja"/>
+<text x="36" y="184" class="t t-mono k-red t-b">23 = 4 · 5 + 3</text>
+<text x="36" y="204" class="t t-mono k-apl t-b">−17 = (−4) · 5 + 3</text>
+<text x="36" y="228" class="t t-s t-m">el resto es la distancia al múltiplo de la izquierda: siempre 0, 1, 2, 3 o 4</text>
+<text x="520" y="184" class="t t-s t-mono">Python:   -17 // 5 = -4    -17 % 5 = 3</text>
+<text x="520" y="204" class="t t-s t-mono">C, Java, JS:  -17 / 5 = -3    -17 % 5 = -2</text>
+<text x="520" y="228" class="t t-s t-m">(truncan hacia 0: el «resto» puede ser negativo)</text>
+</svg></div><figcaption><b>El algoritmo de la división en la recta.</b> Los múltiplos de <span class="math">b = 5</span> parten la recta entera en tramos de largo 5. Para <span class="math">a = 23</span>, el múltiplo más grande que no se pasa es <span class="math">4 \cdot 5 = 20</span> y el resto es 3; para <span class="math">a = -17</span>, es <span class="math">-4 \cdot 5 = -20</span> y el resto es 3, no <span class="math">-2</span>. El resto siempre es la distancia desde el múltiplo de la izquierda, entre 0 y <span class="math">b - 1</span>.</figcaption></figure><div class="prose"><p>El caso negativo de la figura tiene consecuencias prácticas. En Python, <code>-17 // 5</code> da <code>-4</code> y <code>-17 % 5</code> da <code>3</code>, exactamente como en <a class="ref" href="#eq:division">(12.1)</a>: Python redondea el cociente hacia abajo (<i>floor division</i>). En C, C++, Java y JavaScript, el cociente se trunca hacia cero, <code>-17 / 5</code> da <code>-3</code> y <code>-17 % 5</code> da <code>-2</code>. Un programa que calcula el día de la semana de una fecha anterior a 1970 con <code>%</code> en JavaScript puede obtener un resto negativo y fallar. La definición matemática es la de Python, y conviene recordarlo al traducir fórmulas a código.</p></div></section>
+<section><h2>Números primos: infinitud (Euclides) y la criba de Eratóstenes</h2><div class="enunciado enunciado-definicion" id="def-primo"><p class="enunciado-t"><b>Definición 12.4</b> <span class="nombre">(número primo)</span></p><p>Un entero <span class="math">p &gt; 1</span> es <b>primo</b> (<i>prime</i>) si sus únicos divisores positivos son <span class="math">1</span> y <span class="math">p</span>. Un entero <span class="math">n &gt; 1</span> que no es primo es <b>compuesto</b> (<i>composite</i>): se escribe <span class="math">n = ab</span> con <span class="math">1 &lt; a, b &lt; n</span>.</p></div><div class="prose"><p>Los primeros primos son 2, 3, 5, 7, 11, 13, 17, 19, 23 y 29. El 1 no es primo por convención: si lo fuera, la factorización de la sección siguiente dejaría de ser única (<span class="math">6 = 2 \cdot 3 = 1 \cdot 2 \cdot 3</span>).</p></div><div class="enunciado enunciado-lema" id="lema-factor-primo"><p class="enunciado-t"><b>Lema 12.5</b></p><p>Todo entero <span class="math">n &gt; 1</span> tiene un divisor primo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#lema-factor-primo">Lema 12.5</a></summary><p>Entre los divisores de <span class="math">n</span> mayores que 1 (hay al menos uno, <span class="math">n</span> mismo) tomamos el menor, <span class="math">p</span>, que existe por el buen orden. Si <span class="math">p</span> fuera compuesto, <span class="math">p = ab</span> con <span class="math">1 &lt; a &lt; p</span>, y <span class="math">a</span> sería un divisor de <span class="math">n</span> (por la propiedad 1 de <a class="ref" href="#prop-divide">Proposición 12.2</a>) mayor que 1 y menor que <span class="math">p</span>. Contradicción: <span class="math">p</span> es primo.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>¿Cuántos primos hay? Euclides respondió hacia el año 300 a. C., en la proposición 20 del libro IX de los <i>Elementos</i>, con un argumento que sigue siendo un modelo de demostración por contradicción.</p></div><div class="enunciado enunciado-teorema" id="teo-euclides-infinitos"><p class="enunciado-t"><b>Teorema 12.6</b> <span class="nombre">(Euclides)</span></p><p>Hay infinitos números primos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-euclides-infinitos">Teorema 12.6</a></summary><p>Supongamos que hay finitos, <span class="math">p_1, p_2, \dots, p_k</span>, y sea <span class="math">N = p_1 p_2 \cdots p_k + 1</span>. Por el <a class="ref" href="#lema-factor-primo">Lema 12.5</a>, <span class="math">N &gt; 1</span> tiene un divisor primo <span class="math">p</span>, que debe ser uno de los <span class="math">p_i</span>. Entonces <span class="math">p</span> divide a <span class="math">N</span> y a <span class="math">p_1 \cdots p_k</span>, y por la propiedad 2 de <a class="ref" href="#prop-divide">Proposición 12.2</a> divide a su diferencia, <span class="math">N - p_1 \cdots p_k = 1</span>. Pero ningún primo divide a 1. Luego la lista no estaba completa.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 322" style="min-width:660px" role="img" aria-label="Cuatro pasos de la demostración de Euclides: tomar una lista finita de primos, formar N igual al producto más uno, tomar un factor primo de N y ver que no está en la lista porque dividiría a 1. Una flecha punteada vuelve al principio. Abajo, el ejemplo 2·3·5·7·11·13 + 1 = 30.031 = 59 · 509.">
+<defs><marker id="c12d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c12d2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c12d2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c12d2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">LA DEMOSTRACIÓN DE EUCLIDES: DE CUALQUIER LISTA FINITA SALE UN PRIMO NUEVO</text>
+<rect x="20" y="44" width="196" height="110" rx="10" class="c-red"/>
+<text x="32" y="68" class="t t-b k-red">① Una lista</text>
+<text x="32" y="92" class="t t-s">cualquier lista finita</text>
+<text x="32" y="110" class="t t-s">de primos</text>
+<text x="32" y="128" class="t t-s">p₁, p₂, …, pₖ</text>
+<path d="M216 99L238 99" class="ln" marker-end="url(#c12d2-muted)" style="stroke-width:1.8"/>
+<rect x="240" y="44" width="196" height="110" rx="10" class="c-tra"/>
+<text x="252" y="68" class="t t-b k-tra">② Multiplica y suma 1</text>
+<text x="252" y="92" class="t t-s">N = p₁·p₂·…·pₖ + 1</text>
+<text x="252" y="110" class="t t-s">N &gt; 1</text>
+<path d="M436 99L458 99" class="ln" marker-end="url(#c12d2-muted)" style="stroke-width:1.8"/>
+<rect x="460" y="44" width="196" height="110" rx="10" class="c-fis"/>
+<text x="472" y="68" class="t t-b k-fis">③ Toma un factor primo</text>
+<text x="472" y="92" class="t t-s">p primo con p | N</text>
+<text x="472" y="110" class="t t-s">(existe: todo n &gt; 1</text>
+<text x="472" y="128" class="t t-s">tiene un divisor primo)</text>
+<path d="M656 99L678 99" class="ln" marker-end="url(#c12d2-muted)" style="stroke-width:1.8"/>
+<rect x="680" y="44" width="196" height="110" rx="10" class="c-enl"/>
+<text x="692" y="68" class="t t-b k-enl">④ No está en la lista</text>
+<text x="692" y="92" class="t t-s">si fuera un pᵢ, dividiría</text>
+<text x="692" y="110" class="t t-s">a N − p₁⋯pₖ = 1:</text>
+<text x="692" y="128" class="t t-s">imposible</text>
+<path d="M806 154V186H118V160" class="ln ln-d" marker-end="url(#c12d2-muted)"/>
+<text x="462" y="202" class="t t-s t-m" text-anchor="middle">agrega p a la lista y repite: la lista nunca se completa</text>
+<rect x="20" y="216" width="860" height="92" rx="8" class="caja"/>
+<text x="36" y="240" class="t t-xs t-b t-m">EJEMPLO CON LOS SEIS PRIMEROS PRIMOS</text>
+<text x="36" y="264" class="t t-mono t-b">2 · 3 · 5 · 7 · 11 · 13 + 1 = 30.031 = 59 · 509</text>
+<text x="36" y="290" class="t t-s">30.031 no es primo, pero sus factores 59 y 509 no estaban en la lista: eso es lo que la demostración asegura.</text>
+</svg></div><figcaption><b>La demostración de Euclides como una máquina.</b> Se entra con cualquier lista finita de primos, se multiplica, se suma 1 y se busca un factor primo de ese número. Ese primo no puede estar en la lista, porque dejaría resto 1 al dividir. El ejemplo con 2, 3, 5, 7, 11 y 13 da 30.031 = 59 · 509: dos primos que la lista no tenía. Ojo: <span class="math">N</span> no tiene por qué ser primo; lo nuevo es su factor.</figcaption></figure><div class="prose"><p>El ejemplo de la figura corrige un error frecuente: la demostración <b>no</b> dice que <span class="math">p_1 \cdots p_k + 1</span> sea primo. Con los seis primeros primos sale 30.031, que es compuesto. Dice que tiene un factor primo fuera de la lista.</p><h3>La criba de Eratóstenes</h3><p>Para listar los primos hasta <span class="math">n</span> no hace falta probar divisores uno por uno. Eratóstenes de Cirene, en el siglo III a. C., propuso tachar: se escriben los números de 2 a <span class="math">n</span>; el primero sin tachar, 2, es primo, y se tachan sus múltiplos; el siguiente sin tachar, 3, es primo, y se tachan los suyos; y así. Lo que queda sin tachar son los primos.</p><p>Dos detalles hacen rápida la <b>criba de Eratóstenes</b> (<i>sieve of Eratosthenes</i>). Primero, los múltiplos de <span class="math">p</span> se tachan desde <span class="math">p^2</span>, porque los menores, <span class="math">2p, 3p, \dots, (p-1)p</span>, ya se tacharon con un primo más chico. Segundo, basta cribar con los primos <span class="math">p \le \sqrt{n}</span>: un compuesto <span class="math">m = ab \le n</span> con <span class="math">a \le b</span> cumple <span class="math">a^2 \le ab \le n</span>, así que tiene un factor primo menor o igual que <span class="math">\sqrt{n}</span> y ya quedó tachado. El trabajo total es proporcional a <span class="math">n \log \log n</span>, casi lineal.</p></div><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La criba de Eratóstenes animada: tacha múltiplos y mira quedar los primos</h3></div><p class="hint">Pulsa «Siguiente primo» y mira cómo se tachan los múltiplos desde <span class="math">p^2</span>, con un color por primo. Fíjate en el aviso cuando <span class="math">p^2</span> supera a <span class="math">n</span>: desde ahí ya no se tacha nada nuevo. Después mueve <span class="math">n</span> y compara <span class="math">\pi(n)</span>, el número de primos hasta <span class="math">n</span>, con la aproximación <span class="math">n / \ln n</span>.</p><style>
+[id="12-lab-1"] .c12l1-rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:3px;margin:4px 0}
+[id="12-lab-1"] .c12l1-rej span{display:flex;align-items:center;justify-content:center;height:28px;border-radius:5px;border:1px solid var(--line);background:var(--card);font:600 .74rem var(--f-mono);color:var(--ink);transition:background .25s,opacity .25s}
+[id="12-lab-1"] .c12l1-rej span.tach{opacity:.42;text-decoration:line-through}
+[id="12-lab-1"] .c12l1-rej span.primo{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:800}
+[id="12-lab-1"] .c12l1-rej span.actual{outline:3px solid var(--warm);outline-offset:-1px}
+[id="12-lab-1"] .c12l1-rej span.nuevo{box-shadow:inset 0 -4px 0 var(--c12l1-col,var(--warm))}
+[id="12-lab-1"] .c12l1-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="12-lab-1"] .c12l1-ley i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px solid var(--line)}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="c12l1-n">Hasta n</label><input type="range" id="c12l1-n" min="30" max="300" step="10" value="120"><output id="c12l1-nv">120</output></div>
+  <div class="ctl"><label for="c12l1-vel">Velocidad de la animación</label><input type="range" id="c12l1-vel" min="1" max="5" step="1" value="3"><output id="c12l1-velv">3</output></div>
+</div>
+<div class="btns">
+  <button type="button" id="c12l1-paso">Siguiente primo</button>
+  <button type="button" id="c12l1-todo">Cribar hasta el final</button>
+  <button type="button" id="c12l1-rein">Reiniciar</button>
+</div>
+<div class="c12l1-ley" aria-hidden="true"><span><i style="background:var(--accent-soft);border-color:var(--accent)"></i>primo encontrado</span><span><i style="opacity:.42"></i>tachado (compuesto)</span><span><i style="outline:3px solid var(--warm)"></i>primo con el que se criba</span><span><i style="box-shadow:inset 0 -4px 0 var(--warm)"></i>tachado en este paso</span></div>
+<div class="c12l1-rej" id="c12l1-rej" role="img" aria-label="Los números de 2 a n en una cuadrícula; los primos se marcan y los compuestos se tachan"></div>
+<div class="readout texto" id="c12l1-out" aria-live="polite"></div></div><div class="prose"><p>Contar los primos lleva a uno de los resultados centrales de la matemática. Si <span class="math">\pi(n)</span> es el número de primos menores o iguales que <span class="math">n</span>, entonces <span class="math">\pi(100) = 25</span>, <span class="math">\pi(1.000) = 168</span> y <span class="math">\pi(10^6) = 78.498</span>. El <b>teorema de los números primos</b> (<i>prime number theorem</i>), demostrado en 1896 por Jacques Hadamard y Charles de la Vallée Poussin, dice que <span class="math">\pi(n) \sim n / \ln n</span>: cerca de <span class="math">n</span>, más o menos uno de cada <span class="math">\ln n</span> números es primo. Su demostración usa análisis complejo y está en <a href="https://aaramirez.github.io/mate-teoria-de-numeros-analitica/temario.html" target="_blank" rel="noopener">Teoría de números analítica</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Primos y factorizaciones con Python y SymPy</h3></div><p>Vas a programar la criba, contar primos y factorizar con SymPy, la biblioteca de matemática simbólica de Python. Crea una carpeta para las prácticas del curso con su entorno virtual (si ya la tienes de otro capítulo, solo entra y actívala):</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>primos.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""La criba de Eratostenes y la factorizacion de las placas de Ciudad Ejemplo."""</span>
+<span class="ln">import math</span>
+<span class="ln">import time</span>
+<span class="ln">from sympy import factorint, primepi, nextprime</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def criba(n):</span>
+<span class="ln">    """Lista de primos &lt;= n: tacha los multiplos de cada primo desde p*p."""</span>
+<span class="ln">    es_primo = bytearray([1]) * (n + 1)</span>
+<span class="ln">    es_primo[0:2] = b"\x00\x00"</span>
+<span class="ln">    for p in range(2, math.isqrt(n) + 1):</span>
+<span class="ln">        if es_primo[p]:</span>
+<span class="ln">            es_primo[p * p :: p] = bytes(len(range(p * p, n + 1, p)))</span>
+<span class="ln">    return [i for i in range(n + 1) if es_primo[i]]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for n in (100, 1_000, 1_000_000):</span>
+<span class="ln">    t = time.perf_counter()</span>
+<span class="ln">    cuantos = len(criba(n))</span>
+<span class="ln">    ms = (time.perf_counter() - t) * 1000</span>
+<span class="ln">    print(f"pi({n:&gt;9,}) = {cuantos:&gt;6,}  (SymPy: {primepi(n)})  n/ln n = {n / math.log(n):&gt;9,.0f}  [{ms:.0f} ms]")</span>
+<span class="ln"></span>
+<span class="ln">print("Placas:", factorint(26**3 * 10**3))</span>
+<span class="ln">print("2*3*5*7*11*13 + 1 =", 2*3*5*7*11*13 + 1, "=", factorint(2*3*5*7*11*13 + 1))</span>
+<span class="ln">print("Primer primo despues de 10^12:", nextprime(10**12))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 25 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python primos.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 primos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> la criba y SymPy coinciden: 25, 168 y 78.498 primos. La aproximación <span class="math">n/\ln n</span> se queda corta (72.382 para un millón), pero el cociente entre las dos se acerca a 1 a medida que <span class="math">n</span> crece, como dice el teorema de los números primos. La criba de un millón tarda una fracción de segundo. Las placas se factorizan como <code>{2: 6, 5: 3, 13: 3}</code> y 30.031 como <code>{59: 1, 509: 1}</code>, el ejemplo de la figura de Euclides. Los milisegundos dependen de tu computadora.</p></div></section>
+<section><h2>El teorema fundamental de la aritmética, demostrado</h2><div class="prose"><p>Cada número de placas tiene una «receta» de primos: 17.576.000 = 2⁶ · 5³ · 13³. El teorema fundamental dice que esa receta existe siempre y es una sola, salvo el orden. Que exista es fácil; que sea única es lo profundo. En otros sistemas de números falla: entre los números de la forma <span class="math">a + b\sqrt{-5}</span>, el 6 se escribe como <span class="math">2 \cdot 3</span> y como <span class="math">(1 + \sqrt{-5})(1 - \sqrt{-5})</span>, y ninguno de esos cuatro factores se puede partir más.</p></div><div class="enunciado enunciado-teorema" id="teo-tfa"><p class="enunciado-t"><b>Teorema 12.7</b> <span class="nombre">(teorema fundamental de la aritmética)</span></p><p>Todo entero <span class="math">n &gt; 1</span> se escribe como un producto de primos</p><div class="math-display">n = p_1 p_2 \cdots p_r, \qquad p_1 \le p_2 \le \dots \le p_r,</div><p>y esa escritura es única: si también <span class="math">n = q_1 \cdots q_s</span> con primos <span class="math">q_1 \le \dots \le q_s</span>, entonces <span class="math">r = s</span> y <span class="math">p_i = q_i</span> para todo <span class="math">i</span>.</p></div><div class="prose"><p>Para la existencia basta la inducción fuerte del capítulo 1. Para la unicidad usamos un argumento de mínimo contraejemplo que no necesita nada de las secciones siguientes; en la sección de Bézout veremos la otra ruta clásica, con el lema de Euclides.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-tfa">Teorema 12.7</a></summary><p><i>Existencia</i>, por inducción fuerte sobre <span class="math">n</span>. Si <span class="math">n</span> es primo, es un producto de un solo primo. Si no, <span class="math">n = ab</span> con <span class="math">1 &lt; a, b &lt; n</span>; por hipótesis inductiva <span class="math">a</span> y <span class="math">b</span> son productos de primos, y juntando los dos productos (y ordenando) se obtiene uno para <span class="math">n</span>.</p><p><i>Unicidad.</i> Supongamos que hay enteros con dos factorizaciones distintas y sea <span class="math">n</span> el menor, por el buen orden: <span class="math">n = p_1 \cdots p_r = q_1 \cdots q_s</span>, distintas como listas ordenadas.</p><p>Ningún primo aparece en las dos listas: si <span class="math">p_i = q_j</span>, cancelándolo quedaría un número menor que <span class="math">n</span>, mayor que 1 (porque las listas restantes son distintas, no pueden ser ambas vacías) y con dos factorizaciones distintas. En particular <span class="math">n</span> no es primo (un primo tiene la factorización <span class="math">n = n</span> y ninguna otra, por la definición), así que <span class="math">r, s \ge 2</span>. Podemos suponer <span class="math">p_1 &lt; q_1</span>.</p><p>Sea <span class="math">m = n - p_1 q_2 \cdots q_s = (q_1 - p_1)\, q_2 \cdots q_s</span>. Como <span class="math">q_1 &gt; p_1</span>, se tiene <span class="math">0 &lt; m &lt; n</span>. Además <span class="math">p_1 \mid n</span> y <span class="math">p_1 \mid p_1 q_2 \cdots q_s</span>, así que <span class="math">p_1 \mid m</span>: escribiendo <span class="math">m = p_1 k</span> y factorizando <span class="math">k</span>, obtenemos una factorización de <span class="math">m</span> que contiene a <span class="math">p_1</span>. Por otra parte, factorizando <span class="math">q_1 - p_1</span> (si es mayor que 1) y agregando <span class="math">q_2, \dots, q_s</span> obtenemos otra factorización de <span class="math">m</span>. Como <span class="math">m &lt; n</span>, la factorización de <span class="math">m</span> es única, así que <span class="math">p_1</span> aparece también en la segunda. No es ningún <span class="math">q_j</span>, porque ningún primo está en las dos listas; luego <span class="math">p_1</span> divide a <span class="math">q_1 - p_1</span>, y entonces <span class="math">p_1 \mid q_1</span>. Como <span class="math">q_1</span> es primo y <span class="math">1 &lt; p_1 &lt; q_1</span>, eso es imposible. Ningún entero tiene dos factorizaciones.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 352" style="min-width:660px" role="img" aria-label="Dos árboles de factores del número de placas 17.576.000. El de la izquierda lo parte como 26 al cubo por 10 al cubo; el de la derecha como 13 al cubo por 8.000. Los dos terminan en las mismas hojas primas: seis veces 2, tres veces 5 y tres veces 13.">
+<defs><marker id="c12d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">DOS ÁRBOLES DE FACTORES DE 17.576.000, LAS MISMAS HOJAS</text>
+<path d="M225 78L120 106" class="ln"/>
+<path d="M225 78L330 106" class="ln"/>
+<path d="M120 132L40 162" class="ln"/>
+<path d="M120 132L105 162" class="ln"/>
+<path d="M120 132L170 162" class="ln"/>
+<path d="M40 188L24 216" class="ln"/>
+<path d="M105 188L89 216" class="ln"/>
+<path d="M170 188L154 216" class="ln"/>
+<path d="M40 188L58 216" class="ln"/>
+<path d="M105 188L123 216" class="ln"/>
+<path d="M170 188L188 216" class="ln"/>
+<path d="M330 132L275 162" class="ln"/>
+<path d="M330 132L340 162" class="ln"/>
+<path d="M330 132L405 162" class="ln"/>
+<path d="M275 188L259 216" class="ln"/>
+<path d="M340 188L324 216" class="ln"/>
+<path d="M405 188L389 216" class="ln"/>
+<path d="M275 188L291 216" class="ln"/>
+<path d="M340 188L356 216" class="ln"/>
+<path d="M405 188L421 216" class="ln"/>
+<rect x="172" y="52" width="106" height="26" rx="13" class="caja"/>
+<text x="225" y="70" class="t t-s t-mono t-b" text-anchor="middle">17.576.000</text>
+<rect x="58" y="106" width="124" height="26" rx="13" class="caja"/>
+<text x="120" y="124" class="t t-s t-mono t-b" text-anchor="middle">17.576 = 26<tspan dy="-5" style="font-size:.72em">3</tspan></text>
+<rect x="272.5" y="106" width="115" height="26" rx="13" class="caja"/>
+<text x="330" y="124" class="t t-s t-mono t-b" text-anchor="middle">1.000 = 10<tspan dy="-5" style="font-size:.72em">3</tspan></text>
+<rect x="23" y="162" width="34" height="26" rx="13" class="caja"/>
+<text x="40" y="180" class="t t-s t-mono t-b" text-anchor="middle">26</text>
+<rect x="7" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="24" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">2</text>
+<rect x="41" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="58" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">13</text>
+<rect x="88" y="162" width="34" height="26" rx="13" class="caja"/>
+<text x="105" y="180" class="t t-s t-mono t-b" text-anchor="middle">26</text>
+<rect x="72" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="89" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">2</text>
+<rect x="106" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="123" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">13</text>
+<rect x="153" y="162" width="34" height="26" rx="13" class="caja"/>
+<text x="170" y="180" class="t t-s t-mono t-b" text-anchor="middle">26</text>
+<rect x="137" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="154" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">2</text>
+<rect x="171" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="188" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">13</text>
+<rect x="258" y="162" width="34" height="26" rx="13" class="caja"/>
+<text x="275" y="180" class="t t-s t-mono t-b" text-anchor="middle">10</text>
+<rect x="242" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="259" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">2</text>
+<rect x="274" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="291" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">5</text>
+<rect x="323" y="162" width="34" height="26" rx="13" class="caja"/>
+<text x="340" y="180" class="t t-s t-mono t-b" text-anchor="middle">10</text>
+<rect x="307" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="324" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">2</text>
+<rect x="339" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="356" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">5</text>
+<rect x="388" y="162" width="34" height="26" rx="13" class="caja"/>
+<text x="405" y="180" class="t t-s t-mono t-b" text-anchor="middle">10</text>
+<rect x="372" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="389" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">2</text>
+<rect x="404" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="421" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">5</text>
+<path d="M670 78L560 106" class="ln"/>
+<path d="M670 78L780 106" class="ln"/>
+<path d="M560 132L510 162" class="ln"/>
+<path d="M560 132L600 162" class="ln"/>
+<path d="M600 188L578 216" class="ln"/>
+<path d="M600 188L622 216" class="ln"/>
+<path d="M780 132L715 162" class="ln"/>
+<path d="M780 132L845 162" class="ln"/>
+<path d="M715 188L715 216" class="ln"/>
+<path d="M845 188L845 216" class="ln"/>
+<rect x="617" y="52" width="106" height="26" rx="13" class="caja"/>
+<text x="670" y="70" class="t t-s t-mono t-b" text-anchor="middle">17.576.000</text>
+<rect x="502.5" y="106" width="115" height="26" rx="13" class="caja"/>
+<text x="560" y="124" class="t t-s t-mono t-b" text-anchor="middle">2.197 = 13<tspan dy="-5" style="font-size:.72em">3</tspan></text>
+<rect x="749.5" y="106" width="61" height="26" rx="13" class="caja"/>
+<text x="780" y="124" class="t t-s t-mono t-b" text-anchor="middle">8.000</text>
+<rect x="493" y="162" width="34" height="26" rx="13" class="c-enl"/>
+<text x="510" y="180" class="t t-s t-mono t-b k-enl" text-anchor="middle">13</text>
+<rect x="578.5" y="162" width="43" height="26" rx="13" class="caja"/>
+<text x="600" y="180" class="t t-s t-mono t-b" text-anchor="middle">169</text>
+<rect x="561" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="578" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">13</text>
+<rect x="605" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="622" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">13</text>
+<rect x="698" y="162" width="34" height="26" rx="13" class="caja"/>
+<text x="715" y="180" class="t t-s t-mono t-b" text-anchor="middle">64</text>
+<rect x="823.5" y="162" width="43" height="26" rx="13" class="caja"/>
+<text x="845" y="180" class="t t-s t-mono t-b" text-anchor="middle">125</text>
+<rect x="698" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="715" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">2<tspan dy="-5" style="font-size:.72em">6</tspan></text>
+<rect x="828" y="216" width="34" height="26" rx="13" class="c-enl"/>
+<text x="845" y="234" class="t t-s t-mono t-b k-enl" text-anchor="middle">5<tspan dy="-5" style="font-size:.72em">3</tspan></text>
+<text x="225" y="270" class="t t-s t-m" text-anchor="middle">por 26<tspan dy="-5" style="font-size:.72em">3</tspan><tspan dy="5"> · 10</tspan><tspan dy="-5" style="font-size:.72em">3</tspan></text>
+<text x="670" y="270" class="t t-s t-m" text-anchor="middle">por 13<tspan dy="-5" style="font-size:.72em">3</tspan><tspan dy="5"> · 8.000</tspan></text>
+<path d="M450 50L450 260" class="ln ln-d"/>
+<rect x="20" y="288" width="860" height="50" rx="10" class="c-enl"/>
+<text x="450" y="319" class="t t-b t-mono k-enl" text-anchor="middle">Hojas: 2 · 2 · 2 · 2 · 2 · 2 · 5 · 5 · 5 · 13 · 13 · 13  =  2<tspan dy="-5" style="font-size:.72em">6</tspan><tspan dy="5"> · 5</tspan><tspan dy="-5" style="font-size:.72em">3</tspan><tspan dy="5"> · 13</tspan><tspan dy="-5" style="font-size:.72em">3</tspan></text>
+</svg></div><figcaption><b>El árbol de factores de las placas.</b> Cada nodo se parte en dos factores hasta que todas las hojas son primas. Por la izquierda, 17.576.000 se parte como 26³ · 10³; por la derecha, como 17.576 · 1.000. Los dos árboles terminan en las mismas hojas: seis 2, tres 5 y tres 13. El teorema fundamental garantiza que cualquier otra manera de partir llega a lo mismo.</figcaption></figure><div class="prose"><p>La factorización ordena muchos cálculos. Si <span class="math">n = \prod p_i^{a_i}</span>, los divisores de <span class="math">n</span> son exactamente los <span class="math">\prod p_i^{b_i}</span> con <span class="math">0 \le b_i \le a_i</span>, así que <span class="math">n</span> tiene <span class="math">\prod (a_i + 1)</span> divisores: 17.576.000 tiene <span class="math">7 \cdot 4 \cdot 4 = 112</span>. El máximo común divisor de dos números es el producto de los primos comunes con el menor exponente.</p><p>Ese método sirve para números chicos y es inútil para números grandes. Factorizar es difícil: con los mejores algoritmos conocidos, como la <b>criba general del cuerpo de números</b> (<i>general number field sieve</i>), el récord público es RSA-250, un número de 250 cifras factorizado en 2020 con unos 2.700 años-núcleo de cómputo. Multiplicar dos primos de 300 cifras toma microsegundos; deshacer el producto, por lo que se sabe, es inalcanzable. Esa asimetría es la base de RSA, que se adelanta en el capítulo 13 y se estudia en <a href="https://aaramirez.github.io/criptografia/temario.html" target="_blank" rel="noopener">Criptografía</a>. Por eso lo que sigue importa tanto: el máximo común divisor se puede calcular <b>sin factorizar</b>.</p></div></section>
+<section><h2>El máximo común divisor y el algoritmo de Euclides</h2><div class="enunciado enunciado-definicion" id="def-mcd"><p class="enunciado-t"><b>Definición 12.8</b> <span class="nombre">(máximo común divisor)</span></p><p>Sean <span class="math">a, b</span> enteros no ambos nulos. Su <b>máximo común divisor</b> (<i>greatest common divisor</i>, gcd), <span class="math">\gcd(a, b)</span>, es el mayor entero positivo que divide a los dos. Si <span class="math">\gcd(a, b) = 1</span>, <span class="math">a</span> y <span class="math">b</span> son <b>coprimos</b> (<i>coprime</i>) o primos entre sí.</p></div><div class="prose"><p>Un problema de la plaza del Centro lo vuelve concreto. La plaza es un rectángulo de 1.071 por 462 decímetros y se quiere cubrir con baldosas cuadradas iguales, lo más grandes posible y sin cortar ninguna. El lado de la baldosa tiene que dividir a 1.071 y a 462: es <span class="math">\gcd(1.071, 462)</span>. Euclides propuso, en las proposiciones 1 y 2 del libro VII de los <i>Elementos</i>, cortar cuadrados: del rectángulo de 1.071 × 462 se sacan dos cuadrados de 462 y queda uno de 462 × 147; de ese se sacan tres de 147 y queda uno de 147 × 21; y 21 cabe exactamente siete veces en 147. La baldosa mide 21.</p></div><figure class="fig fig-esquema" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 310" style="min-width:640px" role="img" aria-label="Rectángulo de 1.071 por 462 dibujado a escala y cubierto con dos cuadrados de 462, tres cuadrados de 147 apilados y siete cuadrados de 21. Abajo, las tres divisiones del algoritmo de Euclides: 1.071 = 2·462 + 147, 462 = 3·147 + 21 y 147 = 7·21 + 0, que dan el máximo común divisor 21.">
+<text x="20" y="26" class="t t-xs t-b t-m">LA PLAZA DE 1.071 × 462: EUCLIDES CORTA CUADRADOS (A ESCALA)</text>
+<rect x="24" y="46" width="535.5" height="231" rx="0" class="caja"/>
+<rect x="24" y="46" width="231" height="231" rx="0" class="c-red"/>
+<text x="139.5" y="166.5" class="t t-b k-red" text-anchor="middle">462</text>
+<rect x="255" y="46" width="231" height="231" rx="0" class="c-red"/>
+<text x="370.5" y="166.5" class="t t-b k-red" text-anchor="middle">462</text>
+<rect x="486" y="46" width="73.5" height="73.5" rx="0" class="c-tra"/>
+<text x="522.75" y="87.75" class="t t-s t-b k-tra" text-anchor="middle">147</text>
+<rect x="486" y="119.5" width="73.5" height="73.5" rx="0" class="c-tra"/>
+<text x="522.75" y="161.25" class="t t-s t-b k-tra" text-anchor="middle">147</text>
+<rect x="486" y="193" width="73.5" height="73.5" rx="0" class="c-tra"/>
+<text x="522.75" y="234.75" class="t t-s t-b k-tra" text-anchor="middle">147</text>
+<rect x="486" y="266.5" width="10.5" height="10.5" rx="0" class="c-enl"/>
+<rect x="496.5" y="266.5" width="10.5" height="10.5" rx="0" class="c-enl"/>
+<rect x="507" y="266.5" width="10.5" height="10.5" rx="0" class="c-enl"/>
+<rect x="517.5" y="266.5" width="10.5" height="10.5" rx="0" class="c-enl"/>
+<rect x="528" y="266.5" width="10.5" height="10.5" rx="0" class="c-enl"/>
+<rect x="538.5" y="266.5" width="10.5" height="10.5" rx="0" class="c-enl"/>
+<rect x="549" y="266.5" width="10.5" height="10.5" rx="0" class="c-enl"/>
+<path d="M522.8 280.0L522.8 292.5" class="ln"/>
+<text x="522.75" y="306.5" class="t t-s k-enl t-b" text-anchor="middle">7 cuadrados de 21</text>
+<rect x="610" y="46" width="270" height="232" rx="8" class="caja"/>
+<text x="624" y="70" class="t t-xs t-b t-m">LAS TRES DIVISIONES</text>
+<text x="624" y="96" class="t t-mono k-red t-b">1.071 = 2 · 462 + 147</text>
+<text x="624" y="120" class="t t-mono k-tra t-b">462 = 3 · 147 + 21</text>
+<text x="624" y="144" class="t t-mono k-enl t-b">147 = 7 · 21 + 0</text>
+<text x="624" y="176" class="t t-s">cociente = cuántos cuadrados</text>
+<text x="624" y="194" class="t t-s">de un color</text>
+<text x="624" y="216" class="t t-s">resto = lado corto del</text>
+<text x="624" y="234" class="t t-s">rectángulo que sobra</text>
+<text x="624" y="262" class="t t-s t-b k-enl">gcd(1.071, 462) = 21</text>
+</svg></div><figcaption><b>Euclides como cortar cuadrados.</b> El rectángulo de 1.071 × 462 se cubre con 2 cuadrados de 462 (azul), luego 3 de 147 (morado) y luego 7 de 21 (verde), dibujados a escala. Cada cociente es el número de cuadrados de un color y cada resto es el lado corto del rectángulo que sobra. El último cuadrado que cubre sin sobrante, el de 21, es el máximo común divisor: cabe exactamente en todos los anteriores.</figcaption></figure><div class="prose"><p>El corte de cuadrados es una cadena de divisiones con resto. El lema que la justifica es corto.</p></div><div class="enunciado enunciado-lema" id="lema-euclides-paso"><p class="enunciado-t"><b>Lema 12.9</b></p><p>Si <span class="math">a = qb + r</span>, entonces <span class="math">\gcd(a, b) = \gcd(b, r)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#lema-euclides-paso">Lema 12.9</a></summary><p>Basta ver que <span class="math">a, b</span> y <span class="math">b, r</span> tienen los mismos divisores comunes. Si <span class="math">d \mid a</span> y <span class="math">d \mid b</span>, entonces <span class="math">d \mid a - qb = r</span>. Si <span class="math">d \mid b</span> y <span class="math">d \mid r</span>, entonces <span class="math">d \mid qb + r = a</span>. Los dos conjuntos de divisores comunes son iguales, así que su máximo también.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="teo-euclides-alg"><p class="enunciado-t"><b>Teorema 12.10</b> <span class="nombre">(algoritmo de Euclides)</span></p><p>Sean <span class="math">a \ge b &gt; 0</span>. Se definen <span class="math">r_0 = a</span>, <span class="math">r_1 = b</span> y, mientras <span class="math">r_{i} \ne 0</span>, <span class="math">r_{i-1} = q_i r_i + r_{i+1}</span> con <span class="math">0 \le r_{i+1} &lt; r_i</span>. La sucesión de restos llega a <span class="math">0</span> en un paso <span class="math">n</span>, y <span class="math">\gcd(a, b) = r_n</span>, el último resto no nulo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-euclides-alg">Teorema 12.10</a></summary><p>Los restos son enteros con <span class="math">r_1 &gt; r_2 &gt; \dots \ge 0</span>; una sucesión estrictamente decreciente de naturales es finita, así que algún <span class="math">r_{n+1} = 0</span>. Por el <a class="ref" href="#lema-euclides-paso">Lema 12.9</a>, <span class="math">\gcd(r_{i-1}, r_i) = \gcd(r_i, r_{i+1})</span> en cada paso, de modo que <span class="math">\gcd(a, b) = \gcd(r_{n}, r_{n+1}) = \gcd(r_n, 0) = r_n</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la plaza: <span class="math">1.071 = 2 \cdot 462 + 147</span>, <span class="math">462 = 3 \cdot 147 + 21</span>, <span class="math">147 = 7 \cdot 21 + 0</span>. Tres divisiones, ninguna factorización. En código cabe en tres líneas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def mcd(a, b):</span>
+<span class="ln">    while b:</span>
+<span class="ln">        a, b = b, a % b</span>
+<span class="ln">    return a</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Es lo que hace <code>math.gcd</code> de Python, con mejoras para números enormes. El <b>mínimo común múltiplo</b> (<i>least common multiple</i>, lcm) sale del máximo común divisor sin más trabajo: <span class="math">\operatorname{lcm}(a, b) = ab / \gcd(a, b)</span> para <span class="math">a, b &gt; 0</span>, porque en la factorización uno toma el menor exponente de cada primo y el otro el mayor. Python lo trae como <code>math.lcm</code>.</p></div></section>
+<section><h2>Euclides extendido y la identidad de Bézout</h2><div class="prose"><p>Euclides da más que el máximo común divisor. Si se recorre la cadena de divisiones hacia atrás, el 21 de la plaza se escribe con 1.071 y 462:</p><div class="math-display">21 = 462 - 3 \cdot 147 = 462 - 3\,(1.071 - 2 \cdot 462) = 7 \cdot 462 - 3 \cdot 1.071.</div><p>Que esto se pueda hacer siempre es la identidad de Bézout. Para enteros la conocía ya Claude-Gaspard Bachet de Méziriac en 1624; Étienne Bézout la extendió a polinomios en el siglo XVIII y le dejó su nombre.</p></div><div class="enunciado enunciado-teorema" id="teo-bezout"><p class="enunciado-t"><b>Teorema 12.11</b> <span class="nombre">(identidad de Bézout)</span></p><p>Sean <span class="math">a, b</span> enteros no ambos nulos. Existen enteros <span class="math">x, y</span> con <span class="math">ax + by = \gcd(a, b)</span>. Más aún, <span class="math">\gcd(a, b)</span> es el menor entero positivo de la forma <span class="math">ax + by</span>.</p></div><div class="prose"><p>La idea: el conjunto de combinaciones <span class="math">ax + by</span> es cerrado bajo restas, así que su menor elemento positivo divide a todos los demás, en particular a <span class="math">a</span> y a <span class="math">b</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-bezout">Teorema 12.11</a></summary><p>Sea <span class="math">S = \{ax + by : x, y \in \mathbb{Z},\ ax + by &gt; 0\}</span>. No es vacío (contiene a <span class="math">a^2 + b^2 &gt; 0</span>), así que tiene un mínimo <span class="math">d = ax_0 + by_0</span>. Dividimos <span class="math">a</span> por <span class="math">d</span>: <span class="math">a = qd + r</span> con <span class="math">0 \le r &lt; d</span>. Entonces <span class="math">r = a - qd = a(1 - qx_0) + b(-qy_0)</span> es una combinación de <span class="math">a</span> y <span class="math">b</span>; si fuera positiva estaría en <span class="math">S</span> y sería menor que <span class="math">d</span>. Luego <span class="math">r = 0</span> y <span class="math">d \mid a</span>. Igual, <span class="math">d \mid b</span>. Así <span class="math">d</span> es un divisor común y <span class="math">d \le \gcd(a, b)</span>. Por otro lado, <span class="math">\gcd(a, b)</span> divide a <span class="math">a</span> y a <span class="math">b</span>, así que divide a <span class="math">ax_0 + by_0 = d</span>, y entonces <span class="math">\gcd(a, b) \le d</span>. Luego <span class="math">d = \gcd(a, b)</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La demostración no dice cómo encontrar <span class="math">x</span> e <span class="math">y</span>. El <b>algoritmo de Euclides extendido</b> (<i>extended Euclidean algorithm</i>) los calcula mientras divide: lleva, junto a cada resto <span class="math">r_i</span>, dos coeficientes <span class="math">s_i, t_i</span> con <span class="math">r_i = a s_i + b t_i</span>. Empieza con <span class="math">(s_0, t_0) = (1, 0)</span> y <span class="math">(s_1, t_1) = (0, 1)</span>, y repite con los coeficientes la misma cuenta que con los restos:</p><div class="math-display">r_{i+1} = r_{i-1} - q_i r_i, \quad s_{i+1} = s_{i-1} - q_i s_i, \quad t_{i+1} = t_{i-1} - q_i t_i.</div><p>Si <span class="math">r_i = a s_i + b t_i</span> vale para dos filas seguidas, vale para la siguiente, porque las tres columnas se combinan igual: es una inducción de dos pasos. Cuando el resto llega a cero, la fila anterior trae <span class="math">\gcd(a, b) = a s_n + b t_n</span>.</p><div class="tbl"><table><thead><tr><th><span class="math">i</span></th><th><span class="math">r_i</span></th><th><span class="math">q_i</span></th><th><span class="math">s_i</span></th><th><span class="math">t_i</span></th><th>comprobación</th></tr></thead><tbody><tr><td>0</td><td>1.071</td><td></td><td>1</td><td>0</td><td>1.071 · 1 + 462 · 0</td></tr><tr><td>1</td><td>462</td><td>2</td><td>0</td><td>1</td><td>1.071 · 0 + 462 · 1</td></tr><tr><td>2</td><td>147</td><td>3</td><td>1</td><td>−2</td><td>1.071 − 924</td></tr><tr><td>3</td><td>21</td><td>7</td><td>−3</td><td>7</td><td>−3.213 + 3.234</td></tr><tr><td>4</td><td>0</td><td></td><td></td><td></td><td></td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 324" style="min-width:660px" role="img" aria-label="Diagrama de flujo del algoritmo de Euclides extendido: se inicia con las filas (a, 1, 0) y (b, 0, 1), se calcula el cociente de los restos, se forma la fila nueva restando q veces la de abajo a la de arriba en las tres columnas y se repite mientras el resto no sea cero. Al terminar, la fila anterior da el máximo común divisor como a·s + b·t. A la izquierda, el invariante r = a·s + b·t y el ejemplo 21 = 1.071·(−3) + 462·7.">
+<defs><marker id="c12d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c12d5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c12d5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">EUCLIDES EXTENDIDO: LA MISMA RESTA EN TRES COLUMNAS</text>
+<rect x="20" y="44" width="220" height="74" rx="10" class="c-red"/>
+<text x="32" y="68" class="t t-b k-red">Inicio: dos filas</text>
+<text x="32" y="90" class="t t-s t-mono">(r, s, t) = (a, 1, 0)</text>
+<text x="32" y="108" class="t t-s t-mono">(r, s, t) = (b, 0, 1)</text>
+<path d="M240 81L276 81" class="ln" marker-end="url(#c12d5-muted)" style="stroke-width:1.8"/>
+<rect x="280" y="44" width="260" height="74" rx="10" class="c-tra"/>
+<text x="292" y="68" class="t t-b k-tra">Cociente</text>
+<text x="292" y="90" class="t t-s">q = ⌊ r de arriba / r de abajo ⌋</text>
+<text x="292" y="108" class="t t-s t-m">(la división del algoritmo)</text>
+<path d="M540 81L576 81" class="ln" marker-end="url(#c12d5-muted)" style="stroke-width:1.8"/>
+<rect x="580" y="44" width="300" height="74" rx="10" class="c-fis"/>
+<text x="592" y="68" class="t t-b k-fis">Fila nueva</text>
+<text x="592" y="90" class="t t-s t-mono">nueva = arriba − q · abajo</text>
+<text x="592" y="108" class="t t-s">en r, en s y en t a la vez</text>
+<path d="M730 150L800 182L730 214L660 182Z" class="c-apl"/>
+<text x="730" y="186" class="t t-s t-b k-apl" text-anchor="middle">¿r nuevo = 0?</text>
+<path d="M730 118L730 148" class="ln" marker-end="url(#c12d5-muted)"/>
+<path d="M660 182H420V122" class="ln" marker-end="url(#c12d5-muted)"/>
+<text x="540" y="176" class="t t-s t-m" text-anchor="middle">no: baja una fila y repite</text>
+<path d="M800 182L800 182" class="ln"/>
+<path d="M730 214V246" class="ln" marker-end="url(#c12d5-enl)"/>
+<text x="742" y="236" class="t t-s k-enl t-b">sí</text>
+<rect x="500" y="250" width="380" height="60" rx="10" class="c-enl"/>
+<text x="512" y="274" class="t t-b k-enl">Fin: la fila anterior trae</text>
+<text x="512" y="296" class="t t-s t-mono">gcd(a, b) = a·s + b·t  (Bézout)</text>
+<rect x="20" y="140" width="330" height="170" rx="8" class="caja"/>
+<text x="36" y="164" class="t t-xs t-b t-m">INVARIANTE (POR INDUCCIÓN)</text>
+<text x="36" y="190" class="t t-s t-b">cada fila cumple r = a·s + b·t</text>
+<text x="36" y="214" class="t t-s">si dos filas lo cumplen, su</text>
+<text x="36" y="232" class="t t-s">combinación «arriba − q·abajo»</text>
+<text x="36" y="250" class="t t-s">también, porque las tres columnas</text>
+<text x="36" y="268" class="t t-s">se combinan igual</text>
+<text x="36" y="294" class="t t-s t-mono">a = 1.071, b = 462 → 21 = 1.071·(−3) + 462·7</text>
+</svg></div><figcaption><b>El algoritmo de Euclides extendido.</b> Se arranca con dos filas, <span class="math">(a, 1, 0)</span> y <span class="math">(b, 0, 1)</span>. En cada vuelta se calcula el cociente de los dos restos de arriba y se resta esa cantidad de veces la fila de abajo a la de arriba, en las tres columnas a la vez. Cuando el resto nuevo es 0, la fila anterior trae el máximo común divisor y los coeficientes de Bézout. A la izquierda, el invariante que lo hace correcto: cada fila cumple <span class="math">r = as + bt</span>.</figcaption></figure><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Euclides extendido paso a paso: escribe dos números y mira la tabla de cocientes y los coeficientes de Bézout</h3></div><p class="hint">Empieza con 1.071 y 462 y pulsa «Siguiente fila»: cada fila nueva es la de dos más arriba menos <span class="math">q</span> veces la de arriba. Mira cómo se cortan los cuadrados en el rectángulo, un color por división. Después prueba con dos números de Fibonacci seguidos, como 89 y 55, y compara el número de pasos con la cota de Lamé de la última sección.</p><style>
+[id="12-lab-2"] .c12l2-ent{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+[id="12-lab-2"] .c12l2-ent label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="12-lab-2"] .c12l2-ent input{width:8.5em;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 .95rem var(--f-mono)}
+[id="12-lab-2"] .c12l2-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="12-lab-2"] table{border-collapse:collapse;width:100%;font:500 .82rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="12-lab-2"] th,[id="12-lab-2"] td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;white-space:nowrap}
+[id="12-lab-2"] th{font:700 .72rem var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+[id="12-lab-2"] tr.c12l2-ult td{background:var(--accent-soft);font-weight:700}
+[id="12-lab-2"] tr.c12l2-gcd td{background:var(--good-soft);font-weight:700}
+[id="12-lab-2"] td.c12l2-chk{color:var(--muted);text-align:left}
+[id="12-lab-2"] canvas{width:100%;display:block;border-radius:8px}
+</style>
+<div class="c12l2-ent">
+  <label for="c12l2-a">a<input type="number" id="c12l2-a" value="1071" min="1" max="9999999"></label>
+  <label for="c12l2-b">b<input type="number" id="c12l2-b" value="462" min="1" max="9999999"></label>
+  <div class="btns">
+    <button type="button" id="c12l2-sig">Siguiente fila</button>
+    <button type="button" id="c12l2-todo">Todas las filas</button>
+  </div>
+</div>
+<div class="btns" role="group" aria-label="Ejemplos">
+  <button type="button" data-a="1071" data-b="462">La plaza: 1.071 y 462</button>
+  <button type="button" data-a="89" data-b="55">Fibonacci: 89 y 55</button>
+  <button type="button" data-a="252" data-b="198">252 y 198</button>
+  <button type="button" data-a="14" data-b="9">Recargas: 14 y 9</button>
+</div>
+<div class="c12l2-dos">
+  <div class="tbl"><table aria-label="Tabla de Euclides extendido"><thead><tr><th>i</th><th>r</th><th>q</th><th>s</th><th>t</th><th style="text-align:left">a·s + b·t</th></tr></thead><tbody id="c12l2-tb"></tbody></table></div>
+  <canvas id="c12l2-cv" aria-label="El rectángulo de a por b cubierto con cuadrados; cada color es un paso del algoritmo"></canvas>
+</div>
+<div class="readout texto" id="c12l2-out" aria-live="polite"></div></div><div class="prose"><p>Bézout tiene dos consecuencias que se usan todo el tiempo. La primera es el lema que da la otra demostración de la unicidad de la factorización.</p></div><div class="enunciado enunciado-corolario" id="cor-lema-euclides"><p class="enunciado-t"><b>Corolario 12.12</b> <span class="nombre">(lema de Euclides)</span></p><p>Si <span class="math">p</span> es primo y <span class="math">p \mid ab</span>, entonces <span class="math">p \mid a</span> o <span class="math">p \mid b</span>. Más en general, si <span class="math">n \mid ab</span> y <span class="math">\gcd(n, a) = 1</span>, entonces <span class="math">n \mid b</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cor-lema-euclides">Corolario 12.12</a></summary><p>Si <span class="math">\gcd(n, a) = 1</span>, por Bézout hay <span class="math">x, y</span> con <span class="math">nx + ay = 1</span>. Multiplicando por <span class="math">b</span>: <span class="math">b = nbx + aby</span>. <span class="math">n</span> divide a <span class="math">nbx</span> y, por hipótesis, a <span class="math">ab</span>; luego divide a <span class="math">b</span>. Para <span class="math">p</span> primo: si <span class="math">p \nmid a</span>, entonces <span class="math">\gcd(p, a) = 1</span>, porque los únicos divisores positivos de <span class="math">p</span> son 1 y <span class="math">p</span>, y por lo anterior <span class="math">p \mid b</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con el lema de Euclides, la unicidad de la factorización sale en dos líneas: si <span class="math">p_1 \cdots p_r = q_1 \cdots q_s</span>, el primo <span class="math">p_1</span> divide al producto de los <span class="math">q_j</span>, así que divide (y por ser primos, es igual) a alguno; se cancela y se sigue por inducción.</p><p>La segunda consecuencia resuelve las <b>ecuaciones diofánticas lineales</b> (<i>linear Diophantine equations</i>), <span class="math">ax + by = c</span> con incógnitas enteras.</p></div><div class="enunciado enunciado-teorema" id="teo-diofantica"><p class="enunciado-t"><b>Teorema 12.13</b> <span class="nombre">(ecuación diofántica lineal)</span></p><p>Sean <span class="math">a, b</span> no ambos nulos y <span class="math">d = \gcd(a, b)</span>. La ecuación <span class="math">ax + by = c</span> tiene soluciones enteras si y solo si <span class="math">d \mid c</span>. En ese caso, si <span class="math">(x_0, y_0)</span> es una solución, todas son</p><div class="math-display">x = x_0 + \frac{b}{d}\,k, \qquad y = y_0 - \frac{a}{d}\,k, \qquad k \in \mathbb{Z}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-diofantica">Teorema 12.13</a></summary><p>Si hay solución, <span class="math">d</span> divide a <span class="math">a</span> y a <span class="math">b</span>, así que divide a <span class="math">ax + by = c</span>. Si <span class="math">d \mid c</span>, con <span class="math">c = dm</span> y Bézout <span class="math">ax' + by' = d</span>, el par <span class="math">(mx', my')</span> es solución. Las fórmulas dan soluciones: <span class="math">a(x_0 + \tfrac{b}{d}k) + b(y_0 - \tfrac{a}{d}k) = ax_0 + by_0 = c</span>. Recíprocamente, si <span class="math">(x, y)</span> es otra solución, <span class="math">a(x - x_0) = b(y_0 - y)</span>; dividiendo por <span class="math">d</span>, <span class="math">\tfrac{a}{d}(x - x_0) = \tfrac{b}{d}(y_0 - y)</span>. Como <span class="math">\gcd(\tfrac{a}{d}, \tfrac{b}{d}) = 1</span>, el lema de Euclides da <span class="math">\tfrac{b}{d} \mid x - x_0</span>; escribiendo <span class="math">x - x_0 = \tfrac{b}{d}k</span> y despejando, <span class="math">y = y_0 - \tfrac{a}{d}k</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por ejemplo, ¿se puede recargar exactamente 100 en una tarjeta del metro con recargas de 14 y de 9? <span class="math">\gcd(14, 9) = 1</span>, que divide a 100. Euclides extendido da <span class="math">14 \cdot 2 + 9 \cdot (-3) = 1</span>, así que <span class="math">14 \cdot 200 + 9 \cdot (-300) = 100</span>, y todas las soluciones son <span class="math">x = 200 + 9k</span>, <span class="math">y = -300 - 14k</span>. Con <span class="math">k = -22</span> sale <span class="math">x = 2</span>, <span class="math">y = 8</span>: dos recargas de 14 y ocho de 9. En cambio, con recargas de 14 y de 21 es imposible, porque <span class="math">\gcd(14, 21) = 7</span> no divide a 100.</p></div><div class="caso"><b>Un caso real</b><p>En 2012, dos equipos de investigación descargaron millones de claves públicas RSA de servidores de Internet y les calcularon el máximo común divisor dos a dos. Una clave RSA contiene un número <span class="math">n = pq</span>, producto de dos primos secretos; si dos claves comparten un primo por error, <span class="math">\gcd(n_1, n_2)</span> lo revela al instante y las dos quedan rotas. El equipo de Nadia Heninger, Zakir Durumeric, Eric Wustrow y J. Alex Halderman encontró así las claves privadas del 0,50 % de los servidores TLS que examinaron. La causa era la poca aleatoriedad de equipos embebidos (<i>routers</i>, cortafuegos) que generaban sus primos justo después de encender, con el mismo estado inicial. Para no hacer billones de comparaciones usaron un <b>gcd por lotes</b> (<i>batch gcd</i>), que organiza los productos en un árbol. La lección: el algoritmo de Euclides es tan rápido que cualquier descuido al elegir primos se paga.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Euclides extendido, a mano y con la biblioteca</h3></div><p>Vas a programar Euclides extendido, comprobar Bézout y resolver la ecuación de las recargas. Usa la carpeta <code>discretas</code> con el entorno activado.</p><ol class="steps"><li><span>Guarda este programa como <code>euclides.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Euclides extendido: gcd(a, b) = a*s + b*t, y la ecuacion 14x + 9y = 100."""</span>
+<span class="ln">import math</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def euclides_ext(a, b):</span>
+<span class="ln">    """Devuelve (g, s, t) con g = gcd(a, b) = a*s + b*t, e imprime la tabla."""</span>
+<span class="ln">    r0, r1, s0, s1, t0, t1 = a, b, 1, 0, 0, 1</span>
+<span class="ln">    print(f"{'r':&gt;8} {'q':&gt;4} {'s':&gt;6} {'t':&gt;6}")</span>
+<span class="ln">    while r1 != 0:</span>
+<span class="ln">        q = r0 // r1</span>
+<span class="ln">        print(f"{r0:&gt;8} {q:&gt;4} {s0:&gt;6} {t0:&gt;6}")</span>
+<span class="ln">        r0, r1 = r1, r0 - q * r1</span>
+<span class="ln">        s0, s1 = s1, s0 - q * s1</span>
+<span class="ln">        t0, t1 = t1, t0 - q * t1</span>
+<span class="ln">    print(f"{r0:&gt;8} {'':&gt;4} {s0:&gt;6} {t0:&gt;6}")</span>
+<span class="ln">    return r0, s0, t0</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">g, s, t = euclides_ext(1071, 462)</span>
+<span class="ln">print(f"gcd = {g} = 1071*({s}) + 462*({t}) = {1071*s + 462*t};  math.gcd: {math.gcd(1071, 462)}")</span>
+<span class="ln">print("lcm(1071, 462) =", math.lcm(1071, 462))</span>
+<span class="ln"></span>
+<span class="ln">g, s, t = euclides_ext(14, 9)</span>
+<span class="ln">x0, y0 = s * 100 // g, t * 100 // g</span>
+<span class="ln">soluciones = [(x0 + 9 * k, y0 - 14 * k) for k in range(-40, 40)]</span>
+<span class="ln">print("Recargas no negativas de 14 y 9 que suman 100:", [p for p in soluciones if p[0] &gt;= 0 and p[1] &gt;= 0])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 26 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python euclides.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 euclides.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> la primera tabla es la del texto (1.071, 462, 147, 21) y termina con <span class="math">s = -3</span>, <span class="math">t = 7</span>; la comprobación da 21, igual que <code>math.gcd</code>. El mínimo común múltiplo es 1.071 · 462 / 21 = 23.562. Para las recargas, de las infinitas soluciones enteras solo una tiene las dos cantidades no negativas, <code>(2, 8)</code>. Cambia 100 por 30 y verás que no hay ninguna: con 14 y 9 el 30 no se alcanza, aunque el 32 sí (14 + 9 + 9).</p></div></section>
+<section><h2>Cuántos pasos da Euclides: el teorema de Lamé y Fibonacci</h2><div class="prose"><p>¿Cuántas divisiones hace Euclides? Con 1.071 y 462, tres. El peor caso aparece cuando todos los cocientes son 1, porque entonces los restos bajan lo más despacio posible, y eso ocurre con dos números de Fibonacci seguidos. Con 89 y 55: <span class="math">89 = 1 \cdot 55 + 34</span>, <span class="math">55 = 1 \cdot 34 + 21</span>, y así, bajando por toda la sucesión 34, 21, 13, 8, 5, 3, 2, 1 hasta <span class="math">2 = 2 \cdot 1 + 0</span>: nueve divisiones. Gabriel Lamé demostró en 1844 que nunca es peor que eso; se considera la primera aplicación práctica de los números de Fibonacci y uno de los primeros análisis de un algoritmo.</p><p>Usamos la sucesión de Fibonacci del capítulo 4, <span class="math">F_1 = F_2 = 1</span> y <span class="math">F_{k+2} = F_{k+1} + F_k</span>, y contamos como paso cada división del algoritmo (la última, la de resto 0, incluida).</p></div><div class="enunciado enunciado-teorema" id="teo-lame"><p class="enunciado-t"><b>Teorema 12.14</b> <span class="nombre">(Lamé, 1844)</span></p><p>Si <span class="math">a &gt; b \ge 1</span> y el algoritmo de Euclides aplicado a <span class="math">(a, b)</span> hace exactamente <span class="math">n</span> divisiones, entonces <span class="math">b \ge F_{n+1}</span> y <span class="math">a \ge F_{n+2}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#teo-lame">Teorema 12.14</a></summary><p>Por inducción sobre <span class="math">n</span>. Si <span class="math">n = 1</span>: <span class="math">b \ge 1 = F_2</span> y <span class="math">a &gt; b</span> da <span class="math">a \ge 2 = F_3</span>.</p><p>Sea <span class="math">n \ge 2</span> y supongamos el resultado para <span class="math">n - 1</span>. La primera división es <span class="math">a = qb + r</span>, y como el algoritmo sigue, <span class="math">r \ge 1</span>. Lo que queda es Euclides sobre <span class="math">(b, r)</span>, con <span class="math">b &gt; r \ge 1</span>, que hace <span class="math">n - 1</span> divisiones. Por hipótesis inductiva, <span class="math">r \ge F_n</span> y <span class="math">b \ge F_{n+1}</span>. Como <span class="math">q \ge 1</span>: <span class="math">a = qb + r \ge b + r \ge F_{n+1} + F_n = F_{n+2}</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="cor-lame"><p class="enunciado-t"><b>Corolario 12.15</b> <span class="nombre">(cota logarítmica)</span></p><p>El número de divisiones es menor que <span class="math">1 + \log_\varphi b</span>, con <span class="math">\varphi = \frac{1 + \sqrt 5}{2} \approx 1{,}618</span>, y no pasa de cinco veces el número de cifras decimales de <span class="math">b</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cor-lame">Corolario 12.15</a></summary><p>Primero, <span class="math">F_{k+1} \ge \varphi^{k-1}</span> para <span class="math">k \ge 1</span>, por inducción de dos pasos: <span class="math">F_2 = 1 = \varphi^0</span>, <span class="math">F_3 = 2 \ge \varphi</span>, y como <span class="math">\varphi^2 = \varphi + 1</span>, <span class="math">F_{k+2} = F_{k+1} + F_k \ge \varphi^{k-1} + \varphi^{k-2} = \varphi^{k-2}(\varphi + 1) = \varphi^{k}</span>. Con <a class="ref" href="#teo-lame">Teorema 12.14</a>, <span class="math">b \ge F_{n+1} \ge \varphi^{n-1}</span>, es decir <span class="math">n - 1 \le \log_\varphi b</span>. Si <span class="math">b</span> tiene <span class="math">d</span> cifras, <span class="math">b &lt; 10^d</span> y <span class="math">\log_{10} b &lt; d</span>; como <span class="math">\log_{10} \varphi \approx 0{,}209 &gt; 1/5</span>, queda <span class="math">n - 1 \le \log_{10} b / \log_{10} \varphi &lt; 5d</span>, y por ser enteros, <span class="math">n \le 5d</span>.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 372" style="min-width:660px" role="img" aria-label="Gráfico de barras: para cada b de 1 a 100, el máximo número de divisiones que hace Euclides con a mayor que b. Una línea escalonada morada marca la cota de Lamé, 1 más el logaritmo en base φ de b. Las barras más altas para su tamaño están en los números de Fibonacci 2, 3, 5, 8, 13, 21, 34, 55 y 89, marcados con rombos; con b = 55 se alcanzan 9 divisiones.">
+<text x="20" y="26" class="t t-xs t-b t-m">MÁXIMO DE DIVISIONES DE EUCLIDES SOBRE (a, b) CON a &gt; b, PARA b = 1 … 100</text>
+<path d="M56 318L866 318" class="ln" style="stroke-opacity:.35"/>
+<text x="50" y="322" class="t t-s t-mono" text-anchor="end">0</text>
+<path d="M56 274L866 274" class="ln" style="stroke-opacity:.35"/>
+<text x="50" y="278" class="t t-s t-mono" text-anchor="end">2</text>
+<path d="M56 230L866 230" class="ln" style="stroke-opacity:.35"/>
+<text x="50" y="234" class="t t-s t-mono" text-anchor="end">4</text>
+<path d="M56 186L866 186" class="ln" style="stroke-opacity:.35"/>
+<text x="50" y="190" class="t t-s t-mono" text-anchor="end">6</text>
+<path d="M56 142L866 142" class="ln" style="stroke-opacity:.35"/>
+<text x="50" y="146" class="t t-s t-mono" text-anchor="end">8</text>
+<path d="M56 98L866 98" class="ln" style="stroke-opacity:.35"/>
+<text x="50" y="102" class="t t-s t-mono" text-anchor="end">10</text>
+<rect x="61" y="296" width="6" height="22" rx="1" class="d-inet"/>
+<rect x="69" y="274" width="6" height="44" rx="1" class="d-inet"/>
+<rect x="77" y="252" width="6" height="66" rx="1" class="d-inet"/>
+<rect x="85" y="252" width="6" height="66" rx="1" class="d-inet"/>
+<rect x="93" y="230" width="6" height="88" rx="1" class="d-inet"/>
+<rect x="101" y="252" width="6" height="66" rx="1" class="d-inet"/>
+<rect x="109" y="230" width="6" height="88" rx="1" class="d-inet"/>
+<rect x="117" y="208" width="6" height="110" rx="1" class="d-inet"/>
+<rect x="125" y="230" width="6" height="88" rx="1" class="d-inet"/>
+<rect x="133" y="230" width="6" height="88" rx="1" class="d-inet"/>
+<rect x="141" y="208" width="6" height="110" rx="1" class="d-inet"/>
+<rect x="149" y="208" width="6" height="110" rx="1" class="d-inet"/>
+<rect x="157" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="165" y="208" width="6" height="110" rx="1" class="d-inet"/>
+<rect x="173" y="208" width="6" height="110" rx="1" class="d-inet"/>
+<rect x="181" y="208" width="6" height="110" rx="1" class="d-inet"/>
+<rect x="189" y="208" width="6" height="110" rx="1" class="d-inet"/>
+<rect x="197" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="205" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="213" y="208" width="6" height="110" rx="1" class="d-inet"/>
+<rect x="221" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="229" y="208" width="6" height="110" rx="1" class="d-inet"/>
+<rect x="237" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="245" y="208" width="6" height="110" rx="1" class="d-inet"/>
+<rect x="253" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="261" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="269" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="277" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="285" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="293" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="301" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="309" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="317" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="325" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="333" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="341" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="349" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="357" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="365" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="373" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="381" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="389" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="397" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="405" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="413" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="421" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="429" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="437" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="445" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="453" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="461" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="469" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="477" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="485" y="186" width="6" height="132" rx="1" class="d-inet"/>
+<rect x="493" y="120" width="6" height="198" rx="1" class="d-inet"/>
+<rect x="501" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="509" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="517" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="525" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="533" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="541" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="549" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="557" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="565" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="573" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="581" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="589" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="597" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="605" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="613" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="621" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="629" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="637" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="645" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="653" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="661" y="120" width="6" height="198" rx="1" class="d-inet"/>
+<rect x="669" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="677" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="685" y="120" width="6" height="198" rx="1" class="d-inet"/>
+<rect x="693" y="120" width="6" height="198" rx="1" class="d-inet"/>
+<rect x="701" y="120" width="6" height="198" rx="1" class="d-inet"/>
+<rect x="709" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="717" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="725" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="733" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="741" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="749" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="757" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="765" y="98" width="6" height="220" rx="1" class="d-inet"/>
+<rect x="773" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="781" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="789" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="797" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="805" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="813" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="821" y="164" width="6" height="154" rx="1" class="d-inet"/>
+<rect x="829" y="120" width="6" height="198" rx="1" class="d-inet"/>
+<rect x="837" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="845" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<rect x="853" y="142" width="6" height="176" rx="1" class="d-inet"/>
+<path d="M60.0 296.0L68.0 296.0L68.0 264.3L76.0 264.3L76.0 245.8L84.0 245.8L84.0 232.6L92.0 232.6L92.0 222.4L100.0 222.4L100.0 214.1L108.0 214.1L108.0 207.0L116.0 207.0L116.0 200.9L124.0 200.9L124.0 195.5L132.0 195.5L132.0 190.7L140.0 190.7L140.0 186.4L148.0 186.4L148.0 182.4L156.0 182.4L156.0 178.7L164.0 178.7L164.0 175.3L172.0 175.3L172.0 172.2L180.0 172.2L180.0 169.2L188.0 169.2L188.0 166.5L196.0 166.5L196.0 163.9L204.0 163.9L204.0 161.4L212.0 161.4L212.0 159.0L220.0 159.0L220.0 156.8L228.0 156.8L228.0 154.7L236.0 154.7L236.0 152.7L244.0 152.7L244.0 150.7L252.0 150.7L252.0 148.8L260.0 148.8L260.0 147.0L268.0 147.0L268.0 145.3L276.0 145.3L276.0 143.7L284.0 143.7L284.0 142.1L292.0 142.1L292.0 140.5L300.0 140.5L300.0 139.0L308.0 139.0L308.0 137.6L316.0 137.6L316.0 136.1L324.0 136.1L324.0 134.8L332.0 134.8L332.0 133.5L340.0 133.5L340.0 132.2L348.0 132.2L348.0 130.9L356.0 130.9L356.0 129.7L364.0 129.7L364.0 128.5L372.0 128.5L372.0 127.4L380.0 127.4L380.0 126.2L388.0 126.2L388.0 125.1L396.0 125.1L396.0 124.0L404.0 124.0L404.0 123.0L412.0 123.0L412.0 122.0L420.0 122.0L420.0 121.0L428.0 121.0L428.0 120.0L436.0 120.0L436.0 119.0L444.0 119.0L444.0 118.1L452.0 118.1L452.0 117.2L460.0 117.2L460.0 116.2L468.0 116.2L468.0 115.4L476.0 115.4L476.0 114.5L484.0 114.5L484.0 113.6L492.0 113.6L492.0 112.8L500.0 112.8L500.0 112.0L508.0 112.0L508.0 111.2L516.0 111.2L516.0 110.4L524.0 110.4L524.0 109.6L532.0 109.6L532.0 108.8L540.0 108.8L540.0 108.1L548.0 108.1L548.0 107.3L556.0 107.3L556.0 106.6L564.0 106.6L564.0 105.9L572.0 105.9L572.0 105.2L580.0 105.2L580.0 104.5L588.0 104.5L588.0 103.8L596.0 103.8L596.0 103.1L604.0 103.1L604.0 102.4L612.0 102.4L612.0 101.8L620.0 101.8L620.0 101.1L628.0 101.1L628.0 100.5L636.0 100.5L636.0 99.8L644.0 99.8L644.0 99.2L652.0 99.2L652.0 98.6L660.0 98.6L660.0 98.0L668.0 98.0L668.0 97.4L676.0 97.4L676.0 96.8L684.0 96.8L684.0 96.2L692.0 96.2L692.0 95.7L700.0 95.7L700.0 95.1L708.0 95.1L708.0 94.5L716.0 94.5L716.0 94.0L724.0 94.0L724.0 93.4L732.0 93.4L732.0 92.9L740.0 92.9L740.0 92.4L748.0 92.4L748.0 91.8L756.0 91.8L756.0 91.3L764.0 91.3L764.0 90.8L772.0 90.8L772.0 90.3L780.0 90.3L780.0 89.8L788.0 89.8L788.0 89.3L796.0 89.3L796.0 88.8L804.0 88.8L804.0 88.3L812.0 88.3L812.0 87.8L820.0 87.8L820.0 87.3L828.0 87.3L828.0 86.9L836.0 86.9L836.0 86.4L844.0 86.4L844.0 85.9L852.0 85.9L852.0 85.5L860.0 85.5" class="ln" style="stroke:var(--c-tra);stroke-width:2"/>
+<path d="M72.0 262.0l5 5l-5 5l-5 -5z" style="fill:var(--c-fis)"/>
+<text x="72" y="258" class="t t-s k-fis t-b" text-anchor="middle">2</text>
+<path d="M80.0 240.0l5 5l-5 5l-5 -5z" style="fill:var(--c-fis)"/>
+<text x="80" y="236" class="t t-s k-fis t-b" text-anchor="middle">3</text>
+<path d="M96.0 218.0l5 5l-5 5l-5 -5z" style="fill:var(--c-fis)"/>
+<text x="96" y="214" class="t t-s k-fis t-b" text-anchor="middle">5</text>
+<path d="M120.0 196.0l5 5l-5 5l-5 -5z" style="fill:var(--c-fis)"/>
+<text x="120" y="192" class="t t-s k-fis t-b" text-anchor="middle">8</text>
+<path d="M160.0 174.0l5 5l-5 5l-5 -5z" style="fill:var(--c-fis)"/>
+<text x="160" y="170" class="t t-s k-fis t-b" text-anchor="middle">13</text>
+<path d="M224.0 152.0l5 5l-5 5l-5 -5z" style="fill:var(--c-fis)"/>
+<text x="224" y="148" class="t t-s k-fis t-b" text-anchor="middle">21</text>
+<path d="M328.0 130.0l5 5l-5 5l-5 -5z" style="fill:var(--c-fis)"/>
+<text x="328" y="126" class="t t-s k-fis t-b" text-anchor="middle">34</text>
+<path d="M496.0 108.0l5 5l-5 5l-5 -5z" style="fill:var(--c-fis)"/>
+<text x="496" y="104" class="t t-s k-fis t-b" text-anchor="middle">55</text>
+<path d="M768.0 86.0l5 5l-5 5l-5 -5z" style="fill:var(--c-fis)"/>
+<text x="768" y="82" class="t t-s k-fis t-b" text-anchor="middle">89</text>
+<text x="64" y="336" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="136" y="336" class="t t-s t-mono" text-anchor="middle">10</text>
+<text x="216" y="336" class="t t-s t-mono" text-anchor="middle">20</text>
+<text x="296" y="336" class="t t-s t-mono" text-anchor="middle">30</text>
+<text x="376" y="336" class="t t-s t-mono" text-anchor="middle">40</text>
+<text x="456" y="336" class="t t-s t-mono" text-anchor="middle">50</text>
+<text x="536" y="336" class="t t-s t-mono" text-anchor="middle">60</text>
+<text x="616" y="336" class="t t-s t-mono" text-anchor="middle">70</text>
+<text x="696" y="336" class="t t-s t-mono" text-anchor="middle">80</text>
+<text x="776" y="336" class="t t-s t-mono" text-anchor="middle">90</text>
+<text x="856" y="336" class="t t-s t-mono" text-anchor="middle">100</text>
+<text x="460" y="356" class="t t-s t-m" text-anchor="middle">b (el menor de los dos números)</text>
+<text x="22" y="200" class="t t-s t-m" transform="rotate(-90 22 200)">divisiones</text>
+<rect x="60" y="36" width="14" height="12" rx="1" class="d-inet"/>
+<text x="82" y="47" class="t t-s">máximo real de divisiones</text>
+<path d="M260 43L284 43" class="ln" style="stroke:var(--c-tra);stroke-width:2"/>
+<text x="292" y="47" class="t t-s">cota de Lamé 1 + log_φ b</text>
+<path d="M475 37l5 5l-5 5l-5 -5z" style="fill:var(--c-fis)"/>
+<text x="488" y="47" class="t t-s">números de Fibonacci</text>
+</svg></div><figcaption><b>Pasos de Euclides frente a la cota de Lamé.</b> Para cada <span class="math">b</span> de 1 a 100, la barra gris es el máximo de divisiones que hace Euclides sobre <span class="math">(a, b)</span> con <span class="math">a &gt; b</span>; la escalera morada es la cota <span class="math">1 + \log_\varphi b</span>. Las barras suben un escalón justo en los números de Fibonacci (rombos ámbar: 2, 3, 5, 8, 13, 21, 34, 55, 89): el menor <span class="math">b</span> que obliga a hacer <span class="math">k</span> divisiones es <span class="math">F_{k+1}</span>, y el par peor es el Fibonacci siguiente.</figcaption></figure><div class="prose"><p>La consecuencia es lo que hace a Euclides indispensable: para números de 300 cifras, como los de una clave RSA, bastan menos de 1.500 divisiones, cuando probar divisores uno por uno exigiría más operaciones que átomos en el universo observable. El número de pasos crece como el <b>logaritmo</b> del número, es decir, como su cantidad de cifras. Los análisis de algoritmos en general, con su notación <span class="math">O</span>, están en <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>Euclides en cada conexión segura.</b> Cada vez que un navegador establece una conexión con una clave RSA, o que una biblioteca criptográfica como OpenSSL genera una, se calculan máximos comunes divisores e inversos con Euclides extendido sobre números de cientos de cifras. Python lo expone en <code>math.gcd</code>, <code>math.lcm</code> y <code>pow(a, -1, m)</code>; Java, en <code>BigInteger.gcd</code> y <code>modInverse</code>; GMP, la biblioteca de enteros grandes que usan Mathematica, SageMath y muchos otros, en <code>mpz_gcdext</code>. Para números enormes se usan variantes, como el algoritmo de Lehmer, que trabaja con las cifras más altas, o el binario de Stein, que solo divide por 2, pero todas descansan en el <a class="ref" href="#lema-euclides-paso">Lema 12.9</a> y su número de pasos está acotado como en Lamé.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio"><p class="enunciado-t"><b>Ejercicio 12.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">\gcd(252, 198)</span> con el algoritmo de Euclides y escribe el resultado como combinación de 252 y 198.</p></div><details class="pista"><summary>Pista</summary><p>Haz la tabla de Euclides extendido; los cocientes son 1, 3, 1 y 2.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">252 = 1 \cdot 198 + 54</span>, <span class="math">198 = 3 \cdot 54 + 36</span>, <span class="math">54 = 1 \cdot 36 + 18</span>, <span class="math">36 = 2 \cdot 18</span>. El máximo común divisor es 18, y <span class="math">18 = 4 \cdot 252 - 5 \cdot 198</span> (comprobación: <span class="math">1.008 - 990 = 18</span>).</p></details><div class="ejercicio"><p class="enunciado-t"><b>Ejercicio 12.2</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">\gcd(a, b) = 1</span>, <span class="math">a \mid c</span> y <span class="math">b \mid c</span>, entonces <span class="math">ab \mid c</span>.</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">c = ak</span> y usa el lema de Euclides con <span class="math">b \mid ak</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Como <span class="math">c = ak</span> y <span class="math">b \mid ak</span> con <span class="math">\gcd(b, a) = 1</span>, el lema de Euclides da <span class="math">b \mid k</span>, es decir <span class="math">k = bl</span>. Entonces <span class="math">c = abl</span>.</p></details><div class="ejercicio"><p class="enunciado-t"><b>Ejercicio 12.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\sqrt 2</span> es irracional usando el teorema fundamental de la aritmética.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">\sqrt 2 = m/n</span>, entonces <span class="math">2n^2 = m^2</span>. Cuenta cuántas veces aparece el primo 2 a cada lado.</p></details><details class="solucion"><summary>Solución</summary><p>De <span class="math">2n^2 = m^2</span>, en la factorización de <span class="math">m^2</span> el 2 aparece un número par de veces (el doble que en <span class="math">m</span>), y en la de <span class="math">2n^2</span>, un número impar (uno más que el doble del de <span class="math">n</span>). Por la unicidad de la factorización, eso es imposible.</p></details><div class="ejercicio"><p class="enunciado-t"><b>Ejercicio 12.4</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que dos números de Fibonacci seguidos son coprimos y que Euclides sobre <span class="math">(F_{n+2}, F_{n+1})</span> hace exactamente <span class="math">n</span> divisiones para <span class="math">n \ge 1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para <span class="math">n \ge 2</span>, <span class="math">F_{n+2} = 1 \cdot F_{n+1} + F_n</span> con <span class="math">F_n &lt; F_{n+1}</span>: el primer paso lleva al par anterior.</p></details><details class="solucion"><summary>Solución</summary><p>Por inducción. Para <span class="math">n = 1</span>, el par es <span class="math">(2, 1)</span> y basta una división: <span class="math">2 = 2 \cdot 1 + 0</span>. Para <span class="math">n \ge 2</span>, <span class="math">F_{n+1} &gt; F_n \ge 1</span>, así que la primera división es <span class="math">F_{n+2} = 1 \cdot F_{n+1} + F_n</span> y deja el par <span class="math">(F_{n+1}, F_n)</span>, que por hipótesis hace <span class="math">n - 1</span> divisiones más. En total, <span class="math">n</span>. Como el último resto no nulo es <span class="math">\gcd(2, 1) = 1</span>, los dos son coprimos.</p></details></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La división con resto es el punto de partida: todo entero se escribe como <span class="math">qb + r</span> con <span class="math">0 \le r &lt; b</span>, de una sola manera. Los primos son infinitos (Euclides) y se listan con la criba de Eratóstenes, que tacha múltiplos hasta <span class="math">\sqrt n</span>. Todo entero se factoriza en primos de una sola manera, pero encontrar esa factorización es difícil para números grandes. El máximo común divisor no la necesita: el algoritmo de Euclides lo calcula restando y dividiendo, el extendido lo escribe como combinación <span class="math">ax + by</span> (Bézout), y de ahí salen el lema de Euclides y las ecuaciones diofánticas. Lamé acota sus pasos con los números de Fibonacci: a lo sumo cinco por cifra. El máximo común divisor se calcula sin factorizar, en un número de pasos logarítmico.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuánto valen el cociente y el resto de dividir <span class="math">-23</span> entre <span class="math">4</span>?</summary><p><span class="math">-23 = (-6) \cdot 4 + 1</span>: cociente <span class="math">-6</span> y resto 1, porque el resto debe estar entre 0 y 3.</p></details><details><summary>¿Por qué la criba puede tachar los múltiplos de <span class="math">p</span> desde <span class="math">p^2</span>?</summary><p>Porque los múltiplos menores, <span class="math">kp</span> con <span class="math">k &lt; p</span>, tienen un factor primo menor que <span class="math">p</span> y ya fueron tachados.</p></details><details><summary>¿Es primo <span class="math">2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1</span>? ¿Contradice eso la demostración de Euclides?</summary><p>No es primo: 30.031 = 59 · 509. No la contradice, porque la demostración solo dice que tiene un factor primo fuera de la lista.</p></details><details><summary>¿Cuántos divisores positivos tiene 17.576.000 = 2⁶ · 5³ · 13³?</summary><p>(6 + 1)(3 + 1)(3 + 1) = 112.</p></details><details><summary>¿Tiene solución entera <span class="math">12x + 18y = 7</span>?</summary><p>No, porque <span class="math">\gcd(12, 18) = 6</span> no divide a 7.</p></details><details><summary>¿Qué pares de números hacen que Euclides dé el máximo de pasos para su tamaño?</summary><p>Dos números de Fibonacci seguidos: todos los cocientes son 1 y los restos bajan lo más lento posible.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el test de primalidad de Miller-Rabin y por qué es probabilístico?<small>Pista: busca «Miller-Rabin primality test witnesses».</small></li><li>¿Qué demostró en 2002 el algoritmo AKS sobre la primalidad?<small>Pista: busca «PRIMES is in P Agrawal Kayal Saxena».</small></li><li>¿Qué son los primos de Mersenne y por qué los récords de primos grandes suelen serlo?<small>Pista: busca «Lucas-Lehmer test GIMPS».</small></li><li>¿Cómo funciona el algoritmo binario del máximo común divisor de Stein y por qué conviene en hardware?<small>Pista: busca «binary GCD algorithm Stein 1967».</small></li><li>¿Qué es un dominio euclídeo y por qué en <span class="math">\mathbb{Z}[\sqrt{-5}]</span> falla la factorización única?<small>Pista: busca «Euclidean domain unique factorization domain Z[sqrt(-5)]».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://mathcs.clarku.edu/~djoyce/elements/bookVII/bookVII.html" target="_blank" rel="noopener">Elementos de Euclides, libro VII <small>las proposiciones 1 y 2 con el algoritmo, en la edición en línea de David Joyce, en inglés</small></a><a class="vid" href="https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html" target="_blank" rel="noopener">Elementos, libro IX, proposición 20 <small>la demostración original de que los primos son infinitos, en inglés</small></a><a class="vid" href="https://factorable.net/" target="_blank" rel="noopener">Mining Your Ps and Qs <small>el estudio de 2012 que rompió claves RSA con máximos comunes divisores, en inglés</small></a><a class="vid" href="https://courses.csail.mit.edu/6.042/spring18/mcs.pdf" target="_blank" rel="noopener">Mathematics for Computer Science <small>el libro libre de Lehman, Leighton y Meyer (MIT), capítulo de teoría de números, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="12-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const nIn=q('#c12l1-n'),velIn=q('#c12l1-vel'),rej=q('#c12l1-rej'),out=q('#c12l1-out');
+  const COLS=['--c-red','--c-apl','--c-enl','--c-tra','--c-fis','--d-casa','--d-sis'];
+  const nf=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  let n,tach,primos,p,celdas,timer=null,ultimo=[],terminado=false;
+  function reiniciar(){
+    parar();n=+nIn.value;q('#c12l1-nv').textContent=n;
+    tach=new Uint8Array(n+1);primos=[];p=1;ultimo=[];terminado=false;
+    rej.innerHTML='';celdas=[];
+    for(let i=2;i<=n;i++){const s=document.createElement('span');s.textContent=i;rej.appendChild(s);celdas[i]=s;}
+    pintar('Pulsa «Siguiente primo»: el primer número sin tachar es primo, y sus múltiplos se tachan.');
+  }
+  function siguiente(){
+    if(terminado)return false;
+    let k=p+1;while(k<=n&&tach[k])k++;
+    if(k>n){terminado=true;pintar(final());return false;}
+    p=k;primos.push(p);ultimo=[];
+    let msg;
+    if(p*p<=n){
+      for(let m=p*p;m<=n;m+=p)if(!tach[m]){tach[m]=1;ultimo.push(m);}
+      msg=`<b>p = ${p}</b> es primo. Se tachan sus múltiplos desde ${p}² = ${p*p}: ${ultimo.length} números nuevos (${ultimo.slice(0,8).join(', ')}${ultimo.length>8?', …':''}). Los múltiplos menores que ${p*p} ya estaban tachados por un primo más chico.`;
+    }else{
+      // ya no hay nada que tachar: todo lo que queda es primo
+      for(let i=p+1;i<=n;i++)if(!tach[i])primos.push(i);
+      terminado=true;
+      msg=`<b>p = ${p}</b> y ${p}² = ${p*p} &gt; ${n}: <span class="warn">ya no hay nada que tachar</span>. Todo compuesto m ≤ ${n} tiene un factor primo ≤ √${n} ≈ ${Math.sqrt(n).toFixed(2).replace('.',',')}, así que todos los números sin tachar son primos.<br>`+final(true);
+    }
+    pintar(msg);return !terminado;
+  }
+  function final(corto){
+    const pi=primos.length,ap=n/Math.log(n);
+    return (corto?'':'La criba terminó. ')+`<span class="big">π(${n}) = ${pi} primos</span> · aproximación n / ln n = ${ap.toFixed(1).replace('.',',')} · cociente π(n) ÷ (n / ln n) = ${(pi/ap).toFixed(3).replace('.',',')}. Se cribó solo con los primos ≤ √${n}: ${primos.filter(x=>x*x<=n).join(', ')}.`;
+  }
+  function pintar(msg){
+    const primSet=new Set(primos),ult=new Set(ultimo);
+    const col=getComputedStyle(document.documentElement).getPropertyValue(COLS[(primos.length-1+COLS.length)%COLS.length]).trim();
+    for(let i=2;i<=n;i++){const c=celdas[i];
+      c.className=(tach[i]?'tach':'')+(primSet.has(i)?' primo':'')+(i===p&&!terminado?' actual':'')+(ult.has(i)?' nuevo':'');
+      if(ult.has(i))c.style.setProperty('--c12l1-col',col);}
+    if(terminado){for(let i=2;i<=n;i++)if(!tach[i])celdas[i].classList.add('primo');}
+    const quedan=[];for(let i=2;i<=n;i++)if(!tach[i])quedan.push(i);
+    out.innerHTML=`<span>${msg}</span><span>Sin tachar: ${quedan.length} de ${n-1} · primos confirmados: ${terminado?quedan.length:primos.length}</span>`;
+    q('#c12l1-paso').disabled=terminado;
+  }
+  function parar(){if(timer){clearInterval(timer);timer=null;q('#c12l1-todo').textContent='Cribar hasta el final';}}
+  q('#c12l1-paso').addEventListener('click',()=>{parar();siguiente();});
+  q('#c12l1-todo').addEventListener('click',()=>{
+    if(timer){parar();return;}
+    if(terminado)reiniciar();
+    q('#c12l1-todo').textContent='Pausar';
+    const ms=[1200,800,500,280,120][+velIn.value-1];
+    timer=setInterval(()=>{if(!siguiente())parar();},ms);
+  });
+  q('#c12l1-rein').addEventListener('click',reiniciar);
+  nIn.addEventListener('input',reiniciar);
+  velIn.addEventListener('input',()=>{q('#c12l1-velv').textContent=velIn.value;});
+  reiniciar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="12-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  const L=window.Lab;
+  const nf=x=>(x<0?'−':'')+String(Math.abs(x)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const COLS=['--c-red','--c-tra','--c-enl','--c-fis','--c-apl','--d-casa','--d-sis'];
+  let filas=[],vis=2,A=1071,B=462;
+  function calcular(){
+    let a=Math.floor(Math.abs(+q('#c12l2-a').value||0)),b=Math.floor(Math.abs(+q('#c12l2-b').value||0));
+    a=Math.min(Math.max(a,1),9999999);b=Math.min(Math.max(b,1),9999999);q('#c12l2-a').value=a;q('#c12l2-b').value=b;
+    if(a<b){const t=a;a=b;b=t;}
+    A=a;B=b;
+    filas=[{r:a,s:1,t:0},{r:b,s:0,t:1}];
+    while(filas[filas.length-1].r!==0){
+      const f0=filas[filas.length-2],f1=filas[filas.length-1];
+      const qq=Math.floor(f0.r/f1.r);f1.q=qq;
+      filas.push({r:f0.r-qq*f1.r,s:f0.s-qq*f1.s,t:f0.t-qq*f1.t});
+    }
+    vis=2;dibujar();
+  }
+  function dibujar(){
+    const tb=q('#c12l2-tb');tb.innerHTML='';
+    const fin=filas.length;
+    for(let i=0;i<Math.min(vis,fin);i++){
+      const f=filas[i],tr=document.createElement('tr');
+      const esCero=f.r===0;
+      const qTxt=(f.q!==undefined&&i<vis-1)?nf(f.q):'';
+      tr.innerHTML=`<td>${i}</td><td>${nf(f.r)}</td><td>${qTxt}</td><td>${esCero?'':nf(f.s)}</td><td>${esCero?'':nf(f.t)}</td><td class="c12l2-chk">${esCero?'resto 0: fin':`${nf(A)}·(${nf(f.s)}) + ${nf(B)}·(${nf(f.t)}) = ${nf(A*f.s+B*f.t)}`}</td>`;
+      if(i===vis-1&&!esCero)tr.className='c12l2-ult';
+      if(vis>=fin&&i===fin-2)tr.className='c12l2-gcd';
+      tb.appendChild(tr);
+    }
+    redraw();
+    const out=q('#c12l2-out');
+    const pasos=fin-2; // divisiones
+    if(vis>=fin){
+      const g=filas[fin-2];
+      const d=String(B).length;
+      const phi=(1+Math.sqrt(5))/2,cota=1+Math.log(B)/Math.log(phi);
+      out.innerHTML=`<span class="big">gcd(${nf(A)}, ${nf(B)}) = ${nf(g.r)} = ${nf(A)}·(${nf(g.s)}) + ${nf(B)}·(${nf(g.t)})</span>`+
+        `<span>Divisiones: <b>${pasos}</b>. Cota de Lamé: menos de 1 + log<sub>φ</sub> b ≈ ${cota.toFixed(2).replace('.',',')}, y a lo sumo 5 × ${d} cifra${d>1?'s':''} = ${5*d}.</span>`+
+        `<span>${g.r===1?'a y b son coprimos: '+nf(B)+' tiene inverso módulo '+nf(A)+' (lo verás en el capítulo 13).':'Cada cuadrado del último color mide '+nf(g.r)+': es la baldosa más grande que cubre el rectángulo.'}</span>`;
+    }else{
+      const f0=filas[vis-2],f1=filas[vis-1];
+      const qq=Math.floor(f0.r/f1.r);
+      out.innerHTML=`<span>Próxima fila: q = ⌊${nf(f0.r)} / ${nf(f1.r)}⌋ = ${nf(qq)}. Se resta ${nf(qq)} veces la fila ${vis-1} a la fila ${vis-2}: r = ${nf(f0.r)} − ${nf(qq)}·${nf(f1.r)}, s = ${nf(f0.s)} − ${nf(qq)}·(${nf(f1.s)}), t = ${nf(f0.t)} − ${nf(qq)}·(${nf(f1.t)}).</span><span>Invariante: en cada fila, a·s + b·t = r.</span>`;
+    }
+    q('#c12l2-sig').disabled=vis>=fin;
+  }
+  const redraw=L.canvasWidget(q('#c12l2-cv'),w=>Math.min(0.75,Math.max(0.35,B/A+0.08)),(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const pad=10,esc=Math.min((w-2*pad)/A,(h-2*pad)/B);
+    const W=A*esc,H=B*esc,x0=(w-W)/2,y0=(h-H)/2;
+    ctx.strokeStyle=L.tok('--line');ctx.lineWidth=1;ctx.strokeRect(x0,y0,W,H);
+    // cortar cuadrados según las filas visibles
+    let x=x0,y=y0,ancho=A,alto=B,horiz=true;
+    const pasosVis=Math.max(0,vis-2);
+    for(let i=1;i<=pasosVis&&i<filas.length-1;i++){
+      const lado=filas[i].r,qq=filas[i].q;
+      if(lado===0||qq===undefined)break;
+      const col=L.tok(COLS[(i-1)%COLS.length]);
+      for(let k=0;k<qq;k++){
+        const sx=horiz?x+k*lado*esc:x,sy=horiz?y:y+k*lado*esc;
+        ctx.fillStyle=col;ctx.globalAlpha=.22;ctx.fillRect(sx,sy,lado*esc,lado*esc);
+        ctx.globalAlpha=1;ctx.strokeStyle=col;ctx.lineWidth=1.2;ctx.strokeRect(sx+.5,sy+.5,lado*esc-1,lado*esc-1);
+      }
+      if(lado*esc>26&&qq<=12){ctx.fillStyle=col;ctx.font='600 12px '+L.tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText(nf(lado),horiz?x+lado*esc/2:x+lado*esc/2,horiz?y+lado*esc/2:y+lado*esc/2);}
+      if(horiz){x+=qq*lado*esc;ancho=ancho-qq*lado;}else{y+=qq*lado*esc;alto=alto-qq*lado;}
+      // el rectángulo que sobra tiene lados (lado, resto)
+      horiz=!horiz;
+    }
+  });
+  q('#c12l2-sig').addEventListener('click',()=>{if(vis<filas.length){vis++;dibujar();}});
+  q('#c12l2-todo').addEventListener('click',()=>{vis=filas.length;dibujar();});
+  q('#c12l2-a').addEventListener('change',calcular);
+  q('#c12l2-b').addEventListener('change',calcular);
+  raiz.querySelectorAll('button[data-a]').forEach(bt=>bt.addEventListener('click',()=>{q('#c12l2-a').value=bt.dataset.a;q('#c12l2-b').value=bt.dataset.b;calcular();}));
+  calcular();
+})();
+</script>
+</body>
+</html>

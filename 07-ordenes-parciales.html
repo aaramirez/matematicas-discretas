@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Órdenes parciales · Matemáticas discretas · Matemáticas discretas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="ordenes-parciales">
+<header class="topbar"><a class="brand" href="index.html">Matemáticas <b>discretas</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 14</span><h1>Órdenes parciales y retículos</h1><p class="lede">Para pavimentar una avenida primero hay que excavar, pero el estudio de suelos y el aviso a los vecinos se pueden hacer en cualquier orden. Un orden parcial guarda exactamente eso: qué va antes de qué, y qué da igual. Este capítulo lo dibuja con diagramas de Hasse, encuentra todos los órdenes de trabajo válidos y cuenta cuántas cuadrillas hacen falta.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Órdenes parciales y totales: la divisibilidad y la inclusión</h2><div class="prose"><p>La Secretaría de Obras de Ciudad Ejemplo va a renovar la avenida Centro–Mirador, la de 2 km. En la misma zanja irán una tubería de agua nueva y un ducto para la fibra de Fibra Ejemplo, el operador de la ciudad. La lista de trabajos tiene diez obras, y algunas dependen de otras:</p><div class="tbl"><table><thead><tr><th>Código</th><th>Obra</th><th>Debe esperar a</th></tr></thead><tbody><tr><td>Es</td><td>Estudio de suelos</td><td>—</td></tr><tr><td>Av</td><td>Aviso a los vecinos</td><td>—</td></tr><tr><td>Ma</td><td>Compra de materiales</td><td>—</td></tr><tr><td>Ci</td><td>Cierre del tránsito</td><td>Av</td></tr><tr><td>Ex</td><td>Excavación de la zanja</td><td>Es, Ci</td></tr><tr><td>Ag</td><td>Tubería de agua</td><td>Ex, Ma</td></tr><tr><td>Fi</td><td>Ducto de fibra</td><td>Ex</td></tr><tr><td>Re</td><td>Relleno y compactación</td><td>Ag, Fi</td></tr><tr><td>Pa</td><td>Pavimento</td><td>Re</td></tr><tr><td>Se</td><td>Señalización y reapertura</td><td>Pa</td></tr></tbody></table></div><p>La relación «la obra <span class="math">x</span> tiene que estar terminada antes de empezar <span class="math">y</span>» no compara todo con todo: el estudio de suelos y el aviso a los vecinos no tienen orden entre sí. Esa es la diferencia entre un orden <b>parcial</b> y uno <b>total</b>, y el capítulo entero trabaja sobre esa diferencia.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en cómo te vistes por la mañana. Los calcetines van antes que los zapatos y la camisa antes que la corbata, pero entre los calcetines y la camisa no hay regla: cualquiera puede ir primero. Hay muchas formas correctas de vestirse, y todas respetan las mismas pocas reglas. Un orden parcial es la lista de esas reglas; cada forma correcta de vestirse es un orden total que las respeta.</p></div><div class="enunciado enunciado-definicion" id="ord-def-orden"><p class="enunciado-t"><b>Definición 7.1</b> <span class="nombre">(orden parcial)</span></p><p>Un <b>orden parcial</b> (<i>partial order</i>) sobre un conjunto <span class="math">P</span> es una relación <span class="math">\preceq</span> reflexiva, antisimétrica y transitiva. El par <span class="math">(P,\preceq)</span> es un <b>conjunto parcialmente ordenado</b> (<i>partially ordered set</i>, abreviado <i>poset</i>). Dos elementos son <b>comparables</b> si <span class="math">a\preceq b</span> o <span class="math">b\preceq a</span>; si no, son <b>incomparables</b>. Un orden en el que todo par es comparable se llama <b>orden total</b> (<i>total order</i>) o lineal.</p></div><div class="prose"><p>Escribimos <span class="math">a\prec b</span> cuando <span class="math">a\preceq b</span> y <span class="math">a\neq b</span>. La relación <span class="math">\prec</span> es el <b>orden estricto</b> asociado: irreflexiva y transitiva. Pasar de uno al otro es agregar o quitar la diagonal, y se usa el que convenga. Para las obras es más natural el estricto: <span class="math">\mathrm{Av}\prec\mathrm{Ci}</span>, «el aviso va antes que el cierre».</p></div><div class="enunciado enunciado-ejemplo" id="ord-ej-clasicos"><p class="enunciado-t"><b>Ejemplo 7.2</b> <span class="nombre">(tres órdenes clásicos)</span></p><ul><li><b>Divisibilidad.</b> Sobre los enteros positivos, <span class="math">a\mid b</span> («<span class="math">a</span> divide a <span class="math">b</span>») es reflexiva (<span class="math">a\mid a</span>), antisimétrica (si <span class="math">a\mid b</span> y <span class="math">b\mid a</span>, entonces <span class="math">a=b</span>, porque los dos son positivos) y transitiva (si <span class="math">b=ka</span> y <span class="math">c=mb</span>, entonces <span class="math">c=(km)a</span>). Es parcial: <span class="math">2</span> y <span class="math">3</span> son incomparables.</li><li><b>Inclusión.</b> Sobre los subconjuntos de un conjunto <span class="math">S</span>, <span class="math">A\subseteq B</span> es un orden parcial. Con <span class="math">S=\{\text{agua},\text{fibra},\text{gas}\}</span>, los servicios que se pueden tender en una zanja, <span class="math">\{\text{agua}\}</span> y <span class="math">\{\text{fibra}\}</span> son incomparables.</li><li><b>Orden lexicográfico.</b> Las placas de Ciudad Ejemplo se emiten en el orden del diccionario: <span class="math">\mathrm{AAA000}&lt;\mathrm{AAA001}&lt;\cdots&lt;\mathrm{AAA999}&lt;\mathrm{AAB000}&lt;\cdots</span>. Se compara la primera posición donde difieren. Es un orden total sobre las 17.576.000 placas, y es el que usa <code>sorted()</code> de Python para ordenar cadenas.</li></ul></div><div class="prose"><p>Un contraejemplo útil: «<span class="math">x</span> está a menos km que <span class="math">y</span> del Centro» no es antisimétrica si dos barrios están a la misma distancia, así que no es un orden parcial sobre los barrios. Para tener orden hay que comparar algo que no empate o aceptar empates como iguales.</p></div></section>
+<section><h2>Diagramas de Hasse</h2><div class="prose"><p>El dígrafo de un orden parcial tiene muchas flechas que no dicen nada nuevo: los lazos de la reflexividad y las flechas que la transitividad ya implica. Los divisores de 12 con la divisibilidad tienen 18 pares, pero basta con 7 flechas para reconstruirlos todos.</p></div><div class="enunciado enunciado-definicion" id="ord-def-cubre"><p class="enunciado-t"><b>Definición 7.3</b> <span class="nombre">(relación de cubrimiento)</span></p><p>Sea <span class="math">(P,\preceq)</span> un orden parcial. Decimos que <span class="math">b</span> <b>cubre</b> a <span class="math">a</span> (<i><span class="math">b</span> covers <span class="math">a</span></i>) si <span class="math">a\prec b</span> y no existe <span class="math">c</span> con <span class="math">a\prec c\prec b</span>. El <b>diagrama de Hasse</b> (<i>Hasse diagram</i>) dibuja cada elemento como un punto, con <span class="math">b</span> más arriba que <span class="math">a</span> si <span class="math">a\prec b</span>, y une con un segmento cada par en el que uno cubre al otro.</p></div><div class="prose"><p>Como «arriba» reemplaza a la punta de la flecha, el diagrama no lleva flechas. Lleva el nombre de Helmut Hasse, que los usó en la década de 1930, aunque ya aparecían en trabajos de fines del siglo XIX.</p></div><figure class="fig fig-comparacion" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:680px" role="img" aria-label="Los divisores de 12 con la divisibilidad en tres pasos: el dígrafo completo con lazos y flechas implicadas, el mismo sin lazos y con las flechas implicadas punteadas, y el diagrama de Hasse con solo siete segmentos">
+<defs><marker id="c7d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c7d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="15" y="15" width="280" height="350" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-red">DÍGRAFO COMPLETO: 18 PARES</text>
+<text x="30" y="350" class="t t-s t-m">6 lazos + 7 cubrimientos + 5 implicados</text>
+<line x1="169.6" y1="276.5" x2="141.6" y2="240.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<line x1="190.4" y1="276.5" x2="218.4" y2="240.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<line x1="119.6" y1="211.5" x2="91.6" y2="175.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<line x1="140.4" y1="211.5" x2="168.4" y2="175.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<line x1="219.6" y1="211.5" x2="191.6" y2="175.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<line x1="90.4" y1="146.5" x2="118.4" y2="110.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<line x1="169.6" y1="146.5" x2="141.6" y2="110.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<path d="M169.6 276.5Q102.0 225.0 91.6 175.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<path d="M180.0 273.0Q152.0 225.0 180.0 179.0" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<path d="M175.8 273.5Q127.0 192.5 134.7 113.4" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<path d="M130.0 208.0Q158.0 160.0 130.0 114.0" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<path d="M219.6 211.5Q208.0 160.0 141.6 110.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<circle cx="195" cy="275" r="9" class="ln s-red"/>
+<circle cx="145" cy="210" r="9" class="ln s-red"/>
+<circle cx="245" cy="210" r="9" class="ln s-red"/>
+<circle cx="95" cy="145" r="9" class="ln s-red"/>
+<circle cx="195" cy="145" r="9" class="ln s-red"/>
+<circle cx="145" cy="80" r="9" class="ln s-red"/>
+<circle cx="180" cy="290" r="17" class="c-red"/><text x="180" y="295" class="t t-b k-red" text-anchor="middle">1</text>
+<circle cx="130" cy="225" r="17" class="c-red"/><text x="130" y="230" class="t t-b k-red" text-anchor="middle">2</text>
+<circle cx="230" cy="225" r="17" class="c-red"/><text x="230" y="230" class="t t-b k-red" text-anchor="middle">3</text>
+<circle cx="80" cy="160" r="17" class="c-red"/><text x="80" y="165" class="t t-b k-red" text-anchor="middle">4</text>
+<circle cx="180" cy="160" r="17" class="c-red"/><text x="180" y="165" class="t t-b k-red" text-anchor="middle">6</text>
+<circle cx="130" cy="95" r="17" class="c-red"/><text x="130" y="100" class="t t-b k-red" text-anchor="middle">12</text>
+<rect x="310" y="15" width="280" height="350" rx="12" class="caja"/>
+<text x="325" y="40" class="t t-xs t-b k-red">SE QUITAN LAZOS Y ATAJOS</text>
+<text x="325" y="350" class="t t-s t-m">los atajos los da la transitividad</text>
+<line x1="464.6" y1="276.5" x2="436.6" y2="240.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<line x1="485.4" y1="276.5" x2="513.4" y2="240.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<line x1="414.6" y1="211.5" x2="386.6" y2="175.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<line x1="435.4" y1="211.5" x2="463.4" y2="175.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<line x1="514.6" y1="211.5" x2="486.6" y2="175.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<line x1="385.4" y1="146.5" x2="413.4" y2="110.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<line x1="464.6" y1="146.5" x2="436.6" y2="110.1" class="ln s-red" marker-end="url(#c7d1-a)"/>
+<path d="M464.6 276.5Q397.0 225.0 386.6 175.1" class="ln ln-d" marker-end="url(#c7d1-m)" style="opacity:.55"/>
+<path d="M475.0 273.0Q447.0 225.0 475.0 179.0" class="ln ln-d" marker-end="url(#c7d1-m)" style="opacity:.55"/>
+<path d="M470.8 273.5Q422.0 192.5 429.7 113.4" class="ln ln-d" marker-end="url(#c7d1-m)" style="opacity:.55"/>
+<path d="M425.0 208.0Q453.0 160.0 425.0 114.0" class="ln ln-d" marker-end="url(#c7d1-m)" style="opacity:.55"/>
+<path d="M514.6 211.5Q503.0 160.0 436.6 110.1" class="ln ln-d" marker-end="url(#c7d1-m)" style="opacity:.55"/>
+<circle cx="475" cy="290" r="17" class="c-red"/><text x="475" y="295" class="t t-b k-red" text-anchor="middle">1</text>
+<circle cx="425" cy="225" r="17" class="c-red"/><text x="425" y="230" class="t t-b k-red" text-anchor="middle">2</text>
+<circle cx="525" cy="225" r="17" class="c-red"/><text x="525" y="230" class="t t-b k-red" text-anchor="middle">3</text>
+<circle cx="375" cy="160" r="17" class="c-red"/><text x="375" y="165" class="t t-b k-red" text-anchor="middle">4</text>
+<circle cx="475" cy="160" r="17" class="c-red"/><text x="475" y="165" class="t t-b k-red" text-anchor="middle">6</text>
+<circle cx="425" cy="95" r="17" class="c-red"/><text x="425" y="100" class="t t-b k-red" text-anchor="middle">12</text>
+<rect x="605" y="15" width="280" height="350" rx="12" class="caja"/>
+<text x="620" y="40" class="t t-xs t-b k-red">DIAGRAMA DE HASSE</text>
+<text x="620" y="350" class="t t-s t-m">7 segmentos; «arriba» reemplaza a la flecha</text>
+<line x1="759.6" y1="276.5" x2="730.4" y2="238.5" class="ln s-red" style="stroke-width:2"/>
+<line x1="780.4" y1="276.5" x2="809.6" y2="238.5" class="ln s-red" style="stroke-width:2"/>
+<line x1="709.6" y1="211.5" x2="680.4" y2="173.5" class="ln s-red" style="stroke-width:2"/>
+<line x1="730.4" y1="211.5" x2="759.6" y2="173.5" class="ln s-red" style="stroke-width:2"/>
+<line x1="809.6" y1="211.5" x2="780.4" y2="173.5" class="ln s-red" style="stroke-width:2"/>
+<line x1="680.4" y1="146.5" x2="709.6" y2="108.5" class="ln s-red" style="stroke-width:2"/>
+<line x1="759.6" y1="146.5" x2="730.4" y2="108.5" class="ln s-red" style="stroke-width:2"/>
+<circle cx="770" cy="290" r="17" class="c-red"/><text x="770" y="295" class="t t-b k-red" text-anchor="middle">1</text>
+<circle cx="720" cy="225" r="17" class="c-red"/><text x="720" y="230" class="t t-b k-red" text-anchor="middle">2</text>
+<circle cx="820" cy="225" r="17" class="c-red"/><text x="820" y="230" class="t t-b k-red" text-anchor="middle">3</text>
+<circle cx="670" cy="160" r="17" class="c-red"/><text x="670" y="165" class="t t-b k-red" text-anchor="middle">4</text>
+<circle cx="770" cy="160" r="17" class="c-red"/><text x="770" y="165" class="t t-b k-red" text-anchor="middle">6</text>
+<circle cx="720" cy="95" r="17" class="c-red"/><text x="720" y="100" class="t t-b k-red" text-anchor="middle">12</text>
+</svg></div><figcaption><b>Del dígrafo al diagrama de Hasse.</b> Los divisores de 12 con la divisibilidad. A la izquierda, el dígrafo completo: 18 pares, con 6 lazos y varias flechas largas (de 1 a 12, de 2 a 12…) que la transitividad ya implica. Al centro, se quitan los lazos y las flechas implicadas. A la derecha, el diagrama de Hasse: los seis divisores por pisos según cuántos factores primos tienen, y solo 7 segmentos, los de cubrimiento.</figcaption></figure><div class="prose"><p>Que el diagrama alcance para reconstruir el orden es un teorema, y la finitud es esencial.</p></div><div class="enunciado enunciado-teorema" id="ord-hasse"><p class="enunciado-t"><b>Teorema 7.4</b> <span class="nombre">(el diagrama de Hasse determina el orden)</span></p><p>Sea <span class="math">P</span> un orden parcial finito y <span class="math">\lessdot</span> su relación de cubrimiento. Entonces <span class="math">\preceq</span> es la clausura reflexiva y transitiva de <span class="math">\lessdot</span>: <span class="math">a\prec b</span> si y solo si hay una cadena <span class="math">a=c_0\lessdot c_1\lessdot\cdots\lessdot c_k=b</span> con <span class="math">k\ge1</span>.</p></div><div class="prose"><p>La idea: entre <span class="math">a</span> y <span class="math">b</span> se van intercalando elementos mientras se pueda; como <span class="math">P</span> es finito, el proceso termina y deja una cadena de cubrimientos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#ord-hasse">Teorema 7.4</a></summary><p>Si hay una cadena de cubrimientos de <span class="math">a</span> a <span class="math">b</span>, cada paso es <span class="math">c_i\prec c_{i+1}</span> y, por transitividad, <span class="math">a\prec b</span>.</p><p>Recíprocamente, supongamos <span class="math">a\prec b</span> y tomemos una cadena <span class="math">a=c_0\prec c_1\prec\cdots\prec c_k=b</span> de largo <span class="math">k</span> máximo. Existe, porque los <span class="math">c_i</span> son distintos (si <span class="math">c_i=c_j</span> con <span class="math">i&lt;j</span>, la transitividad daría <span class="math">c_i\prec c_i</span>) y por eso <span class="math">k&lt;|P|</span>: los largos posibles están acotados. Si algún paso <span class="math">c_i\prec c_{i+1}</span> no fuera un cubrimiento, habría <span class="math">d</span> con <span class="math">c_i\prec d\prec c_{i+1}</span>, y metiendo <span class="math">d</span> obtendríamos una cadena de largo <span class="math">k+1</span>, contra la maximalidad. Así que todos los pasos son cubrimientos. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En un conjunto infinito puede fallar. En los racionales con el orden usual ningún número cubre a otro, porque entre dos racionales siempre hay un tercero: el diagrama de Hasse no tendría ningún segmento.</p></div><figure class="fig fig-comparacion" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:680px" role="img" aria-label="Dos diagramas de Hasse con forma de cubo: los ocho subconjuntos de agua, fibra y gas ordenados por inclusión, y los ocho divisores de 30 ordenados por divisibilidad, con la correspondencia agua 2, fibra 3 y gas 5">
+<rect x="15" y="15" width="420" height="370" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-tra">SUBCONJUNTOS DE {agua, fibra, gas} POR ⊆</text>
+<line x1="208.6" y1="285.4" x2="151.4" y2="234.6" class="ln s-tra" style="stroke-width:2"/>
+<line x1="225.0" y1="278.0" x2="225.0" y2="242.0" class="ln s-tra" style="stroke-width:2"/>
+<line x1="241.4" y1="285.4" x2="298.6" y2="234.6" class="ln s-tra" style="stroke-width:2"/>
+<line x1="135.0" y1="198.0" x2="135.0" y2="162.0" class="ln s-tra" style="stroke-width:2"/>
+<line x1="151.4" y1="205.4" x2="208.6" y2="154.6" class="ln s-tra" style="stroke-width:2"/>
+<line x1="208.6" y1="205.4" x2="151.4" y2="154.6" class="ln s-tra" style="stroke-width:2"/>
+<line x1="241.4" y1="205.4" x2="298.6" y2="154.6" class="ln s-tra" style="stroke-width:2"/>
+<line x1="298.6" y1="205.4" x2="241.4" y2="154.6" class="ln s-tra" style="stroke-width:2"/>
+<line x1="315.0" y1="198.0" x2="315.0" y2="162.0" class="ln s-tra" style="stroke-width:2"/>
+<line x1="151.4" y1="125.4" x2="208.6" y2="74.6" class="ln s-tra" style="stroke-width:2"/>
+<line x1="225.0" y1="118.0" x2="225.0" y2="82.0" class="ln s-tra" style="stroke-width:2"/>
+<line x1="298.6" y1="125.4" x2="241.4" y2="74.6" class="ln s-tra" style="stroke-width:2"/>
+<rect x="205.0" y="285" width="40" height="30" rx="15" class="c-tra"/><text x="225" y="305" class="t t-b t-mono k-tra" text-anchor="middle">∅</text>
+<rect x="115.0" y="205" width="40" height="30" rx="15" class="c-tra"/><text x="135" y="225" class="t t-b t-mono k-tra" text-anchor="middle">{a}</text>
+<rect x="205.0" y="205" width="40" height="30" rx="15" class="c-tra"/><text x="225" y="225" class="t t-b t-mono k-tra" text-anchor="middle">{f}</text>
+<rect x="295.0" y="205" width="40" height="30" rx="15" class="c-tra"/><text x="315" y="225" class="t t-b t-mono k-tra" text-anchor="middle">{g}</text>
+<rect x="109.0" y="125" width="52" height="30" rx="15" class="c-tra"/><text x="135" y="145" class="t t-b t-mono k-tra" text-anchor="middle">{a,f}</text>
+<rect x="199.0" y="125" width="52" height="30" rx="15" class="c-tra"/><text x="225" y="145" class="t t-b t-mono k-tra" text-anchor="middle">{a,g}</text>
+<rect x="289.0" y="125" width="52" height="30" rx="15" class="c-tra"/><text x="315" y="145" class="t t-b t-mono k-tra" text-anchor="middle">{f,g}</text>
+<rect x="199.0" y="45" width="52" height="30" rx="15" class="c-tra"/><text x="225" y="65" class="t t-b t-mono k-tra" text-anchor="middle">{a,f,g}</text>
+<rect x="465" y="15" width="420" height="370" rx="12" class="caja"/>
+<text x="480" y="40" class="t t-xs t-b k-enl">DIVISORES DE 30 POR DIVISIBILIDAD</text>
+<line x1="658.6" y1="285.4" x2="601.4" y2="234.6" class="ln s-enl" style="stroke-width:2"/>
+<line x1="675.0" y1="278.0" x2="675.0" y2="242.0" class="ln s-enl" style="stroke-width:2"/>
+<line x1="691.4" y1="285.4" x2="748.6" y2="234.6" class="ln s-enl" style="stroke-width:2"/>
+<line x1="585.0" y1="198.0" x2="585.0" y2="162.0" class="ln s-enl" style="stroke-width:2"/>
+<line x1="601.4" y1="205.4" x2="658.6" y2="154.6" class="ln s-enl" style="stroke-width:2"/>
+<line x1="658.6" y1="205.4" x2="601.4" y2="154.6" class="ln s-enl" style="stroke-width:2"/>
+<line x1="691.4" y1="205.4" x2="748.6" y2="154.6" class="ln s-enl" style="stroke-width:2"/>
+<line x1="748.6" y1="205.4" x2="691.4" y2="154.6" class="ln s-enl" style="stroke-width:2"/>
+<line x1="765.0" y1="198.0" x2="765.0" y2="162.0" class="ln s-enl" style="stroke-width:2"/>
+<line x1="601.4" y1="125.4" x2="658.6" y2="74.6" class="ln s-enl" style="stroke-width:2"/>
+<line x1="675.0" y1="118.0" x2="675.0" y2="82.0" class="ln s-enl" style="stroke-width:2"/>
+<line x1="748.6" y1="125.4" x2="691.4" y2="74.6" class="ln s-enl" style="stroke-width:2"/>
+<rect x="655.0" y="285" width="40" height="30" rx="15" class="c-enl"/><text x="675" y="305" class="t t-b t-mono k-enl" text-anchor="middle">1</text>
+<rect x="565.0" y="205" width="40" height="30" rx="15" class="c-enl"/><text x="585" y="225" class="t t-b t-mono k-enl" text-anchor="middle">2</text>
+<rect x="655.0" y="205" width="40" height="30" rx="15" class="c-enl"/><text x="675" y="225" class="t t-b t-mono k-enl" text-anchor="middle">3</text>
+<rect x="745.0" y="205" width="40" height="30" rx="15" class="c-enl"/><text x="765" y="225" class="t t-b t-mono k-enl" text-anchor="middle">5</text>
+<rect x="565.0" y="125" width="40" height="30" rx="15" class="c-enl"/><text x="585" y="145" class="t t-b t-mono k-enl" text-anchor="middle">6</text>
+<rect x="655.0" y="125" width="40" height="30" rx="15" class="c-enl"/><text x="675" y="145" class="t t-b t-mono k-enl" text-anchor="middle">10</text>
+<rect x="745.0" y="125" width="40" height="30" rx="15" class="c-enl"/><text x="765" y="145" class="t t-b t-mono k-enl" text-anchor="middle">15</text>
+<rect x="655.0" y="45" width="40" height="30" rx="15" class="c-enl"/><text x="675" y="65" class="t t-b t-mono k-enl" text-anchor="middle">30</text>
+<text x="30" y="365" class="t t-s t-m">a = agua, f = fibra, g = gas. Ocho subconjuntos en cuatro pisos.</text>
+<text x="480" y="365" class="t t-s t-m">30 = 2·3·5: agua ↔ 2, fibra ↔ 3, gas ↔ 5.</text>
+</svg></div><figcaption><b>Dos órdenes, el mismo dibujo.</b> A la izquierda, los subconjuntos de <span class="math">\{\text{agua},\text{fibra},\text{gas}\}</span> ordenados por inclusión: el vacío abajo, los tres conjuntos de un servicio en el primer piso, los tres de dos servicios en el segundo y el conjunto completo arriba. A la derecha, los divisores de 30 por divisibilidad: 1 abajo, después 2, 3 y 5, después 6, 10 y 15, y 30 arriba. Los dos diagramas son un cubo, y la correspondencia agua ↔ 2, fibra ↔ 3, gas ↔ 5 los hace coincidir punto por punto.</figcaption></figure><div class="prose"><p>Dos órdenes parciales con el mismo diagrama de Hasse, salvo el nombre de los puntos, son <b>isomorfos</b> (<i>isomorphic</i>): hay una biyección <span class="math">f</span> con <span class="math">a\preceq b\iff f(a)\preceq f(b)</span>. Los divisores de 30 y los subconjuntos de un conjunto de tres elementos lo son, porque <span class="math">30=2\cdot3\cdot5</span> y cada divisor de 30 es elegir qué primos lleva. Con 12 no pasa: <span class="math">12=2^2\cdot3</span> y el diagrama es una escalera de <span class="math">3\times2</span>, no un cubo. El laboratorio deja ver la forma para cada <span class="math">n</span>.</p></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El diagrama de Hasse de los divisores de n</h3></div><p class="hint">Elige <span class="math">n</span> y mira el diagrama de Hasse de sus divisores, con un piso por cada número de factores primos (contados con repetición). Toca dos divisores para ver su máximo común divisor y su mínimo común múltiplo, que son el punto más alto por debajo de los dos y el más bajo por encima. Prueba con 12, 30, 36, 60 y 64, y busca los <span class="math">n</span> cuyo diagrama es un cubo.</p><style>
+[id="07-lab-1"] svg{width:100%;height:auto;display:block;max-height:460px}
+[id="07-lab-1"] .c7l1-n{cursor:pointer}
+[id="07-lab-1"] .c7l1-n circle{fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2}
+[id="07-lab-1"] .c7l1-n text{fill:var(--c-red);font:700 13px var(--f-mono);text-anchor:middle;pointer-events:none}
+[id="07-lab-1"] .c7l1-n.sel circle{fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:3.5} [id="07-lab-1"] .c7l1-n.sel text{fill:var(--c-apl)}
+[id="07-lab-1"] .c7l1-n.gcd circle{fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:3.5} [id="07-lab-1"] .c7l1-n.gcd text{fill:var(--c-enl)}
+[id="07-lab-1"] .c7l1-n.lcm circle{fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:3.5} [id="07-lab-1"] .c7l1-n.lcm text{fill:var(--c-tra)}
+[id="07-lab-1"] .c7l1-n:focus{outline:none} [id="07-lab-1"] .c7l1-n:focus circle{stroke-dasharray:3 2}
+[id="07-lab-1"] line.c7l1-e{stroke:var(--muted);stroke-width:1.6}
+[id="07-lab-1"] text.c7l1-piso{fill:var(--muted);font:600 11px var(--f-mono)}
+[id="07-lab-1"] .c7l1-ley{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--muted);margin:4px 0}
+[id="07-lab-1"] .c7l1-ley i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px;border:2px solid}
+</style>
+<div class="opciones"><label>n<select id="c7l1-n">
+  <option>6</option><option>8</option><option selected>12</option><option>18</option><option>24</option><option>30</option><option>36</option><option>60</option><option>64</option><option>72</option><option>100</option><option>210</option>
+</select></label></div>
+<div class="btns"><button type="button" id="c7l1-lim">Borrar selección</button></div>
+<svg id="c7l1-g" viewBox="0 0 440 400" role="img" aria-label="Diagrama de Hasse de los divisores de n"></svg>
+<div class="c7l1-ley"><span><i style="border-color:var(--c-apl);background:var(--c-apl-s)"></i>los dos elegidos</span><span><i style="border-color:var(--c-enl);background:var(--c-enl-s)"></i>máximo común divisor (ínfimo)</span><span><i style="border-color:var(--c-tra);background:var(--c-tra-s)"></i>mínimo común múltiplo (supremo)</span></div>
+<div class="readout texto" id="c7l1-out" aria-live="polite"></div></div></section>
+<section><h2>Elementos maximales, mínimos y cotas</h2><div class="prose"><p>En el orden de las obras, la señalización y reapertura no tiene nada después: es la última. En cambio, al principio hay tres obras sin requisitos. Hace falta distinguir entre «nadie está por encima» y «está por encima de todos».</p></div><div class="enunciado enunciado-definicion" id="ord-def-extremos"><p class="enunciado-t"><b>Definición 7.5</b> <span class="nombre">(maximales, máximo y cotas)</span></p><p>Sea <span class="math">(P,\preceq)</span> un orden parcial y <span class="math">S\subseteq P</span>.</p><ul><li><span class="math">m\in S</span> es <b>maximal</b> en <span class="math">S</span> si no hay <span class="math">x\in S</span> con <span class="math">m\prec x</span>; es <b>minimal</b> si no hay <span class="math">x\in S</span> con <span class="math">x\prec m</span>.</li><li><span class="math">m\in S</span> es el <b>máximo</b> (<i>greatest element</i>) de <span class="math">S</span> si <span class="math">x\preceq m</span> para todo <span class="math">x\in S</span>; es el <b>mínimo</b> (<i>least element</i>) si <span class="math">m\preceq x</span> para todo <span class="math">x\in S</span>.</li><li><span class="math">u\in P</span> es una <b>cota superior</b> (<i>upper bound</i>) de <span class="math">S</span> si <span class="math">x\preceq u</span> para todo <span class="math">x\in S</span>, y una <b>cota inferior</b> (<i>lower bound</i>) si <span class="math">u\preceq x</span> para todo <span class="math">x\in S</span>.</li><li>El <b>supremo</b> <span class="math">\sup S</span> es la menor cota superior, si existe; el <b>ínfimo</b> <span class="math">\inf S</span> es la mayor cota inferior.</li></ul></div><div class="prose"><p>Un máximo es maximal, pero no al revés. En las obras, Es, Av y Ma son minimales y no hay mínimo: ninguna de las tres va antes que las otras dos. En los divisores de 12 sin el 12, es decir en <span class="math">\{1,2,3,4,6\}</span>, los maximales son 4 y 6, y no hay máximo. Si existe un máximo, es único: si <span class="math">m</span> y <span class="math">m'</span> lo son, <span class="math">m\preceq m'</span> y <span class="math">m'\preceq m</span>, y por antisimetría <span class="math">m=m'</span>.</p></div><figure class="fig fig-esquema" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:680px" role="img" aria-label="A la izquierda, el diagrama de Hasse de 1, 2, 3, 4 y 6 con la divisibilidad: 4 y 6 son maximales, no hay máximo y 1 es el mínimo. A la derecha, los divisores de 24 con el conjunto 4 y 6 marcado, sus cotas superiores 12 y 24 con supremo 12, y sus cotas inferiores 1 y 2 con ínfimo 2">
+<rect x="15" y="15" width="360" height="370" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-red">{1, 2, 3, 4, 6} CON LA DIVISIBILIDAD</text>
+<line x1="186.0" y1="285.6" x2="154.0" y2="234.4" class="ln" style="stroke-width:2"/>
+<line x1="204.0" y1="285.6" x2="236.0" y2="234.4" class="ln" style="stroke-width:2"/>
+<line x1="136.7" y1="205.1" x2="103.3" y2="144.9" class="ln" style="stroke-width:2"/>
+<line x1="153.3" y1="205.1" x2="186.7" y2="144.9" class="ln" style="stroke-width:2"/>
+<line x1="236.7" y1="205.1" x2="203.3" y2="144.9" class="ln" style="stroke-width:2"/>
+<circle cx="195" cy="300" r="17" class="c-enl"/><text x="195" y="305" class="t t-b k-enl" text-anchor="middle">1</text>
+<circle cx="145" cy="220" r="17" class="c-red"/><text x="145" y="225" class="t t-b k-red" text-anchor="middle">2</text>
+<circle cx="245" cy="220" r="17" class="c-red"/><text x="245" y="225" class="t t-b k-red" text-anchor="middle">3</text>
+<circle cx="95" cy="130" r="17" class="c-apl"/><text x="95" y="135" class="t t-b k-apl" text-anchor="middle">4</text>
+<circle cx="195" cy="130" r="17" class="c-apl"/><text x="195" y="135" class="t t-b k-apl" text-anchor="middle">6</text>
+<text x="95" y="95" class="t t-s t-b k-apl" text-anchor="middle">maximal</text><text x="195" y="95" class="t t-s t-b k-apl" text-anchor="middle">maximal</text>
+<text x="230" y="305" class="t t-s t-b k-enl">mínimo: divide a todos</text>
+<text x="30" y="350" class="t t-s t-m">Nadie está encima de 4 ni de 6, pero no son</text>
+<text x="30" y="368" class="t t-s t-m">comparables: hay dos maximales y ningún máximo.</text>
+<rect x="390" y="15" width="495" height="370" rx="12" class="caja"/>
+<text x="405" y="40" class="t t-xs t-b k-red">S = {4, 6} DENTRO DE LOS DIVISORES DE 24</text>
+<line x1="626.5" y1="297.5" x2="658.5" y2="262.5" class="ln" style="stroke-width:2"/>
+<line x1="603.5" y1="297.5" x2="571.5" y2="262.5" class="ln" style="stroke-width:2"/>
+<line x1="658.5" y1="237.5" x2="626.5" y2="202.5" class="ln" style="stroke-width:2"/>
+<line x1="571.5" y1="237.5" x2="603.5" y2="202.5" class="ln" style="stroke-width:2"/>
+<line x1="548.5" y1="237.5" x2="516.5" y2="202.5" class="ln" style="stroke-width:2"/>
+<line x1="603.5" y1="177.5" x2="571.5" y2="142.5" class="ln" style="stroke-width:2"/>
+<line x1="516.5" y1="177.5" x2="548.5" y2="142.5" class="ln" style="stroke-width:2"/>
+<line x1="493.5" y1="177.5" x2="461.5" y2="142.5" class="ln" style="stroke-width:2"/>
+<line x1="548.5" y1="117.5" x2="516.5" y2="82.5" class="ln" style="stroke-width:2"/>
+<line x1="461.5" y1="117.5" x2="493.5" y2="82.5" class="ln" style="stroke-width:2"/>
+<circle cx="615" cy="310" r="17" class="c-enl"/><text x="615" y="315" class="t t-b k-enl" text-anchor="middle">1</text>
+<circle cx="670" cy="250" r="17" class="c-red"/><text x="670" y="255" class="t t-b k-red" text-anchor="middle">3</text>
+<circle cx="560" cy="250" r="17" class="c-enl"/><text x="560" y="255" class="t t-b k-enl" text-anchor="middle">2</text>
+<circle cx="615" cy="190" r="17" class="c-apl"/><text x="615" y="195" class="t t-b k-apl" text-anchor="middle">6</text>
+<circle cx="505" cy="190" r="17" class="c-apl"/><text x="505" y="195" class="t t-b k-apl" text-anchor="middle">4</text>
+<circle cx="560" cy="130" r="17" class="c-tra"/><text x="560" y="135" class="t t-b k-tra" text-anchor="middle">12</text>
+<circle cx="450" cy="130" r="17" class="c-red"/><text x="450" y="135" class="t t-b k-red" text-anchor="middle">8</text>
+<circle cx="505" cy="70" r="17" class="c-tra"/><text x="505" y="75" class="t t-b k-tra" text-anchor="middle">24</text>
+<text x="745" y="80" class="t t-s t-b k-tra">cotas superiores: 12, 24</text>
+<text x="745" y="100" class="t t-s t-b k-tra">supremo: 12</text>
+<text x="745" y="270" class="t t-s t-b k-enl">cotas inferiores: 1, 2</text>
+<text x="745" y="290" class="t t-s t-b k-enl">ínfimo: 2</text>
+<text x="745" y="185" class="t t-s t-b k-apl">S = {4, 6}</text>
+<text x="405" y="368" class="t t-s t-m">Supremo = mínimo común múltiplo; ínfimo = máximo común divisor.</text>
+</svg></div><figcaption><b>Maximal no es lo mismo que máximo.</b> El diagrama de Hasse de <span class="math">\{1,2,3,4,6\}</span> con la divisibilidad. 4 y 6 están arriba y nadie los supera, así que son maximales; pero 4 no divide a 6 ni 6 a 4, así que no hay máximo. 1 es mínimo: divide a todos. A la derecha, el conjunto <span class="math">S=\{4,6\}</span> dentro de los divisores de 24: sus cotas superiores son 12 y 24, y la menor, 12, es su supremo; sus cotas inferiores son 1 y 2, y la mayor, 2, es su ínfimo.</figcaption></figure><div class="enunciado enunciado-proposicion" id="ord-minimal-existe"><p class="enunciado-t"><b>Proposición 7.6</b> <span class="nombre">(todo orden finito tiene minimales)</span></p><p>Todo orden parcial finito y no vacío tiene al menos un elemento minimal y uno maximal.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#ord-minimal-existe">Proposición 7.6</a></summary><p>Tomemos cualquier <span class="math">a_0\in P</span>. Si no es minimal, hay <span class="math">a_1\prec a_0</span>; si <span class="math">a_1</span> no es minimal, hay <span class="math">a_2\prec a_1</span>, y así. Los <span class="math">a_i</span> son distintos entre sí, porque <span class="math">a_j\prec a_i</span> para <span class="math">j&gt;i</span> y un orden estricto es irreflexivo y transitivo. Como <span class="math">P</span> es finito, la sucesión se detiene en algún <span class="math">a_k</span>, que es minimal. Para el maximal se hace lo mismo subiendo. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En un conjunto infinito puede no haber minimales: los enteros con el orden usual no tienen ninguno. La proposición es pequeña, pero es el motor del resultado más útil del capítulo.</p></div><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cotas, supremo e ínfimo</h3></div><p class="hint">Elige un orden parcial y toca elementos para formar un subconjunto <span class="math">S</span>. El diagrama marca en un color las cotas superiores de <span class="math">S</span> y en otro las inferiores, y dice si hay supremo e ínfimo. Busca en el ejemplo sin retículo un par de elementos con dos cotas superiores mínimas y ninguna menor que las dos.</p><style>
+[id="07-lab-2"] svg{width:100%;height:auto;display:block;max-height:420px}
+[id="07-lab-2"] .c7l2-n{cursor:pointer}
+[id="07-lab-2"] .c7l2-n circle{fill:var(--card);stroke:var(--muted);stroke-width:2}
+[id="07-lab-2"] .c7l2-n text{fill:var(--ink);font:700 13px var(--f-mono);text-anchor:middle;pointer-events:none}
+[id="07-lab-2"] .c7l2-n.s circle{fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:3.5} [id="07-lab-2"] .c7l2-n.s text{fill:var(--c-apl)}
+[id="07-lab-2"] .c7l2-n.u circle{fill:var(--c-tra-s);stroke:var(--c-tra)} [id="07-lab-2"] .c7l2-n.u text{fill:var(--c-tra)}
+[id="07-lab-2"] .c7l2-n.l circle{fill:var(--c-enl-s);stroke:var(--c-enl)} [id="07-lab-2"] .c7l2-n.l text{fill:var(--c-enl)}
+[id="07-lab-2"] .c7l2-n.ext circle{stroke-width:5}
+[id="07-lab-2"] .c7l2-n:focus{outline:none} [id="07-lab-2"] .c7l2-n:focus circle{stroke-dasharray:3 2}
+[id="07-lab-2"] line.c7l2-e{stroke:var(--muted);stroke-width:1.6}
+[id="07-lab-2"] .c7l2-ley{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--muted);margin:4px 0}
+[id="07-lab-2"] .c7l2-ley i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px;border:2px solid}
+</style>
+<div class="opciones"><label>Orden<select id="c7l2-ej">
+  <option value="d24">Divisores de 24</option>
+  <option value="d30">Divisores de 30 (un cubo)</option>
+  <option value="n5">Pentágono N₅</option>
+  <option value="mar">Mariposa (no es retículo)</option>
+  <option value="obr">Las obras de la avenida</option>
+</select></label></div>
+<div class="btns"><button type="button" id="c7l2-lim">Vaciar S</button></div>
+<svg id="c7l2-g" viewBox="0 0 440 360" role="img" aria-label="Diagrama de Hasse con el subconjunto S, sus cotas, su supremo y su ínfimo"></svg>
+<div class="c7l2-ley"><span><i style="border-color:var(--c-apl);background:var(--c-apl-s)"></i>S</span><span><i style="border-color:var(--c-tra);background:var(--c-tra-s)"></i>cota superior</span><span><i style="border-color:var(--c-enl);background:var(--c-enl-s)"></i>cota inferior</span><span>borde grueso: supremo o ínfimo</span></div>
+<div class="readout texto" id="c7l2-out" aria-live="polite"></div></div></section>
+<section><h2>Orden topológico: las obras de la ciudad que dependen unas de otras</h2><div class="prose"><p>La cuadrilla de la avenida trabaja en una obra a la vez. Necesita una lista: una secuencia de las diez obras en la que cada una aparece después de todas las que debe esperar.</p></div><figure class="fig fig-esquema" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 435" style="min-width:700px" role="img" aria-label="Diagrama de las diez obras de la avenida Centro-Mirador de izquierda a derecha: estudio de suelos, aviso a vecinos y materiales al comienzo; el aviso lleva al cierre; estudio y cierre a la excavación; la excavación a la tubería de agua, que también espera los materiales, y al ducto de fibra; ambas al relleno, después pavimento y señalización. Debajo, un orden válido numerado del 1 al 10">
+<defs><marker id="c7d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="15" y="15" width="870" height="320" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-red">LAS OBRAS DE LA AVENIDA CENTRO–MIRADOR (UNA FLECHA: «VA ANTES QUE», SOLO LOS CUBRIMIENTOS)</text>
+<line x1="98.0" y1="165.0" x2="159.0" y2="165.0" class="ln" marker-end="url(#c7d4-a)"/>
+<line x1="98.0" y1="75.6" x2="279.1" y2="111.8" class="ln" marker-end="url(#c7d4-a)"/>
+<line x1="218.0" y1="154.0" x2="279.2" y2="130.1" class="ln" marker-end="url(#c7d4-a)"/>
+<line x1="336.3" y1="136.0" x2="401.2" y2="180.3" class="ln" marker-end="url(#c7d4-a)"/>
+<line x1="98.0" y1="255.3" x2="399.0" y2="205.2" class="ln" marker-end="url(#c7d4-a)"/>
+<line x1="338.0" y1="106.8" x2="399.2" y2="82.3" class="ln" marker-end="url(#c7d4-a)"/>
+<line x1="458.0" y1="184.8" x2="519.4" y2="151.6" class="ln" marker-end="url(#c7d4-a)"/>
+<line x1="458.0" y1="85.2" x2="519.4" y2="118.4" class="ln" marker-end="url(#c7d4-a)"/>
+<line x1="578.0" y1="135.0" x2="639.0" y2="135.0" class="ln" marker-end="url(#c7d4-a)"/>
+<line x1="698.0" y1="135.0" x2="759.0" y2="135.0" class="ln" marker-end="url(#c7d4-a)"/>
+<rect x="42" y="52" width="56" height="36" rx="10" class="c-red"/><text x="70" y="76" class="t t-b t-mono k-red" text-anchor="middle">Es</text><text x="70" y="104" class="t t-xs t-m" text-anchor="middle">Estudio de suelos</text>
+<rect x="42" y="147" width="56" height="36" rx="10" class="c-red"/><text x="70" y="171" class="t t-b t-mono k-red" text-anchor="middle">Av</text><text x="70" y="199" class="t t-xs t-m" text-anchor="middle">Aviso a vecinos</text>
+<rect x="42" y="242" width="56" height="36" rx="10" class="c-red"/><text x="70" y="266" class="t t-b t-mono k-red" text-anchor="middle">Ma</text><text x="70" y="294" class="t t-xs t-m" text-anchor="middle">Materiales</text>
+<rect x="162" y="147" width="56" height="36" rx="10" class="c-red"/><text x="190" y="171" class="t t-b t-mono k-red" text-anchor="middle">Ci</text><text x="190" y="199" class="t t-xs t-m" text-anchor="middle">Cierre</text>
+<rect x="282" y="100" width="56" height="36" rx="10" class="c-red"/><text x="310" y="124" class="t t-b t-mono k-red" text-anchor="middle">Ex</text><text x="310" y="152" class="t t-xs t-m" text-anchor="middle">Excavación</text>
+<rect x="402" y="182" width="56" height="36" rx="10" class="c-red"/><text x="430" y="206" class="t t-b t-mono k-red" text-anchor="middle">Ag</text><text x="430" y="234" class="t t-xs t-m" text-anchor="middle">Tubería de agua</text>
+<rect x="402" y="52" width="56" height="36" rx="10" class="c-red"/><text x="430" y="76" class="t t-b t-mono k-red" text-anchor="middle">Fi</text><text x="430" y="104" class="t t-xs t-m" text-anchor="middle">Ducto de fibra</text>
+<rect x="522" y="117" width="56" height="36" rx="10" class="c-red"/><text x="550" y="141" class="t t-b t-mono k-red" text-anchor="middle">Re</text><text x="550" y="169" class="t t-xs t-m" text-anchor="middle">Relleno</text>
+<rect x="642" y="117" width="56" height="36" rx="10" class="c-red"/><text x="670" y="141" class="t t-b t-mono k-red" text-anchor="middle">Pa</text><text x="670" y="169" class="t t-xs t-m" text-anchor="middle">Pavimento</text>
+<rect x="762" y="117" width="56" height="36" rx="10" class="c-red"/><text x="790" y="141" class="t t-b t-mono k-red" text-anchor="middle">Se</text><text x="790" y="169" class="t t-xs t-m" text-anchor="middle">Señalización</text>
+<text x="30" y="370" class="t t-xs t-b k-red">UN ORDEN VÁLIDO (UNA DE LAS 33 EXTENSIONES LINEALES)</text>
+<rect x="30" y="385" width="75" height="34" rx="8" class="caja"/><text x="44" y="407" class="t t-s t-m">1.</text><text x="76" y="407" class="t t-b t-mono k-red" text-anchor="middle">Es</text>
+<rect x="115" y="385" width="75" height="34" rx="8" class="caja"/><text x="129" y="407" class="t t-s t-m">2.</text><text x="161" y="407" class="t t-b t-mono k-red" text-anchor="middle">Av</text>
+<rect x="200" y="385" width="75" height="34" rx="8" class="caja"/><text x="214" y="407" class="t t-s t-m">3.</text><text x="246" y="407" class="t t-b t-mono k-red" text-anchor="middle">Ma</text>
+<rect x="285" y="385" width="75" height="34" rx="8" class="caja"/><text x="299" y="407" class="t t-s t-m">4.</text><text x="331" y="407" class="t t-b t-mono k-red" text-anchor="middle">Ci</text>
+<rect x="370" y="385" width="75" height="34" rx="8" class="caja"/><text x="384" y="407" class="t t-s t-m">5.</text><text x="416" y="407" class="t t-b t-mono k-red" text-anchor="middle">Ex</text>
+<rect x="455" y="385" width="75" height="34" rx="8" class="caja"/><text x="469" y="407" class="t t-s t-m">6.</text><text x="501" y="407" class="t t-b t-mono k-red" text-anchor="middle">Ag</text>
+<rect x="540" y="385" width="75" height="34" rx="8" class="caja"/><text x="554" y="407" class="t t-s t-m">7.</text><text x="586" y="407" class="t t-b t-mono k-red" text-anchor="middle">Fi</text>
+<rect x="625" y="385" width="75" height="34" rx="8" class="caja"/><text x="639" y="407" class="t t-s t-m">8.</text><text x="671" y="407" class="t t-b t-mono k-red" text-anchor="middle">Re</text>
+<rect x="710" y="385" width="75" height="34" rx="8" class="caja"/><text x="724" y="407" class="t t-s t-m">9.</text><text x="756" y="407" class="t t-b t-mono k-red" text-anchor="middle">Pa</text>
+<rect x="795" y="385" width="75" height="34" rx="8" class="caja"/><text x="809" y="407" class="t t-s t-m">10.</text><text x="841" y="407" class="t t-b t-mono k-red" text-anchor="middle">Se</text>
+</svg></div><figcaption><b>Las obras de la avenida Centro–Mirador como orden parcial.</b> Las diez obras en su diagrama de Hasse, de izquierda a derecha en lugar de abajo arriba: Estudio de suelos, Aviso a los vecinos y Compra de materiales al comienzo; el aviso lleva al cierre del tránsito; estudio y cierre llevan a la excavación; la excavación se abre en tubería de agua y ducto de fibra (la tubería también espera a los materiales); las dos se juntan en el relleno, y siguen pavimento y señalización. Debajo, un orden válido como lista numerada.</figcaption></figure><div class="enunciado enunciado-definicion" id="ord-def-extension"><p class="enunciado-t"><b>Definición 7.7</b> <span class="nombre">(extensión lineal)</span></p><p>Una <b>extensión lineal</b> (<i>linear extension</i>) de un orden parcial <span class="math">(P,\preceq)</span> es un orden total <span class="math">\le</span> sobre <span class="math">P</span> compatible con él: si <span class="math">a\preceq b</span>, entonces <span class="math">a\le b</span>. Si <span class="math">P</span> es finito, una extensión lineal es una lista de todos sus elementos en la que cada uno aparece después de todos los que tiene por debajo, y se llama también <b>orden topológico</b> (<i>topological order</i>).</p></div><div class="enunciado enunciado-teorema" id="ord-extension"><p class="enunciado-t"><b>Teorema 7.8</b> <span class="nombre">(todo orden finito tiene una extensión lineal)</span></p><p>Todo orden parcial finito tiene al menos una extensión lineal.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#ord-extension">Teorema 7.8</a></summary><p>Por inducción sobre <span class="math">n=|P|</span>. Si <span class="math">n=0</span>, la lista vacía sirve. Si <span class="math">n\ge1</span>, por <a class="ref" href="#ord-minimal-existe">Proposición 7.6</a> hay un elemento minimal <span class="math">m</span>. El conjunto <span class="math">P\setminus\{m\}</span>, con el orden restringido, es un orden parcial con <span class="math">n-1</span> elementos, y por hipótesis inductiva tiene una extensión lineal <span class="math">x_1,\dots,x_{n-1}</span>. La lista <span class="math">m,x_1,\dots,x_{n-1}</span> es una extensión lineal de <span class="math">P</span>: entre dos elementos de <span class="math">P\setminus\{m\}</span> respeta el orden por hipótesis, y si <span class="math">a\preceq m</span>, entonces <span class="math">a=m</span> por ser <span class="math">m</span> minimal, así que nadie debería ir antes que <span class="math">m</span>. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para conjuntos infinitos vale lo mismo (teorema de Szpilrajn, 1930), pero la demostración necesita el lema de Zorn. La demostración por inducción es, además, un algoritmo: sacar un elemento minimal, ponerlo en la lista y repetir. Arthur Kahn lo publicó en 1962 para ordenar las tareas de grandes proyectos, y es la versión que se usa todavía.</p></div><figure class="fig fig-flujo" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:700px" role="img" aria-label="Diagrama de flujo del algoritmo de Kahn: contar cuántas obras espera cada una y poner en la cola las que esperan cero; mientras la cola no esté vacía, sacar una obra, agregarla a la lista y restar uno a las que la esperan. Si al final están todas, es un orden topológico; si no, hay un ciclo. A la derecha, los contadores de las diez obras en los tres primeros pasos">
+<defs><marker id="c7d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="30" y="20" width="300" height="50" rx="10" class="c-red"/><text x="180.0" y="41.5" class="t t-s k-red" text-anchor="middle">Contar lo que espera cada obra;</text><text x="180.0" y="58.5" class="t t-s k-red" text-anchor="middle">cola ← las que esperan 0</text>
+<line x1="180" y1="70" x2="180" y2="92" class="ln" marker-end="url(#c7d5-a)"/>
+<path d="M180 93.0L280.0 125L180 157.0L80.0 125z" class="c-fis"/><text x="180" y="130" class="t t-s t-b k-fis" text-anchor="middle">¿cola vacía?</text>
+<text x="190" y="175" class="t t-xs t-b t-m">no</text>
+<line x1="180" y1="157" x2="180" y2="185" class="ln" marker-end="url(#c7d5-a)"/>
+<rect x="30" y="187" width="300" height="40" rx="10" class="c-red"/><text x="180.0" y="212.0" class="t t-s k-red" text-anchor="middle">Sacar x de la cola; lista ← lista + x</text>
+<line x1="180" y1="227" x2="180" y2="247" class="ln" marker-end="url(#c7d5-a)"/>
+<rect x="30" y="249" width="300" height="50" rx="10" class="c-red"/><text x="180.0" y="270.5" class="t t-s k-red" text-anchor="middle">Restar 1 a cada obra que espera a x;</text><text x="180.0" y="287.5" class="t t-s k-red" text-anchor="middle">las que llegan a 0, a la cola</text>
+<path d="M30 274H12V125H75" class="ln" marker-end="url(#c7d5-a)"/>
+<text x="290" y="117" class="t t-xs t-b t-m">sí</text>
+<line x1="280" y1="125" x2="340" y2="125" class="ln" marker-end="url(#c7d5-a)"/>
+<path d="M410 93.0L480.0 125L410 157.0L340.0 125z" class="c-fis"/><text x="410" y="130" class="t t-s t-b k-fis" text-anchor="middle">¿están todas?</text>
+<line x1="410" y1="157" x2="410" y2="200" class="ln" marker-end="url(#c7d5-a)"/>
+<text x="418" y="185" class="t t-xs t-b t-m">sí</text>
+<rect x="345" y="202" width="130" height="44" rx="10" class="c-enl"/><text x="410.0" y="229.0" class="t t-s k-enl" text-anchor="middle">orden topológico</text>
+<line x1="410" y1="93" x2="410" y2="62" class="ln" marker-end="url(#c7d5-a)"/>
+<text x="418" y="82" class="t t-xs t-b t-m">no</text>
+<rect x="345" y="18" width="130" height="44" rx="10" class="c-apl"/><text x="410.0" y="45.0" class="t t-s k-apl" text-anchor="middle">hay un ciclo</text>
+<rect x="500" y="15" width="390" height="300" rx="12" class="caja"/>
+<text x="515" y="40" class="t t-xs t-b k-red">CONTADORES CON LAS OBRAS (TRES PASOS)</text>
+<text x="585" y="68" class="t t-xs t-b t-mono" text-anchor="middle">Es</text>
+<text x="615" y="68" class="t t-xs t-b t-mono" text-anchor="middle">Av</text>
+<text x="645" y="68" class="t t-xs t-b t-mono" text-anchor="middle">Ma</text>
+<text x="675" y="68" class="t t-xs t-b t-mono" text-anchor="middle">Ci</text>
+<text x="705" y="68" class="t t-xs t-b t-mono" text-anchor="middle">Ex</text>
+<text x="735" y="68" class="t t-xs t-b t-mono" text-anchor="middle">Ag</text>
+<text x="765" y="68" class="t t-xs t-b t-mono" text-anchor="middle">Fi</text>
+<text x="795" y="68" class="t t-xs t-b t-mono" text-anchor="middle">Re</text>
+<text x="825" y="68" class="t t-xs t-b t-mono" text-anchor="middle">Pa</text>
+<text x="855" y="68" class="t t-xs t-b t-mono" text-anchor="middle">Se</text>
+<text x="515" y="95" class="t t-xs t-b">inicio</text>
+<rect x="573" y="78" width="24" height="24" rx="5" class="c-enl"/><text x="585" y="95" class="t t-s t-mono k-enl" text-anchor="middle">0</text>
+<rect x="603" y="78" width="24" height="24" rx="5" class="c-enl"/><text x="615" y="95" class="t t-s t-mono k-enl" text-anchor="middle">0</text>
+<rect x="633" y="78" width="24" height="24" rx="5" class="c-enl"/><text x="645" y="95" class="t t-s t-mono k-enl" text-anchor="middle">0</text>
+<rect x="663" y="78" width="24" height="24" rx="5" class="caja"/><text x="675" y="95" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<rect x="693" y="78" width="24" height="24" rx="5" class="caja"/><text x="705" y="95" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<rect x="723" y="78" width="24" height="24" rx="5" class="caja"/><text x="735" y="95" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<rect x="753" y="78" width="24" height="24" rx="5" class="caja"/><text x="765" y="95" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<rect x="783" y="78" width="24" height="24" rx="5" class="caja"/><text x="795" y="95" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<rect x="813" y="78" width="24" height="24" rx="5" class="caja"/><text x="825" y="95" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<rect x="843" y="78" width="24" height="24" rx="5" class="caja"/><text x="855" y="95" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<text x="585" y="120" class="t t-xs t-m">cola: Es Av Ma   ·   lista: —</text>
+<text x="515" y="150" class="t t-xs t-b">saca Es</text>
+<text x="585" y="150" class="t t-s t-m" text-anchor="middle">·</text>
+<rect x="603" y="133" width="24" height="24" rx="5" class="c-enl"/><text x="615" y="150" class="t t-s t-mono k-enl" text-anchor="middle">0</text>
+<rect x="633" y="133" width="24" height="24" rx="5" class="c-enl"/><text x="645" y="150" class="t t-s t-mono k-enl" text-anchor="middle">0</text>
+<rect x="663" y="133" width="24" height="24" rx="5" class="caja"/><text x="675" y="150" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<rect x="693" y="133" width="24" height="24" rx="5" class="c-apl"/><text x="705" y="150" class="t t-s t-mono k-apl" text-anchor="middle">1</text>
+<rect x="723" y="133" width="24" height="24" rx="5" class="caja"/><text x="735" y="150" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<rect x="753" y="133" width="24" height="24" rx="5" class="caja"/><text x="765" y="150" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<rect x="783" y="133" width="24" height="24" rx="5" class="caja"/><text x="795" y="150" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<rect x="813" y="133" width="24" height="24" rx="5" class="caja"/><text x="825" y="150" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<rect x="843" y="133" width="24" height="24" rx="5" class="caja"/><text x="855" y="150" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<text x="585" y="175" class="t t-xs t-m">cola: Av Ma   ·   lista: Es</text>
+<text x="515" y="205" class="t t-xs t-b">saca Av</text>
+<text x="585" y="205" class="t t-s t-m" text-anchor="middle">·</text>
+<text x="615" y="205" class="t t-s t-m" text-anchor="middle">·</text>
+<rect x="633" y="188" width="24" height="24" rx="5" class="c-enl"/><text x="645" y="205" class="t t-s t-mono k-enl" text-anchor="middle">0</text>
+<rect x="663" y="188" width="24" height="24" rx="5" class="c-apl"/><text x="675" y="205" class="t t-s t-mono k-apl" text-anchor="middle">0</text>
+<rect x="693" y="188" width="24" height="24" rx="5" class="caja"/><text x="705" y="205" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<rect x="723" y="188" width="24" height="24" rx="5" class="caja"/><text x="735" y="205" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<rect x="753" y="188" width="24" height="24" rx="5" class="caja"/><text x="765" y="205" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<rect x="783" y="188" width="24" height="24" rx="5" class="caja"/><text x="795" y="205" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<rect x="813" y="188" width="24" height="24" rx="5" class="caja"/><text x="825" y="205" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<rect x="843" y="188" width="24" height="24" rx="5" class="caja"/><text x="855" y="205" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<text x="585" y="230" class="t t-xs t-m">cola: Ma Ci   ·   lista: Es Av</text>
+<text x="515" y="260" class="t t-xs t-b">saca Ma</text>
+<text x="585" y="260" class="t t-s t-m" text-anchor="middle">·</text>
+<text x="615" y="260" class="t t-s t-m" text-anchor="middle">·</text>
+<text x="645" y="260" class="t t-s t-m" text-anchor="middle">·</text>
+<rect x="663" y="243" width="24" height="24" rx="5" class="c-enl"/><text x="675" y="260" class="t t-s t-mono k-enl" text-anchor="middle">0</text>
+<rect x="693" y="243" width="24" height="24" rx="5" class="caja"/><text x="705" y="260" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<rect x="723" y="243" width="24" height="24" rx="5" class="c-apl"/><text x="735" y="260" class="t t-s t-mono k-apl" text-anchor="middle">1</text>
+<rect x="753" y="243" width="24" height="24" rx="5" class="caja"/><text x="765" y="260" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<rect x="783" y="243" width="24" height="24" rx="5" class="caja"/><text x="795" y="260" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<rect x="813" y="243" width="24" height="24" rx="5" class="caja"/><text x="825" y="260" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<rect x="843" y="243" width="24" height="24" rx="5" class="caja"/><text x="855" y="260" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<text x="585" y="285" class="t t-xs t-m">cola: Ci   ·   lista: Es Av Ma</text>
+<text x="515" y="305" class="t t-xs t-m">Verde: espera 0 (en la cola). Rosado: bajó en este paso.</text>
+</svg></div><figcaption><b>El algoritmo de Kahn.</b> Un diagrama de flujo: se cuenta, para cada obra, cuántas obras le faltan por esperar (su grado de entrada); las que tienen 0 van a una cola. Mientras la cola no esté vacía, se saca una obra, se agrega a la lista y se le resta 1 al contador de cada obra que la esperaba; las que llegan a 0 entran a la cola. Si al final la lista no tiene todas las obras, había un ciclo: un grupo de obras que se esperan entre sí y que ningún orden puede cumplir. A la derecha, la cola y los contadores en los tres primeros pasos con las obras de la avenida.</figcaption></figure><div class="prose"><p>Kahn hace un trabajo proporcional al número de obras más el número de dependencias: cada obra entra y sale de la cola una vez y cada dependencia se descuenta una vez. Y detecta los ciclos, que en la práctica son errores: si el pavimento esperara a la señalización y la señalización al pavimento, la obra no podría terminar nunca. Un dígrafo sin ciclos es un <b>grafo acíclico dirigido</b> (<i>directed acyclic graph</i>, DAG), y sus alcanzabilidades son justamente los órdenes estrictos finitos: la clausura transitiva del capítulo 6 convierte un DAG en un orden estricto, y el diagrama de Hasse lo devuelve a su mínima expresión.</p><p>¿Cuántos órdenes válidos hay? Para las obras, 33. Ma puede ir en muchos lugares (antes que la tubería), Es se intercala entre los primeros, y Ag y Fi pueden ir en cualquier orden. Contar extensiones lineales en general es difícil: Graham Brightwell y Peter Winkler demostraron en 1991 que es un problema #P-completo, la versión de conteo de los problemas NP-completos que se estudian en <a href="https://aaramirez.github.io/teoria-de-la-computacion/temario.html" target="_blank" rel="noopener">Teoría de la computación</a>.</p></div><div class="lab" id="07-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ordena las obras</h3></div><p class="hint">Reordena la lista de obras con las flechas ↑ y ↓. Cada dependencia que la lista viola se marca en rosado en la lista y en el diagrama. Cuando no queda ninguna, la lista es un orden topológico. El botón «Kahn» arma uno paso a paso, eligiendo entre las obras disponibles, y «Ver los órdenes válidos» enumera los 33 y resalta el tuyo.</p><style>
+[id="07-lab-3"] .c7l3-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:640px){[id="07-lab-3"] .c7l3-dos{grid-template-columns:minmax(0,1fr)}}
+[id="07-lab-3"] .c7l3-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:6px 0}
+[id="07-lab-3"] ol.c7l3-l{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+[id="07-lab-3"] ol.c7l3-l li{display:grid;grid-template-columns:1.6em 2.4em minmax(0,1fr) auto;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:3px 6px;background:var(--card);font-size:.9rem}
+[id="07-lab-3"] ol.c7l3-l li.mal{border-color:var(--c-apl);background:var(--c-apl-s)}
+[id="07-lab-3"] ol.c7l3-l li.kahn{border-color:var(--c-enl);background:var(--c-enl-s)}
+[id="07-lab-3"] ol.c7l3-l li .pos{color:var(--muted);font:600 .8rem var(--f-mono)}
+[id="07-lab-3"] ol.c7l3-l li b{font-family:var(--f-mono)}
+[id="07-lab-3"] ol.c7l3-l li small{display:block;color:var(--c-apl);font-size:.78rem}
+[id="07-lab-3"] ol.c7l3-l li .fl{display:flex;gap:2px}
+[id="07-lab-3"] ol.c7l3-l li .fl button{min-width:30px;padding:2px 6px}
+[id="07-lab-3"] svg{width:100%;height:auto;display:block;max-height:420px}
+[id="07-lab-3"] .c7l3-todos{max-height:180px;overflow:auto;font:600 .8rem var(--f-mono);border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-top:8px;background:var(--card);columns:2 15em}
+[id="07-lab-3"] .c7l3-todos div{padding:1px 0;break-inside:avoid}
+[id="07-lab-3"] .c7l3-todos div.yo{color:var(--c-enl);font-weight:800}
+</style>
+<div class="btns"><button type="button" id="c7l3-mez">Mezclar</button><button type="button" class="primary" id="c7l3-kahn">Kahn: un paso</button><button type="button" id="c7l3-ver" aria-pressed="false">Ver los órdenes válidos</button></div>
+<div class="c7l3-dos">
+  <div><span class="c7l3-rot">La lista de trabajo (usa ↑ y ↓)</span><ol class="c7l3-l" id="c7l3-l"></ol></div>
+  <div><span class="c7l3-rot">Las dependencias (rosado: violadas)</span>
+  <svg id="c7l3-g" viewBox="0 0 400 380" role="img" aria-label="Diagrama de las obras con el número de cada una en la lista y las dependencias violadas en rosado"></svg></div>
+</div>
+<div class="c7l3-todos" id="c7l3-todos" hidden></div>
+<div class="readout texto" id="c7l3-out" aria-live="polite"></div></div><div class="prose"><p>El orden topológico está en todas partes donde hay dependencias:</p><ul><li><b>Compilación.</b> <code>make</code> (Stuart Feldman, Bell Labs, 1976) lee qué archivos dependen de cuáles y recompila en orden topológico. Lo mismo hacen Bazel, Gradle o el compilador de cualquier lenguaje con módulos.</li><li><b>Paquetes.</b> <code>pip</code>, <code>npm</code> o <code>apt</code> instalan las dependencias antes que el paquete que las necesita, y avisan cuando hay un ciclo.</li><li><b>Hojas de cálculo.</b> Al cambiar una celda, la planilla recalcula las que dependen de ella en orden topológico, y marca un error de referencia circular si hay un ciclo.</li><li><b>Flujos de datos.</b> Herramientas como Apache Airflow describen cada proceso como un DAG de tareas.</li><li><b>Herencia en Python.</b> El orden en que Python busca un método en una clase con varios padres, el <code>__mro__</code>, es una extensión lineal del orden de herencia calculada con la linealización C3, propuesta para el lenguaje Dylan en 1996 y adoptada por Python 2.3 en 2003.</li></ul><p>En la biblioteca estándar de Python, desde la versión 3.9, <code>graphlib.TopologicalSorter</code> implementa el algoritmo de Kahn.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Las obras en orden con graphlib</h3></div><p>Vas a ordenar las obras de la avenida con <code>graphlib</code>, que viene con Python, agruparlas por etapas, contar los 33 órdenes válidos y buscar la anticadena más grande. Después vas a ver el orden de herencia de Python. No hay nada que instalar. Entra a <code>discretas</code> y activa el entorno.</p><ol class="steps"><li><span>Guarda este programa como <code>obras.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Las obras de la avenida Centro–Mirador como orden parcial: orden topológico, conteo y anticadenas.</span>
+<span class="ln"></span>
+<span class="ln">graphlib viene con Python 3.9 o más reciente. Uso: python obras.py</span>
+<span class="ln">"""</span>
+<span class="ln">from functools import lru_cache</span>
+<span class="ln">from graphlib import TopologicalSorter</span>
+<span class="ln">from itertools import combinations</span>
+<span class="ln"></span>
+<span class="ln">OBRAS = {                      # obra: obras que deben terminar antes</span>
+<span class="ln">    "Es": [],                  # estudio de suelos</span>
+<span class="ln">    "Av": [],                  # aviso a los vecinos</span>
+<span class="ln">    "Ma": [],                  # compra de materiales</span>
+<span class="ln">    "Ci": ["Av"],              # cierre del tránsito</span>
+<span class="ln">    "Ex": ["Es", "Ci"],        # excavación de la zanja</span>
+<span class="ln">    "Ag": ["Ex", "Ma"],        # tubería de agua</span>
+<span class="ln">    "Fi": ["Ex"],              # ducto de fibra</span>
+<span class="ln">    "Re": ["Ag", "Fi"],        # relleno y compactación</span>
+<span class="ln">    "Pa": ["Re"],              # pavimento</span>
+<span class="ln">    "Se": ["Pa"],              # señalización y reapertura</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"># 1. Un orden topológico (graphlib usa el algoritmo de Kahn)</span>
+<span class="ln">print("Un orden válido:", list(TopologicalSorter(OBRAS).static_order()))</span>
+<span class="ln"></span>
+<span class="ln"># 2. Por etapas: en cada vuelta, todas las obras que ya se pueden empezar</span>
+<span class="ln">ts = TopologicalSorter(OBRAS)</span>
+<span class="ln">ts.prepare()</span>
+<span class="ln">etapa = 1</span>
+<span class="ln">while ts.is_active():</span>
+<span class="ln">    listas = ts.get_ready()</span>
+<span class="ln">    print(f"Etapa {etapa}:", sorted(listas))</span>
+<span class="ln">    ts.done(*listas)</span>
+<span class="ln">    etapa += 1</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 3. Cuántos órdenes válidos hay (extensiones lineales), contando por subconjuntos ya hechos</span>
+<span class="ln">@lru_cache(maxsize=None)</span>
+<span class="ln">def extensiones(hechas=frozenset()):</span>
+<span class="ln">    if len(hechas) == len(OBRAS):</span>
+<span class="ln">        return 1</span>
+<span class="ln">    return sum(extensiones(hechas | {o}) for o, antes in OBRAS.items()</span>
+<span class="ln">               if o not in hechas and all(a in hechas for a in antes))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("Órdenes válidos:", extensiones())</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 4. La relación «a debe ir antes que b» (clausura transitiva) y la anticadena más grande</span>
+<span class="ln">def ancestros(o):</span>
+<span class="ln">    vistos, pila = set(), list(OBRAS[o])</span>
+<span class="ln">    while pila:</span>
+<span class="ln">        a = pila.pop()</span>
+<span class="ln">        if a not in vistos:</span>
+<span class="ln">            vistos.add(a)</span>
+<span class="ln">            pila.extend(OBRAS[a])</span>
+<span class="ln">    return vistos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">antes = {o: ancestros(o) for o in OBRAS}</span>
+<span class="ln">comparables = lambda a, b: a in antes[b] or b in antes[a]</span>
+<span class="ln">for k in range(len(OBRAS), 0, -1):</span>
+<span class="ln">    grandes = [c for c in combinations(OBRAS, k) if not any(comparables(a, b) for a, b in combinations(c, 2))]</span>
+<span class="ln">    if grandes:</span>
+<span class="ln">        print(f"Ancho: {k}; anticadenas de ese tamaño:", grandes)</span>
+<span class="ln">        break</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 65 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Guarda este otro como <code>mro.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El orden de resolución de métodos de Python es una extensión lineal (linealización C3).</span>
+<span class="ln"></span>
+<span class="ln">Uso: python mro.py</span>
+<span class="ln">"""</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class Obra: ...</span>
+<span class="ln">class Subterranea(Obra): ...</span>
+<span class="ln">class Vial(Obra): ...</span>
+<span class="ln">class Tuberia(Subterranea): ...</span>
+<span class="ln">class Ducto(Subterranea): ...</span>
+<span class="ln">class Zanja(Tuberia, Ducto, Vial): ...</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print([c.__name__ for c in Zanja.__mro__])</span>
+<span class="ln">print("Zanja hereda de Vial:", issubclass(Zanja, Vial), "| Vial hereda de Tuberia:", issubclass(Vial, Tuberia))</span>
+<span class="ln"></span>
+<span class="ln">try:</span>
+<span class="ln">    class Mal(Obra, Vial): ...     # pide Obra antes que su propia subclase: contradice el orden</span>
+<span class="ln">except TypeError as e:</span>
+<span class="ln">    print("Error:", e)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 21 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Córrelos:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python obras.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python mro.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 obras.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 mro.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>En <code>obras.py</code>, agrega <code>"Se"</code> a la lista de requisitos de <code>"Es"</code> y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> el primer orden empieza por las tres obras sin requisitos y termina en <code>Se</code>. Las etapas son siete: <code>Av, Es, Ma</code>, después <code>Ci</code>, <code>Ex</code>, <code>Ag, Fi</code>, <code>Re</code>, <code>Pa</code> y <code>Se</code>. El conteo da 33 órdenes y el ancho, 3, con dos anticadenas de ese tamaño: <code>(Es, Av, Ma)</code> y <code>(Es, Ma, Ci)</code>. En <code>mro.py</code>, el orden de búsqueda es <code>Zanja, Tuberia, Ducto, Subterranea, Vial, Obra, object</code>: cada clase aparece antes que sus padres. La clase <code>Mal</code> falla con <code>Cannot create a consistent method resolution order</code>, porque pide <code>Obra</code> antes que su subclase <code>Vial</code>. Con el ciclo del paso 4, <code>graphlib</code> lanza <code>CycleError</code> y muestra el ciclo.</p></div></section>
+<section><h2>Cadenas, anticadenas y el teorema de Dilworth</h2><div class="prose"><p>La Secretaría tiene varias cuadrillas. Cada cuadrilla hace sus obras una tras otra, en un orden que respete las dependencias. ¿Cuántas cuadrillas hacen falta para repartir las diez obras de modo que cada cuadrilla tenga una lista de obras encadenadas, donde cada una espera a la anterior?</p></div><div class="enunciado enunciado-definicion" id="ord-def-cadena"><p class="enunciado-t"><b>Definición 7.9</b> <span class="nombre">(cadenas y anticadenas)</span></p><p>Una <b>cadena</b> (<i>chain</i>) de un orden parcial es un subconjunto en el que todo par es comparable. Una <b>anticadena</b> (<i>antichain</i>) es un subconjunto en el que ningún par de elementos distintos es comparable. La <b>altura</b> (<i>height</i>) es el tamaño de la cadena más larga y el <b>ancho</b> (<i>width</i>), el de la anticadena más grande.</p></div><div class="prose"><p>En las obras, <span class="math">\{\mathrm{Av},\mathrm{Ci},\mathrm{Ex},\mathrm{Ag},\mathrm{Re},\mathrm{Pa},\mathrm{Se}\}</span> es una cadena de 7 elementos, y <span class="math">\{\mathrm{Es},\mathrm{Av},\mathrm{Ma}\}</span> es una anticadena de 3. Una cadena y una anticadena comparten a lo más un elemento: dos elementos comunes serían comparables e incomparables a la vez. De ahí sale la mitad fácil de los dos teoremas que siguen.</p></div><div class="enunciado enunciado-teorema" id="ord-mirsky"><p class="enunciado-t"><b>Teorema 7.10</b> <span class="nombre">(Mirsky)</span></p><p>En un orden parcial finito, el menor número de anticadenas en que se puede partir <span class="math">P</span> es igual a la altura.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#ord-mirsky">Teorema 7.10</a></summary><p>Sea <span class="math">h</span> la altura. Como una cadena de <span class="math">h</span> elementos toca cada anticadena a lo más una vez, hacen falta al menos <span class="math">h</span> anticadenas.</p><p>Para ver que alcanzan <span class="math">h</span>, a cada <span class="math">x</span> le asignamos <span class="math">\ell(x)</span>, el tamaño de la cadena más larga que termina en <span class="math">x</span>; es un número entre 1 y <span class="math">h</span>. Si <span class="math">x\prec y</span>, toda cadena que termina en <span class="math">x</span> se alarga con <span class="math">y</span>, así que <span class="math">\ell(y)&gt;\ell(x)</span>. Por eso los elementos con el mismo <span class="math">\ell</span> son incomparables entre sí, y los conjuntos <span class="math">A_j=\{x:\ell(x)=j\}</span>, para <span class="math">j=1,\dots,h</span>, son <span class="math">h</span> anticadenas que parten <span class="math">P</span>. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los <span class="math">A_j</span> de la demostración son las etapas de la práctica: con cuadrillas de sobra y una obra por día, la obra se termina en 7 días, y el día <span class="math">j</span> se hacen las obras de <span class="math">A_j</span>. El teorema dual, cambiando el papel de cadenas y anticadenas, es más difícil y es el que responde la pregunta de las cuadrillas.</p></div><div class="enunciado enunciado-teorema" id="ord-dilworth"><p class="enunciado-t"><b>Teorema 7.11</b> <span class="nombre">(Dilworth, 1950)</span></p><p>En un orden parcial finito, el menor número de cadenas en que se puede partir <span class="math">P</span> es igual al ancho.</p></div><div class="prose"><p>Una anticadena de tamaño <span class="math">w</span> obliga a usar al menos <span class="math">w</span> cadenas, porque cada cadena toma a lo más uno de sus elementos. Lo difícil es que siempre alcanzan <span class="math">w</span>. La demostración que sigue es de Fred Galvin (1994), por inducción, y elige con cuidado qué cadena se lleva el último elemento.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#ord-dilworth">Teorema 7.11</a></summary><p>Ya vimos que hacen falta al menos <span class="math">w</span> cadenas. Probemos por inducción sobre <span class="math">|P|</span> que alcanzan <span class="math">w</span>; el caso <span class="math">P=\varnothing</span> es trivial.</p><p>Sea <span class="math">a</span> un elemento maximal de <span class="math">P</span> (existe por <a class="ref" href="#ord-minimal-existe">Proposición 7.6</a>) y <span class="math">P'=P\setminus\{a\}</span>, de ancho <span class="math">k</span>. Por hipótesis inductiva, <span class="math">P'</span> se parte en <span class="math">k</span> cadenas <span class="math">C_1,\dots,C_k</span>. Toda anticadena de tamaño <span class="math">k</span> de <span class="math">P'</span> toca cada <span class="math">C_i</span> exactamente una vez (toca cada una a lo más una vez, y son <span class="math">k</span> elementos para <span class="math">k</span> cadenas). Para cada <span class="math">i</span>, sea <span class="math">x_i</span> el mayor elemento de <span class="math">C_i</span> que pertenece a alguna anticadena de tamaño <span class="math">k</span> de <span class="math">P'</span>.</p><p><i><span class="math">A=\{x_1,\dots,x_k\}</span> es una anticadena.</i> Supongamos <span class="math">x_i\prec x_j</span>. Sea <span class="math">A_j</span> una anticadena de tamaño <span class="math">k</span> que contiene a <span class="math">x_j</span>, y sea <span class="math">y</span> el elemento donde <span class="math">A_j</span> toca a <span class="math">C_i</span>. Como <span class="math">y</span> está en <span class="math">C_i</span> y en una anticadena de tamaño <span class="math">k</span>, por la elección de <span class="math">x_i</span> es <span class="math">y\preceq x_i</span>. Entonces <span class="math">y\preceq x_i\prec x_j</span>, y <span class="math">y</span> y <span class="math">x_j</span>, que están en <span class="math">A_j</span>, serían comparables. Contradicción.</p><p><i>Caso 1: <span class="math">A\cup\{a\}</span> es una anticadena.</i> Entonces <span class="math">P</span> tiene ancho <span class="math">k+1</span> y las cadenas <span class="math">C_1,\dots,C_k,\{a\}</span> lo parten en <span class="math">k+1</span>.</p><p><i>Caso 2: <span class="math">a</span> es comparable con algún <span class="math">x_i</span>.</i> Como <span class="math">a</span> es maximal, <span class="math">x_i\prec a</span>. Sea <span class="math">K=\{a\}\cup\{z\in C_i: z\preceq x_i\}</span>, una cadena. En <span class="math">P\setminus K</span> no hay anticadenas de tamaño <span class="math">k</span>: una así sería una anticadena de tamaño <span class="math">k</span> de <span class="math">P'</span>, tocaría a <span class="math">C_i</span> en un elemento <span class="math">\preceq x_i</span>, que está en <span class="math">K</span>. Así <span class="math">P\setminus K</span> tiene ancho a lo más <span class="math">k-1</span> y, por hipótesis inductiva, se parte en <span class="math">k-1</span> cadenas. Con <span class="math">K</span> son <span class="math">k</span> cadenas, y el ancho de <span class="math">P</span> es <span class="math">k</span> porque <span class="math">A</span> es una anticadena de tamaño <span class="math">k</span> y <span class="math">a</span> no la agranda. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 415" style="min-width:700px" role="img" aria-label="El diagrama de las obras partido en tres cadenas de colores: aviso, cierre, excavación, fibra, relleno, pavimento y señalización en morado; materiales y tubería de agua en verde; estudio de suelos solo en naranja. Estudio, aviso y materiales están rodeados como anticadena de tamaño tres">
+<defs><marker id="c7d6-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c7d6-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c7d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="15" y="15" width="870" height="320" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-red">TRES CADENAS (UNA POR COLOR) Y UNA ANTICADENA DE TRES (BORDE ROSADO)</text>
+<rect x="20" y="46" width="100" height="258" rx="14" class="ln s-apl ln-d" style="fill:none;stroke-width:2.5"/>
+<line x1="98.0" y1="165.0" x2="159.0" y2="165.0" class="ln s-tra" marker-end="url(#c7d6-t)" style="stroke-width:2.5"/>
+<line x1="98.0" y1="75.6" x2="279.1" y2="111.8" class="ln ln-d" marker-end="url(#c7d6-m)" style="opacity:.6"/>
+<line x1="218.0" y1="154.0" x2="279.2" y2="130.1" class="ln s-tra" marker-end="url(#c7d6-t)" style="stroke-width:2.5"/>
+<line x1="336.3" y1="136.0" x2="401.2" y2="180.3" class="ln ln-d" marker-end="url(#c7d6-m)" style="opacity:.6"/>
+<line x1="98.0" y1="255.3" x2="399.0" y2="205.2" class="ln s-enl" marker-end="url(#c7d6-e)" style="stroke-width:2.5"/>
+<line x1="338.0" y1="106.8" x2="399.2" y2="82.3" class="ln s-tra" marker-end="url(#c7d6-t)" style="stroke-width:2.5"/>
+<line x1="458.0" y1="184.8" x2="519.4" y2="151.6" class="ln ln-d" marker-end="url(#c7d6-m)" style="opacity:.6"/>
+<line x1="458.0" y1="85.2" x2="519.4" y2="118.4" class="ln s-tra" marker-end="url(#c7d6-t)" style="stroke-width:2.5"/>
+<line x1="578.0" y1="135.0" x2="639.0" y2="135.0" class="ln s-tra" marker-end="url(#c7d6-t)" style="stroke-width:2.5"/>
+<line x1="698.0" y1="135.0" x2="759.0" y2="135.0" class="ln s-tra" marker-end="url(#c7d6-t)" style="stroke-width:2.5"/>
+<rect x="42" y="52" width="56" height="36" rx="10" class="c-fis"/><text x="70" y="76" class="t t-b t-mono k-fis" text-anchor="middle">Es</text><text x="70" y="104" class="t t-xs t-m" text-anchor="middle">Estudio de suelos</text>
+<rect x="42" y="147" width="56" height="36" rx="10" class="c-tra"/><text x="70" y="171" class="t t-b t-mono k-tra" text-anchor="middle">Av</text><text x="70" y="199" class="t t-xs t-m" text-anchor="middle">Aviso a vecinos</text>
+<rect x="42" y="242" width="56" height="36" rx="10" class="c-enl"/><text x="70" y="266" class="t t-b t-mono k-enl" text-anchor="middle">Ma</text><text x="70" y="294" class="t t-xs t-m" text-anchor="middle">Materiales</text>
+<rect x="162" y="147" width="56" height="36" rx="10" class="c-tra"/><text x="190" y="171" class="t t-b t-mono k-tra" text-anchor="middle">Ci</text><text x="190" y="199" class="t t-xs t-m" text-anchor="middle">Cierre</text>
+<rect x="282" y="100" width="56" height="36" rx="10" class="c-tra"/><text x="310" y="124" class="t t-b t-mono k-tra" text-anchor="middle">Ex</text><text x="310" y="152" class="t t-xs t-m" text-anchor="middle">Excavación</text>
+<rect x="402" y="182" width="56" height="36" rx="10" class="c-enl"/><text x="430" y="206" class="t t-b t-mono k-enl" text-anchor="middle">Ag</text><text x="430" y="234" class="t t-xs t-m" text-anchor="middle">Tubería de agua</text>
+<rect x="402" y="52" width="56" height="36" rx="10" class="c-tra"/><text x="430" y="76" class="t t-b t-mono k-tra" text-anchor="middle">Fi</text><text x="430" y="104" class="t t-xs t-m" text-anchor="middle">Ducto de fibra</text>
+<rect x="522" y="117" width="56" height="36" rx="10" class="c-tra"/><text x="550" y="141" class="t t-b t-mono k-tra" text-anchor="middle">Re</text><text x="550" y="169" class="t t-xs t-m" text-anchor="middle">Relleno</text>
+<rect x="642" y="117" width="56" height="36" rx="10" class="c-tra"/><text x="670" y="141" class="t t-b t-mono k-tra" text-anchor="middle">Pa</text><text x="670" y="169" class="t t-xs t-m" text-anchor="middle">Pavimento</text>
+<rect x="762" y="117" width="56" height="36" rx="10" class="c-tra"/><text x="790" y="141" class="t t-b t-mono k-tra" text-anchor="middle">Se</text><text x="790" y="169" class="t t-xs t-m" text-anchor="middle">Señalización</text>
+<rect x="30" y="355" width="16" height="16" rx="4" class="c-tra"/><text x="54" y="368" class="t t-s">Cuadrilla 1: Av, Ci, Ex, Fi, Re, Pa, Se</text>
+<rect x="245" y="355" width="16" height="16" rx="4" class="c-enl"/><text x="269" y="368" class="t t-s">Cuadrilla 2: Ma, Ag</text>
+<rect x="460" y="355" width="16" height="16" rx="4" class="c-fis"/><text x="484" y="368" class="t t-s">Cuadrilla 3: Es</text>
+<rect x="675" y="355" width="16" height="16" rx="4" class="c-apl"/><text x="699" y="368" class="t t-s">Anticadena: Es, Av, Ma</text>
+<text x="30" y="400" class="t t-s t-m">Ancho 3 = número mínimo de cadenas (Dilworth). Altura 7 = número mínimo de etapas (Mirsky).</text>
+</svg></div><figcaption><b>Tres cuadrillas alcanzan.</b> El diagrama de las obras con una partición en tres cadenas, una por color: Av, Ci, Ex, Fi, Re, Pa y Se (morado); Ma y Ag (verde); Es sola (naranja). Encima, resaltada, la anticadena Es, Av, Ma: tres obras que no dependen unas de otras, así que dos cuadrillas no podrían repartírselas en listas encadenadas. Ancho 3, tres cadenas: el teorema de Dilworth.</figcaption></figure><div class="prose"><p>En las obras, el ancho es 3 y alcanzan tres cuadrillas con listas encadenadas. Si además cada obra tiene una duración y se quiere terminar lo antes posible, el problema es de programación de proyectos, con el método de la ruta crítica, que está en <a href="https://aaramirez.github.io/investigacion-de-operaciones/temario.html" target="_blank" rel="noopener">Investigación de operaciones</a>. El teorema de Dilworth se demuestra también como un caso del teorema de König sobre emparejamientos (capítulo 11), y así se calcula en la práctica: la menor partición en cadenas sale de un emparejamiento máximo en un grafo bipartito. El teorema de Erdős-Szekeres del capítulo 3 es un corolario de los dos de esta sección.</p></div><div class="lab" id="07-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cadenas y anticadenas</h3></div><p class="hint">Toca elementos para armar un conjunto: el laboratorio dice si es una cadena, una anticadena o ninguna de las dos. Debajo, el ancho y la altura del orden, una partición en el menor número de cadenas (de colores) y una anticadena del mayor tamaño (marcada). Cambia de ejemplo y comprueba que el número de cadenas siempre coincide con el ancho.</p><style>
+[id="07-lab-4"] svg{width:100%;height:auto;display:block;max-height:420px}
+[id="07-lab-4"] .c7l4-n{cursor:pointer}
+[id="07-lab-4"] .c7l4-n:focus{outline:none} [id="07-lab-4"] .c7l4-n:focus .cuerpo{stroke-dasharray:3 2}
+[id="07-lab-4"] .c7l4-ley{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--muted);margin:4px 0}
+[id="07-lab-4"] .c7l4-ley i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+</style>
+<div class="opciones"><label>Orden<select id="c7l4-ej">
+  <option value="obr">Las obras de la avenida</option>
+  <option value="r12">Del 1 al 12 por divisibilidad</option>
+  <option value="d60">Divisores de 60</option>
+  <option value="d36">Divisores de 36</option>
+</select></label></div>
+<div class="btns"><button type="button" id="c7l4-otra">Otra anticadena máxima</button><button type="button" id="c7l4-lim">Vaciar selección</button></div>
+<svg id="c7l4-g" viewBox="0 0 440 380" role="img" aria-label="Diagrama de Hasse con una partición en cadenas de colores, una anticadena máxima marcada y los elementos elegidos"></svg>
+<div class="c7l4-ley"><span>Color de relleno: la cadena de cada elemento</span><span><i style="border:2px dashed var(--c-apl)"></i>anticadena máxima</span><span><i style="border:3px solid var(--ink)"></i>tu selección</span></div>
+<div class="readout texto" id="c7l4-out" aria-live="polite"></div></div></section>
+<section><h2>Retículos y el álgebra de Boole como retículo</h2><div class="prose"><p>En los divisores de 12, dos elementos cualesquiera tienen un supremo, su mínimo común múltiplo, y un ínfimo, su máximo común divisor. En los subconjuntos de un conjunto, el supremo de dos es su unión y el ínfimo, su intersección. Los órdenes con esa propiedad tienen nombre.</p></div><div class="enunciado enunciado-definicion" id="ord-def-reticulo"><p class="enunciado-t"><b>Definición 7.12</b> <span class="nombre">(retículo)</span></p><p>Un <b>retículo</b> (<i>lattice</i>) es un orden parcial en el que todo par de elementos <span class="math">a,b</span> tiene supremo <span class="math">a\vee b</span> (se lee «<span class="math">a</span> o <span class="math">b</span>», en inglés <i>join</i>) e ínfimo <span class="math">a\wedge b</span> (se lee «<span class="math">a</span> y <span class="math">b</span>», <i>meet</i>).</p></div><div class="prose"><p>Las obras no forman un retículo: Es y Av no tienen ínfimo, porque nada está por debajo de los dos. Los divisores de <span class="math">n</span> con <span class="math">\gcd</span> y <span class="math">\operatorname{lcm}</span> sí, y también los subconjuntos con <span class="math">\cup</span> y <span class="math">\cap</span>. En todo retículo valen las leyes conmutativa, asociativa, de idempotencia (<span class="math">a\vee a=a</span>) y de absorción (<span class="math">a\vee(a\wedge b)=a</span>), que salen directamente de la definición de supremo e ínfimo.</p></div><figure class="fig fig-comparacion" id="07-diagrama-7"><div class="lienzo"><svg viewBox="0 0 900 375" style="min-width:680px" role="img" aria-label="Cuatro diagramas de Hasse: los divisores de 12, que forman un retículo distributivo; el pentágono N5 y el diamante M3, retículos que no son distributivos; y una mariposa de dos elementos abajo unidos a dos de arriba, que no es un retículo porque los de abajo no tienen supremo">
+<rect x="15" y="15" width="205" height="345" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-enl">DIVISORES DE 12</text>
+<line x1="128.6" y1="265.2" x2="105.4" y2="224.8" class="ln s-enl" style="stroke-width:2"/>
+<line x1="145.4" y1="265.2" x2="168.6" y2="224.8" class="ln s-enl" style="stroke-width:2"/>
+<line x1="88.6" y1="195.2" x2="65.4" y2="154.8" class="ln s-enl" style="stroke-width:2"/>
+<line x1="105.4" y1="195.2" x2="128.6" y2="154.8" class="ln s-enl" style="stroke-width:2"/>
+<line x1="168.6" y1="195.2" x2="145.4" y2="154.8" class="ln s-enl" style="stroke-width:2"/>
+<line x1="65.4" y1="125.2" x2="88.6" y2="84.8" class="ln s-enl" style="stroke-width:2"/>
+<line x1="128.6" y1="125.2" x2="105.4" y2="84.8" class="ln s-enl" style="stroke-width:2"/>
+<circle cx="137" cy="280" r="17" class="c-enl"/><text x="137" y="285" class="t t-b k-enl" text-anchor="middle">1</text>
+<circle cx="97" cy="210" r="17" class="c-enl"/><text x="97" y="215" class="t t-b k-enl" text-anchor="middle">2</text>
+<circle cx="177" cy="210" r="17" class="c-enl"/><text x="177" y="215" class="t t-b k-enl" text-anchor="middle">3</text>
+<circle cx="57" cy="140" r="17" class="c-enl"/><text x="57" y="145" class="t t-b k-enl" text-anchor="middle">4</text>
+<circle cx="137" cy="140" r="17" class="c-enl"/><text x="137" y="145" class="t t-b k-enl" text-anchor="middle">6</text>
+<circle cx="97" cy="70" r="17" class="c-enl"/><text x="97" y="75" class="t t-b k-enl" text-anchor="middle">12</text>
+<text x="30" y="335" class="t t-s t-b k-enl">retículo distributivo</text>
+<rect x="235" y="15" width="205" height="345" rx="12" class="caja"/>
+<text x="250" y="40" class="t t-xs t-b k-fis">PENTÁGONO N₅</text>
+<line x1="327.1" y1="266.2" x2="296.9" y2="223.8" class="ln s-fis" style="stroke-width:2"/>
+<line x1="287.0" y1="193.0" x2="287.0" y2="157.0" class="ln s-fis" style="stroke-width:2"/>
+<line x1="296.9" y1="126.2" x2="327.1" y2="83.8" class="ln s-fis" style="stroke-width:2"/>
+<line x1="344.3" y1="264.7" x2="379.7" y2="190.3" class="ln s-fis" style="stroke-width:2"/>
+<line x1="379.7" y1="159.7" x2="344.3" y2="85.3" class="ln s-fis" style="stroke-width:2"/>
+<circle cx="337" cy="280" r="17" class="c-fis"/><text x="337" y="285" class="t t-b k-fis" text-anchor="middle">0</text>
+<circle cx="287" cy="210" r="17" class="c-fis"/><text x="287" y="215" class="t t-b k-fis" text-anchor="middle">a</text>
+<circle cx="287" cy="140" r="17" class="c-fis"/><text x="287" y="145" class="t t-b k-fis" text-anchor="middle">b</text>
+<circle cx="387" cy="175" r="17" class="c-fis"/><text x="387" y="180" class="t t-b k-fis" text-anchor="middle">c</text>
+<circle cx="337" cy="70" r="17" class="c-fis"/><text x="337" y="75" class="t t-b k-fis" text-anchor="middle">1</text>
+<text x="250" y="335" class="t t-s t-b k-fis">retículo, no distributivo</text>
+<rect x="455" y="15" width="205" height="345" rx="12" class="caja"/>
+<text x="470" y="40" class="t t-xs t-b k-fis">DIAMANTE M₃</text>
+<line x1="548.6" y1="265.2" x2="505.4" y2="189.8" class="ln s-fis" style="stroke-width:2"/>
+<line x1="557.0" y1="263.0" x2="557.0" y2="192.0" class="ln s-fis" style="stroke-width:2"/>
+<line x1="565.4" y1="265.2" x2="608.6" y2="189.8" class="ln s-fis" style="stroke-width:2"/>
+<line x1="505.4" y1="160.2" x2="548.6" y2="84.8" class="ln s-fis" style="stroke-width:2"/>
+<line x1="557.0" y1="158.0" x2="557.0" y2="87.0" class="ln s-fis" style="stroke-width:2"/>
+<line x1="608.6" y1="160.2" x2="565.4" y2="84.8" class="ln s-fis" style="stroke-width:2"/>
+<circle cx="557" cy="280" r="17" class="c-fis"/><text x="557" y="285" class="t t-b k-fis" text-anchor="middle">0</text>
+<circle cx="497" cy="175" r="17" class="c-fis"/><text x="497" y="180" class="t t-b k-fis" text-anchor="middle">a</text>
+<circle cx="557" cy="175" r="17" class="c-fis"/><text x="557" y="180" class="t t-b k-fis" text-anchor="middle">b</text>
+<circle cx="617" cy="175" r="17" class="c-fis"/><text x="617" y="180" class="t t-b k-fis" text-anchor="middle">c</text>
+<circle cx="557" cy="70" r="17" class="c-fis"/><text x="557" y="75" class="t t-b k-fis" text-anchor="middle">1</text>
+<text x="470" y="335" class="t t-s t-b k-fis">retículo, no distributivo</text>
+<rect x="675" y="15" width="205" height="345" rx="12" class="caja"/>
+<text x="690" y="40" class="t t-xs t-b k-apl">MARIPOSA</text>
+<line x1="727.0" y1="223.0" x2="727.0" y2="127.0" class="ln s-apl" style="stroke-width:2"/>
+<line x1="737.4" y1="226.5" x2="816.6" y2="123.5" class="ln s-apl" style="stroke-width:2"/>
+<line x1="816.6" y1="226.5" x2="737.4" y2="123.5" class="ln s-apl" style="stroke-width:2"/>
+<line x1="827.0" y1="223.0" x2="827.0" y2="127.0" class="ln s-apl" style="stroke-width:2"/>
+<circle cx="727" cy="240" r="17" class="c-apl"/><text x="727" y="245" class="t t-b k-apl" text-anchor="middle">a</text>
+<circle cx="827" cy="240" r="17" class="c-apl"/><text x="827" y="245" class="t t-b k-apl" text-anchor="middle">b</text>
+<circle cx="727" cy="110" r="17" class="c-apl"/><text x="727" y="115" class="t t-b k-apl" text-anchor="middle">c</text>
+<circle cx="827" cy="110" r="17" class="c-apl"/><text x="827" y="115" class="t t-b k-apl" text-anchor="middle">d</text>
+<text x="690" y="335" class="t t-s t-b k-apl">no es retículo</text>
+<text x="690" y="312" class="t t-xs t-m">a, b: dos cotas mínimas (c y d)</text>
+</svg></div><figcaption><b>Retículos y no retículos.</b> Cuatro diagramas de Hasse. Los divisores de 12, un retículo distributivo. El pentágono <span class="math">N_5</span>, un retículo que no es distributivo. El diamante <span class="math">M_3</span>, otro retículo no distributivo. Y una «mariposa», con dos elementos abajo y dos arriba, cada uno de abajo unido a los dos de arriba: no es un retículo, porque los dos de abajo tienen dos cotas superiores mínimas y ninguna menor que la otra.</figcaption></figure><div class="prose"><p>Un retículo es <b>distributivo</b> si <span class="math">a\wedge(b\vee c)=(a\wedge b)\vee(a\wedge c)</span> para todos <span class="math">a,b,c</span>; los divisores y los subconjuntos lo son. Es <b>complementado</b> si tiene un mínimo <span class="math">0</span> y un máximo <span class="math">1</span>, y cada <span class="math">a</span> tiene un <b>complemento</b> <span class="math">a'</span> con <span class="math">a\wedge a'=0</span> y <span class="math">a\vee a'=1</span>.</p></div><div class="enunciado enunciado-definicion" id="ord-def-boole"><p class="enunciado-t"><b>Definición 7.13</b> <span class="nombre">(álgebra de Boole)</span></p><p>Un <b>álgebra de Boole</b> (<i>Boolean algebra</i>) es un retículo distributivo y complementado.</p></div><div class="prose"><p>El modelo es <span class="math">\{0,1\}</span> con <span class="math">\vee</span> = «o», <span class="math">\wedge</span> = «y» y <span class="math">a'</span> = «no <span class="math">a</span>», el álgebra de la lógica que George Boole publicó en 1854 en <i>Las leyes del pensamiento</i>. Sus potencias <span class="math">\{0,1\}^k</span>, con las operaciones bit a bit, son los subconjuntos de un conjunto de <span class="math">k</span> elementos: cada vector de bits dice qué elementos están. Así que los subconjuntos de <span class="math">\{\text{agua},\text{fibra},\text{gas}\}</span>, los divisores de 30 y los vectores de 3 bits son la misma álgebra de Boole con tres nombres.</p></div><div class="enunciado enunciado-proposicion" id="ord-divisores-boole"><p class="enunciado-t"><b>Proposición 7.14</b> <span class="nombre">(cuándo los divisores son un álgebra de Boole)</span></p><p>Los divisores de <span class="math">n</span>, con <span class="math">\gcd</span> y <span class="math">\operatorname{lcm}</span>, forman un álgebra de Boole si y solo si <span class="math">n</span> no es divisible por el cuadrado de ningún primo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#ord-divisores-boole">Proposición 7.14</a></summary><p>El mínimo es 1 y el máximo, <span class="math">n</span>. Los divisores siempre forman un retículo distributivo, porque si se escribe cada divisor por sus exponentes primos, <span class="math">\gcd</span> toma el mínimo de cada exponente y <span class="math">\operatorname{lcm}</span> el máximo, y <span class="math">\min(a,\max(b,c))=\max(\min(a,b),\min(a,c))</span> vale para números. Falta ver cuándo hay complementos.</p><p>Si <span class="math">n=p_1p_2\cdots p_k</span> con primos distintos, el complemento de <span class="math">d</span> es <span class="math">n/d</span>: no comparten primos, así que <span class="math">\gcd(d,n/d)=1</span>, y juntos tienen todos, así que <span class="math">\operatorname{lcm}(d,n/d)=n</span>.</p><p>Si <span class="math">p^2\mid n</span> para algún primo <span class="math">p</span>, el divisor <span class="math">p</span> no tiene complemento. Si <span class="math">d'</span> lo fuera, <span class="math">\operatorname{lcm}(p,d')=n</span> obliga a que <span class="math">d'</span> tenga el exponente de <span class="math">p</span> que tiene <span class="math">n</span>, que es al menos 2; entonces <span class="math">p\mid d'</span> y <span class="math">\gcd(p,d')=p\neq1</span>. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por eso el diagrama de 30 es un cubo y el de 12 no. El teorema de representación de Marshall Stone (1936) dice algo más fuerte: toda álgebra de Boole finita es isomorfa a los subconjuntos de algún conjunto, así que tiene <span class="math">2^k</span> elementos. No hay un álgebra de Boole de 6 elementos.</p><p>Las álgebras de Boole son el lenguaje de los circuitos digitales: cada compuerta calcula una operación de <span class="math">\{0,1\}</span>, y simplificar un circuito es simplificar una expresión booleana. Las compuertas y los circuitos están en <a href="https://aaramirez.github.io/arquitectura-del-computador/temario.html" target="_blank" rel="noopener">Arquitectura del computador</a> y la lógica proposicional, en <a href="https://aaramirez.github.io/logica-simbolica/temario.html" target="_blank" rel="noopener">Lógica simbólica</a>. Los retículos aparecen además en otros dos lugares de la computación:</p><ul><li><b>Análisis estático.</b> Un compilador que quiere saber qué valores puede tener una variable sin ejecutar el programa trabaja sobre un retículo de «informaciones posibles» y combina las ramas de un <code>if</code> con el supremo. El método, la <b>interpretación abstracta</b> (<i>abstract interpretation</i>), es de Patrick y Radhia Cousot (1977), y la usan los compiladores y los analizadores de código; está en <a href="https://aaramirez.github.io/compiladores/temario.html" target="_blank" rel="noopener">Compiladores</a>.</li><li><b>Datos replicados.</b> Cuando dos copias de un mismo dato se editan sin conexión, como una lista compartida en dos teléfonos, al reconectarse hay que fusionarlas. Los <b>CRDT</b> (<i>conflict-free replicated data types</i>) guardan el estado en un semirretículo y fusionan con el supremo, que es conmutativo, asociativo e idempotente: no importa en qué orden ni cuántas veces lleguen los cambios. Están en <a href="https://aaramirez.github.io/sistemas-distribuidos/temario.html" target="_blank" rel="noopener">Sistemas distribuidos</a>.</li></ul></div><div class="ml"><b>En la práctica</b><p><b>El plan de obras de una ciudad.</b> Las oficinas de obras públicas y las empresas constructoras planifican con herramientas de gestión de proyectos, como Microsoft Project, Primavera P6 o las alternativas libres como ProjectLibre. Todas guardan las tareas y sus dependencias como un grafo acíclico dirigido, rechazan las dependencias circulares y calculan un orden topológico antes de asignar fechas. Cuando dos obras de servicios distintos van en la misma calle, como el agua y la fibra de este capítulo, coordinarlas para abrir la zanja una sola vez es una decisión de orden parcial: las dos tuberías son incomparables entre sí, pero ambas van entre la excavación y el relleno.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="ord-ej-1"><p class="enunciado-t"><b>Ejercicio 7.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Dibuja el diagrama de Hasse de los divisores de 18 y di cuántos segmentos tiene.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">18=2\cdot3^2</span>: los divisores forman una escalera de <span class="math">2\times3</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Divisores: 1, 2, 3, 6, 9, 18. Segmentos: 1–2, 1–3, 2–6, 3–6, 3–9, 6–18, 9–18. Son 7.</p></details><div class="ejercicio" id="ord-ej-2"><p class="enunciado-t"><b>Ejercicio 7.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En el orden de las obras, encuentra los elementos minimales y maximales, y di si hay mínimo y máximo.</p></div><details class="pista"><summary>Pista</summary><p>Mira la columna «Debe esperar a» y quién no aparece en ella.</p></details><details class="solucion"><summary>Solución</summary><p>Minimales: Es, Av, Ma (no esperan a nadie). Maximal: Se, que además es el máximo, porque todas las obras van antes que ella. No hay mínimo.</p></details><div class="ejercicio" id="ord-ej-3"><p class="enunciado-t"><b>Ejercicio 7.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Cuántas extensiones lineales tiene una anticadena de <span class="math">n</span> elementos? ¿Y una cadena? ¿Y la unión disjunta de dos cadenas de <span class="math">a</span> y <span class="math">b</span> elementos?</p></div><details class="pista"><summary>Pista</summary><p>En el último caso, un orden total queda determinado por qué posiciones ocupan los elementos de la primera cadena.</p></details><details class="solucion"><summary>Solución</summary><p>Una anticadena: <span class="math">n!</span>. Una cadena: 1. Dos cadenas disjuntas: <span class="math">\binom{a+b}{a}</span>, porque se eligen las posiciones de la primera y el orden dentro de cada cadena es forzado.</p></details><div class="ejercicio" id="ord-ej-4"><p class="enunciado-t"><b>Ejercicio 7.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en un retículo vale la absorción: <span class="math">a\vee(a\wedge b)=a</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">a\wedge b\preceq a</span>, y el supremo de dos elementos comparables es el mayor.</p></details><details class="solucion"><summary>Solución</summary><p>Como <span class="math">a\wedge b</span> es cota inferior de <span class="math">\{a,b\}</span>, <span class="math">a\wedge b\preceq a</span>. Entonces <span class="math">a</span> es cota superior de <span class="math">\{a,a\wedge b\}</span>, y cualquier otra cota superior está por encima de <span class="math">a</span>. Así <span class="math">a</span> es la menor: <span class="math">a\vee(a\wedge b)=a</span>.</p></details><div class="ejercicio" id="ord-ej-5"><p class="enunciado-t"><b>Ejercicio 7.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Muestra que los divisores de 12 forman un retículo que no es un álgebra de Boole, encontrando un elemento sin complemento.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#ord-divisores-boole">Proposición 7.14</a> con <span class="math">p=2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El 2 no tiene complemento: un <span class="math">d'</span> con <span class="math">\operatorname{lcm}(2,d')=12</span> debe ser múltiplo de 4, y entonces <span class="math">\gcd(2,d')=2\neq1</span>. También le pasa al 6.</p></details><div class="ejercicio" id="ord-ej-6"><p class="enunciado-t"><b>Ejercicio 7.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra el teorema de Erdős-Szekeres a partir del de Mirsky: toda sucesión de <span class="math">rs+1</span> números distintos tiene una subsucesión creciente de largo <span class="math">r+1</span> o una decreciente de largo <span class="math">s+1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Ordena las posiciones <span class="math">i</span> con <span class="math">i\preceq j</span> si <span class="math">i\le j</span> y <span class="math">x_i\le x_j</span>. Las cadenas son subsucesiones crecientes y las anticadenas, decrecientes.</p></details><details class="solucion"><summary>Solución</summary><p>Con ese orden, una cadena es una subsucesión creciente y una anticadena, una decreciente (dos posiciones <span class="math">i&lt;j</span> incomparables tienen <span class="math">x_i&gt;x_j</span>). Si no hay creciente de largo <span class="math">r+1</span>, la altura es a lo más <span class="math">r</span> y, por Mirsky, las <span class="math">rs+1</span> posiciones se parten en a lo más <span class="math">r</span> anticadenas. Por el palomar, alguna tiene al menos <span class="math">s+1</span> elementos: una subsucesión decreciente de largo <span class="math">s+1</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar la demostración de Dilworth</h3></div><div class="code-copia"><pre><code>Te paso mi resumen de la demostración de Galvin del teorema de Dilworth. Dime en qué paso se usa que $a$ es maximal y en cuál que cada anticadena de tamaño $k$ toca cada cadena exactamente una vez, y si mi resumen se salta alguno.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Mi propio orden parcial</h3></div><div class="code-copia"><pre><code>Ayúdame a modelar como orden parcial las tareas de un proyecto mío (una mudanza, un viaje, una entrega). Pregúntame las tareas y sus dependencias, dibuja el diagrama de Hasse en texto y dime su ancho, su altura y un orden topológico, explicando cómo los calculaste.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un orden parcial dice qué va antes de qué y deja libres los pares que no importan. Su diagrama de Hasse lo dibuja con solo los cubrimientos, y en un conjunto finito eso alcanza para reconstruirlo todo. Todo orden finito tiene elementos minimales, y por eso siempre se puede completar a un orden total: sacando minimales uno por uno, el algoritmo de Kahn ordena obras, compilaciones, paquetes y celdas de una planilla. El ancho cuenta cuántas cosas pueden ir en paralelo y, por el teorema de Dilworth, cuántas cadenas hacen falta; la altura, por el de Mirsky, cuántas etapas. Cuando todo par tiene supremo e ínfimo, el orden es un retículo, y el álgebra de Boole de los circuitos es el retículo de los subconjuntos. Lo que se lleva el capítulo: <b>un orden parcial se dibuja sin flechas redundantes y siempre admite un orden total compatible</b>.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la divisibilidad es antisimétrica en los enteros positivos pero no en todos los enteros?</summary><p>Porque en los enteros <span class="math">2\mid-2</span> y <span class="math">-2\mid2</span> sin que sean iguales. En los positivos, <span class="math">a\mid b</span> y <span class="math">b\mid a</span> obligan a <span class="math">a=b</span>.</p></details><details><summary>¿Qué segmentos tiene el diagrama de Hasse de <span class="math">\{1,2,4,8\}</span> con la divisibilidad?</summary><p>Tres: 1–2, 2–4 y 4–8. Es una cadena, y los demás pares (como 1 y 8) los da la transitividad.</p></details><details><summary>¿En qué se diferencia un elemento maximal del máximo?</summary><p>Un maximal no tiene a nadie por encima; el máximo está por encima de todos. Puede haber varios maximales y ningún máximo, como 4 y 6 en <span class="math">\{1,2,3,4,6\}</span>.</p></details><details><summary>¿Qué hace el algoritmo de Kahn si hay un ciclo de dependencias?</summary><p>Se queda sin obras con contador 0 antes de terminar: la lista sale incompleta y eso delata el ciclo.</p></details><details><summary>¿Cuántas cuadrillas con listas encadenadas hacen falta para las obras de la avenida y por qué?</summary><p>Tres. El ancho es 3 (por ejemplo, Es, Av y Ma son incomparables) y, por Dilworth, tres cadenas alcanzan.</p></details><details><summary>¿Por qué los divisores de 30 forman un álgebra de Boole y los de 12 no?</summary><p>Porque 30 = 2·3·5 no tiene primos repetidos y cada divisor tiene complemento (<span class="math">d</span> y <span class="math">30/d</span>); en 12 = 2²·3, el 2 no tiene complemento.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dice el lema de Zorn y por qué hace falta para extender un orden parcial infinito a uno total?<small>Pista: busca «Szpilrajn extension theorem Zorn's lemma».</small></li><li>¿Qué es la conjetura 1/3–2/3 sobre las extensiones lineales y quién la propuso?<small>Pista: busca «1/3-2/3 conjecture linear extensions Kislitsyn Fredman».</small></li><li>¿Cómo se usa el teorema de König para calcular una partición mínima en cadenas con un emparejamiento bipartito?<small>Pista: busca «Dilworth minimum chain cover bipartite matching Fulkerson».</small></li><li>¿Qué es la función de Möbius de un orden parcial y cómo generaliza la inclusión-exclusión?<small>Pista: busca «Möbius function poset Rota 1964».</small></li><li>¿Qué son los relojes vectoriales y por qué ordenan los eventos de un sistema distribuido solo parcialmente?<small>Pista: busca «vector clocks partial order happened-before Lamport».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/3/library/graphlib.html" target="_blank" rel="noopener">graphlib, documentación de Python <small>el ordenamiento topológico de la biblioteca estándar, en inglés</small></a><a class="vid" href="https://docs.python.org/3/howto/mro.html" target="_blank" rel="noopener">The Python 2.3 Method Resolution Order <small>el texto de Michele Simionato que explica la linealización C3, en inglés</small></a><a class="vid" href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/" target="_blank" rel="noopener">Mathematics for Computer Science <small>el curso del MIT, con órdenes parciales, DAG y planificación de tareas, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Dilworth%27s_theorem" target="_blank" rel="noopener">Dilworth's theorem <small>el teorema, sus demostraciones y sus relaciones con König y Mirsky, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  let n=12,sel=[];
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  function factores(m){const f=[];for(let p=2;p*p<=m;p++){let e=0;while(m%p===0){m/=p;e++;}if(e)f.push([p,e]);}if(m>1)f.push([m,1]);return f;}
+  const omega=m=>factores(m).reduce((s,[,e])=>s+e,0);
+  const esPrimo=m=>m>1&&factores(m).length===1&&factores(m)[0][1]===1;
+  function proyectar(n){const F=[];let m=n;for(let p=2;m>1;p++){let e=0;while(m%p===0){m/=p;e++;}if(e)F.push([p,e]);}const V={1:[0],2:[-1,1],3:[-1,0,1],4:[-3,-1,1,4]}[F.length];const H=F.reduce((s,[,e])=>s+e,0),D=[];for(let d=1;d<=n;d++)if(n%d===0)D.push(d);const raw={};D.forEach(d=>{let x=0,k=0;F.forEach(([p],i)=>{let e=0,t=d;while(t%p===0){t/=p;e++;}x+=e*V[i];k+=e;});raw[d]=[x,k];});const xs=D.map(d=>raw[d][0]),lo=Math.min(...xs),hi=Math.max(...xs);return {D,H,F,raw,lo,hi};}
+  function dibujar(){
+    const D=[];for(let d=1;d<=n;d++)if(n%d===0)D.push(d);
+    const H=omega(n),pisos=[];for(let k=0;k<=H;k++)pisos.push(D.filter(d=>omega(d)===k));
+    const W=440,alto=Math.max(260,Math.min(400,70+H*70)),gap=(alto-70)/Math.max(H,1),pos={};
+    const pr=proyectar(n);D.forEach(d=>{const [x,k]=pr.raw[d];pos[d]=[pr.hi===pr.lo?250:110+(W-160)*(x-pr.lo)/(pr.hi-pr.lo),alto-35-k*gap];});
+    const g=q('#c7l1-g');g.setAttribute('viewBox',`0 0 ${W} ${alto}`);g.innerHTML='';
+    let cub=0;
+    D.forEach(a=>D.forEach(b=>{if(b>a&&b%a===0&&esPrimo(b/a)){cub++;const l=document.createElementNS(NS,'line');l.setAttribute('class','c7l1-e');
+      l.setAttribute('x1',pos[a][0]);l.setAttribute('y1',pos[a][1]);l.setAttribute('x2',pos[b][0]);l.setAttribute('y2',pos[b][1]);g.appendChild(l);}}));
+    pisos.forEach((p,k)=>{const t=document.createElementNS(NS,'text');t.setAttribute('class','c7l1-piso');t.setAttribute('x',6);t.setAttribute('y',alto-31-k*gap);t.textContent='piso '+k;g.appendChild(t);});
+    const r=D.length>16?14:17,a=sel[0],b=sel[1];
+    const G=sel.length===2?gcd(a,b):null,L=sel.length===2?a*b/gcd(a,b):null;
+    D.forEach(d=>{const e=document.createElementNS(NS,'g');let c='c7l1-n';
+      if(sel.includes(d))c+=' sel';else if(d===G)c+=' gcd';else if(d===L)c+=' lcm';
+      e.setAttribute('class',c);e.setAttribute('tabindex','0');e.setAttribute('role','button');e.setAttribute('aria-label','divisor '+d);
+      e.innerHTML=`<circle cx="${pos[d][0]}" cy="${pos[d][1]}" r="${r}"/><text x="${pos[d][0]}" y="${pos[d][1]+4.5}" style="font-size:${d>99?11:13}px">${d}</text>`;
+      const f=()=>{if(sel.includes(d))sel=sel.filter(x=>x!==d);else{sel.push(d);if(sel.length>2)sel=[d];}dibujar();};
+      e.addEventListener('click',f);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f();}});g.appendChild(e);});
+    const F=factores(n),txtF=F.map(([p,e])=>e>1?p+'<sup>'+e+'</sup>':p).join(' · ');
+    const libre=F.every(([,e])=>e===1),ancho=Math.max(...pisos.map(p=>p.length));
+    let forma;
+    if(F.length===1)forma='una <b>cadena</b>: todos los divisores son comparables';
+    else if(libre)forma=`un <b>cubo de ${F.length} dimensiones</b> (${D.length} = 2<sup>${F.length}</sup> vértices): es un álgebra de Boole, como los subconjuntos de un conjunto de ${F.length} elementos`;
+    else if(F.length===2)forma=`una <b>cuadrícula</b> de ${F[0][1]+1} × ${F[1][1]+1}: un retículo, pero no un álgebra de Boole porque ${F.find(([,e])=>e>1)[0]}² divide a ${n}`;
+    else forma=`una <b>caja</b> de ${F.map(([,e])=>e+1).join(' × ')}: un retículo, no un álgebra de Boole porque hay un primo repetido`;
+    let h=`<div>${n} = ${txtF}. Tiene ${D.length} divisores en ${H+1} pisos y ${cub} segmentos de cubrimiento (cada uno multiplica por un primo). El diagrama es ${forma}. Ancho ${ancho}, altura ${H+1}.<br>`;
+    if(sel.length===2)h+=`<b>mcd(${a}, ${b}) = ${G}</b>, el punto más alto por debajo de los dos; <b>mcm(${a}, ${b}) = ${L}</b>, el más bajo por encima.${(a%b===0||b%a===0)?' Como uno divide al otro, el ínfimo es el menor y el supremo, el mayor.':''}`;
+    else if(sel.length===1)h+=`Elegiste ${a}. Toca otro divisor para ver el máximo común divisor y el mínimo común múltiplo.`;
+    else h+='Toca dos divisores.';
+    q('#c7l1-out').innerHTML=h+'</div>';
+  }
+  q('#c7l1-n').addEventListener('change',e=>{n=+e.target.value;sel=[];dibujar();});
+  q('#c7l1-lim').addEventListener('click',()=>{sel=[];dibujar();});
+  sel=[4,6];dibujar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  function proyectar(n){const F=[];let m=n;for(let p=2;m>1;p++){let e=0;while(m%p===0){m/=p;e++;}if(e)F.push([p,e]);}const V={1:[0],2:[-1,1],3:[-1,0,1],4:[-3,-1,1,4]}[F.length];const H=F.reduce((s,[,e])=>s+e,0),D=[];for(let d=1;d<=n;d++)if(n%d===0)D.push(d);const raw={};D.forEach(d=>{let x=0,k=0;F.forEach(([p],i)=>{let e=0,t=d;while(t%p===0){t/=p;e++;}x+=e*V[i];k+=e;});raw[d]=[x,k];});const xs=D.map(d=>raw[d][0]),lo=Math.min(...xs),hi=Math.max(...xs);return {D,H,F,raw,lo,hi};}
+  function divisores(n){const D=[];for(let d=1;d<=n;d++)if(n%d===0)D.push(d);const om=m=>{let c=0;for(let p=2;m>1;)if(m%p===0){m/=p;c++;}else p++;return c;};
+    const pisos={};D.forEach(d=>{(pisos[om(d)]=pisos[om(d)]||[]).push(d);});const H=Object.keys(pisos).length-1,pos={};
+    const pr=proyectar(n);D.forEach(d=>{const [x,k]=pr.raw[d];pos[d]=[pr.hi===pr.lo?220:50+340*(x-pr.lo)/(pr.hi-pr.lo),330-k*(290/H)];});
+    const cub=[];D.forEach(a=>D.forEach(b=>{const r=b/a;if(b>a&&b%a===0&&[2,3,5,7].includes(r))cub.push([a,b]);}));
+    return {els:D.map(String),pos:Object.fromEntries(D.map(d=>[String(d),pos[d]])),cub:cub.map(([a,b])=>[String(a),String(b)])};}
+  const P={
+    d24:divisores(24),d30:divisores(30),
+    n5:{els:['0','a','b','c','1'],pos:{'0':[220,330],a:[140,240],b:[140,130],c:[310,185],'1':[220,40]},cub:[['0','a'],['a','b'],['b','1'],['0','c'],['c','1']]},
+    mar:{els:['a','b','c','d'],pos:{a:[130,290],b:[310,290],c:[130,80],d:[310,80]},cub:[['a','c'],['a','d'],['b','c'],['b','d']]},
+    obr:{els:['Es','Av','Ma','Ci','Ex','Ag','Fi','Re','Pa','Se'],
+      pos:{Es:[60,352],Av:[170,352],Ma:[330,352],Ci:[170,298],Ex:[115,244],Ag:[280,190],Fi:[110,190],Re:[200,136],Pa:[200,82],Se:[200,28]},
+      cub:[['Av','Ci'],['Es','Ex'],['Ci','Ex'],['Ex','Ag'],['Ma','Ag'],['Ex','Fi'],['Ag','Re'],['Fi','Re'],['Re','Pa'],['Pa','Se']]}
+  };
+  let cur,S=new Set(),leq;
+  function preparar(k){cur=P[k];const E=cur.els;leq={};E.forEach(a=>{leq[a]={};E.forEach(b=>leq[a][b]=a===b);});
+    cur.cub.forEach(([a,b])=>leq[a][b]=true);E.forEach(k2=>E.forEach(i=>E.forEach(j=>{if(leq[i][k2]&&leq[k2][j])leq[i][j]=true;})));
+    S=new Set(k==='d24'?['4','6']:k==='mar'?['a','b']:k==='obr'?['Es','Av']:[]);dibujar();}
+  function supInf(T){const E=cur.els,U=E.filter(u=>[...T].every(x=>leq[x][u])),L=E.filter(l=>[...T].every(x=>leq[l][x]));
+    const sup=U.find(u=>U.every(v=>leq[u][v]))||null,inf=L.find(l=>L.every(v=>leq[v][l]))||null;return {U,L,sup,inf};}
+  function esReticulo(){const E=cur.els;for(const a of E)for(const b of E){const r=supInf([a,b]);if(!r.sup)return [a,b,'supremo'];if(!r.inf)return [a,b,'ínfimo'];}return null;}
+  const nom=x=>x;
+  function dibujar(){
+    const g=q('#c7l2-g');g.innerHTML='';const {U,L,sup,inf}=supInf(S);
+    cur.cub.forEach(([a,b])=>{const l=document.createElementNS(NS,'line');l.setAttribute('class','c7l2-e');const [x1,y1]=cur.pos[a],[x2,y2]=cur.pos[b];
+      l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);g.appendChild(l);});
+    cur.els.forEach(x=>{const e=document.createElementNS(NS,'g');let c='c7l2-n';
+      if(S.has(x))c+=' s';else if(S.size&&U.includes(x))c+=' u';else if(S.size&&L.includes(x))c+=' l';
+      if(S.size&&(x===sup||x===inf))c+=' ext';
+      e.setAttribute('class',c);e.setAttribute('tabindex','0');e.setAttribute('role','button');e.setAttribute('aria-pressed',S.has(x));e.setAttribute('aria-label','elemento '+x);
+      const [cx,cy]=cur.pos[x];e.innerHTML=`<circle cx="${cx}" cy="${cy}" r="17"/><text x="${cx}" y="${cy+4.5}">${x}</text>`;
+      const f=()=>{S.has(x)?S.delete(x):S.add(x);dibujar();};
+      e.addEventListener('click',f);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f();}});g.appendChild(e);});
+    const lst=a=>a.length?'{'+a.join(', ')+'}':'ninguna';
+    let h='<div>';
+    if(!S.size)h+='Toca elementos para formar S.';
+    else{h+=`S = {${[...S].join(', ')}}. Cotas superiores: ${lst(U)}. Cotas inferiores: ${lst(L)}.<br>`;
+      h+=sup?`<b>Supremo: ${sup}</b> (la menor cota superior). `:(U.length?`<b>No hay supremo</b>: las cotas superiores ${lst(U)} no tienen una menor que todas. `:'<b>No hay supremo</b>: no hay cotas superiores. ');
+      h+=inf?`<b>Ínfimo: ${inf}</b> (la mayor cota inferior).`:(L.length?`<b>No hay ínfimo</b>: las cotas inferiores ${lst(L)} no tienen una mayor que todas.`:'<b>No hay ínfimo</b>: no hay cotas inferiores.');
+      if(sup&&S.has(sup))h+=' El supremo está en S: es su máximo.';}
+    const r=esReticulo();
+    h+='<br>'+(r?`Este orden <b>no es un retículo</b>: ${r[0]} y ${r[1]} no tienen ${r[2]}.`:'Este orden <b>es un retículo</b>: todo par tiene supremo e ínfimo.')+'</div>';
+    q('#c7l2-out').innerHTML=h;
+  }
+  q('#c7l2-ej').addEventListener('change',e=>preparar(e.target.value));
+  q('#c7l2-lim').addEventListener('click',()=>{S.clear();dibujar();});
+  preparar('d24');
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-3"]');
+  const q=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const NOM={Es:'Estudio de suelos',Av:'Aviso a los vecinos',Ma:'Compra de materiales',Ci:'Cierre del tránsito',Ex:'Excavación',Ag:'Tubería de agua',Fi:'Ducto de fibra',Re:'Relleno',Pa:'Pavimento',Se:'Señalización y reapertura'};
+  const ANTES={Es:[],Av:[],Ma:[],Ci:['Av'],Ex:['Es','Ci'],Ag:['Ex','Ma'],Fi:['Ex'],Re:['Ag','Fi'],Pa:['Re'],Se:['Pa']};
+  const POS={Es:[60,352],Av:[170,352],Ma:[330,352],Ci:[170,298],Ex:[115,244],Ag:[280,190],Fi:[110,190],Re:[200,136],Pa:[200,82],Se:[200,28]};
+  const OBRAS=Object.keys(ANTES);
+  let lista=['Se','Pa','Fi','Ag','Re','Ex','Ma','Ci','Es','Av'],k=0,ultimo='';
+  const todos=[];(function gen(pre,usados){if(pre.length===OBRAS.length){todos.push(pre.join(' '));return;}
+    OBRAS.forEach(o=>{if(!usados.has(o)&&ANTES[o].every(a=>usados.has(a))){usados.add(o);pre.push(o);gen(pre,usados);pre.pop();usados.delete(o);}});})([],new Set());
+  function violadas(){const p={};lista.forEach((o,i)=>p[o]=i);const v=[];OBRAS.forEach(o=>ANTES[o].forEach(a=>{if(p[a]>p[o])v.push([a,o]);}));return v;}
+  function mover(i,d){const j=i+d;if(j<0||j>=lista.length)return;[lista[i],lista[j]]=[lista[j],lista[i]];k=0;ultimo='';pintar(lista[j],d);}
+  function pintar(foco,d){
+    const V=violadas(),malas=new Set(V.flat());
+    const ol=q('#c7l3-l');ol.innerHTML='';
+    lista.forEach((o,i)=>{const li=document.createElement('li');const falta=V.filter(([a,b])=>b===o).map(([a])=>a);
+      if(i<k)li.className='kahn';else if(malas.has(o))li.className='mal';
+      li.innerHTML=`<span class="pos">${i+1}.</span><b>${o}</b><span>${NOM[o]}${falta.length?`<small>debe ir después de ${falta.join(' y ')}</small>`:''}</span><span class="fl"><button type="button" aria-label="Subir ${NOM[o]}" ${i===0?'disabled':''}>↑</button><button type="button" aria-label="Bajar ${NOM[o]}" ${i===lista.length-1?'disabled':''}>↓</button></span>`;
+      const [up,dn]=li.querySelectorAll('button');up.addEventListener('click',()=>mover(i,-1));dn.addEventListener('click',()=>mover(i,1));ol.appendChild(li);});
+    if(foco){const i=lista.indexOf(foco),bs=ol.children[i].querySelectorAll('button');const b=d<0?bs[0]:bs[1];(b.disabled?(d<0?bs[1]:bs[0]):b).focus();}
+    const g=q('#c7l3-g');g.innerHTML='<defs><marker id="c7l3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="c7l3-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>';
+    const vs=new Set(V.map(x=>x.join('-')));
+    OBRAS.forEach(o=>ANTES[o].forEach(a=>{const [x1,y1]=POS[a],[x2,y2]=POS[o],L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,mal=vs.has(a+'-'+o);
+      const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1+ux*20);l.setAttribute('y1',y1+uy*20);l.setAttribute('x2',x2-ux*22);l.setAttribute('y2',y2-uy*22);
+      l.setAttribute('style',mal?'stroke:var(--c-apl);stroke-width:3.5':'stroke:var(--muted);stroke-width:1.6');l.setAttribute('marker-end',`url(#${mal?'c7l3-r':'c7l3-m'})`);g.appendChild(l);}));
+    OBRAS.forEach(o=>{const [x,y]=POS[o],i=lista.indexOf(o),c=i<k?'enl':malas.has(o)?'apl':'red';const e=document.createElementNS(NS,'g');
+      e.innerHTML=`<rect x="${x-22}" y="${y-14}" width="44" height="28" rx="8" style="fill:var(--c-${c}-s);stroke:var(--c-${c});stroke-width:2"/><text x="${x}" y="${y+5}" style="fill:var(--c-${c});font:700 13px var(--f-mono);text-anchor:middle">${o}</text><circle cx="${x+22}" cy="${y-14}" r="9" style="fill:var(--card);stroke:var(--muted)"/><text x="${x+22}" y="${y-10.5}" style="fill:var(--ink);font:700 10px var(--f-mono);text-anchor:middle">${i+1}</text>`;g.appendChild(e);});
+    const cad=lista.join(' '),idx=todos.indexOf(cad);
+    const box=q('#c7l3-todos');box.innerHTML=todos.map((t,i)=>`<div class="${i===idx?'yo':''}">${i+1}. ${t}</div>`).join('');
+    let h='<div>';
+    if(ultimo)h+=ultimo+'<br>';
+    if(V.length)h+=`La lista viola <b>${V.length}</b> ${V.length===1?'dependencia':'dependencias'}: ${V.map(([a,b])=>`${b} antes de ${a}`).join(', ')}.`;
+    else h+=`<b>Orden válido.</b> Es el número ${idx+1} de los ${todos.length} órdenes topológicos (numerados como en «Ver los órdenes válidos»).`;
+    if(k>0&&k<lista.length){const hechas=new Set(lista.slice(0,k)),disp=OBRAS.filter(o=>!hechas.has(o)&&ANTES[o].every(a=>hechas.has(a)));h+=` Kahn ya fijó ${k} obras; disponibles ahora: ${disp.join(', ')}.`;}
+    q('#c7l3-out').innerHTML=h+'</div>';
+  }
+  q('#c7l3-kahn').addEventListener('click',()=>{
+    if(k>=lista.length){k=0;}
+    const hechas=new Set(lista.slice(0,k)),disp=lista.slice(k).filter(o=>ANTES[o].every(a=>hechas.has(a)));
+    const x=disp[0];lista.splice(lista.indexOf(x),1);lista.splice(k,0,x);k++;
+    ultimo=`Kahn: entre las disponibles (${disp.join(', ')}) toma la primera de la lista que queda, <b>${x}</b>, y la pone en el lugar ${k}.`+(k===lista.length?' Terminó: todas las obras quedaron fijas.':'');
+    pintar();});
+  q('#c7l3-mez').addEventListener('click',()=>{for(let i=lista.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[lista[i],lista[j]]=[lista[j],lista[i]];}k=0;ultimo='';pintar();});
+  q('#c7l3-ver').addEventListener('click',e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);q('#c7l3-todos').hidden=!on;});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-4"]');
+  const q=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const COL=['--c-tra','--c-enl','--c-fis','--c-red','--d-casa','--d-sis'];
+  function proyectar(n){const F=[];let m=n;for(let p=2;m>1;p++){let e=0;while(m%p===0){m/=p;e++;}if(e)F.push([p,e]);}const V={1:[0],2:[-1,1],3:[-1,0,1],4:[-3,-1,1,4]}[F.length];const H=F.reduce((s,[,e])=>s+e,0),D=[];for(let d=1;d<=n;d++)if(n%d===0)D.push(d);const raw={};D.forEach(d=>{let x=0,k=0;F.forEach(([p],i)=>{let e=0,t=d;while(t%p===0){t/=p;e++;}x+=e*V[i];k+=e;});raw[d]=[x,k];});const xs=D.map(d=>raw[d][0]),lo=Math.min(...xs),hi=Math.max(...xs);return {D,H,F,raw,lo,hi};}
+  function divPoset(nums,n){const om=m=>{let c=0;for(let p=2;m>1;)if(m%p===0){m/=p;c++;}else p++;return c;};
+    const pisos={};nums.forEach(d=>{(pisos[om(d)]=pisos[om(d)]||[]).push(d);});const ks=Object.keys(pisos).map(Number),H=Math.max(...ks),pos={};
+    if(n){const pr=proyectar(n);nums.forEach(d=>{const [x,k]=pr.raw[d];pos[d]=[50+340*(x-pr.lo)/(pr.hi-pr.lo),350-k*(320/H)];});}else ks.forEach(k=>pisos[k].forEach((d,i)=>{pos[d]=[30+380*(i+1)/(pisos[k].length+1),350-k*(320/H)];}));
+    const els=nums.map(String),le={};nums.forEach(a=>{le[a]={};nums.forEach(b=>le[a][b]=b%a===0);});
+    const cub=[];nums.forEach(a=>nums.forEach(b=>{if(b>a&&b%a===0&&!nums.some(c=>c!==a&&c!==b&&c%a===0&&b%c===0))cub.push([String(a),String(b)]);}));
+    return {els,pos:Object.fromEntries(nums.map(d=>[String(d),pos[d]])),le,cub};}
+  const divs=n=>{const D=[];for(let d=1;d<=n;d++)if(n%d===0)D.push(d);return D;};
+  function obras(){const A={Es:[],Av:[],Ma:[],Ci:['Av'],Ex:['Es','Ci'],Ag:['Ex','Ma'],Fi:['Ex'],Re:['Ag','Fi'],Pa:['Re'],Se:['Pa']},E=Object.keys(A),le={};
+    E.forEach(a=>{le[a]={};E.forEach(b=>le[a][b]=a===b);});E.forEach(o=>A[o].forEach(a=>le[a][o]=true));E.forEach(k=>E.forEach(i=>E.forEach(j=>{if(le[i][k]&&le[k][j])le[i][j]=true;})));
+    const cub=[];E.forEach(o=>A[o].forEach(a=>cub.push([a,o])));
+    return {els:E,le,cub,pos:{Es:[60,352],Av:[170,352],Ma:[330,352],Ci:[170,298],Ex:[115,244],Ag:[280,190],Fi:[110,190],Re:[200,136],Pa:[200,82],Se:[200,28]}};}
+  const P={obr:obras(),r12:divPoset([1,2,3,4,5,6,7,8,9,10,11,12]),d60:divPoset(divs(60),60),d36:divPoset(divs(36),36)};
+  let cur,sel=new Set(),antis=[],ai=0,cadenas=[],alto=0;
+  function analizar(){const E=cur.els,n=E.length,lt=(a,b)=>a!==b&&cur.le[a][b];
+    // anticadenas máximas por fuerza bruta (n <= 12)
+    let best=0;antis=[];for(let m=1;m<(1<<n);m++){const S=E.filter((_,i)=>m>>i&1);if(S.length<best)continue;
+      let ok=true;for(let i=0;i<S.length&&ok;i++)for(let j=i+1;j<S.length;j++)if(cur.le[S[i]][S[j]]||cur.le[S[j]][S[i]]){ok=false;break;}
+      if(ok){if(S.length>best){best=S.length;antis=[];}antis.push(S);}}
+    // partición mínima en cadenas: emparejamiento máximo entre «a» y «b» con a < b
+    const parejaDe={},sig={};
+    const cubre=(a,b)=>lt(a,b)&&!E.some(c=>lt(a,c)&&lt(c,b));const cand={};E.forEach(a=>{cand[a]=E.filter(b=>cubre(a,b)).concat(E.filter(b=>lt(a,b)&&!cubre(a,b)));});
+    function aumentar(a,vis){for(const b of cand[a])if(!vis.has(b)){vis.add(b);if(parejaDe[b]===undefined||aumentar(parejaDe[b],vis)){parejaDe[b]=a;return true;}}return false;}
+    E.forEach(a=>aumentar(a,new Set()));Object.entries(parejaDe).forEach(([b,a])=>sig[a]=b);
+    cadenas=E.filter(x=>parejaDe[x]===undefined).map(x=>{const c=[x];let y=x;while(sig[y]!==undefined){y=sig[y];c.push(y);}return c;});
+    // altura
+    const ord=E.slice().sort((a,b)=>E.filter(x=>lt(x,a)).length-E.filter(x=>lt(x,b)).length),l={};
+    ord.forEach(x=>{l[x]=1+Math.max(0,...E.filter(y=>lt(y,x)).map(y=>l[y]));});alto=Math.max(...Object.values(l));}
+  function dibujar(){
+    const g=q('#c7l4-g');g.innerHTML='';const A=new Set(antis[ai]||[]),colDe={};cadenas.forEach((c,i)=>c.forEach(x=>colDe[x]=COL[i%COL.length]));
+    cur.cub.forEach(([a,b])=>{const l=document.createElementNS(NS,'line');const [x1,y1]=cur.pos[a],[x2,y2]=cur.pos[b];const mismo=colDe[a]===colDe[b]&&cadenas.some(c=>{const i=c.indexOf(a);return i>=0&&c[i+1]===b;});
+      l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('style',mismo?`stroke:var(${colDe[a]});stroke-width:3.5`:'stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3');g.appendChild(l);});
+    cur.els.forEach(x=>{const [cx,cy]=cur.pos[x],c=colDe[x],e=document.createElementNS(NS,'g');e.setAttribute('class','c7l4-n');e.setAttribute('tabindex','0');e.setAttribute('role','button');e.setAttribute('aria-pressed',sel.has(x));e.setAttribute('aria-label','elemento '+x);
+      let h='';if(A.has(x))h+=`<circle cx="${cx}" cy="${cy}" r="24" style="fill:none;stroke:var(--c-apl);stroke-width:2.5;stroke-dasharray:5 3"/>`;
+      h+=`<circle class="cuerpo" cx="${cx}" cy="${cy}" r="17" style="fill:var(${c}-s);stroke:${sel.has(x)?'var(--ink)':'var('+c+')'};stroke-width:${sel.has(x)?4:2}"/><text x="${cx}" y="${cy+4.5}" style="fill:var(${c});font:700 13px var(--f-mono);text-anchor:middle;pointer-events:none">${x}</text>`;
+      e.innerHTML=h;const f=()=>{sel.has(x)?sel.delete(x):sel.add(x);dibujar();};
+      e.addEventListener('click',f);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f();}});g.appendChild(e);});
+    const S=[...sel];let cad=true,anti=true;for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const c=cur.le[S[i]][S[j]]||cur.le[S[j]][S[i]];if(c)anti=false;else cad=false;}
+    let h='<div>';
+    if(S.length){h+=`Tu selección {${S.join(', ')}} `;h+=S.length===1?'es a la vez una cadena y una anticadena (un solo elemento). ':cad?`es una <b>cadena</b> de ${S.length}: todos sus pares son comparables. `:anti?`es una <b>anticadena</b> de ${S.length}: ningún par es comparable. `:'no es cadena ni anticadena. ';
+      if(cad&&S.length>1&&S.length===alto)h+='Es una de las cadenas más largas. ';if(anti&&S.length>1&&S.length===antis[0].length)h+='Es una de las anticadenas más grandes. ';h+='<br>';}
+    else h+='Toca elementos para ver si forman una cadena o una anticadena.<br>';
+    h+=`<b>Ancho ${antis[0].length}</b> (hay ${antis.length} ${antis.length===1?'anticadena':'anticadenas'} de ese tamaño; se muestra la ${ai+1}: {${antis[ai].join(', ')}}). `;
+    h+=`<b>${cadenas.length} cadenas</b> alcanzan: ${cadenas.map(c=>c.join(' &lt; ')).join(' · ')}. Coinciden, como dice Dilworth. <b>Altura ${alto}</b>: por Mirsky, ${alto} anticadenas parten el orden.</div>`;
+    q('#c7l4-out').innerHTML=h;}
+  function preparar(k){cur=P[k];sel=new Set();ai=0;analizar();dibujar();}
+  q('#c7l4-ej').addEventListener('change',e=>preparar(e.target.value));
+  q('#c7l4-otra').addEventListener('click',()=>{ai=(ai+1)%antis.length;dibujar();});
+  q('#c7l4-lim').addEventListener('click',()=>{sel.clear();dibujar();});
+  preparar('obr');
+})();
+</script>
+</body>
+</html>

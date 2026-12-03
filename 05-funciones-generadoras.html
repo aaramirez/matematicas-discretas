@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Funciones generadoras · Matemáticas discretas · Matemáticas discretas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="funciones-generadoras">
+<header class="topbar"><a class="brand" href="index.html">Matemáticas <b>discretas</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 14</span><h1>Funciones generadoras</h1><p class="lede">Una sucesión infinita cabe en una sola expresión si se cuelga de las potencias de x. Con ese truco, contar formas de pagar el metro, repartir dados o equilibrar paréntesis se vuelve multiplicar polinomios, y resolver una recurrencia se vuelve despejar una ecuación.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Una sucesión como tendedero de coeficientes</h2><div class="prose"><p>La máquina de pasajes de la Línea 1 del metro de Ciudad Ejemplo acepta monedas de 1, 2 y 5. El pasaje cuesta 10. ¿De cuántas maneras se puede pagar exacto, si solo importa cuántas monedas de cada tipo se echan y no el orden?</p><p>Se puede enumerar: dos de 5; una de 5 con cinco de 1, o con una de 2 y tres de 1, o con dos de 2 y una de 1; y así. Es fácil equivocarse, y la lista no dice nada sobre un pasaje de 37 o de 100. Hay una forma de hacer la cuenta sin enumerar, inventada por Abraham de Moivre en 1730 y llevada muy lejos por Euler: guardar cada respuesta como el coeficiente de una potencia de una variable <span class="math">x</span>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un tendedero con broches numerados 0, 1, 2, 3… En el broche <span class="math">n</span> cuelgas el número <span class="math">a_n</span>. El tendedero no es una cuenta que se haga: es un lugar donde exhibir la sucesión completa, en orden, sin perder ninguna pieza. Herbert Wilf, que escribió el libro clásico del tema, usó esa misma imagen. La gracia es que este tendedero se puede sumar, multiplicar y derivar, y al hacerlo las piezas colgadas se reordenan solas.</p></div><div class="enunciado enunciado-definicion" id="fg-def-fgo"><p class="enunciado-t"><b>Definición 5.1</b> <span class="nombre">(función generadora ordinaria)</span></p><p>La <b>función generadora ordinaria</b> (<i>ordinary generating function</i>) de la sucesión <span class="math">(a_0,a_1,a_2,\dots)</span> es la serie</p><div class="math-display">A(x)=\sum_{n\ge 0}a_n x^n = a_0+a_1x+a_2x^2+\cdots</div><p>Escribimos <span class="math">[x^n]A(x)=a_n</span> para el <b>coeficiente</b> de <span class="math">x^n</span> en <span class="math">A(x)</span>.</p></div><figure class="fig fig-esquema" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 332" style="min-width:680px" role="img" aria-label="Un tendedero con broches x a la 0 hasta x a la 10; en cada broche cuelga el número de formas de pagar ese monto con monedas de 1, 2 y 5: 1, 1, 2, 2, 3, 4, 5, 6, 7, 8 y 10. Debajo, la misma sucesión como lista, como serie y como fracción">
+<path d="M30 46 Q450 96 870 46" class="ln" style="stroke-width:2"/>
+<rect x="65" y="40.53514739229025" width="10" height="18" rx="2" class="c-fis"/>
+<rect x="46" y="58.53514739229025" width="48" height="52" rx="6" class="c-red"/>
+<text x="70" y="92.53514739229024" class="t t-b k-red" text-anchor="middle" style="font-size:20px">1</text>
+<text x="70" y="128.53514739229024" class="t t-s t-m t-mono" text-anchor="middle">1</text>
+<rect x="141" y="47.90249433106576" width="10" height="18" rx="2" class="c-fis"/>
+<rect x="122" y="65.90249433106575" width="48" height="52" rx="6" class="c-red"/>
+<text x="146" y="99.90249433106575" class="t t-b k-red" text-anchor="middle" style="font-size:20px">1</text>
+<text x="146" y="135.90249433106575" class="t t-s t-m t-mono" text-anchor="middle">x</text>
+<rect x="217" y="53.63265306122449" width="10" height="18" rx="2" class="c-fis"/>
+<rect x="198" y="71.63265306122449" width="48" height="52" rx="6" class="c-red"/>
+<text x="222" y="105.63265306122449" class="t t-b k-red" text-anchor="middle" style="font-size:20px">2</text>
+<text x="222" y="141.6326530612245" class="t t-s t-m t-mono" text-anchor="middle">x²</text>
+<rect x="293" y="57.725623582766445" width="10" height="18" rx="2" class="c-fis"/>
+<rect x="274" y="75.72562358276645" width="48" height="52" rx="6" class="c-red"/>
+<text x="298" y="109.72562358276645" class="t t-b k-red" text-anchor="middle" style="font-size:20px">2</text>
+<text x="298" y="145.72562358276645" class="t t-s t-m t-mono" text-anchor="middle">x³</text>
+<rect x="369" y="60.18140589569161" width="10" height="18" rx="2" class="c-fis"/>
+<rect x="350" y="78.18140589569161" width="48" height="52" rx="6" class="c-red"/>
+<text x="374" y="112.18140589569161" class="t t-b k-red" text-anchor="middle" style="font-size:20px">3</text>
+<text x="374" y="148.18140589569163" class="t t-s t-m t-mono" text-anchor="middle">x⁴</text>
+<rect x="445" y="61.0" width="10" height="18" rx="2" class="c-fis"/>
+<rect x="426" y="79.0" width="48" height="52" rx="6" class="c-red"/>
+<text x="450" y="113.0" class="t t-b k-red" text-anchor="middle" style="font-size:20px">4</text>
+<text x="450" y="149.0" class="t t-s t-m t-mono" text-anchor="middle">x⁵</text>
+<rect x="521" y="60.18140589569161" width="10" height="18" rx="2" class="c-fis"/>
+<rect x="502" y="78.18140589569161" width="48" height="52" rx="6" class="c-red"/>
+<text x="526" y="112.18140589569161" class="t t-b k-red" text-anchor="middle" style="font-size:20px">5</text>
+<text x="526" y="148.18140589569163" class="t t-s t-m t-mono" text-anchor="middle">x⁶</text>
+<rect x="597" y="57.725623582766445" width="10" height="18" rx="2" class="c-fis"/>
+<rect x="578" y="75.72562358276645" width="48" height="52" rx="6" class="c-red"/>
+<text x="602" y="109.72562358276645" class="t t-b k-red" text-anchor="middle" style="font-size:20px">6</text>
+<text x="602" y="145.72562358276645" class="t t-s t-m t-mono" text-anchor="middle">x⁷</text>
+<rect x="673" y="53.63265306122449" width="10" height="18" rx="2" class="c-fis"/>
+<rect x="654" y="71.63265306122449" width="48" height="52" rx="6" class="c-red"/>
+<text x="678" y="105.63265306122449" class="t t-b k-red" text-anchor="middle" style="font-size:20px">7</text>
+<text x="678" y="141.6326530612245" class="t t-s t-m t-mono" text-anchor="middle">x⁸</text>
+<rect x="749" y="47.90249433106575" width="10" height="18" rx="2" class="c-fis"/>
+<rect x="730" y="65.90249433106575" width="48" height="52" rx="6" class="c-red"/>
+<text x="754" y="99.90249433106575" class="t t-b k-red" text-anchor="middle" style="font-size:20px">8</text>
+<text x="754" y="135.90249433106575" class="t t-s t-m t-mono" text-anchor="middle">x⁹</text>
+<rect x="825" y="40.535147392290256" width="10" height="18" rx="2" class="c-fis"/>
+<rect x="806" y="58.535147392290256" width="48" height="52" rx="6" class="c-tra"/>
+<text x="830" y="92.53514739229026" class="t t-b k-tra" text-anchor="middle" style="font-size:20px">10</text>
+<text x="830" y="128.53514739229024" class="t t-s t-m t-mono" text-anchor="middle">x¹⁰</text>
+<text x="30" y="24" class="t t-xs t-b t-m">EL TENDEDERO: BROCHE xⁿ, COEFICIENTE aₙ = FORMAS DE PAGAR n CON MONEDAS DE 1, 2 Y 5</text>
+<rect x="30" y="200" width="150" height="30" rx="8" class="c-enl"/>
+<text x="105" y="220" class="t t-b k-enl" text-anchor="middle">Como lista</text>
+<text x="196" y="220" class="t t-mono">(1, 1, 2, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13, …)</text>
+<rect x="30" y="240" width="150" height="30" rx="8" class="c-apl"/>
+<text x="105" y="260" class="t t-b k-apl" text-anchor="middle">Como serie</text>
+<text x="196" y="260" class="t t-mono">1 + x + 2x² + 2x³ + 3x⁴ + 4x⁵ + 5x⁶ + … + 10x¹⁰ + …</text>
+<rect x="30" y="280" width="150" height="30" rx="8" class="c-tra"/>
+<text x="105" y="300" class="t t-b k-tra" text-anchor="middle">Como fracción</text>
+<text x="196" y="300" class="t t-mono">1 / ((1 − x)(1 − x²)(1 − x⁵))</text>
+<text x="870" y="320" class="t t-s t-m" text-anchor="end">La fracción cabe en una línea y guarda la sucesión entera.</text>
+</svg></div><figcaption><b>La sucesión colgada en el tendedero.</b> Arriba, los broches <span class="math">x^0,x^1,\dots,x^{10}</span> y en cada uno un coeficiente: las formas de pagar <span class="math">0,1,\dots,10</span> con monedas de 1, 2 y 5. Abajo, la misma información escrita de tres maneras: como lista, como serie y como fracción cerrada. La fracción ocupa una línea y contiene la lista entera.</figcaption></figure><div class="prose"><p>Tres ejemplos que vuelven en todo el capítulo:</p><ul><li>La sucesión constante <span class="math">(1,1,1,\dots)</span> tiene función generadora <span class="math">1+x+x^2+\cdots</span>. Más abajo veremos que esa serie «es» <span class="math">1/(1-x)</span>.</li><li>La fila <span class="math">n</span> del triángulo de Pascal, <span class="math">\binom n0,\binom n1,\dots,\binom nn</span>, tiene función generadora <span class="math">(1+x)^n</span>: es el teorema del binomio del capítulo 2, leído al revés.</li><li>La sucesión de formas de pagar con monedas de 1, 2 y 5 tendrá función generadora <span class="math">\dfrac{1}{(1-x)(1-x^2)(1-x^5)}</span>, y la respuesta a la pregunta del metro será el coeficiente de <span class="math">x^{10}</span>, que es 10.</li></ul><p>La <span class="math">x</span> no es un número que vayamos a reemplazar. Es una etiqueta: el exponente dice en qué broche está cada coeficiente. Por eso nunca preguntamos si la serie converge, y por eso la teoría que sigue se llama de <b>series formales</b>.</p></div></section>
+<section><h2>Series formales de potencias y sus operaciones</h2><div class="enunciado enunciado-definicion" id="fg-def-formal"><p class="enunciado-t"><b>Definición 5.2</b> <span class="nombre">(series formales)</span></p><p>Una <b>serie formal de potencias</b> (<i>formal power series</i>) con coeficientes racionales es una sucesión <span class="math">(a_n)_{n\ge0}</span> escrita como <span class="math">\sum_n a_nx^n</span>. El conjunto de todas se escribe <span class="math">\mathbb Q[[x]]</span>. Dos series son iguales si tienen los mismos coeficientes, y se suman y multiplican así:</p><div class="math-display">\sum_n a_nx^n+\sum_n b_nx^n=\sum_n (a_n+b_n)x^n,</div><div class="math-display" id="eq:fg-producto">\Big(\sum_n a_nx^n\Big)\Big(\sum_n b_nx^n\Big)=\sum_n\Big(\sum_{k=0}^{n}a_kb_{n-k}\Big)x^n .\tag{5.1}</div></div><div class="prose"><p>El producto es el de los polinomios llevado al infinito: para obtener <span class="math">x^n</span> hay que elegir <span class="math">x^k</span> de un factor y <span class="math">x^{n-k}</span> del otro, de todas las formas posibles. La suma interior se llama <b>convolución</b> (<i>convolution</i>) de las dos sucesiones, y cada coeficiente del producto depende solo de una cantidad finita de coeficientes de los factores. Por eso no hace falta ninguna convergencia.</p></div><figure class="fig fig-esquema" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 390" style="min-width:680px" role="img" aria-label="Tabla de cinco por cinco con los productos a sub k por b sub j; las casillas de una misma diagonal, donde k más j vale n, tienen el mismo color y su suma es el coeficiente de x a la n del producto. A la derecha, la lista de esas sumas para n de 0 a 4">
+<text x="152.0" y="58" class="t t-b t-mono" text-anchor="middle">b₀</text>
+<text x="216.0" y="58" class="t t-b t-mono" text-anchor="middle">b₁</text>
+<text x="280.0" y="58" class="t t-b t-mono" text-anchor="middle">b₂</text>
+<text x="344.0" y="58" class="t t-b t-mono" text-anchor="middle">b₃</text>
+<text x="408.0" y="58" class="t t-b t-mono" text-anchor="middle">b₄</text>
+<text x="106" y="107.0" class="t t-b t-mono" text-anchor="end">a₀</text>
+<rect x="123" y="73" width="58" height="58" rx="8" class="c-red"/>
+<text x="152.0" y="107.0" class="t t-s t-mono k-red" text-anchor="middle">a0b0</text>
+<rect x="187" y="73" width="58" height="58" rx="8" class="c-enl"/>
+<text x="216.0" y="107.0" class="t t-s t-mono k-enl" text-anchor="middle">a0b1</text>
+<rect x="251" y="73" width="58" height="58" rx="8" class="c-fis"/>
+<text x="280.0" y="107.0" class="t t-s t-mono k-fis" text-anchor="middle">a0b2</text>
+<rect x="315" y="73" width="58" height="58" rx="8" class="c-tra"/>
+<text x="344.0" y="107.0" class="t t-s t-mono k-tra" text-anchor="middle">a0b3</text>
+<rect x="379" y="73" width="58" height="58" rx="8" class="c-apl"/>
+<text x="408.0" y="107.0" class="t t-s t-mono k-apl" text-anchor="middle">a0b4</text>
+<text x="106" y="171.0" class="t t-b t-mono" text-anchor="end">a₁</text>
+<rect x="123" y="137" width="58" height="58" rx="8" class="c-enl"/>
+<text x="152.0" y="171.0" class="t t-s t-mono k-enl" text-anchor="middle">a1b0</text>
+<rect x="187" y="137" width="58" height="58" rx="8" class="c-fis"/>
+<text x="216.0" y="171.0" class="t t-s t-mono k-fis" text-anchor="middle">a1b1</text>
+<rect x="251" y="137" width="58" height="58" rx="8" class="c-tra"/>
+<text x="280.0" y="171.0" class="t t-s t-mono k-tra" text-anchor="middle">a1b2</text>
+<rect x="315" y="137" width="58" height="58" rx="8" class="c-apl"/>
+<text x="344.0" y="171.0" class="t t-s t-mono k-apl" text-anchor="middle">a1b3</text>
+<rect x="379" y="137" width="58" height="58" rx="8" class="caja"/>
+<text x="408.0" y="171.0" class="t t-s t-mono t-m" text-anchor="middle">a1b4</text>
+<text x="106" y="235.0" class="t t-b t-mono" text-anchor="end">a₂</text>
+<rect x="123" y="201" width="58" height="58" rx="8" class="c-fis"/>
+<text x="152.0" y="235.0" class="t t-s t-mono k-fis" text-anchor="middle">a2b0</text>
+<rect x="187" y="201" width="58" height="58" rx="8" class="c-tra"/>
+<text x="216.0" y="235.0" class="t t-s t-mono k-tra" text-anchor="middle">a2b1</text>
+<rect x="251" y="201" width="58" height="58" rx="8" class="c-apl"/>
+<text x="280.0" y="235.0" class="t t-s t-mono k-apl" text-anchor="middle">a2b2</text>
+<rect x="315" y="201" width="58" height="58" rx="8" class="caja"/>
+<text x="344.0" y="235.0" class="t t-s t-mono t-m" text-anchor="middle">a2b3</text>
+<rect x="379" y="201" width="58" height="58" rx="8" class="caja"/>
+<text x="408.0" y="235.0" class="t t-s t-mono t-m" text-anchor="middle">a2b4</text>
+<text x="106" y="299.0" class="t t-b t-mono" text-anchor="end">a₃</text>
+<rect x="123" y="265" width="58" height="58" rx="8" class="c-tra"/>
+<text x="152.0" y="299.0" class="t t-s t-mono k-tra" text-anchor="middle">a3b0</text>
+<rect x="187" y="265" width="58" height="58" rx="8" class="c-apl"/>
+<text x="216.0" y="299.0" class="t t-s t-mono k-apl" text-anchor="middle">a3b1</text>
+<rect x="251" y="265" width="58" height="58" rx="8" class="caja"/>
+<text x="280.0" y="299.0" class="t t-s t-mono t-m" text-anchor="middle">a3b2</text>
+<rect x="315" y="265" width="58" height="58" rx="8" class="caja"/>
+<text x="344.0" y="299.0" class="t t-s t-mono t-m" text-anchor="middle">a3b3</text>
+<rect x="379" y="265" width="58" height="58" rx="8" class="caja"/>
+<text x="408.0" y="299.0" class="t t-s t-mono t-m" text-anchor="middle">a3b4</text>
+<text x="106" y="363.0" class="t t-b t-mono" text-anchor="end">a₄</text>
+<rect x="123" y="329" width="58" height="58" rx="8" class="c-apl"/>
+<text x="152.0" y="363.0" class="t t-s t-mono k-apl" text-anchor="middle">a4b0</text>
+<rect x="187" y="329" width="58" height="58" rx="8" class="caja"/>
+<text x="216.0" y="363.0" class="t t-s t-mono t-m" text-anchor="middle">a4b1</text>
+<rect x="251" y="329" width="58" height="58" rx="8" class="caja"/>
+<text x="280.0" y="363.0" class="t t-s t-mono t-m" text-anchor="middle">a4b2</text>
+<rect x="315" y="329" width="58" height="58" rx="8" class="caja"/>
+<text x="344.0" y="363.0" class="t t-s t-mono t-m" text-anchor="middle">a4b3</text>
+<rect x="379" y="329" width="58" height="58" rx="8" class="caja"/>
+<text x="408.0" y="363.0" class="t t-s t-mono t-m" text-anchor="middle">a4b4</text>
+<text x="120" y="30" class="t t-xs t-b t-m">CADA CASILLA ES UN PRODUCTO aₖ · bⱼ</text>
+<text x="480" y="30" class="t t-xs t-b t-m">CADA DIAGONAL k + j = n DA UN COEFICIENTE</text>
+<rect x="480" y="70" width="390" height="40" rx="8" class="c-red"/>
+<text x="492" y="95" class="t t-b k-red">[1]</text>
+<text x="542" y="95" class="t t-s t-mono">a0b0</text>
+<rect x="480" y="122" width="390" height="40" rx="8" class="c-enl"/>
+<text x="492" y="147" class="t t-b k-enl">[x]</text>
+<text x="542" y="147" class="t t-s t-mono">a0b1 + a1b0</text>
+<rect x="480" y="174" width="390" height="40" rx="8" class="c-fis"/>
+<text x="492" y="199" class="t t-b k-fis">[x²]</text>
+<text x="542" y="199" class="t t-s t-mono">a0b2 + a1b1 + a2b0</text>
+<rect x="480" y="226" width="390" height="40" rx="8" class="c-tra"/>
+<text x="492" y="251" class="t t-b k-tra">[x³]</text>
+<text x="542" y="251" class="t t-s t-mono">a0b3 + a1b2 + a2b1 + a3b0</text>
+<rect x="480" y="278" width="390" height="40" rx="8" class="c-apl"/>
+<text x="492" y="303" class="t t-b k-apl">[x⁴]</text>
+<text x="542" y="303" class="t t-s t-mono">a0b4 + a1b3 + a2b2 + a3b1 + a4b0</text>
+<text x="480" y="358" class="t t-s t-m">Cada coeficiente del producto usa un número finito de términos:</text>
+<text x="480" y="374" class="t t-s t-m">por eso el producto de series formales no necesita convergencia.</text>
+</svg></div><figcaption><b>El producto de dos series es una convolución.</b> Una tabla con los coeficientes <span class="math">a_0,\dots,a_4</span> en las filas y <span class="math">b_0,\dots,b_4</span> en las columnas; cada casilla es un producto <span class="math">a_kb_j</span>. Las casillas de un mismo color forman una diagonal <span class="math">k+j=n</span>, y su suma es el coeficiente de <span class="math">x^n</span> en el producto. El coeficiente de <span class="math">x^3</span> (morado) junta cuatro casillas: <span class="math">a_0b_3+a_1b_2+a_2b_1+a_3b_0</span>.</figcaption></figure><div class="prose"><p>Con estas operaciones, <span class="math">\mathbb Q[[x]]</span> es un anillo conmutativo: valen las leyes asociativa, conmutativa y distributiva, con el <span class="math">0</span> y el <span class="math">1</span> de siempre. La pregunta interesante es cuándo se puede dividir.</p></div><div class="enunciado enunciado-proposicion" id="fg-inversa"><p class="enunciado-t"><b>Proposición 5.3</b> <span class="nombre">(inversas)</span></p><p>Una serie <span class="math">A(x)=\sum a_nx^n</span> tiene inversa multiplicativa en <span class="math">\mathbb Q[[x]]</span> si y solo si <span class="math">a_0\neq0</span>.</p></div><div class="prose"><p>La idea: el producto <span class="math">A(x)B(x)=1</span> es un sistema de ecuaciones triangular, y se resuelve de arriba abajo siempre que se pueda dividir por <span class="math">a_0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#fg-inversa">Proposición 5.3</a></summary><p>Si <span class="math">A(x)B(x)=1</span>, el coeficiente constante da <span class="math">a_0b_0=1</span>, así que <span class="math">a_0\neq0</span>.</p><p>Recíprocamente, supongamos <span class="math">a_0\neq0</span>. Buscamos <span class="math">B(x)=\sum b_nx^n</span> con <span class="math">[x^0](AB)=1</span> y <span class="math">[x^n](AB)=0</span> para <span class="math">n\ge1</span>. Por <a class="ref" href="#eq:fg-producto">(5.1)</a> eso es</p><div class="math-display">a_0b_0=1,\qquad a_0b_n+a_1b_{n-1}+\cdots+a_nb_0=0\quad(n\ge1).</div><p>La primera ecuación da <span class="math">b_0=1/a_0</span>. Si ya conocemos <span class="math">b_0,\dots,b_{n-1}</span>, la ecuación <span class="math">n</span> da</p><div class="math-display">b_n=-\frac{1}{a_0}\sum_{k=1}^{n}a_kb_{n-k},</div><p>que está bien definido. Por inducción fuerte (capítulo 1) quedan determinados todos los <span class="math">b_n</span>, y la serie <span class="math">B</span> así construida cumple <span class="math">AB=1</span>. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="fg-geometrica"><p class="enunciado-t"><b>Ejemplo 5.4</b> <span class="nombre">(la serie geométrica)</span></p><p>Con <span class="math">A(x)=1-x</span> se obtiene <span class="math">b_0=1</span> y <span class="math">b_n=b_{n-1}</span>, es decir, <span class="math">b_n=1</span> para todo <span class="math">n</span>. Así,</p><div class="math-display" id="eq:fg-geom">\frac{1}{1-x}=\sum_{n\ge0}x^n,\qquad\text{y en general}\qquad \frac{1}{1-cx}=\sum_{n\ge0}c^nx^n .\tag{5.2}</div><p>En cambio, <span class="math">x</span> no tiene inversa: <span class="math">1/x</span> no es una serie de potencias.</p></div><div class="prose"><p>Cada operación sobre la serie hace algo concreto con la sucesión. Conviene tener la tabla a mano:</p><div class="tbl"><table><thead><tr><th>Operación sobre <span class="math">A(x)</span></th><th>Efecto sobre <span class="math">(a_n)</span></th></tr></thead><tbody><tr><td><span class="math">x\,A(x)</span></td><td>corre todo un lugar a la derecha: <span class="math">(0,a_0,a_1,\dots)</span></td></tr><tr><td><span class="math">\big(A(x)-a_0\big)/x</span></td><td>corre a la izquierda y pierde <span class="math">a_0</span>: <span class="math">(a_1,a_2,\dots)</span></td></tr><tr><td><span class="math">A(cx)</span></td><td>multiplica el término <span class="math">n</span> por <span class="math">c^n</span></td></tr><tr><td><span class="math">x\,A'(x)</span></td><td>multiplica el término <span class="math">n</span> por <span class="math">n</span> (la derivada es formal: <span class="math">\sum na_nx^{n-1}</span>)</td></tr><tr><td><span class="math">A(x)/(1-x)</span></td><td>sumas parciales: <span class="math">(a_0,\ a_0+a_1,\ a_0+a_1+a_2,\dots)</span></td></tr></tbody></table></div><p>La última fila es <a class="ref" href="#eq:fg-producto">(5.1)</a> con <span class="math">b_n=1</span>. Aplicada <span class="math">k</span> veces a la serie geométrica da el resultado más usado del capítulo.</p></div><div class="enunciado enunciado-teorema" id="fg-potencia-negativa"><p class="enunciado-t"><b>Teorema 5.5</b> <span class="nombre">(potencias negativas de 1 − x)</span></p><p>Para todo entero <span class="math">k\ge1</span>,</p><div class="math-display" id="eq:fg-negbin">\frac{1}{(1-x)^k}=\sum_{n\ge0}\binom{n+k-1}{k-1}x^n .\tag{5.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#fg-potencia-negativa">Teorema 5.5</a></summary><p><span class="math">1/(1-x)^k</span> es el producto de <span class="math">k</span> copias de <span class="math">1+x+x^2+\cdots</span>. Al multiplicarlas, cada término <span class="math">x^n</span> del resultado sale de elegir <span class="math">x^{e_1}</span> en la primera copia, <span class="math">x^{e_2}</span> en la segunda, y así, con <span class="math">e_1+e_2+\cdots+e_k=n</span> y cada <span class="math">e_i\ge0</span>. Como todos los coeficientes valen 1, el coeficiente de <span class="math">x^n</span> es el número de soluciones de esa ecuación en naturales. Por estrellas y barras (capítulo 2), son <span class="math">n</span> estrellas y <span class="math">k-1</span> barras en una fila de <span class="math">n+k-1</span> lugares: <span class="math">\binom{n+k-1}{k-1}</span>. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Una advertencia sobre la palabra «formal». Si la serie converge cerca de <span class="math">0</span>, como <span class="math">\sum x^n</span> para <span class="math">|x|&lt;1</span>, la identidad de series coincide con una identidad de funciones, y eso permite usar el cálculo: derivar, sacar raíces, desarrollar en serie de Taylor. Una función analítica cerca de <span class="math">0</span> tiene una sola serie de Taylor, así que si dos expresiones coinciden como funciones en un intervalo alrededor de <span class="math">0</span>, tienen los mismos coeficientes. Usaremos ese puente una vez, con los números de Catalan.</p></div></section>
+<section><h2>Resolver recurrencias con funciones generadoras</h2><div class="prose"><p>El capítulo 4 resolvió las recurrencias lineales con la ecuación característica. Las funciones generadoras dan otro camino, más mecánico y que además funciona con recurrencias que la ecuación característica no ve, como la de Catalan. La receta tiene cinco pasos.</p></div><figure class="fig fig-flujo" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 276" style="min-width:700px" role="img" aria-label="Cinco pasos en fila unidos por flechas: multiplicar la recurrencia por x a la n y sumar, reconocer A de x corrida, despejar A de x como una fracción, partirla en fracciones parciales y leer el coeficiente. Debajo de cada paso, el ejemplo de las torres de Hanói hasta llegar a h sub n igual a 2 a la n menos 1">
+<defs><marker id="c5d3-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="20" y="40" width="150" height="70" rx="10" class="c-red"/>
+<text x="95" y="66" class="t t-b k-red" text-anchor="middle">① Multiplicar</text>
+<text x="95" y="88" class="t t-s" text-anchor="middle">por xⁿ y sumar</text>
+<path d="M172 75H192" class="ln" marker-end="url(#c5d3-fl)"/>
+<rect x="20" y="140" width="150" height="96" rx="8" class="caja"/>
+<text x="28" y="162" class="t t-s t-mono">hₙ = 2hₙ₋₁ + 1</text>
+<text x="28" y="182" class="t t-s t-mono">Σ hₙxⁿ =</text>
+<text x="28" y="202" class="t t-s t-mono">2Σ hₙ₋₁xⁿ + Σ xⁿ</text>
+<text x="28" y="222" class="t t-s t-mono">(sumas desde n = 1)</text>
+<rect x="196" y="40" width="150" height="70" rx="10" class="c-enl"/>
+<text x="271" y="66" class="t t-b k-enl" text-anchor="middle">② Reconocer</text>
+<text x="271" y="88" class="t t-s" text-anchor="middle">A(x) corrida</text>
+<path d="M348 75H368" class="ln" marker-end="url(#c5d3-fl)"/>
+<rect x="196" y="140" width="150" height="96" rx="8" class="caja"/>
+<text x="204" y="162" class="t t-s t-mono">H − h₀ = 2x·H</text>
+<text x="204" y="182" class="t t-s t-mono">  + x/(1 − x)</text>
+<text x="204" y="202" class="t t-s t-mono">(con h₀ = 0)</text>
+<rect x="372" y="40" width="150" height="70" rx="10" class="c-fis"/>
+<text x="447" y="66" class="t t-b k-fis" text-anchor="middle">③ Despejar</text>
+<text x="447" y="88" class="t t-s" text-anchor="middle">A(x) = P/Q</text>
+<path d="M524 75H544" class="ln" marker-end="url(#c5d3-fl)"/>
+<rect x="372" y="140" width="150" height="96" rx="8" class="caja"/>
+<text x="380" y="162" class="t t-s t-mono">H(1 − 2x) =</text>
+<text x="380" y="182" class="t t-s t-mono">  x/(1 − x)</text>
+<text x="380" y="202" class="t t-s t-mono">H = x/((1−x)(1−2x))</text>
+<rect x="548" y="40" width="150" height="70" rx="10" class="c-tra"/>
+<text x="623" y="66" class="t t-b k-tra" text-anchor="middle">④ Fracciones</text>
+<text x="623" y="88" class="t t-s" text-anchor="middle">parciales</text>
+<path d="M700 75H720" class="ln" marker-end="url(#c5d3-fl)"/>
+<rect x="548" y="140" width="150" height="96" rx="8" class="caja"/>
+<text x="556" y="162" class="t t-s t-mono">H = 1/(1 − 2x)</text>
+<text x="556" y="182" class="t t-s t-mono">  − 1/(1 − x)</text>
+<rect x="724" y="40" width="150" height="70" rx="10" class="c-apl"/>
+<text x="799" y="66" class="t t-b k-apl" text-anchor="middle">⑤ Leer</text>
+<text x="799" y="88" class="t t-s" text-anchor="middle">el coeficiente</text>
+<rect x="724" y="140" width="150" height="96" rx="8" class="caja"/>
+<text x="732" y="162" class="t t-s t-mono">hₙ = 2ⁿ − 1</text>
+<text x="732" y="182" class="t t-s t-mono">(serie geométrica)</text>
+<text x="20" y="26" class="t t-xs t-b t-m">EL MÉTODO, DE LA RECURRENCIA A LA FÓRMULA CERRADA</text>
+<text x="20" y="262" class="t t-xs t-b t-m">DEBAJO DE CADA PASO, EL EJEMPLO DE LAS TORRES DE HANÓI</text>
+</svg></div><figcaption><b>El método, de la recurrencia a la fórmula.</b> Cinco pasos en fila. ① Multiplicar la recurrencia por <span class="math">x^n</span> y sumar sobre todos los <span class="math">n</span> donde vale. ② Reconocer cada suma como <span class="math">A(x)</span> corrida (la tabla de operaciones). ③ Despejar <span class="math">A(x)</span>: queda una fracción. ④ Partir la fracción en fracciones simples. ⑤ Leer el coeficiente de <span class="math">x^n</span> en cada fracción con la serie geométrica. Debajo, el ejemplo de las torres de Hanói recorre los cinco pasos.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="fg-hanoi"><p class="enunciado-t"><b>Ejemplo 5.6</b> <span class="nombre">(las torres de Hanói)</span></p><p>En el capítulo 1, mover <span class="math">n</span> discos cuesta <span class="math">h_n=2h_{n-1}+1</span> movimientos, con <span class="math">h_0=0</span>. Sea <span class="math">H(x)=\sum h_nx^n</span>.</p><p>① Multiplicamos por <span class="math">x^n</span> y sumamos para <span class="math">n\ge1</span>: <span class="math">\sum_{n\ge1}h_nx^n=2\sum_{n\ge1}h_{n-1}x^n+\sum_{n\ge1}x^n</span>.</p><p>② La izquierda es <span class="math">H(x)-h_0=H(x)</span>. La primera suma de la derecha es <span class="math">2xH(x)</span> y la segunda, <span class="math">x/(1-x)</span>.</p><p>③ <span class="math">H(x)(1-2x)=\dfrac{x}{1-x}</span>, así que <span class="math">H(x)=\dfrac{x}{(1-x)(1-2x)}</span>.</p><p>④ Buscamos <span class="math">\dfrac{x}{(1-x)(1-2x)}=\dfrac{\alpha}{1-2x}+\dfrac{\beta}{1-x}</span>. Con denominador común, <span class="math">x=\alpha(1-x)+\beta(1-2x)</span>. En <span class="math">x=1</span> sale <span class="math">\beta=-1</span>; en <span class="math">x=\tfrac12</span> sale <span class="math">\alpha=1</span>.</p><p>⑤ Por <a class="ref" href="#eq:fg-geom">(5.2)</a>, <span class="math">h_n=[x^n]\Big(\dfrac{1}{1-2x}-\dfrac{1}{1-x}\Big)=2^n-1</span>.</p></div><div class="prose"><p>El paso ③ revela algo general: el denominador <span class="math">1-2x</span> es la recurrencia misma, escrita al revés. Eso vale siempre.</p></div><div class="enunciado enunciado-proposicion" id="fg-racional"><p class="enunciado-t"><b>Proposición 5.7</b> <span class="nombre">(recurrencias lineales y fracciones)</span></p><p>Sean <span class="math">c_1,\dots,c_d</span> números con <span class="math">c_d\neq0</span>. Una sucesión cumple <span class="math">a_n=c_1a_{n-1}+\cdots+c_da_{n-d}</span> para todo <span class="math">n\ge d</span> si y solo si su función generadora es</p><div class="math-display">A(x)=\frac{P(x)}{Q(x)},\qquad Q(x)=1-c_1x-c_2x^2-\cdots-c_dx^d,</div><p>con <span class="math">P</span> un polinomio de grado menor que <span class="math">d</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#fg-racional">Proposición 5.7</a></summary><p>Calculemos el coeficiente de <span class="math">x^n</span> en <span class="math">Q(x)A(x)</span>. Por <a class="ref" href="#eq:fg-producto">(5.1)</a> es <span class="math">a_n-c_1a_{n-1}-\cdots-c_da_{n-d}</span>, con la convención <span class="math">a_m=0</span> si <span class="math">m&lt;0</span>.</p><p>Si la recurrencia vale para <span class="math">n\ge d</span>, esos coeficientes son <span class="math">0</span> desde <span class="math">n=d</span> en adelante, así que <span class="math">Q(x)A(x)=P(x)</span> es un polinomio de grado menor que <span class="math">d</span>. Como <span class="math">Q</span> tiene término constante <span class="math">1</span>, es invertible (<a class="ref" href="#fg-inversa">Proposición 5.3</a>) y <span class="math">A=P/Q</span>.</p><p>Recíprocamente, si <span class="math">A=P/Q</span> con <span class="math">\deg P&lt;d</span>, entonces <span class="math">QA=P</span> y el coeficiente de <span class="math">x^n</span> de <span class="math">QA</span> es <span class="math">0</span> para <span class="math">n\ge d</span>: esa es la recurrencia. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Si <span class="math">Q(x)=(1-r_1x)\cdots(1-r_dx)</span>, los <span class="math">r_i</span> son justo las raíces del polinomio característico <span class="math">t^d-c_1t^{d-1}-\cdots-c_d</span> del capítulo 4: basta cambiar <span class="math">x</span> por <span class="math">1/t</span> y multiplicar por <span class="math">t^d</span>. Las dos teorías dicen lo mismo, y las fracciones parciales hacen el trabajo de las condiciones iniciales.</p></div><div class="enunciado enunciado-teorema" id="fg-binet"><p class="enunciado-t"><b>Teorema 5.8</b> <span class="nombre">(fórmula de Binet)</span></p><p>Los números de Fibonacci, <span class="math">F_0=0</span>, <span class="math">F_1=1</span>, <span class="math">F_n=F_{n-1}+F_{n-2}</span>, cumplen</p><div class="math-display">F_n=\frac{\varphi^n-\psi^n}{\sqrt5},\qquad \varphi=\frac{1+\sqrt5}{2},\quad\psi=\frac{1-\sqrt5}{2}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#fg-binet">Teorema 5.8</a></summary><p>Por la <a class="ref" href="#fg-racional">Proposición 5.7</a>, <span class="math">F(x)=P(x)/(1-x-x^2)</span> con <span class="math">P</span> de grado menor que 2. Para hallar <span class="math">P</span> comparamos los dos primeros coeficientes de <span class="math">(1-x-x^2)F(x)</span>: el constante es <span class="math">F_0=0</span> y el de <span class="math">x</span> es <span class="math">F_1-F_0=1</span>. Así <span class="math">P(x)=x</span> y</p><div class="math-display">F(x)=\frac{x}{1-x-x^2}.</div><p>Las raíces de <span class="math">t^2-t-1</span> son <span class="math">\varphi</span> y <span class="math">\psi</span>, con <span class="math">\varphi+\psi=1</span> y <span class="math">\varphi\psi=-1</span>; por eso <span class="math">(1-\varphi x)(1-\psi x)=1-x-x^2</span>. Además <span class="math">\varphi-\psi=\sqrt5</span>, y</p><div class="math-display">\frac{1}{1-\varphi x}-\frac{1}{1-\psi x}=\frac{(1-\psi x)-(1-\varphi x)}{(1-\varphi x)(1-\psi x)}=\frac{\sqrt5\,x}{1-x-x^2}.</div><p>Luego <span class="math">F(x)=\dfrac{1}{\sqrt5}\Big(\dfrac{1}{1-\varphi x}-\dfrac{1}{1-\psi x}\Big)</span>, y por <a class="ref" href="#eq:fg-geom">(5.2)</a> el coeficiente de <span class="math">x^n</span> es <span class="math">(\varphi^n-\psi^n)/\sqrt5</span>. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Como <span class="math">|\psi|&lt;1</span>, el término <span class="math">\psi^n/\sqrt5</span> se achica enseguida: <span class="math">F_n</span> es el entero más cercano a <span class="math">\varphi^n/\sqrt5</span>. La raíz de mayor módulo del denominador manda en el crecimiento, y esa observación es el comienzo de la <b>combinatoria analítica</b> (<i>analytic combinatorics</i>), que lee la velocidad de crecimiento de una sucesión en las singularidades de su función generadora.</p></div><div class="lab" id="05-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La división larga de series</h3></div><p class="hint">Escribe el numerador y el denominador de una fracción <span class="math">P(x)/Q(x)</span> y mira cómo la división, paso a paso, va soltando los coeficientes de la serie. Debajo, la misma sucesión calculada con la recurrencia que se lee en <span class="math">Q</span>. Prueba los ejemplos (Fibonacci, Hanói, potencias de 2) y después cambia un coeficiente del denominador.</p><style>
+[id="05-lab-3"] .c5l3-coef{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font:600 .9rem var(--f-mono)}
+[id="05-lab-3"] .c5l3-coef input{width:3.6em;font:inherit;padding:3px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="05-lab-3"] .c5l3-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:10px 0 4px}
+[id="05-lab-3"] .c5l3-frac{font:600 1rem var(--f-mono);overflow-x:auto;white-space:nowrap;padding:4px 0}
+[id="05-lab-3"] .c5l3-pasos{font:500 .82rem var(--f-mono);overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px;min-height:5.5em;white-space:pre}
+[id="05-lab-3"] .c5l3-pasos .h{color:var(--accent);font-weight:700}
+[id="05-lab-3"] table.c5l3-t{border-collapse:collapse;font:500 .82rem var(--f-mono);width:100%}
+[id="05-lab-3"] .c5l3-tw{overflow-x:auto}
+[id="05-lab-3"] table.c5l3-t td,[id="05-lab-3"] table.c5l3-t th{border:1px solid var(--line);padding:3px 6px;text-align:right}
+[id="05-lab-3"] table.c5l3-t th{font:700 .72rem var(--f-display);color:var(--muted);text-align:left}
+[id="05-lab-3"] table.c5l3-t td.nuevo{background:var(--accent-soft);color:var(--accent);font-weight:700}
+</style>
+<div class="opciones"><label>Ejemplo<select id="c5l3-ej">
+  <option value="0,1,0|1,-1,-1,0">Fibonacci: x / (1 − x − x²)</option>
+  <option value="0,1,0|1,-3,2,0">Torres de Hanói: x / (1 − 3x + 2x²)</option>
+  <option value="1,0,0|1,-2,0,0">Potencias de 2: 1 / (1 − 2x)</option>
+  <option value="1,0,0|1,-2,1,0">Raíz doble: 1 / (1 − x)²</option>
+  <option value="0,0,1|1,-1,-1,-1">Tribonacci: x² / (1 − x − x² − x³)</option>
+  <option value="1,0,0|1,0,1,0">Periódica: 1 / (1 + x²)</option>
+</select></label></div>
+<div class="c5l3-coef" id="c5l3-coef">
+  <span>P(x) =</span><input id="c5l3-p0" type="number" aria-label="Coeficiente constante de P"><span>+</span><input id="c5l3-p1" type="number" aria-label="Coeficiente de x en P"><span>x +</span><input id="c5l3-p2" type="number" aria-label="Coeficiente de x cuadrado en P"><span>x²</span>
+</div>
+<div class="c5l3-coef" style="margin-top:6px">
+  <span>Q(x) = 1 +</span><input id="c5l3-q1" type="number" aria-label="Coeficiente de x en Q"><span>x +</span><input id="c5l3-q2" type="number" aria-label="Coeficiente de x cuadrado en Q"><span>x² +</span><input id="c5l3-q3" type="number" aria-label="Coeficiente de x cubo en Q"><span>x³</span>
+</div>
+<div class="c5l3-frac" id="c5l3-frac" aria-live="polite"></div>
+<div class="btns"><button type="button" class="primary" id="c5l3-paso">Un paso de la división</button><button type="button" id="c5l3-todo">Doce pasos</button><button type="button" id="c5l3-rei">Empezar de nuevo</button></div>
+<span class="c5l3-rot">La división, paso a paso (el resto que queda y el término que sale)</span>
+<div class="c5l3-pasos" id="c5l3-pasos" aria-live="polite"></div>
+<span class="c5l3-rot">Los coeficientes por dos caminos</span>
+<div class="c5l3-tw"><table class="c5l3-t" id="c5l3-t"></table></div>
+<div class="readout texto" id="c5l3-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>De la serie a la fórmula con SymPy</h3></div><p>Vas a crear la carpeta <code>discretas</code> con un entorno virtual y SymPy, la biblioteca de álgebra simbólica de Python, y a repetir las cuentas de esta sección: la serie de Fibonacci, sus fracciones parciales, la fórmula cerrada y el camino inverso, de unos términos a la función generadora. Necesitas Python 3.10 o más reciente. Si ya creaste la carpeta en otro capítulo, solo entra y activa el entorno.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/discretas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>generadoras.py</code> dentro de <code>discretas</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Funciones generadoras con SymPy: de la serie a la fórmula cerrada y de vuelta.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python generadoras.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import symbols, series, apart, simplify, sqrt, rsolve, Function, sequence, fibonacci</span>
+<span class="ln"></span>
+<span class="ln">x, n = symbols("x n")</span>
+<span class="ln"></span>
+<span class="ln"># 1. La función generadora de Fibonacci y sus primeros coeficientes</span>
+<span class="ln">F = x / (1 - x - x**2)</span>
+<span class="ln">print("Serie de x/(1-x-x^2):", series(F, x, 0, 12))</span>
+<span class="ln"></span>
+<span class="ln"># 2. Fracciones parciales: las dos raíces de 1 - x - x^2 aparecen en el denominador</span>
+<span class="ln">print("Fracciones parciales:", apart(F, x, full=True).doit())</span>
+<span class="ln"></span>
+<span class="ln"># 3. La misma recurrencia resuelta por SymPy (método de la ecuación característica)</span>
+<span class="ln">f = Function("f")</span>
+<span class="ln">cerrada = rsolve(f(n) - f(n - 1) - f(n - 2), f(n), {f(0): 0, f(1): 1})</span>
+<span class="ln">print("Fórmula cerrada:", simplify(cerrada))</span>
+<span class="ln">print("F(20) con la fórmula:", simplify(cerrada.subs(n, 20)), "| con sympy.fibonacci:", fibonacci(20))</span>
+<span class="ln"></span>
+<span class="ln"># 4. Al revés: de los primeros términos a la recurrencia y a la función generadora</span>
+<span class="ln">torres = sequence(2**n - 1, (n, 0, 20))            # 0, 1, 3, 7, 15, ... (las torres de Hanói)</span>
+<span class="ln">print("Recurrencia y función generadora de 2^n - 1:", torres.find_linear_recurrence(20, gfvar=x))</span>
+<span class="ln"></span>
+<span class="ln"># 5. Catalan: la serie de (1 - sqrt(1 - 4x)) / (2x)</span>
+<span class="ln">C = (1 - sqrt(1 - 4 * x)) / (2 * x)</span>
+<span class="ln">print("Catalan:", series(C, x, 0, 9))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 28 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python generadoras.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 generadoras.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Cambia en el punto 4 la sucesión por <code>3**n + n</code> y mira qué recurrencia encuentra.</span></li></ol><p><b>Qué observar:</b> la serie muestra los Fibonacci como coeficientes (<span class="math">x+x^2+2x^3+3x^4+5x^5+\cdots</span>). Los denominadores de las fracciones parciales se anulan en <span class="math">x=\frac{\sqrt5-1}{2}=1/\varphi</span> y en <span class="math">x=-\frac{1+\sqrt5}{2}=1/\psi</span>: son los recíprocos de las raíces características, como dice la <a class="ref" href="#fg-racional">Proposición 5.7</a>. Para <span class="math">2^n-1</span>, SymPy devuelve los coeficientes <code>[3, -2]</code> (es decir, <span class="math">a_n=3a_{n-1}-2a_{n-2}</span>) y la fracción <span class="math">x/((x-1)(2x-1))</span>, la misma de las torres de Hanói con otro signo arriba y abajo. La recurrencia de orden 2 aparece porque <span class="math">2^n-1</span> mezcla las raíces 1 y 2. La última línea anticipa la sección de Catalan.</p></div></section>
+<section><h2>Contar con productos: monedas, dados y particiones de enteros</h2><div class="prose"><p>Las funciones generadoras brillan cuando un objeto se arma eligiendo piezas independientes. La regla es una sola.</p></div><div class="enunciado enunciado-proposicion" id="fg-regla-producto"><p class="enunciado-t"><b>Proposición 5.9</b> <span class="nombre">(regla del producto)</span></p><p>Supongamos que hay <span class="math">a_k</span> objetos de tipo <span class="math">\mathcal A</span> de peso <span class="math">k</span> y <span class="math">b_j</span> objetos de tipo <span class="math">\mathcal B</span> de peso <span class="math">j</span>. El número de pares <span class="math">(\alpha,\beta)</span>, con <span class="math">\alpha</span> de tipo <span class="math">\mathcal A</span>, <span class="math">\beta</span> de tipo <span class="math">\mathcal B</span> y peso total <span class="math">n</span>, es <span class="math">[x^n]\,A(x)B(x)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#fg-regla-producto">Proposición 5.9</a></summary><p>Los pares de peso total <span class="math">n</span> se reparten según el peso <span class="math">k</span> de su primera componente, con <span class="math">0\le k\le n</span>. Para cada <span class="math">k</span> hay <span class="math">a_k</span> elecciones de <span class="math">\alpha</span> y <span class="math">b_{n-k}</span> de <span class="math">\beta</span>, así que por las reglas de la suma y del producto (capítulo 2) son <span class="math">\sum_{k=0}^na_kb_{n-k}</span> pares. Por <a class="ref" href="#eq:fg-producto">(5.1)</a>, eso es <span class="math">[x^n]A(x)B(x)</span>. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por inducción vale para cualquier número finito de factores, y también para un producto infinito <span class="math">\prod_k(1+u_k(x))</span> siempre que cada <span class="math">u_k</span> empiece en una potencia <span class="math">x^{m_k}</span> con <span class="math">m_k\to\infty</span>. En ese caso cada coeficiente depende solo de los primeros factores, y el producto infinito tiene sentido como serie formal.</p><h3>Monedas</h3><p>Volvamos al metro. Elegir las monedas de 1 es elegir cuántas echar, <span class="math">0,1,2,\dots</span>; su peso es el monto que aportan. Su función generadora es <span class="math">1+x+x^2+\cdots=1/(1-x)</span>. Las de 2 aportan montos <span class="math">0,2,4,\dots</span>: <span class="math">1/(1-x^2)</span>. Las de 5, <span class="math">1/(1-x^5)</span>. Por la regla del producto,</p><div class="math-display">\sum_{n\ge0}(\text{formas de pagar }n)\,x^n=\frac{1}{(1-x)(1-x^2)(1-x^5)}</div><div class="math-display">=1+x+2x^2+2x^3+3x^4+4x^5+\cdots+10x^{10}+\cdots</div><p>Ahí está la respuesta: 10 formas de pagar el pasaje. Con la misma cuenta hay 29 formas de pagar 20.</p></div><figure class="fig fig-esquema" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 340" style="min-width:700px" role="img" aria-label="Tres filas de potencias, una por moneda: 1, x, x cuadrado y así para la de 1; potencias pares para la de 2; 1, x a la 5 y x a la 10 para la de 5. Están marcadas x al cubo, x al cuadrado y x a la 5, que suman 10. Abajo, las diez formas de pagar 10, cada una con sus tres exponentes">
+<text x="20" y="72" class="t t-b k-red">moneda de 1</text>
+<rect x="140" y="50" width="54" height="34" rx="8" class="caja"/>
+<text x="167" y="72" class="t t-mono " text-anchor="middle">1</text>
+<rect x="204" y="50" width="54" height="34" rx="8" class="caja"/>
+<text x="231" y="72" class="t t-mono " text-anchor="middle">x</text>
+<rect x="268" y="50" width="54" height="34" rx="8" class="caja"/>
+<text x="295" y="72" class="t t-mono " text-anchor="middle">x²</text>
+<rect x="332" y="50" width="54" height="34" rx="8" class="c-red" style="stroke-width:2.5"/>
+<text x="359" y="72" class="t t-mono k-red t-b" text-anchor="middle">x³</text>
+<rect x="396" y="50" width="54" height="34" rx="8" class="caja"/>
+<text x="423" y="72" class="t t-mono " text-anchor="middle">x⁴</text>
+<rect x="460" y="50" width="54" height="34" rx="8" class="caja"/>
+<text x="487" y="72" class="t t-mono " text-anchor="middle">x⁵</text>
+<rect x="524" y="50" width="54" height="34" rx="8" class="caja"/>
+<text x="551" y="72" class="t t-mono " text-anchor="middle">x⁶</text>
+<rect x="588" y="50" width="54" height="34" rx="8" class="caja"/>
+<text x="615" y="72" class="t t-mono " text-anchor="middle">x⁷</text>
+<rect x="652" y="50" width="54" height="34" rx="8" class="caja"/>
+<text x="679" y="72" class="t t-mono " text-anchor="middle">x⁸</text>
+<rect x="716" y="50" width="54" height="34" rx="8" class="caja"/>
+<text x="743" y="72" class="t t-mono " text-anchor="middle">x⁹</text>
+<rect x="780" y="50" width="54" height="34" rx="8" class="caja"/>
+<text x="807" y="72" class="t t-mono " text-anchor="middle">x¹⁰</text>
+<text x="20" y="126" class="t t-b k-enl">moneda de 2</text>
+<rect x="140" y="104" width="54" height="34" rx="8" class="caja"/>
+<text x="167" y="126" class="t t-mono " text-anchor="middle">1</text>
+<rect x="204" y="104" width="54" height="34" rx="8" class="c-enl" style="stroke-width:2.5"/>
+<text x="231" y="126" class="t t-mono k-enl t-b" text-anchor="middle">x²</text>
+<rect x="268" y="104" width="54" height="34" rx="8" class="caja"/>
+<text x="295" y="126" class="t t-mono " text-anchor="middle">x⁴</text>
+<rect x="332" y="104" width="54" height="34" rx="8" class="caja"/>
+<text x="359" y="126" class="t t-mono " text-anchor="middle">x⁶</text>
+<rect x="396" y="104" width="54" height="34" rx="8" class="caja"/>
+<text x="423" y="126" class="t t-mono " text-anchor="middle">x⁸</text>
+<rect x="460" y="104" width="54" height="34" rx="8" class="caja"/>
+<text x="487" y="126" class="t t-mono " text-anchor="middle">x¹⁰</text>
+<text x="20" y="180" class="t t-b k-fis">moneda de 5</text>
+<rect x="140" y="158" width="54" height="34" rx="8" class="caja"/>
+<text x="167" y="180" class="t t-mono " text-anchor="middle">1</text>
+<rect x="204" y="158" width="54" height="34" rx="8" class="c-fis" style="stroke-width:2.5"/>
+<text x="231" y="180" class="t t-mono k-fis t-b" text-anchor="middle">x⁵</text>
+<rect x="268" y="158" width="54" height="34" rx="8" class="caja"/>
+<text x="295" y="180" class="t t-mono " text-anchor="middle">x¹⁰</text>
+<text x="20" y="28" class="t t-xs t-b t-m">ELEGIR UN TÉRMINO DE CADA FILA: x³ · x² · x⁵ = x¹⁰ ES «TRES DE 1, UNA DE 2 Y UNA DE 5»</text>
+<text x="20" y="228" class="t t-xs t-b t-m">LAS DIEZ FORMAS DE PAGAR 10 (EXPONENTES ELEGIDOS EN CADA FILA)</text>
+<rect x="20" y="242" width="164" height="36" rx="8" class="caja"/>
+<text x="102" y="265" class="t t-s t-mono" text-anchor="middle">1 · 1 · x¹⁰</text>
+<rect x="194" y="242" width="164" height="36" rx="8" class="caja"/>
+<text x="276" y="265" class="t t-s t-mono" text-anchor="middle">x · x⁴ · x⁵</text>
+<rect x="368" y="242" width="164" height="36" rx="8" class="c-tra"/>
+<text x="450" y="265" class="t t-s t-mono" text-anchor="middle">x³ · x² · x⁵</text>
+<rect x="542" y="242" width="164" height="36" rx="8" class="caja"/>
+<text x="624" y="265" class="t t-s t-mono" text-anchor="middle">x⁵ · 1 · x⁵</text>
+<rect x="716" y="242" width="164" height="36" rx="8" class="caja"/>
+<text x="798" y="265" class="t t-s t-mono" text-anchor="middle">1 · x¹⁰ · 1</text>
+<rect x="20" y="288" width="164" height="36" rx="8" class="caja"/>
+<text x="102" y="311" class="t t-s t-mono" text-anchor="middle">x² · x⁸ · 1</text>
+<rect x="194" y="288" width="164" height="36" rx="8" class="caja"/>
+<text x="276" y="311" class="t t-s t-mono" text-anchor="middle">x⁴ · x⁶ · 1</text>
+<rect x="368" y="288" width="164" height="36" rx="8" class="caja"/>
+<text x="450" y="311" class="t t-s t-mono" text-anchor="middle">x⁶ · x⁴ · 1</text>
+<rect x="542" y="288" width="164" height="36" rx="8" class="caja"/>
+<text x="624" y="311" class="t t-s t-mono" text-anchor="middle">x⁸ · x² · 1</text>
+<rect x="716" y="288" width="164" height="36" rx="8" class="caja"/>
+<text x="798" y="311" class="t t-s t-mono" text-anchor="middle">x¹⁰ · 1 · 1</text>
+</svg></div><figcaption><b>Cada término del producto es una forma de pagar.</b> Tres filas, una por moneda, con sus potencias: <span class="math">1,x,x^2,\dots</span> para la de 1; <span class="math">1,x^2,x^4,\dots</span> para la de 2; <span class="math">1,x^5,x^{10}</span> para la de 5. Una forma de pagar 10 es elegir un término de cada fila cuyo exponente sume 10: <span class="math">x^3\cdot x^2\cdot x^5</span> es «tres de 1, una de 2 y una de 5». Las diez formas aparecen abajo, cada una con sus tres exponentes.</figcaption></figure><div class="prose"><p>Si el orden importara (la máquina registra la secuencia de monedas), contaríamos sucesiones y no multiconjuntos. Una sucesión de <span class="math">m</span> monedas tiene función generadora <span class="math">(x+x^2+x^5)^m</span>, y sumando sobre <span class="math">m</span> con <a class="ref" href="#eq:fg-geom">(5.2)</a> queda <span class="math">1/(1-x-x^2-x^5)</span>, cuyo coeficiente de <span class="math">x^{10}</span> es 128. Multiconjunto o sucesión: es la misma diferencia entre combinaciones y permutaciones del capítulo 2, ahora en forma de serie.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El cambio de monedas</h3></div><p class="hint">Elige las denominaciones que acepta la máquina y el monto a pagar. Mira cada factor <span class="math">1/(1-x^m)</span> como una fila de potencias, el producto truncado y, resaltado, el coeficiente que responde la pregunta. Para montos pequeños aparece la lista de todas las formas. Compara con el conteo cuando el orden importa.</p><style>
+[id="05-lab-1"] .c5l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:10px 0 6px}
+[id="05-lab-1"] .c5l1-mon{display:flex;flex-wrap:wrap;gap:6px}
+[id="05-lab-1"] .c5l1-mon button{min-width:3.2em}
+[id="05-lab-1"] .c5l1-filas{display:grid;gap:4px;font:500 .85rem var(--f-mono);overflow-x:auto}
+[id="05-lab-1"] .c5l1-fila{display:flex;gap:4px;align-items:center;white-space:nowrap}
+[id="05-lab-1"] .c5l1-fila b{font:700 .8rem var(--f-display);min-width:6.5em;color:var(--muted)}
+[id="05-lab-1"] .c5l1-fila span{border:1px solid var(--line);border-radius:6px;padding:1px 5px;background:var(--card)}
+[id="05-lab-1"] svg{width:100%;height:auto;display:block}
+[id="05-lab-1"] .c5l1-lista{font:500 .82rem var(--f-mono);columns:2 14em;column-gap:18px;margin:6px 0 0;padding-left:1.4em}
+[id="05-lab-1"] .c5l1-form{font:600 .95rem var(--f-mono);overflow-x:auto;white-space:nowrap;padding:4px 0}
+</style>
+<span class="c5l1-rot">Monedas que acepta la máquina</span>
+<div class="btns c5l1-mon" id="c5l1-mon" role="group" aria-label="Denominaciones"></div>
+<div class="ctls"><div class="ctl"><label for="c5l1-m">Monto a pagar</label><input type="range" id="c5l1-m" min="0" max="60" step="1" value="10"><output id="c5l1-mv">10</output></div></div>
+<div class="opciones"><label>Cómo se cuenta<select id="c5l1-ord"><option value="no">Sin importar el orden</option><option value="si">Importa el orden</option></select></label></div>
+<div class="c5l1-form" id="c5l1-form" aria-live="polite"></div>
+<span class="c5l1-rot">Cada factor es una fila de potencias (hasta el monto)</span>
+<div class="c5l1-filas" id="c5l1-filas"></div>
+<span class="c5l1-rot">Coeficientes del producto: formas de pagar 0, 1, 2, … (en color, el monto elegido)</span>
+<svg id="c5l1-svg" viewBox="0 0 640 200" role="img" aria-label="Barras con el número de formas de pagar cada monto"></svg>
+<div class="readout texto" id="c5l1-out" aria-live="polite"></div></div><div class="prose"><h3>Dados</h3><p>Un dado común tiene función generadora <span class="math">x+x^2+\cdots+x^6</span>: una cara de cada valor. Por la regla del producto, la distribución de la suma de dos dados está en</p><div class="math-display">(x+x^2+\cdots+x^6)^2=x^2+2x^3+3x^4+4x^5+5x^6+6x^7+5x^8+\cdots+x^{12}.</div><p>¿Hay otros dos dados, con caras de números positivos, que den exactamente la misma distribución? Factoricemos: <span class="math">x+\cdots+x^6=x(1+x)(1+x+x^2)(1-x+x^2)</span>. El cuadrado tiene cada factor dos veces, y podemos repartirlos de otra manera entre dos dados, con dos condiciones: cada dado debe tener 6 caras (su polinomio vale 6 en <span class="math">x=1</span>) y ninguna cara 0 (cada uno se lleva una <span class="math">x</span>). El factor <span class="math">1-x+x^2</span> vale 1 en <span class="math">x=1</span>, así que se puede mover. La única alternativa es</p><div class="math-display">x(1+x)(1+x+x^2)=x+2x^2+2x^3+x^4,</div><div class="math-display">x(1+x)(1+x+x^2)(1-x+x^2)^2=x+x^3+x^4+x^5+x^6+x^8 :</div><p>un dado con caras 1, 2, 2, 3, 3, 4 y otro con 1, 3, 4, 5, 6, 8. Son los <b>dados de Sicherman</b>, que George Sicherman encontró y Martin Gardner publicó en 1978. La factorización única de polinomios convierte un rompecabezas en una cuenta.</p><h3>Particiones de enteros</h3><p>Una <b>partición</b> (<i>partition</i>) de <span class="math">n</span> es una forma de escribirlo como suma de enteros positivos sin importar el orden: <span class="math">4=3+1=2+2=2+1+1=1+1+1+1</span>. Hay 5, y se escribe <span class="math">p(4)=5</span>. Una partición es elegir cuántas partes de tamaño 1, cuántas de tamaño 2, y así: es pagar <span class="math">n</span> con monedas de todas las denominaciones. Por la regla del producto,</p><div class="math-display">\sum_{n\ge0}p(n)\,x^n=\prod_{k\ge1}\frac{1}{1-x^k}.</div><p>La sucesión crece muy rápido: <span class="math">p(10)=42</span> y <span class="math">p(100)=190.569.292</span>. No hay fórmula cerrada sencilla, pero sí una identidad que Euler demostró en 1748 con un par de líneas.</p></div><div class="enunciado enunciado-teorema" id="fg-euler-particiones"><p class="enunciado-t"><b>Teorema 5.10</b> <span class="nombre">(Euler)</span></p><p>Para todo <span class="math">n</span>, el número de particiones de <span class="math">n</span> en partes <b>distintas</b> es igual al número de particiones de <span class="math">n</span> en partes <b>impares</b>.</p></div><div class="prose"><p>Por ejemplo, para <span class="math">n=6</span>: en partes distintas, <span class="math">6</span>, <span class="math">5+1</span>, <span class="math">4+2</span>, <span class="math">3+2+1</span>; en partes impares, <span class="math">5+1</span>, <span class="math">3+3</span>, <span class="math">3+1+1+1</span>, <span class="math">1+1+1+1+1+1</span>. Son 4 y 4.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#fg-euler-particiones">Teorema 5.10</a></summary><p>En una partición en partes distintas, cada tamaño <span class="math">k</span> aparece 0 o 1 veces, así que su función generadora es <span class="math">\prod_{k\ge1}(1+x^k)</span>. En una en partes impares, cada tamaño impar aparece cualquier número de veces: <span class="math">\prod_{k\ge1}\frac{1}{1-x^{2k-1}}</span>. Como <span class="math">1+x^k=\dfrac{1-x^{2k}}{1-x^k}</span>,</p><div class="math-display">\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}=\frac{(1-x^2)(1-x^4)(1-x^6)\cdots}{(1-x)(1-x^2)(1-x^3)(1-x^4)\cdots}=\prod_{k\ge1}\frac{1}{1-x^{2k-1}} .</div><p>Todo factor de exponente par de arriba se cancela con el de abajo y quedan los impares. Para que la cancelación sea legítima basta mirar un coeficiente fijo <span class="math">x^n</span>: solo intervienen los factores con <span class="math">k\le n</span>, que son finitos, y en un producto finito la cancelación es álgebra de fracciones. Las dos funciones generadoras son iguales y tienen los mismos coeficientes. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La demostración no dice cuál partición impar le corresponde a cada partición distinta. Hay una biyección explícita, de James Glaisher (1883): en una partición en partes impares, si una parte <span class="math">m</span> aparece dos veces, se juntan en una parte <span class="math">2m</span>, y se repite hasta que no queden partes iguales. El laboratorio la ejecuta.</p></div><div class="lab" id="05-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Partes distintas y partes impares</h3></div><p class="hint">Elige <span class="math">n</span> y recorre sus particiones en partes impares. Cada una se dibuja como una escalera de cajas y, al lado, se transforma paso a paso en una partición en partes distintas juntando las partes repetidas. Los contadores de abajo muestran que las dos listas tienen el mismo largo.</p><style>
+[id="05-lab-4"] .c5l4-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:640px){[id="05-lab-4"] .c5l4-dos{grid-template-columns:minmax(0,1fr)}}
+[id="05-lab-4"] .c5l4-caja{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px}
+[id="05-lab-4"] .c5l4-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+[id="05-lab-4"] svg{width:100%;height:auto;display:block}
+[id="05-lab-4"] .c5l4-pasos{font:500 .85rem var(--f-mono);margin:6px 0 0;padding-left:1.3em}
+[id="05-lab-4"] .c5l4-pasos li{margin:2px 0}
+[id="05-lab-4"] .c5l4-chips{display:flex;flex-wrap:wrap;gap:4px;font:500 .75rem var(--f-mono)}
+[id="05-lab-4"] .c5l4-chips span{border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--muted)}
+[id="05-lab-4"] .c5l4-chips span.vista{border-color:var(--c-enl);color:var(--ink);background:var(--c-enl-s)}
+[id="05-lab-4"] .c5l4-chips span.actual{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:700}
+</style>
+<div class="ctls"><div class="ctl"><label for="c5l4-n">n</label><input type="range" id="c5l4-n" min="1" max="20" step="1" value="9"><output id="c5l4-nv">9</output></div></div>
+<div class="btns"><button type="button" id="c5l4-ant">← Anterior</button><button type="button" class="primary" id="c5l4-sig">Siguiente partición impar →</button><button type="button" id="c5l4-todas">Recorrer todas</button></div>
+<div class="c5l4-dos" style="margin-top:8px">
+  <div class="c5l4-caja"><span class="c5l4-rot">Partes impares</span><svg id="c5l4-a" viewBox="0 0 260 150" role="img" aria-label="Diagrama de la partición en partes impares"></svg></div>
+  <div class="c5l4-caja"><span class="c5l4-rot">Partes distintas (después de juntar)</span><svg id="c5l4-b" viewBox="0 0 260 150" role="img" aria-label="Diagrama de la partición en partes distintas"></svg></div>
+</div>
+<span class="c5l4-rot" style="margin-top:10px">Juntar dos partes iguales m + m en una parte 2m, hasta que no queden repetidas</span>
+<ol class="c5l4-pasos" id="c5l4-pasos"></ol>
+<span class="c5l4-rot" style="margin-top:10px">Todas las particiones de n en partes distintas (en verde, las que ya aparecieron como imagen)</span>
+<div class="c5l4-chips" id="c5l4-chips"></div>
+<div class="readout texto" id="c5l4-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Contar multiplicando listas</h3></div><p>Vas a multiplicar polinomios representados como listas de Python, sin ninguna biblioteca, para contar formas de pagar, comprobar los dados de Sicherman y verificar el teorema de Euler hasta 30. Entra a <code>discretas</code> y activa el entorno, como en la práctica anterior.</p><ol class="steps"><li><span>Guarda este programa como <code>productos.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Contar multiplicando polinomios: monedas, dados y particiones.</span>
+<span class="ln"></span>
+<span class="ln">Un polinomio es una lista de coeficientes: p[k] es el coeficiente de x^k. Sin bibliotecas.</span>
+<span class="ln">Uso: python productos.py</span>
+<span class="ln">"""</span>
+<span class="ln">N = 30                                    # solo interesan los coeficientes hasta x^N</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def mult(p, q):</span>
+<span class="ln">    """Producto de dos polinomios truncado en x^N (la convolución de sus coeficientes)."""</span>
+<span class="ln">    r = [0] * (N + 1)</span>
+<span class="ln">    for i, a in enumerate(p):</span>
+<span class="ln">        if a:</span>
+<span class="ln">            for j, b in enumerate(q[: N + 1 - i]):</span>
+<span class="ln">                r[i + j] += a * b</span>
+<span class="ln">    return r</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def geometrica(paso):</span>
+<span class="ln">    """1 + x^paso + x^(2 paso) + ... = 1 / (1 - x^paso), truncada."""</span>
+<span class="ln">    return [1 if k % paso == 0 else 0 for k in range(N + 1)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 1. Monedas de 1, 2 y 5: de cuántas formas se paga cada monto</span>
+<span class="ln">monedas = [1] + [0] * N</span>
+<span class="ln">for m in (1, 2, 5):</span>
+<span class="ln">    monedas = mult(monedas, geometrica(m))</span>
+<span class="ln">print("Formas de pagar 0..20 con 1, 2 y 5:", monedas[:21])</span>
+<span class="ln"></span>
+<span class="ln"># 2. Dos dados comunes y los dados de Sicherman</span>
+<span class="ln">comun = [0, 1, 1, 1, 1, 1, 1]                       # x + x^2 + ... + x^6</span>
+<span class="ln">dado_a = [0, 1, 2, 2, 1]                            # caras 1, 2, 2, 3, 3, 4</span>
+<span class="ln">dado_b = [0, 1, 0, 1, 1, 1, 1, 0, 1]                # caras 1, 3, 4, 5, 6, 8</span>
+<span class="ln">print("Sumas con dos dados comunes:", mult(comun, comun)[2:13])</span>
+<span class="ln">print("Sumas con los de Sicherman: ", mult(dado_a, dado_b)[2:13])</span>
+<span class="ln"></span>
+<span class="ln"># 3. Particiones en partes distintas y en partes impares (Euler, 1748)</span>
+<span class="ln">distintas = [1] + [0] * N</span>
+<span class="ln">impares = [1] + [0] * N</span>
+<span class="ln">for k in range(1, N + 1):</span>
+<span class="ln">    distintas = mult(distintas, [1] + [0] * (k - 1) + [1])       # (1 + x^k)</span>
+<span class="ln">    if k % 2 == 1:</span>
+<span class="ln">        impares = mult(impares, geometrica(k))                   # 1 / (1 - x^k)</span>
+<span class="ln">print("Partes distintas:", distintas[:16])</span>
+<span class="ln">print("Partes impares:  ", impares[:16])</span>
+<span class="ln">print("¿Iguales hasta", N, "?", distintas == impares)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 46 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python productos.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 productos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Agrega la moneda de 10 a la tupla <code>(1, 2, 5)</code> y busca cuántas formas hay de pagar 20.</span></li></ol><p><b>Qué observar:</b> la lista de monedas empieza <code>1, 1, 2, 2, 3, 4, 5, 6, 7, 8, 10</code> (el pasaje de 10 se paga de 10 formas) y llega a 29 en el monto 20. Las dos líneas de dados son idénticas: <code>1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1</code> para las sumas 2 a 12. Las dos sucesiones de particiones coinciden término a término y la última línea dice <code>True</code>. La función <code>mult</code> es la convolución <a class="ref" href="#eq:fg-producto">(5.1)</a> escrita como dos ciclos; <code>numpy.convolve</code> hace lo mismo, y para polinomios enormes se usa la transformada rápida de Fourier, que multiplica en tiempo <span class="math">O(N\log N)</span> en lugar de <span class="math">O(N^2)</span>.</p></div></section>
+<section><h2>Los números de Catalan: paréntesis, árboles binarios y triangulaciones</h2><div class="prose"><p>Un intérprete de expresiones recibe <span class="math">a\cdot b\cdot c\cdot d</span> y tiene que decidir en qué orden multiplicar. Con cuatro factores hay cinco formas de poner los paréntesis: <span class="math">((ab)c)d</span>, <span class="math">(a(bc))d</span>, <span class="math">(ab)(cd)</span>, <span class="math">a((bc)d)</span> y <span class="math">a(b(cd))</span>. Contar estas formas lleva a contar cadenas de paréntesis que abren y cierran bien, y al final de la sección veremos por qué son el mismo problema.</p></div><div class="enunciado enunciado-definicion" id="fg-def-catalan"><p class="enunciado-t"><b>Definición 5.11</b> <span class="nombre">(números de Catalan)</span></p><p>Una cadena de <span class="math">n</span> paréntesis que abren y <span class="math">n</span> que cierran está <b>balanceada</b> si, leída de izquierda a derecha, nunca se han cerrado más paréntesis de los que se abrieron. El <b>número de Catalan</b> <span class="math">C_n</span> es la cantidad de cadenas balanceadas con <span class="math">n</span> pares. Por convenio <span class="math">C_0=1</span> (la cadena vacía).</p></div><div class="prose"><p>Para <span class="math">n=3</span> son cinco: <code>((()))</code>, <code>(()())</code>, <code>(())()</code>, <code>()(())</code> y <code>()()()</code>. Los primeros valores son <span class="math">1,1,2,5,14,42,132,429,1430</span>. Llevan el nombre de Eugène Catalan, que los estudió en 1838, aunque Euler ya los había contado en 1751 como triangulaciones de polígonos y el matemático mongol Minggatu los había usado en China en la década de 1730.</p></div><div class="enunciado enunciado-lema" id="fg-catalan-rec"><p class="enunciado-t"><b>Lema 5.12</b> <span class="nombre">(la recurrencia de Catalan)</span></p><p>Para todo <span class="math">n\ge0</span>,</p><div class="math-display">C_{n+1}=\sum_{k=0}^{n}C_k\,C_{n-k}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#fg-catalan-rec">Lema 5.12</a></summary><p>Sea <span class="math">w</span> una cadena balanceada con <span class="math">n+1</span> pares. Empieza con un <code>(</code>. Sea <code>)</code> el paréntesis que lo cierra: el primer lugar donde la cuenta «abiertos menos cerrados» vuelve a 0. Entonces <span class="math">w=(\,u\,)\,v</span>, donde <span class="math">u</span> está balanceada (entre esos dos paréntesis la cuenta nunca baja de 1) y <span class="math">v</span> también. Si <span class="math">u</span> tiene <span class="math">k</span> pares, <span class="math">v</span> tiene <span class="math">n-k</span>.</p><p>Al revés, dadas <span class="math">u</span> con <span class="math">k</span> pares y <span class="math">v</span> con <span class="math">n-k</span>, la cadena <span class="math">(\,u\,)\,v</span> está balanceada y tiene <span class="math">n+1</span> pares, y la descomposición de arriba la devuelve a <span class="math">(u,v)</span>. Es una biyección entre las cadenas de <span class="math">n+1</span> pares y los pares <span class="math">(u,v)</span> con <span class="math">k=0,\dots,n</span>, y por las reglas de la suma y del producto hay <span class="math">\sum_kC_kC_{n-k}</span>. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Esta recurrencia no es lineal con coeficientes constantes: cada término depende de todos los anteriores, multiplicados entre sí. La ecuación característica no sirve, pero la función generadora sí.</p></div><div class="enunciado enunciado-teorema" id="fg-catalan-formula"><p class="enunciado-t"><b>Teorema 5.13</b> <span class="nombre">(fórmula de los números de Catalan)</span></p><div class="math-display">C_n=\frac{1}{n+1}\binom{2n}{n}\qquad\text{para todo }n\ge0.</div></div><div class="prose"><p>La idea: la recurrencia dice que la serie <span class="math">C(x)</span> cumple una ecuación de segundo grado; se despeja con la fórmula de siempre y la raíz cuadrada se desarrolla con el binomio de Newton.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#fg-catalan-formula">Teorema 5.13</a></summary><p>Sea <span class="math">C(x)=\sum_{n\ge0}C_nx^n</span>. La suma del <a class="ref" href="#fg-catalan-rec">Lema 5.12</a> es el coeficiente de <span class="math">x^n</span> en <span class="math">C(x)^2</span>, así que</p><div class="math-display" id="eq:fg-catalan">C(x)=1+\sum_{n\ge0}C_{n+1}x^{n+1}=1+x\,C(x)^2 .\tag{5.4}</div><p>Hay una sola serie formal que cumple <a class="ref" href="#eq:fg-catalan">(5.4)</a>: el coeficiente de <span class="math">x^{n+1}</span> de la derecha usa solo <span class="math">C_0,\dots,C_n</span>, así que la ecuación determina los coeficientes uno por uno.</p><p>Consideremos la función <span class="math">g(x)=\dfrac{1-\sqrt{1-4x}}{2x}</span> para <span class="math">0&lt;|x|&lt;\tfrac14</span>. Por el binomio de Newton, <span class="math">\sqrt{1-4x}=\sum_{n\ge0}\binom{1/2}{n}(-4x)^n</span> converge en ese intervalo. Calculemos esos coeficientes para <span class="math">n\ge1</span>:</p><div class="math-display">\binom{1/2}{n}=\frac{\tfrac12\big(\tfrac12-1\big)\cdots\big(\tfrac12-n+1\big)}{n!}=\frac{(-1)^{n-1}\,1\cdot3\cdot5\cdots(2n-3)}{2^n\,n!}.</div><p>Como <span class="math">1\cdot3\cdots(2n-3)=\dfrac{(2n-2)!}{2^{n-1}(n-1)!}</span>, multiplicando por <span class="math">(-4)^n</span> queda</p><div class="math-display">\binom{1/2}{n}(-4)^n=-\frac{2\,(2n-2)!}{n!\,(n-1)!}=-\frac{2}{n}\binom{2n-2}{n-1}.</div><p>Así <span class="math">\sqrt{1-4x}=1-\sum_{n\ge1}\frac2n\binom{2n-2}{n-1}x^n</span>, y</p><div class="math-display">g(x)=\sum_{n\ge1}\frac1n\binom{2n-2}{n-1}x^{n-1}=\sum_{m\ge0}\frac{1}{m+1}\binom{2m}{m}x^m .</div><p>Esta serie converge para <span class="math">|x|&lt;\tfrac14</span> y <span class="math">g</span> cumple <span class="math">x\,g^2-g+1=0</span>, porque es una raíz de esa ecuación de segundo grado. Dos series convergentes que coinciden como funciones tienen los mismos coeficientes, así que la serie de <span class="math">g</span> también cumple <a class="ref" href="#eq:fg-catalan">(5.4)</a> como serie formal. Por la unicidad, es <span class="math">C(x)</span>, y su coeficiente <span class="math">m</span> es <span class="math">\frac{1}{m+1}\binom{2m}{m}</span>. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La otra raíz, <span class="math">\big(1+\sqrt{1-4x}\big)/(2x)</span>, se descarta porque tiene un término <span class="math">1/x</span>: no es una serie de potencias. Y el <span class="math">4</span> de <span class="math">\sqrt{1-4x}</span> dice cuánto crecen: <span class="math">C_n</span> se comporta como <span class="math">4^n/(n^{3/2}\sqrt\pi)</span>.</p></div><figure class="fig fig-comparacion" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 504" style="min-width:720px" role="img" aria-label="Los cinco objetos de Catalan para n igual a 3 en cinco columnas, y cuatro filas que se corresponden: la cadena de paréntesis, el árbol binario con tres nodos, la triangulación del pentágono y el camino en la cuadrícula de tres por tres que no cruza la diagonal. Los colores marcan la descomposición en el primer par, lo de adentro y lo que sigue">
+<text x="14" y="54" class="t t-xs t-b t-m">PARÉNTESIS</text>
+<text x="14" y="160" class="t t-xs t-b t-m">ÁRBOL BINARIO</text>
+<text x="14" y="290" class="t t-xs t-b t-m">TRIANGULACIÓN</text>
+<text x="14" y="420" class="t t-xs t-b t-m">CAMINO</text>
+<text x="134" y="60" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">(</text>
+<text x="152" y="60" class="t t-b t-mono k-red" text-anchor="middle" style="font-size:18px">(</text>
+<text x="170" y="60" class="t t-b t-mono k-red" text-anchor="middle" style="font-size:18px">(</text>
+<text x="188" y="60" class="t t-b t-mono k-red" text-anchor="middle" style="font-size:18px">)</text>
+<text x="206" y="60" class="t t-b t-mono k-red" text-anchor="middle" style="font-size:18px">)</text>
+<text x="224" y="60" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">)</text>
+<path d="M188 158L138 202" class="ln s-red" style="stroke-width:2.5"/>
+<path d="M238 114L188 158" class="ln s-red" style="stroke-width:2.5"/>
+<circle cx="138" cy="202" r="8" class="c-red" style="stroke-width:2.5"/>
+<circle cx="188" cy="158" r="8" class="c-red" style="stroke-width:2.5"/>
+<circle cx="238" cy="114" r="8" class="c-apl" style="stroke-width:2.5"/>
+<polygon points="158.6,328.5 235.6,272.5 217.4,328.5" class="c-apl" style="stroke-width:1.8;stroke-linejoin:round"/>
+<polygon points="158.6,328.5 188.0,238.0 235.6,272.5" class="c-red" style="stroke-width:1.8;stroke-linejoin:round"/>
+<polygon points="158.6,328.5 140.4,272.5 188.0,238.0" class="c-red" style="stroke-width:1.8;stroke-linejoin:round"/>
+<path d="M158.6 328.5L217.4 328.5" class="ln" style="stroke:var(--ink);stroke-width:3.5"/>
+<path d="M140 468V372M140 468H236" style="stroke:var(--line);stroke-width:1"/>
+<path d="M172 468V372M140 436H236" style="stroke:var(--line);stroke-width:1"/>
+<path d="M204 468V372M140 404H236" style="stroke:var(--line);stroke-width:1"/>
+<path d="M236 468V372M140 372H236" style="stroke:var(--line);stroke-width:1"/>
+<path d="M140 468L236 372" class="ln ln-d"/>
+<path d="M140 468L172 468" class="ln s-apl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M172 468L204 468" class="ln s-red" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M204 468L236 468" class="ln s-red" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M236 468L236 436" class="ln s-red" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M236 436L236 404" class="ln s-red" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M236 404L236 372" class="ln s-apl" style="stroke-width:4;stroke-linecap:round"/>
+<text x="292" y="60" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">(</text>
+<text x="310" y="60" class="t t-b t-mono k-red" text-anchor="middle" style="font-size:18px">(</text>
+<text x="328" y="60" class="t t-b t-mono k-red" text-anchor="middle" style="font-size:18px">)</text>
+<text x="346" y="60" class="t t-b t-mono k-red" text-anchor="middle" style="font-size:18px">(</text>
+<text x="364" y="60" class="t t-b t-mono k-red" text-anchor="middle" style="font-size:18px">)</text>
+<text x="382" y="60" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">)</text>
+<path d="M296 158L346 202" class="ln s-red" style="stroke-width:2.5"/>
+<path d="M396 114L296 158" class="ln s-red" style="stroke-width:2.5"/>
+<circle cx="346" cy="202" r="8" class="c-red" style="stroke-width:2.5"/>
+<circle cx="296" cy="158" r="8" class="c-red" style="stroke-width:2.5"/>
+<circle cx="396" cy="114" r="8" class="c-apl" style="stroke-width:2.5"/>
+<polygon points="316.6,328.5 393.6,272.5 375.4,328.5" class="c-apl" style="stroke-width:1.8;stroke-linejoin:round"/>
+<polygon points="316.6,328.5 298.4,272.5 393.6,272.5" class="c-red" style="stroke-width:1.8;stroke-linejoin:round"/>
+<polygon points="298.4,272.5 346.0,238.0 393.6,272.5" class="c-red" style="stroke-width:1.8;stroke-linejoin:round"/>
+<path d="M316.6 328.5L375.4 328.5" class="ln" style="stroke:var(--ink);stroke-width:3.5"/>
+<path d="M298 468V372M298 468H394" style="stroke:var(--line);stroke-width:1"/>
+<path d="M330 468V372M298 436H394" style="stroke:var(--line);stroke-width:1"/>
+<path d="M362 468V372M298 404H394" style="stroke:var(--line);stroke-width:1"/>
+<path d="M394 468V372M298 372H394" style="stroke:var(--line);stroke-width:1"/>
+<path d="M298 468L394 372" class="ln ln-d"/>
+<path d="M298 468L330 468" class="ln s-apl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M330 468L362 468" class="ln s-red" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M362 468L362 436" class="ln s-red" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M362 436L394 436" class="ln s-red" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M394 436L394 404" class="ln s-red" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M394 404L394 372" class="ln s-apl" style="stroke-width:4;stroke-linecap:round"/>
+<text x="450" y="60" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">(</text>
+<text x="468" y="60" class="t t-b t-mono k-red" text-anchor="middle" style="font-size:18px">(</text>
+<text x="486" y="60" class="t t-b t-mono k-red" text-anchor="middle" style="font-size:18px">)</text>
+<text x="504" y="60" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">)</text>
+<text x="522" y="60" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:18px">(</text>
+<text x="540" y="60" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:18px">)</text>
+<path d="M504 114L454 158" class="ln s-red" style="stroke-width:2.5"/>
+<path d="M504 114L554 158" class="ln s-enl" style="stroke-width:2.5"/>
+<circle cx="454" cy="158" r="8" class="c-red" style="stroke-width:2.5"/>
+<circle cx="554" cy="158" r="8" class="c-enl" style="stroke-width:2.5"/>
+<circle cx="504" cy="114" r="8" class="c-apl" style="stroke-width:2.5"/>
+<polygon points="474.6,328.5 504.0,238.0 533.4,328.5" class="c-apl" style="stroke-width:1.8;stroke-linejoin:round"/>
+<polygon points="474.6,328.5 456.4,272.5 504.0,238.0" class="c-red" style="stroke-width:1.8;stroke-linejoin:round"/>
+<polygon points="504.0,238.0 551.6,272.5 533.4,328.5" class="c-enl" style="stroke-width:1.8;stroke-linejoin:round"/>
+<path d="M474.6 328.5L533.4 328.5" class="ln" style="stroke:var(--ink);stroke-width:3.5"/>
+<path d="M456 468V372M456 468H552" style="stroke:var(--line);stroke-width:1"/>
+<path d="M488 468V372M456 436H552" style="stroke:var(--line);stroke-width:1"/>
+<path d="M520 468V372M456 404H552" style="stroke:var(--line);stroke-width:1"/>
+<path d="M552 468V372M456 372H552" style="stroke:var(--line);stroke-width:1"/>
+<path d="M456 468L552 372" class="ln ln-d"/>
+<path d="M456 468L488 468" class="ln s-apl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M488 468L520 468" class="ln s-red" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M520 468L520 436" class="ln s-red" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M520 436L520 404" class="ln s-apl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M520 404L552 404" class="ln s-enl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M552 404L552 372" class="ln s-enl" style="stroke-width:4;stroke-linecap:round"/>
+<text x="608" y="60" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">(</text>
+<text x="626" y="60" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">)</text>
+<text x="644" y="60" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:18px">(</text>
+<text x="662" y="60" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:18px">(</text>
+<text x="680" y="60" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:18px">)</text>
+<text x="698" y="60" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:18px">)</text>
+<path d="M712 158L662 202" class="ln s-enl" style="stroke-width:2.5"/>
+<path d="M612 114L712 158" class="ln s-enl" style="stroke-width:2.5"/>
+<circle cx="662" cy="202" r="8" class="c-enl" style="stroke-width:2.5"/>
+<circle cx="712" cy="158" r="8" class="c-enl" style="stroke-width:2.5"/>
+<circle cx="612" cy="114" r="8" class="c-apl" style="stroke-width:2.5"/>
+<polygon points="632.6,328.5 614.4,272.5 691.4,328.5" class="c-apl" style="stroke-width:1.8;stroke-linejoin:round"/>
+<polygon points="614.4,272.5 709.6,272.5 691.4,328.5" class="c-enl" style="stroke-width:1.8;stroke-linejoin:round"/>
+<polygon points="614.4,272.5 662.0,238.0 709.6,272.5" class="c-enl" style="stroke-width:1.8;stroke-linejoin:round"/>
+<path d="M632.6 328.5L691.4 328.5" class="ln" style="stroke:var(--ink);stroke-width:3.5"/>
+<path d="M614 468V372M614 468H710" style="stroke:var(--line);stroke-width:1"/>
+<path d="M646 468V372M614 436H710" style="stroke:var(--line);stroke-width:1"/>
+<path d="M678 468V372M614 404H710" style="stroke:var(--line);stroke-width:1"/>
+<path d="M710 468V372M614 372H710" style="stroke:var(--line);stroke-width:1"/>
+<path d="M614 468L710 372" class="ln ln-d"/>
+<path d="M614 468L646 468" class="ln s-apl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M646 468L646 436" class="ln s-apl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M646 436L678 436" class="ln s-enl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M678 436L710 436" class="ln s-enl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M710 436L710 404" class="ln s-enl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M710 404L710 372" class="ln s-enl" style="stroke-width:4;stroke-linecap:round"/>
+<text x="766" y="60" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">(</text>
+<text x="784" y="60" class="t t-b t-mono k-apl" text-anchor="middle" style="font-size:18px">)</text>
+<text x="802" y="60" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:18px">(</text>
+<text x="820" y="60" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:18px">)</text>
+<text x="838" y="60" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:18px">(</text>
+<text x="856" y="60" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:18px">)</text>
+<path d="M820 158L870 202" class="ln s-enl" style="stroke-width:2.5"/>
+<path d="M770 114L820 158" class="ln s-enl" style="stroke-width:2.5"/>
+<circle cx="870" cy="202" r="8" class="c-enl" style="stroke-width:2.5"/>
+<circle cx="820" cy="158" r="8" class="c-enl" style="stroke-width:2.5"/>
+<circle cx="770" cy="114" r="8" class="c-apl" style="stroke-width:2.5"/>
+<polygon points="790.6,328.5 772.4,272.5 849.4,328.5" class="c-apl" style="stroke-width:1.8;stroke-linejoin:round"/>
+<polygon points="772.4,272.5 820.0,238.0 849.4,328.5" class="c-enl" style="stroke-width:1.8;stroke-linejoin:round"/>
+<polygon points="820.0,238.0 867.6,272.5 849.4,328.5" class="c-enl" style="stroke-width:1.8;stroke-linejoin:round"/>
+<path d="M790.6 328.5L849.4 328.5" class="ln" style="stroke:var(--ink);stroke-width:3.5"/>
+<path d="M772 468V372M772 468H868" style="stroke:var(--line);stroke-width:1"/>
+<path d="M804 468V372M772 436H868" style="stroke:var(--line);stroke-width:1"/>
+<path d="M836 468V372M772 404H868" style="stroke:var(--line);stroke-width:1"/>
+<path d="M868 468V372M772 372H868" style="stroke:var(--line);stroke-width:1"/>
+<path d="M772 468L868 372" class="ln ln-d"/>
+<path d="M772 468L804 468" class="ln s-apl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M804 468L804 436" class="ln s-apl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M804 436L836 436" class="ln s-enl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M836 436L836 404" class="ln s-enl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M836 404L868 404" class="ln s-enl" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M868 404L868 372" class="ln s-enl" style="stroke-width:4;stroke-linecap:round"/>
+<text x="14" y="492" class="t t-s t-m">Rosa: el primer par, la raíz, el triángulo de la base, el primer paso y el primer regreso a la diagonal. Azul: lo de adentro (u). Verde: lo que sigue (v).</text>
+</svg></div><figcaption><b>Los cinco objetos de Catalan para <span class="math">n=3</span>, en cuatro disfraces.</b> Cinco columnas, una por objeto, y cuatro filas que se corresponden: la cadena de paréntesis; el árbol binario con 3 nodos internos; la triangulación del pentágono; y el camino en la cuadrícula de <span class="math">3\times3</span> que nunca cruza la diagonal. Cada <code>(</code> es un paso hacia el este del camino y cada <code>)</code>, un paso hacia el norte. La descomposición <span class="math">(\,u\,)\,v</span> se ve en las cuatro filas: subárbol izquierdo y derecho, polígono a cada lado del triángulo de la base, camino antes y después del primer regreso a la diagonal.</figcaption></figure><div class="prose"><p>La misma recurrencia aparece en muchos lugares, y eso basta para probar que todos se cuentan con <span class="math">C_n</span>:</p><ul><li><b>Árboles binarios</b> (<i>binary trees</i>) con <span class="math">n</span> nodos. Un árbol binario es vacío o es una raíz con un subárbol izquierdo y uno derecho; si el izquierdo tiene <span class="math">k</span> nodos, el derecho tiene <span class="math">n-1-k</span>. Es la recurrencia. Para la computación significa que hay <span class="math">C_n</span> formas distintas de un árbol binario de búsqueda con <span class="math">n</span> claves.</li><li><b>Triangulaciones</b> de un polígono convexo de <span class="math">n+2</span> vértices con diagonales que no se cruzan. El lado de la base pertenece a un solo triángulo, cuyo tercer vértice parte el resto en dos polígonos más chicos.</li><li><b>Caminos de Dyck</b> (<i>Dyck paths</i>): en una cuadrícula de calles como la del capítulo 2, los caminos más cortos de una esquina a la opuesta de un cuadrado <span class="math">n\times n</span> que nunca cruzan la diagonal. En el capítulo 2 había <span class="math">\binom{2n}{n}</span> caminos sin restricción; la restricción deja uno de cada <span class="math">n+1</span>.</li><li>Las formas de poner paréntesis a un producto de <span class="math">n+1</span> factores: la última multiplicación parte los factores en un grupo izquierdo y uno derecho, como la raíz de un árbol. Elegir el orden de multiplicación de una cadena de matrices es un problema clásico de programación dinámica, que está en <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos</a>; la cantidad de órdenes que ese algoritmo evita revisar uno por uno es un número de Catalan.</li></ul></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Catalan en cuatro disfraces</h3></div><p class="hint">Elige <span class="math">n</span> de 1 a 5 y recorre los <span class="math">C_n</span> objetos con los botones. Los cuatro dibujos (paréntesis, árbol binario, triangulación del polígono de <span class="math">n+2</span> lados y camino en la cuadrícula) son el mismo objeto visto de cuatro maneras: al cambiar uno cambian todos. Mira cómo la primera pareja de paréntesis decide la raíz del árbol, el triángulo de la base y el primer regreso del camino a la diagonal.</p><style>
+[id="05-lab-2"] .c5l2-top{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+[id="05-lab-2"] .c5l2-par{font:700 1.5rem var(--f-mono);letter-spacing:.12em;text-align:center;padding:8px 0;overflow-x:auto;white-space:nowrap}
+[id="05-lab-2"] .c5l2-par .u{color:var(--c-red)}
+[id="05-lab-2"] .c5l2-par .v{color:var(--c-enl)}
+[id="05-lab-2"] .c5l2-par .r{color:var(--c-apl)}
+[id="05-lab-2"] .c5l2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){[id="05-lab-2"] .c5l2-grid{grid-template-columns:minmax(0,1fr)}}
+[id="05-lab-2"] .c5l2-grid figure{margin:0;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px}
+[id="05-lab-2"] .c5l2-grid figcaption{font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+[id="05-lab-2"] svg{width:100%;height:auto;display:block}
+[id="05-lab-2"] .c5l2-ley{font-size:.85rem;color:var(--muted);margin-top:6px}
+[id="05-lab-2"] .c5l2-ley b.u{color:var(--c-red)} [id="05-lab-2"] .c5l2-ley b.v{color:var(--c-enl)} [id="05-lab-2"] .c5l2-ley b.r{color:var(--c-apl)}
+</style>
+<div class="c5l2-top">
+  <div class="opciones"><label>Pares de paréntesis, n<select id="c5l2-n"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label></div>
+  <div class="btns"><button type="button" id="c5l2-ant">← Anterior</button><button type="button" class="primary" id="c5l2-sig">Siguiente →</button></div>
+</div>
+<div class="c5l2-par" id="c5l2-par" aria-live="polite"></div>
+<div class="c5l2-grid">
+  <figure><svg id="c5l2-arb" viewBox="0 0 240 200" role="img" aria-label="Árbol binario"></svg><figcaption>Árbol binario</figcaption></figure>
+  <figure><svg id="c5l2-tri" viewBox="0 0 240 200" role="img" aria-label="Triangulación del polígono"></svg><figcaption>Triangulación</figcaption></figure>
+  <figure><svg id="c5l2-cam" viewBox="0 0 240 200" role="img" aria-label="Camino en la cuadrícula"></svg><figcaption>Camino que no cruza la diagonal</figcaption></figure>
+</div>
+<p class="c5l2-ley">Colores de la descomposición <b class="r">( </b><b class="u">u</b><b class="r"> )</b> <b class="v">v</b>: en <b class="r">rosa</b> el primer par (la raíz, el triángulo de la base, el primer paso y el primer regreso a la diagonal), en <b class="u">azul</b> lo que queda dentro (<i>u</i>) y en <b class="v">verde</b> lo que sigue (<i>v</i>).</p>
+<div class="readout texto" id="c5l2-out" aria-live="polite"></div></div></section>
+<section><h2>Funciones generadoras exponenciales</h2><div class="prose"><p>Las funciones generadoras ordinarias cuentan objetos cuyas piezas son intercambiables, como las monedas. Cuando las piezas tienen nombre propio, como las letras de una placa o los barrios de la ciudad, conviene otra versión.</p></div><div class="enunciado enunciado-definicion" id="fg-def-fge"><p class="enunciado-t"><b>Definición 5.14</b> <span class="nombre">(función generadora exponencial)</span></p><p>La <b>función generadora exponencial</b> (<i>exponential generating function</i>) de <span class="math">(a_n)</span> es</p><div class="math-display">\hat A(x)=\sum_{n\ge0}a_n\frac{x^n}{n!}.</div></div><div class="prose"><p>La sucesión <span class="math">(1,1,1,\dots)</span> tiene función generadora exponencial <span class="math">e^x=\sum x^n/n!</span>, y la de las permutaciones, <span class="math">a_n=n!</span>, es <span class="math">\sum x^n=1/(1-x)</span>. El factorial del denominador cambia la forma de multiplicar.</p></div><div class="enunciado enunciado-proposicion" id="fg-producto-exp"><p class="enunciado-t"><b>Proposición 5.15</b> <span class="nombre">(producto de funciones exponenciales)</span></p><div class="math-display">\hat A(x)\,\hat B(x)=\sum_{n\ge0}\Big(\sum_{k=0}^{n}\binom nk a_kb_{n-k}\Big)\frac{x^n}{n!}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#fg-producto-exp">Proposición 5.15</a></summary><p>Por <a class="ref" href="#eq:fg-producto">(5.1)</a>, el coeficiente de <span class="math">x^n</span> en el producto es <span class="math">\sum_k\frac{a_k}{k!}\frac{b_{n-k}}{(n-k)!}</span>. Multiplicando y dividiendo por <span class="math">n!</span> queda <span class="math">\frac1{n!}\sum_k\frac{n!}{k!\,(n-k)!}a_kb_{n-k}=\frac1{n!}\sum_k\binom nka_kb_{n-k}</span>. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El <span class="math">\binom nk</span> tiene un significado: para armar un objeto sobre <span class="math">n</span> posiciones con una parte de tipo <span class="math">\mathcal A</span> y otra de tipo <span class="math">\mathcal B</span>, primero se eligen las <span class="math">k</span> posiciones que van a la parte <span class="math">\mathcal A</span>. Las exponenciales cuentan objetos <b>etiquetados</b> (<i>labelled</i>), donde importa qué etiqueta va dónde.</p></div><figure class="fig fig-comparacion" id="05-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 375" style="min-width:700px" role="img" aria-label="Comparación en dos columnas. A la izquierda, la función generadora ordinaria: tres monedas de 1 y dos de 2 son una sola forma de pagar 7, y se cuentan con el producto de series. A la derecha, la exponencial: cinco posiciones de una palabra, dos con vocal, y diez formas de elegir esas posiciones, que se cuentan con el producto de series exponenciales. Abajo, las series de referencia de cada tipo">
+<rect x="15" y="15" width="425" height="345" rx="12" class="caja"/>
+<rect x="460" y="15" width="425" height="345" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-red">ORDINARIA: PIEZAS SIN NOMBRE</text>
+<text x="475" y="40" class="t t-xs t-b k-tra">EXPONENCIAL: PIEZAS CON ETIQUETA</text>
+<circle cx="70" cy="95" r="18" class="c-red"/><text x="70" y="100" class="t t-b k-red" text-anchor="middle">1</text>
+<circle cx="114" cy="95" r="18" class="c-red"/><text x="114" y="100" class="t t-b k-red" text-anchor="middle">1</text>
+<circle cx="158" cy="95" r="18" class="c-red"/><text x="158" y="100" class="t t-b k-red" text-anchor="middle">1</text>
+<circle cx="220" cy="95" r="20" class="c-enl"/><text x="220" y="100" class="t t-b k-enl" text-anchor="middle">2</text>
+<circle cx="268" cy="95" r="20" class="c-enl"/><text x="268" y="100" class="t t-b k-enl" text-anchor="middle">2</text>
+<text x="30" y="145" class="t t-s">Tres monedas de 1 y dos de 2 pagan 7.</text>
+<text x="30" y="163" class="t t-s">Cambiarlas de lugar no da otra forma:</text>
+<text x="30" y="181" class="t t-s">es una sola, y se cuenta con</text>
+<text x="30" y="210" class="t t-b t-mono">[x⁷] A(x)·B(x) = Σ aₖ bₙ₋ₖ</text>
+<text x="30" y="260" class="t t-xs t-b t-m">SERIES DE REFERENCIA</text>
+<text x="30" y="284" class="t t-s t-mono">1/(1 − x)   = Σ xⁿ          (1, 1, 1, …)</text>
+<text x="30" y="306" class="t t-s t-mono">1/(1 − x)ᵏ  = Σ C(n+k−1, k−1) xⁿ</text>
+<text x="30" y="328" class="t t-s t-mono">Π 1/(1 − xᵏ) = Σ p(n) xⁿ  (particiones)</text>
+<rect x="490" y="72" width="50" height="46" rx="8" class="c-tra"/>
+<text x="515" y="101" class="t t-b k-tra" text-anchor="middle">C</text>
+<text x="515" y="134" class="t t-s t-m" text-anchor="middle">pos. 1</text>
+<rect x="552" y="72" width="50" height="46" rx="8" class="c-apl"/>
+<text x="577" y="101" class="t t-b k-apl" text-anchor="middle">V</text>
+<text x="577" y="134" class="t t-s t-m" text-anchor="middle">pos. 2</text>
+<rect x="614" y="72" width="50" height="46" rx="8" class="c-tra"/>
+<text x="639" y="101" class="t t-b k-tra" text-anchor="middle">C</text>
+<text x="639" y="134" class="t t-s t-m" text-anchor="middle">pos. 3</text>
+<rect x="676" y="72" width="50" height="46" rx="8" class="c-apl"/>
+<text x="701" y="101" class="t t-b k-apl" text-anchor="middle">V</text>
+<text x="701" y="134" class="t t-s t-m" text-anchor="middle">pos. 4</text>
+<rect x="738" y="72" width="50" height="46" rx="8" class="c-tra"/>
+<text x="763" y="101" class="t t-b k-tra" text-anchor="middle">C</text>
+<text x="763" y="134" class="t t-s t-m" text-anchor="middle">pos. 5</text>
+<text x="475" y="163" class="t t-s">Las posiciones 1 a 5 de una palabra se reparten:</text>
+<text x="475" y="181" class="t t-s">hay C(5, 2) = 10 formas de elegir dónde van las vocales.</text>
+<text x="475" y="210" class="t t-b t-mono">n!·[xⁿ] Â·B̂ = Σ C(n, k) aₖ bₙ₋ₖ</text>
+<text x="475" y="260" class="t t-xs t-b t-m">SERIES DE REFERENCIA</text>
+<text x="475" y="284" class="t t-s t-mono">eˣ       = Σ xⁿ/n!     (1, 1, 1, …)</text>
+<text x="475" y="306" class="t t-s t-mono">1/(1 − x) = Σ n!·xⁿ/n!  (permutaciones)</text>
+<text x="475" y="328" class="t t-s t-mono">e^(eˣ − 1) = Σ Bₙ xⁿ/n!  (Bell)</text>
+</svg></div><figcaption><b>Ordinaria o exponencial.</b> A la izquierda, objetos sin etiquetas: tres monedas de 1 y dos de 2 son una sola forma de pagar 7, y se cuentan con <span class="math">A(x)B(x)</span>. A la derecha, objetos con etiquetas: las posiciones 1 a 5 de una palabra se reparten entre dos tipos de letra, y hay <span class="math">\binom52=10</span> formas de elegir dónde van las de un tipo; se cuentan con <span class="math">\hat A(x)\hat B(x)</span>. Abajo, las series de referencia de cada lado.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="fg-placas-vocales"><p class="enunciado-t"><b>Ejemplo 5.16</b> <span class="nombre">(placas con un número par de vocales)</span></p><p>¿Cuántas de las <span class="math">26^3=17.576</span> combinaciones de tres letras de una placa de Ciudad Ejemplo tienen un número par de vocales? Una palabra es una sucesión de posiciones, cada una con una letra; las posiciones se reparten entre las que llevan vocal y las que llevan consonante. Si hay <span class="math">j</span> posiciones con vocal, hay <span class="math">5^j</span> formas de llenarlas, y solo valen los <span class="math">j</span> pares:</p><div class="math-display">\sum_{j\text{ par}}5^j\frac{x^j}{j!}=\frac{e^{5x}+e^{-5x}}{2}.</div><p>Las consonantes son 21 y pueden aparecer cualquier número de veces: <span class="math">\sum 21^j x^j/j!=e^{21x}</span>. Por la <a class="ref" href="#fg-producto-exp">Proposición 5.15</a>, las palabras de largo <span class="math">n</span> con un número par de vocales tienen función generadora exponencial</p><div class="math-display">\frac{e^{5x}+e^{-5x}}{2}\,e^{21x}=\frac{e^{26x}+e^{16x}}{2},</div><p>y como <span class="math">e^{cx}=\sum c^nx^n/n!</span>, su número es <span class="math">\dfrac{26^n+16^n}{2}</span>. Para <span class="math">n=3</span>: <span class="math">(17.576+4.096)/2=10.836</span>. Se comprueba a mano: <span class="math">21^3=9.261</span> sin vocales más <span class="math">3\cdot5^2\cdot21=1.575</span> con dos vocales.</p></div><div class="prose"><p>El mismo razonamiento da los <b>desarreglos</b> del capítulo 3, las permutaciones sin puntos fijos. Toda permutación de <span class="math">n</span> elementos se parte de una sola manera en sus puntos fijos y un desarreglo del resto. Los puntos fijos se cuentan con <span class="math">e^x</span> (una forma para cada conjunto), así que si <span class="math">\hat D(x)</span> es la función de los desarreglos,</p><div class="math-display">e^x\,\hat D(x)=\frac{1}{1-x},\qquad \hat D(x)=\frac{e^{-x}}{1-x},\qquad D_n=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!},</div><p>la misma fórmula que en el capítulo 3 salió de la inclusión-exclusión, ahora con una división de series. De forma parecida, el número de maneras de partir un conjunto de <span class="math">n</span> elementos en bloques, el <b>número de Bell</b> <span class="math">B_n</span>, tiene función generadora exponencial <span class="math">e^{e^x-1}</span>. El capítulo 6 lo necesita: hay <span class="math">B_8=4.140</span> maneras de agrupar los 8 barrios de la ciudad.</p><p>Las funciones generadoras no son solo una técnica de pizarra. Son el lenguaje del análisis de algoritmos desde el primer volumen de <i>The Art of Computer Programming</i> de Donald Knuth (1968), que las usa para calcular cuántas comparaciones hace un algoritmo en promedio. En probabilidad, la <b>función generadora de probabilidad</b> (<i>probability generating function</i>) <span class="math">\sum_k P(X=k)x^k</span> es la misma idea, y en procesamiento de señales la transformada Z es una función generadora escrita en <span class="math">1/z</span>. Los sistemas de álgebra computacional como SymPy, Mathematica o Maple tienen funciones para desarrollar series y adivinar recurrencias, y la teoría que hay detrás de las series como álgebra está en <a href="https://aaramirez.github.io/mate-combinatoria-algebraica/temario.html" target="_blank" rel="noopener">Combinatoria algebraica</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>La enciclopedia de las sucesiones.</b> Cuando un conteo da <span class="math">1, 2, 5, 14, 42</span>, lo primero que hace hoy cualquier investigador es buscar esos números en la <b>OEIS</b> (<i>On-Line Encyclopedia of Integer Sequences</i>), la base de datos que Neil Sloane empezó a juntar en fichas en 1964 y que hoy tiene más de 370.000 sucesiones. Cada entrada trae la función generadora cuando se conoce, la recurrencia, las fórmulas, el código para calcularla y los artículos donde aparece. Los Catalan son la A000108; las particiones, la A000041. La OEIS es libre y se consulta sin registro en oeis.org, y su búsqueda reconoce también las sucesiones con una función generadora racional, como hace <code>find_linear_recurrence</code> en la primera práctica.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="fg-ej-1"><p class="enunciado-t"><b>Ejercicio 5.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe en forma cerrada la función generadora ordinaria de <span class="math">a_n=3^n+n</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#eq:fg-geom">(5.2)</a> y la fila de la tabla que multiplica por <span class="math">n</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sum3^nx^n=\frac{1}{1-3x}</span> y <span class="math">\sum nx^n=x\frac{d}{dx}\frac{1}{1-x}=\frac{x}{(1-x)^2}</span>. La suma es <span class="math">\frac{1}{1-3x}+\frac{x}{(1-x)^2}</span>.</p></details><div class="ejercicio" id="fg-ej-2"><p class="enunciado-t"><b>Ejercicio 5.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿De cuántas formas se pagan 12 con monedas de 2 y de 5, sin importar el orden? Escribe la función generadora y verifica enumerando.</p></div><details class="pista"><summary>Pista</summary><p>Es el coeficiente de <span class="math">x^{12}</span> en <span class="math">\frac{1}{(1-x^2)(1-x^5)}</span>: busca <span class="math">2a+5b=12</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">2a+5b=12</span> con <span class="math">a,b\ge0</span>: <span class="math">(6,0)</span> y <span class="math">(1,2)</span>. Son 2 formas.</p></details><div class="ejercicio" id="fg-ej-3"><p class="enunciado-t"><b>Ejercicio 5.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Resuelve con funciones generadoras <span class="math">a_n=5a_{n-1}-6a_{n-2}</span>, con <span class="math">a_0=1</span> y <span class="math">a_1=4</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">Q(x)=1-5x+6x^2=(1-2x)(1-3x)</span> y <span class="math">P(x)=a_0+(a_1-5a_0)x</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A(x)=\frac{1-x}{(1-2x)(1-3x)}=\frac{2}{1-3x}-\frac{1}{1-2x}</span>, así que <span class="math">a_n=2\cdot3^n-2^n</span>. Comprobación: <span class="math">a_0=1</span>, <span class="math">a_1=4</span>, <span class="math">a_2=14=5\cdot4-6\cdot1</span>.</p></details><div class="ejercicio" id="fg-ej-4"><p class="enunciado-t"><b>Ejercicio 5.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que el número de soluciones de <span class="math">e_1+e_2+e_3=n</span> con <span class="math">e_1,e_2\ge0</span> y <span class="math">e_3\in\{0,1\}</span> es <span class="math">\binom{n+1}{1}+\binom{n}{1}=2n+1</span> para <span class="math">n\ge1</span>.</p></div><details class="pista"><summary>Pista</summary><p>La función generadora es <span class="math">\frac{1+x}{(1-x)^2}</span>. Usa el <a class="ref" href="#fg-potencia-negativa">Teorema 5.5</a> con <span class="math">k=2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\frac{1}{(1-x)^2}=\sum(n+1)x^n</span>, y multiplicar por <span class="math">1+x</span> suma ese coeficiente con el anterior: <span class="math">(n+1)+n=2n+1</span>.</p></details><div class="ejercicio" id="fg-ej-5"><p class="enunciado-t"><b>Ejercicio 5.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que el número de particiones de <span class="math">n</span> en las que <b>ninguna parte aparece más de dos veces</b> es igual al número de particiones de <span class="math">n</span> sin partes divisibles por 3.</p></div><details class="pista"><summary>Pista</summary><p>Imita la demostración del <a class="ref" href="#fg-euler-particiones">Teorema 5.10</a> con <span class="math">1+x^k+x^{2k}=\frac{1-x^{3k}}{1-x^k}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La primera función generadora es <span class="math">\prod_k(1+x^k+x^{2k})=\prod_k\frac{1-x^{3k}}{1-x^k}</span>. Los factores de arriba cancelan los de abajo con exponente múltiplo de 3 y queda <span class="math">\prod_{3\nmid k}\frac{1}{1-x^k}</span>, que es la de las particiones sin partes múltiplos de 3.</p></details><div class="ejercicio" id="fg-ej-6"><p class="enunciado-t"><b>Ejercicio 5.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Un camino de Dyck de largo <span class="math">2n</span> se descompone según su <b>último</b> regreso a la diagonal antes del final. Escribe la recurrencia que sale y explica por qué da los mismos números que el <a class="ref" href="#fg-catalan-rec">Lema 5.12</a>.</p></div><details class="pista"><summary>Pista</summary><p>Si el último regreso antes del final ocurre en el paso <span class="math">2k</span>, lo que sigue es un camino que no toca la diagonal salvo en sus extremos.</p></details><details class="solucion"><summary>Solución</summary><p>El camino es <span class="math">v\,(\,u\,)</span> con <span class="math">v</span> de <span class="math">k</span> pares y <span class="math">u</span> de <span class="math">n-1-k</span>: <span class="math">C_n=\sum_{k=0}^{n-1}C_kC_{n-1-k}</span>. Es la misma suma del <a class="ref" href="#fg-catalan-rec">Lema 5.12</a> con los factores en otro orden, así que la sucesión y su función generadora son las mismas.</p></details><div class="ejercicio" id="fg-ej-7"><p class="enunciado-t"><b>Ejercicio 5.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Usa la función generadora exponencial para contar las palabras de largo <span class="math">n</span> sobre <span class="math">\{A,B,C\}</span> en las que <span class="math">A</span> y <span class="math">B</span> aparecen un número par de veces cada una.</p></div><details class="pista"><summary>Pista</summary><p>El factor de cada letra con apariciones pares es <span class="math">\cosh x=\frac{e^x+e^{-x}}{2}</span>; el de <span class="math">C</span>, <span class="math">e^x</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\cosh^2x\cdot e^x=\frac{(e^{2x}+2+e^{-2x})e^x}{4}=\frac{e^{3x}+2e^x+e^{-x}}{4}</span>. El número es <span class="math">\frac{3^n+2+(-1)^n}{4}</span>. Para <span class="math">n=2</span> da <span class="math">3</span>: <span class="math">AA</span>, <span class="math">BB</span>, <span class="math">CC</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar una demostración</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que $\prod_k(1+x^k)$ es la función generadora de las particiones en partes distintas. Revisa si justifiqué bien que el producto infinito tiene sentido como serie formal y señala cualquier paso que no esté demostrado, sin reescribirla entera.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Otro objeto de Catalan</h3></div><div class="code-copia"><pre><code>Dame un objeto que se cuente con los números de Catalan y que no sea paréntesis, árboles binarios, triangulaciones ni caminos de Dyck. Explícame la descomposición que produce la recurrencia $C_{n+1}=\sum C_kC_{n-k}$ y pídeme que dibuje los 5 objetos de $n=3$ antes de mostrármelos.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una función generadora cuelga una sucesión de las potencias de <span class="math">x</span> y la convierte en un objeto algebraico. Sumar series suma sucesiones; multiplicarlas hace una convolución, y la convolución es exactamente lo que cuenta los objetos que se arman con piezas independientes: monedas, caras de dados, partes de una partición. Una recurrencia lineal se vuelve una fracción cuyo denominador es la recurrencia al revés, y las fracciones parciales dan la fórmula cerrada. Cuando la recurrencia no es lineal, como la de Catalan, la serie cumple una ecuación algebraica que se despeja. Y si las piezas llevan etiquetas, la versión exponencial reparte las posiciones con coeficientes binomiales. En todos los casos el método es el mismo: <b>convertir un problema de conteo en álgebra de series y leer la respuesta en los coeficientes</b>.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué sucesión tiene función generadora <span class="math">\frac{1}{1-2x}</span>?</summary><p>Las potencias de 2: <span class="math">1,2,4,8,\dots</span>, por la serie geométrica con <span class="math">c=2</span>.</p></details><details><summary>¿Por qué <span class="math">1-x</span> tiene inversa en las series formales y <span class="math">x</span> no?</summary><p>Porque una serie es invertible si y solo si su término constante no es 0. El de <span class="math">1-x</span> es 1; el de <span class="math">x</span> es 0, y <span class="math">1/x</span> no es una serie de potencias.</p></details><details><summary>¿Qué cuenta el coeficiente de <span class="math">x^{10}</span> en <span class="math">\frac{1}{(1-x)(1-x^2)(1-x^5)}</span>?</summary><p>Las formas de pagar 10 con monedas de 1, 2 y 5 sin importar el orden: son 10.</p></details><details><summary>Si <span class="math">a_n=4a_{n-1}-4a_{n-2}</span>, ¿qué denominador tiene su función generadora?</summary><p><span class="math">1-4x+4x^2=(1-2x)^2</span>. La raíz doble anuncia términos de la forma <span class="math">(\alpha+\beta n)2^n</span>.</p></details><details><summary>¿Cuántas cadenas balanceadas hay con 4 pares de paréntesis?</summary><p><span class="math">C_4=\frac15\binom84=14</span>.</p></details><details><summary>¿Cuándo conviene una función generadora exponencial en lugar de una ordinaria?</summary><p>Cuando los objetos tienen etiquetas o posiciones distinguibles (palabras, permutaciones, conjuntos de barrios), porque el producto exponencial elige con <span class="math">\binom nk</span> qué etiquetas van a cada parte.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la fórmula asintótica de Hardy y Ramanujan para <span class="math">p(n)</span> y qué tan cerca queda de <span class="math">p(100)</span>?<small>Pista: busca «Hardy Ramanujan partition asymptotic formula 1918».</small></li><li>¿Qué dice el teorema del número pentagonal de Euler y cómo permite calcular <span class="math">p(n)</span> con una recurrencia?<small>Pista: busca «pentagonal number theorem partition recurrence».</small></li><li>¿Cómo multiplica la transformada rápida de Fourier dos polinomios en tiempo <span class="math">O(N\log N)</span>?<small>Pista: busca «FFT polynomial multiplication convolution».</small></li><li>¿Qué es el principio de reflexión de André y cómo demuestra la fórmula de Catalan sin funciones generadoras?<small>Pista: busca «reflection principle Catalan numbers André».</small></li><li>¿Qué es la función generadora de momentos de una variable aleatoria y qué relación tiene con la exponencial de este capítulo?<small>Pista: busca «moment generating function vs probability generating function».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Generating_function" target="_blank" rel="noopener">Generating function <small>los tipos de funciones generadoras, con ejemplos y la referencia al libro <i>generatingfunctionology</i> de Herbert Wilf (el de la imagen del tendedero), en inglés</small></a><a class="vid" href="https://algo.inria.fr/flajolet/Publications/book.pdf" target="_blank" rel="noopener">Analytic Combinatorics <small>el libro de Philippe Flajolet y Robert Sedgewick (2009), gratuito en PDF, en inglés</small></a><a class="vid" href="https://oeis.org/A000108" target="_blank" rel="noopener">OEIS, A000108 <small>la ficha de los números de Catalan en la enciclopedia de sucesiones, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/series/series.html" target="_blank" rel="noopener">SymPy: series <small>la documentación del desarrollo en series de SymPy, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="05-lab-3"]');
+  const q=s=>raiz.querySelector(s);
+  const ids=['p0','p1','p2','q1','q2','q3'];
+  const el={};ids.forEach(k=>el[k]=q('#c5l3-'+k));
+  const MAXP=12;let pasos=0,resto=[],coef=[];
+  const nf=n=>{const s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0?'−':'')+s;};
+  const sup=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+  const mono=(c,k,primero)=>{if(c===0)return '';const sg=c<0?(primero?'−':' − '):(primero?'':' + ');const a=Math.abs(c);
+    return sg+(a===1&&k>0?'':nf(a))+(k===0?'':k===1?'x':'x'+sup(k));};
+  const poli=(a,desde)=>{let s='',pr=true;for(let k=desde||0;k<a.length;k++){if(a[k]){s+=mono(a[k],k,pr);pr=false;}}return s||'0';};
+  function leer(){return {P:[+el.p0.value||0,+el.p1.value||0,+el.p2.value||0],Q:[1,+el.q1.value||0,+el.q2.value||0,+el.q3.value||0]};}
+  function cargar(v){const [p,qq]=v.split('|').map(s=>s.split(',').map(Number));el.p0.value=p[0];el.p1.value=p[1];el.p2.value=p[2];el.q1.value=qq[1];el.q2.value=qq[2];el.q3.value=qq[3];reiniciar();}
+  function reiniciar(){const {P}=leer();pasos=0;coef=[];resto=new Array(MAXP+6).fill(0);P.forEach((c,i)=>resto[i]=c);pintar();}
+  function paso(){if(pasos>=MAXP)return;const {Q}=leer();const n=pasos;const a=resto[n];coef.push(a);
+    for(let i=0;i<Q.length;i++)if(n+i<resto.length)resto[n+i]-=a*Q[i];pasos++;pintar(a,n);}
+  function recurrencia(Q,P,N){const d=3;const a=[];for(let n=0;n<N;n++){let s=(P[n]||0);for(let i=1;i<=d;i++)if(n-i>=0)s-=Q[i]*a[n-i];a.push(s);}return a;}
+  function pintar(ult,n){
+    const {P,Q}=leer();
+    q('#c5l3-frac').textContent=`A(x) = (${poli(P)}) / (${poli(Q)})`;
+    const L=[];
+    if(pasos===0)L.push('Resto inicial: P(x) = '+poli(P)+'\nPulsa «Un paso»: el término más bajo del resto,\ndividido por el 1 de Q, es el siguiente coeficiente.');
+    else{L.push(`<span class="h">Paso ${pasos}: sale ${mono(ult,n,true)||'0·x'+sup(n)}</span>   (el término de x${sup(n)} del resto)`);
+      L.push(`Se resta ${ult?mono(ult,n,true).trim():'0'} · Q(x) y queda el resto:`);
+      L.push('  '+poli(resto.slice(0,pasos+4),pasos)+' + …');}
+    q('#c5l3-pasos').innerHTML=L.join('\n');
+    const N=MAXP,R=recurrencia(Q,P,N);
+    let h='<tr><th>n</th>'+Array.from({length:N},(_,k)=>`<th style="text-align:right">${k}</th>`).join('')+'</tr>';
+    h+='<tr><th>división</th>'+Array.from({length:N},(_,k)=>k<coef.length?`<td${k===coef.length-1?' class="nuevo"':''}>${nf(coef[k])}</td>`:'<td>·</td>').join('')+'</tr>';
+    h+='<tr><th>recurrencia</th>'+R.map(v=>`<td>${nf(v)}</td>`).join('')+'</tr>';
+    q('#c5l3-t').innerHTML=h;
+    let recTxt='a(n) = ';let pr=true;
+    for(let i=1;i<=3;i++){const c=-Q[i];if(!c)continue;const a=Math.abs(c);recTxt+=(c<0?(pr?'−':' − '):(pr?'':' + '))+(a===1?'':nf(a)+'·')+'a(n−'+i+')';pr=false;}
+    if(pr)recTxt+='0';
+    let t=`El denominador se lee como la recurrencia <b>${recTxt}</b>, válida desde n = 3 (en los primeros términos también intervienen los coeficientes de P). `;
+    if(coef.length){const ok=coef.every((c,k)=>c===R[k]);t+=ok?`Los ${coef.length} coeficientes de la división coinciden con los de la recurrencia.`:'Hay una diferencia entre las dos filas: revisa los coeficientes.';}
+    if(coef.length>=8){const a=coef[coef.length-1],b=coef[coef.length-2];if(b)t+=` El cociente a(n)/a(n−1) va en ${(a/b).toFixed(3).replace('.',',')}: tiende al recíproco de la raíz de Q más cercana a 0, la que manda en el crecimiento.`;}
+    q('#c5l3-out').innerHTML='<div>'+t+'</div>';
+  }
+  q('#c5l3-ej').addEventListener('change',e=>cargar(e.target.value));
+  ids.forEach(k=>el[k].addEventListener('input',reiniciar));
+  q('#c5l3-paso').addEventListener('click',paso);
+  q('#c5l3-todo').addEventListener('click',()=>{while(pasos<MAXP)paso();});
+  q('#c5l3-rei').addEventListener('click',reiniciar);
+  cargar(q('#c5l3-ej').value);
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="05-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const DEN=[1,2,5,10,20,50];
+  const activo={1:true,2:true,5:true,10:false,20:false,50:false};
+  const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const sup=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+  const xp=k=>k===0?'1':k===1?'x':'x'+sup(k);
+  const mon=q('#c5l1-mon');
+  DEN.forEach(d=>{const b=document.createElement('button');b.type='button';b.textContent=d;b.setAttribute('aria-pressed',activo[d]);
+    b.addEventListener('click',()=>{activo[d]=!activo[d];b.setAttribute('aria-pressed',activo[d]);dibujar();});mon.appendChild(b);});
+  const m=q('#c5l1-m'),mv=q('#c5l1-mv'),ord=q('#c5l1-ord');
+  m.addEventListener('input',dibujar);ord.addEventListener('change',dibujar);
+  function sinOrden(cs,N){const a=[1];for(let i=1;i<=N;i++)a.push(0);for(const c of cs)for(let i=c;i<=N;i++)a[i]+=a[i-c];return a;}
+  function conOrden(cs,N){const a=[1];for(let i=1;i<=N;i++){let s=0;for(const c of cs)if(i>=c)s+=a[i-c];a.push(s);}return a;}
+  function listar(cs,N,lim){const out=[];const rec=(k,resto,acc)=>{if(out.length>lim)return;if(k<0){if(resto===0)out.push(acc.slice());return;}
+      const c=cs[k];for(let t=Math.floor(resto/c);t>=0;t--){acc.push([c,t]);rec(k-1,resto-t*c,acc);acc.pop();}};
+    rec(cs.length-1,N,[]);return out;}
+  function dibujar(){
+    const N=+m.value;mv.textContent=N;
+    const cs=DEN.filter(d=>activo[d]);
+    const orden=ord.value==='si';
+    q('#c5l1-form').textContent=cs.length?(orden?'1 / (1 − ('+cs.map(xp).join(' + ')+'))':cs.map(c=>'1/(1 − '+xp(c)+')').join(' · ')):'Elige al menos una moneda';
+    const filas=q('#c5l1-filas');filas.innerHTML='';
+    if(!orden)cs.forEach(c=>{const f=document.createElement('div');f.className='c5l1-fila';
+      const b=document.createElement('b');b.textContent='moneda de '+c;f.appendChild(b);
+      for(let k=0;k*c<=N&&k<=12;k++){const s=document.createElement('span');s.textContent=xp(k*c);f.appendChild(s);}
+      if(Math.floor(N/c)>12){const s=document.createElement('span');s.textContent='…';f.appendChild(s);}
+      filas.appendChild(f);});
+    else{const f=document.createElement('div');f.className='c5l1-fila';f.innerHTML='<b>una moneda</b>';
+      cs.forEach(c=>{const s=document.createElement('span');s.textContent=xp(c);f.appendChild(s);});filas.appendChild(f);
+      const g=document.createElement('div');g.className='c5l1-fila';g.innerHTML='<b>sucesiones</b><span>1 + S + S² + S³ + … , con S = la fila de arriba</span>';filas.appendChild(g);}
+    const M=Math.max(N,10);
+    const a=cs.length?(orden?conOrden(cs,M):sinOrden(cs,M)):new Array(M+1).fill(0);
+    const b=cs.length?(orden?sinOrden(cs,M):conOrden(cs,M)):new Array(M+1).fill(0);
+    // barras
+    const svg=q('#c5l1-svg'),W=640,H=200,L=40,R=10,T=14,B=26,n=M+1,bw=(W-L-R)/n;
+    const C=Math.max(1,Math.ceil(Math.log10(Math.max(...a,1))+1e-9)),alto=v=>v<1?0:(Math.log10(v)+1)/(C+1);
+    let h='';
+    for(let k=0;k<=C;k++){const y=H-B-(H-B-T)*(k+1)/(C+1);
+      h+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" style="stroke:var(--line)"/><text x="${L-4}" y="${y+4}" text-anchor="end" style="fill:var(--muted);font:10px var(--f-mono)">${nf(Math.pow(10,k))}</text>`;}
+    for(let k=0;k<n;k++){const bh=(H-B-T)*alto(a[k]),x=L+k*bw,y=H-B-bh;
+      const sel=k===N;h+=`<rect x="${x+1}" y="${y}" width="${Math.max(bw-2,1)}" height="${bh}" rx="2" style="fill:${sel?'var(--accent)':'var(--c-red-s)'};stroke:${sel?'var(--accent)':'var(--c-red)'};stroke-width:1"/>`;
+      if(n<=31||k%5===0)h+=`<text x="${x+bw/2}" y="${H-B+14}" text-anchor="middle" style="fill:${sel?'var(--accent)':'var(--muted)'};font:${sel?700:400} 10px var(--f-mono)">${k}</text>`;}
+    h+=`<text x="${W-R}" y="${T-3}" text-anchor="end" style="fill:var(--muted);font:10px var(--f-display)">escala logarítmica</text>`;
+    svg.innerHTML=h;
+    // texto
+    const out=q('#c5l1-out');
+    if(!cs.length){out.textContent='Sin monedas no se puede pagar nada, salvo el monto 0 (de una forma: no echar nada).';return;}
+    let t=`<b>${nf(a[N])}</b> ${a[N]===1?'forma':'formas'} de pagar ${N} ${orden?'contando el orden':'sin importar el orden'}: es el coeficiente de ${xp(N)}. `;
+    t+=orden?`Sin importar el orden serían ${nf(b[N])}: cada multiconjunto de monedas se puede echar en varios órdenes.`:`Si importara el orden serían ${nf(b[N])}.`;
+    if(!orden){const L2=listar(cs,N,40);
+      if(L2.length&&L2.length<=40)t+='<ol class="c5l1-lista">'+L2.map(f=>'<li>'+f.filter(([c,k])=>k>0).map(([c,k])=>k+'×'+c).join(' + ')+(N===0?'nada':'')+'</li>').join('')+'</ol>';
+      else if(L2.length)t+=' (son demasiadas para listarlas).';}
+    if(!activo[1]&&cs.length&&a[N]===0)t+=' Sin la moneda de 1, algunos montos no se pueden pagar: su coeficiente es 0.';
+    out.innerHTML='<div>'+t+'</div>';
+  }
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="05-lab-4"]');
+  const q=s=>raiz.querySelector(s);
+  const nS=q('#c5l4-n'),nv=q('#c5l4-nv');
+  let impares=[],distintas=[],idx=0,vistas=new Set();
+  function particiones(n,max,filtro){const out=[];const rec=(resto,tope,acc)=>{if(resto===0){out.push(acc.slice());return;}
+    for(let k=Math.min(resto,tope);k>=1;k--){if(!filtro(k,acc))continue;acc.push(k);rec(resto-k,filtro.distinta?k-1:k,acc);acc.pop();}};rec(n,max,[]);return out;}
+  const imp=(k)=>k%2===1;
+  const dis=(k)=>true;dis.distinta=true;
+  function glaisher(p){const pasos=[p.slice()];let a=p.slice();
+    for(;;){a.sort((x,y)=>y-x);let j=-1;for(let i=0;i+1<a.length;i++)if(a[i]===a[i+1]){j=i;}
+      if(j<0)break;const m=a[j];a.splice(j,2,2*m);a.sort((x,y)=>y-x);pasos.push({p:a.slice(),m});}
+    return pasos;}
+  const txt=p=>p.join(' + ');
+  function ferrers(svg,p,marca){
+    const s=Math.min(26,215/Math.max(...p,1),138/Math.max(p.length,1));let h='';
+    p.forEach((k,i)=>{for(let j=0;j<k;j++)h+=`<rect x="${6+j*s}" y="${6+i*s}" width="${s-2}" height="${s-2}" rx="2" style="fill:${marca&&marca(k,i)?'var(--accent-soft)':'var(--c-red-s)'};stroke:${marca&&marca(k,i)?'var(--accent)':'var(--c-red)'}"/>`;
+      h+=`<text x="${6+k*s+4}" y="${6+i*s+s*0.75}" style="fill:var(--muted);font:600 ${Math.max(10,Math.min(12,s))}px var(--f-mono)">${k}</text>`;});
+    svg.innerHTML=h;}
+  function nuevo(){const n=+nS.value;nv.textContent=n;impares=particiones(n,n,imp);distintas=particiones(n,n,dis);idx=0;vistas=new Set();pintar();}
+  function pintar(){
+    const n=+nS.value,p=impares[idx],ps=glaisher(p);
+    const finP=ps.length>1?ps[ps.length-1].p:ps[0];
+    vistas.add(txt(finP));
+    const cuenta={};p.forEach(k=>cuenta[k]=(cuenta[k]||0)+1);
+    ferrers(q('#c5l4-a'),p,(k)=>cuenta[k]>1);
+    ferrers(q('#c5l4-b'),finP,(k)=>!p.includes(k));
+    const ol=q('#c5l4-pasos');ol.innerHTML='';
+    const li0=document.createElement('li');li0.textContent=txt(p)+(ps.length===1?'   (ya no tiene partes repetidas: queda igual)':'');ol.appendChild(li0);
+    ps.slice(1).forEach(x=>{const li=document.createElement('li');li.textContent=txt(x.p)+'   ← '+x.m+' + '+x.m+' = '+2*x.m;ol.appendChild(li);});
+    const ch=q('#c5l4-chips');ch.innerHTML='';
+    distintas.forEach(d=>{const s=document.createElement('span');const t=txt(d);s.textContent=t;if(t===txt(finP))s.className='actual';else if(vistas.has(t))s.className='vista';ch.appendChild(s);});
+    q('#c5l4-out').innerHTML=`<div>Partición impar <b>${idx+1}</b> de <b>${impares.length}</b>; particiones en partes distintas de ${n}: <b>${distintas.length}</b>. `+
+      (vistas.size===distintas.length?`Ya recorriste las ${impares.length}: cada partición en partes distintas apareció <b>exactamente una vez</b>. La función es una biyección, y por eso las dos cuentas del teorema de Euler son iguales.`:
+      `Van ${vistas.size} imágenes distintas. Al revés, cada parte par se parte en dos mitades iguales hasta que todas sean impares: por eso nunca dos particiones impares van a la misma.`)+'</div>';
+  }
+  nS.addEventListener('input',nuevo);
+  q('#c5l4-sig').addEventListener('click',()=>{idx=(idx+1)%impares.length;pintar();});
+  q('#c5l4-ant').addEventListener('click',()=>{idx=(idx-1+impares.length)%impares.length;pintar();});
+  q('#c5l4-todas').addEventListener('click',()=>{const g=idx;for(let i=0;i<impares.length;i++){idx=i;pintar();}idx=g;pintar();});
+  nuevo();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="05-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  const selN=q('#c5l2-n');let idx=0,lista=[];
+  function balanceadas(n){const out=[];const rec=(s,a,c)=>{if(s.length===2*n){out.push(s);return;}if(a<n)rec(s+'(',a+1,c);if(c<a)rec(s+')',a,c+1);};rec('',0,0);return out;}
+  function cierre(w){let d=0;for(let i=0;i<w.length;i++){d+=w[i]==='('?1:-1;if(d===0)return i;}return -1;}
+  // árbol: null o {l,r,tam}
+  function arbol(w){if(!w)return null;const j=cierre(w);const l=arbol(w.slice(1,j)),r=arbol(w.slice(j+1));return {l,r,tam:1+(l?l.tam:0)+(r?r.tam:0)};}
+  const C=['var(--c-apl)','var(--c-red)','var(--c-enl)'];
+  function dibArbol(t){
+    const svg=q('#c5l2-arb');let h='';const pos=[];let x=0;
+    const rec=(nodo,prof,col)=>{if(!nodo)return null;const a=rec(nodo.l,prof+1,col===0?1:col);const p={x:x++,y:prof,col};const b=rec(nodo.r,prof+1,col===0?2:col);
+      if(a)pos.push([p,a]);if(b)pos.push([p,b]);p.hijos=[a,b];nodo.p=p;return p;};
+    const r=rec(t,0,0);const n=x;const maxP=Math.max(...collect(t).map(z=>z.y));
+    const X=i=>20+(n===1?100:i*200/(n-1)),Y=d=>24+(maxP?d*150/maxP:0);
+    for(const [p,c] of pos)h+=`<line x1="${X(p.x)}" y1="${Y(p.y)}" x2="${X(c.x)}" y2="${Y(c.y)}" style="stroke:${C[c.col]};stroke-width:2.5"/>`;
+    for(const p of collect(t))h+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="9" style="fill:var(--card);stroke:${C[p.col]};stroke-width:3"/>`;
+    svg.innerHTML=h;
+    function collect(nodo){const o=[];const g=z=>{if(!z)return;o.push(z.p);g(z.l);g(z.r);};g(nodo);return o;}
+  }
+  function dibTri(t,n){
+    const svg=q('#c5l2-tri');const V=n+2,cx=120,cy=104,R=84;
+    // vértices: v0 abajo a la izquierda, v_{V-1} abajo a la derecha, base horizontal abajo
+    const pts=[];for(let i=0;i<V;i++){const a=Math.PI/2+Math.PI/V+2*Math.PI*i/V;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]);}
+    // v0 queda abajo a la izquierda y v_{V-1} abajo a la derecha: la base es horizontal
+    const P=i=>pts[i];
+    let h='';const tris=[];
+    const rec=(nodo,i,j,col)=>{if(!nodo)return;const L=nodo.l?nodo.l.tam:0;const k=i+L+1;tris.push([i,k,j,col]);rec(nodo.l,i,k,col===0?1:col);rec(nodo.r,k,j,col===0?2:col);};
+    rec(t,0,V-1,0);
+    const fill=['var(--c-apl-s)','var(--c-red-s)','var(--c-enl-s)'];
+    for(const [i,k,j,col] of tris)h+=`<polygon points="${[P(i),P(k),P(j)].map(p=>p.map(z=>z.toFixed(1)).join(',')).join(' ')}" style="fill:${fill[col]};stroke:${C[col]};stroke-width:2;stroke-linejoin:round"/>`;
+    h+=`<polygon points="${Array.from({length:V},(_,i)=>P(i).map(z=>z.toFixed(1)).join(',')).join(' ')}" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>`;
+    h+=`<line x1="${P(0)[0]}" y1="${P(0)[1]}" x2="${P(V-1)[0]}" y2="${P(V-1)[1]}" style="stroke:var(--ink);stroke-width:4"/>`;
+    for(let i=0;i<V;i++){const [x,y]=P(i);const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);h+=`<circle cx="${x}" cy="${y}" r="3" style="fill:var(--ink)"/><text x="${x+dx/d*12}" y="${y+dy/d*12+4}" text-anchor="middle" style="fill:var(--muted);font:600 10px var(--f-mono)">${i}</text>`;}
+    svg.innerHTML=h;
+  }
+  function dibCam(w,n){
+    const svg=q('#c5l2-cam');const s=170/n,ox=40,oy=185;let h='';
+    for(let i=0;i<=n;i++){h+=`<line x1="${ox+i*s}" y1="${oy}" x2="${ox+i*s}" y2="${oy-n*s}" style="stroke:var(--line)"/><line x1="${ox}" y1="${oy-i*s}" x2="${ox+n*s}" y2="${oy-i*s}" style="stroke:var(--line)"/>`;}
+    h+=`<line x1="${ox}" y1="${oy}" x2="${ox+n*s}" y2="${oy-n*s}" style="stroke:var(--muted);stroke-dasharray:4 4;stroke-width:1.5"/>`;
+    const j=cierre(w);let x=0,y=0;
+    for(let i=0;i<w.length;i++){const col=i===0||i===j?0:i<j?1:2;const nx=x+(w[i]==='('?1:0),ny=y+(w[i]===')'?1:0);
+      h+=`<line x1="${ox+x*s}" y1="${oy-y*s}" x2="${ox+nx*s}" y2="${oy-ny*s}" style="stroke:${C[col]};stroke-width:4;stroke-linecap:round"/>`;x=nx;y=ny;}
+    h+=`<circle cx="${ox}" cy="${oy}" r="4" style="fill:var(--ink)"/><circle cx="${ox+n*s}" cy="${oy-n*s}" r="4" style="fill:var(--ink)"/>`;
+    h+=`<text x="${ox+n*s}" y="${oy-n*s-8}" text-anchor="end" style="fill:var(--muted);font:10px var(--f-display)">destino</text>`;
+    svg.innerHTML=h;
+  }
+  function pintar(){
+    const n=+selN.value;const w=lista[idx];const j=cierre(w);
+    const u=w.slice(1,j),v=w.slice(j+1);
+    q('#c5l2-par').innerHTML=`<span class="r">(</span><span class="u">${u}</span><span class="r">)</span><span class="v">${v}</span>`;
+    const t=arbol(w);dibArbol(t);dibTri(t,n);dibCam(w,n);
+    const k=u.length/2,m=v.length/2;
+    q('#c5l2-out').innerHTML=`<div>Objeto <b>${idx+1}</b> de <b>C<sub>${n}</sub> = ${lista.length}</b>. El primer par encierra <i>u</i> con ${k} ${k===1?'par':'pares'} y le sigue <i>v</i> con ${m}: el subárbol izquierdo tiene ${k} ${k===1?'nodo':'nodos'} y el derecho ${m}; el triángulo de la base deja a su izquierda un polígono de ${k+2} vértices y a su derecha uno de ${m+2}${k===0||m===0?' (un polígono de 2 vértices es solo un lado)':''}; el camino vuelve a la diagonal por primera vez después de ${2*k+2} pasos. Este objeto aporta al término C<sub>${k}</sub>·C<sub>${m}</sub> de la suma C<sub>${n}</sub> = Σ C<sub>k</sub>·C<sub>${n-1}−k</sub>.</div>`;
+  }
+  function nuevoN(){lista=balanceadas(+selN.value);idx=0;pintar();}
+  selN.addEventListener('change',nuevoN);
+  q('#c5l2-sig').addEventListener('click',()=>{idx=(idx+1)%lista.length;pintar();});
+  q('#c5l2-ant').addEventListener('click',()=>{idx=(idx-1+lista.length)%lista.length;pintar();});
+  nuevoN();
+})();
+</script>
+</body>
+</html>

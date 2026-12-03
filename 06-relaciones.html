@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relaciones · Matemáticas discretas · Matemáticas discretas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="relaciones">
+<header class="topbar"><a class="brand" href="index.html">Matemáticas <b>discretas</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 14</span><h1>Relaciones y relaciones de equivalencia</h1><p class="lede">«Hay una avenida entre estos dos barrios», «esta estación va antes que aquella», «estas dos casas están en el mismo barrio»: son relaciones. Este capítulo las escribe como pares, matrices y flechas, mide sus propiedades y muestra que una relación de equivalencia es lo mismo que partir un conjunto en clases.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Relaciones como conjuntos de pares, matrices y dígrafos</h2><div class="prose"><p>En Ciudad Ejemplo, entre Centro y Puerto hay una avenida directa de 3 km; entre Centro y Bellavista no hay ninguna. En la Línea 1 del metro, que va de Puerto a Bellavista pasando por Centro, Mirador y San Rafael, la estación Centro va antes que Mirador. Una placa con la primera letra «M» y otra con la primera letra «M» comparten algo que no comparten con una «Q». Las tres frases dicen si dos objetos están <b>relacionados</b>, y la matemática de este capítulo se ocupa de qué tienen en común.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una lista de invitados a una boda en la que cada línea dice «A conoce a B». La lista no explica nada: solo enumera qué parejas cumplen la condición. Con ella se pueden contestar muchas preguntas (¿alguien conoce a todos?, ¿si A conoce a B, B conoce a A?, ¿los amigos de mis amigos son mis amigos?) sin saber nada más de los invitados. Una relación es esa lista.</p></div><div class="enunciado enunciado-definicion" id="rel-def"><p class="enunciado-t"><b>Definición 6.1</b> <span class="nombre">(relación)</span></p><p>Una <b>relación binaria</b> (<i>binary relation</i>) de un conjunto <span class="math">A</span> en un conjunto <span class="math">B</span> es un subconjunto <span class="math">R\subseteq A\times B</span>. Escribimos <span class="math">a\,R\,b</span> cuando <span class="math">(a,b)\in R</span>. Si <span class="math">A=B</span>, decimos que <span class="math">R</span> es una relación <b>sobre</b> <span class="math">A</span>. La <b>relación inversa</b> es <span class="math">R^{-1}=\{(b,a):(a,b)\in R\}</span>.</p></div><div class="prose"><p>Sea <span class="math">\mathcal B=\{C,P,M,V,D,R,E,B\}</span> el conjunto de los ocho barrios. La relación «hay una avenida directa entre <span class="math">x</span> e <span class="math">y</span>» es</p><div class="math-display">\mathsf{Av}=\{(C,P),(P,C),(C,M),(M,C),\dots,(M,R),(R,M)\},</div><p>con 28 pares: cada una de las 14 avenidas aparece en los dos sentidos. En la Línea 1, sobre las cinco estaciones <span class="math">\{P,C,M,R,B\}</span>, la relación «<span class="math">x</span> va antes que <span class="math">y</span> en dirección a Bellavista» tiene <span class="math">\binom52=10</span> pares, de <span class="math">(P,C)</span> a <span class="math">(R,B)</span>.</p><p>Una relación sobre un conjunto finito se puede ver de tres maneras equivalentes:</p><ul><li>como <b>conjunto de pares</b>, la definición;</li><li>como <b>matriz de ceros y unos</b> <span class="math">M_R</span> (<i>relation matrix</i>), con un 1 en la fila <span class="math">a</span> y la columna <span class="math">b</span> si <span class="math">a\,R\,b</span>;</li><li>como <b>dígrafo</b> (<i>directed graph</i>), con un punto por elemento y una flecha de <span class="math">a</span> a <span class="math">b</span> si <span class="math">a\,R\,b</span>. Un par <span class="math">(a,a)</span> es una flecha que sale y vuelve al mismo punto: un <b>lazo</b> (<i>loop</i>).</li></ul></div><figure class="fig fig-comparacion" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:700px" role="img" aria-label="La relación va antes que en la Línea 1 de tres maneras: la lista de sus 10 pares, una matriz de cinco por cinco con unos arriba de la diagonal y un dígrafo con las cinco estaciones en fila y una flecha de cada estación a cada estación posterior">
+<defs><marker id="c6d1-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="" style="fill:var(--c-red)"/></marker></defs>
+<rect x="15" y="15" width="200" height="300" rx="12" class="caja"/>
+<text x="30" y="40" class="t t-xs t-b k-red">CONJUNTO DE PARES</text>
+<text x="40" y="75" class="t t-mono">(P, C)</text>
+<text x="40" y="105" class="t t-mono">(P, M)</text>
+<text x="40" y="135" class="t t-mono">(P, R)</text>
+<text x="40" y="165" class="t t-mono">(P, B)</text>
+<text x="40" y="195" class="t t-mono">(C, M)</text>
+<text x="125" y="75" class="t t-mono">(C, R)</text>
+<text x="125" y="105" class="t t-mono">(C, B)</text>
+<text x="125" y="135" class="t t-mono">(M, R)</text>
+<text x="125" y="165" class="t t-mono">(M, B)</text>
+<text x="125" y="195" class="t t-mono">(R, B)</text>
+<text x="30" y="250" class="t t-s t-m">10 pares de los 25 posibles:</text>
+<text x="30" y="268" class="t t-s t-m">cada estación con las que</text>
+<text x="30" y="286" class="t t-s t-m">le siguen hacia Bellavista.</text>
+<rect x="230" y="15" width="250" height="300" rx="12" class="caja"/>
+<text x="245" y="40" class="t t-xs t-b k-red">MATRIZ (FILA a, COLUMNA b)</text>
+<text x="303.0" y="67" class="t t-b t-mono" text-anchor="middle">P</text>
+<text x="339.0" y="67" class="t t-b t-mono" text-anchor="middle">C</text>
+<text x="375.0" y="67" class="t t-b t-mono" text-anchor="middle">M</text>
+<text x="411.0" y="67" class="t t-b t-mono" text-anchor="middle">R</text>
+<text x="447.0" y="67" class="t t-b t-mono" text-anchor="middle">B</text>
+<text x="275" y="98.0" class="t t-b t-mono" text-anchor="end">P</text>
+<rect x="287" y="77" width="32" height="32" rx="4" class="caja"/>
+<text x="303.0" y="98.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="323" y="77" width="32" height="32" rx="4" class="c-red"/>
+<text x="339.0" y="98.0" class="t t-mono k-red t-b" text-anchor="middle">1</text>
+<rect x="359" y="77" width="32" height="32" rx="4" class="c-red"/>
+<text x="375.0" y="98.0" class="t t-mono k-red t-b" text-anchor="middle">1</text>
+<rect x="395" y="77" width="32" height="32" rx="4" class="c-red"/>
+<text x="411.0" y="98.0" class="t t-mono k-red t-b" text-anchor="middle">1</text>
+<rect x="431" y="77" width="32" height="32" rx="4" class="c-red"/>
+<text x="447.0" y="98.0" class="t t-mono k-red t-b" text-anchor="middle">1</text>
+<text x="275" y="134.0" class="t t-b t-mono" text-anchor="end">C</text>
+<rect x="287" y="113" width="32" height="32" rx="4" class="caja"/>
+<text x="303.0" y="134.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="323" y="113" width="32" height="32" rx="4" class="caja"/>
+<text x="339.0" y="134.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="359" y="113" width="32" height="32" rx="4" class="c-red"/>
+<text x="375.0" y="134.0" class="t t-mono k-red t-b" text-anchor="middle">1</text>
+<rect x="395" y="113" width="32" height="32" rx="4" class="c-red"/>
+<text x="411.0" y="134.0" class="t t-mono k-red t-b" text-anchor="middle">1</text>
+<rect x="431" y="113" width="32" height="32" rx="4" class="c-red"/>
+<text x="447.0" y="134.0" class="t t-mono k-red t-b" text-anchor="middle">1</text>
+<text x="275" y="170.0" class="t t-b t-mono" text-anchor="end">M</text>
+<rect x="287" y="149" width="32" height="32" rx="4" class="caja"/>
+<text x="303.0" y="170.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="323" y="149" width="32" height="32" rx="4" class="caja"/>
+<text x="339.0" y="170.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="359" y="149" width="32" height="32" rx="4" class="caja"/>
+<text x="375.0" y="170.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="395" y="149" width="32" height="32" rx="4" class="c-red"/>
+<text x="411.0" y="170.0" class="t t-mono k-red t-b" text-anchor="middle">1</text>
+<rect x="431" y="149" width="32" height="32" rx="4" class="c-red"/>
+<text x="447.0" y="170.0" class="t t-mono k-red t-b" text-anchor="middle">1</text>
+<text x="275" y="206.0" class="t t-b t-mono" text-anchor="end">R</text>
+<rect x="287" y="185" width="32" height="32" rx="4" class="caja"/>
+<text x="303.0" y="206.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="323" y="185" width="32" height="32" rx="4" class="caja"/>
+<text x="339.0" y="206.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="359" y="185" width="32" height="32" rx="4" class="caja"/>
+<text x="375.0" y="206.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="395" y="185" width="32" height="32" rx="4" class="caja"/>
+<text x="411.0" y="206.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="431" y="185" width="32" height="32" rx="4" class="c-red"/>
+<text x="447.0" y="206.0" class="t t-mono k-red t-b" text-anchor="middle">1</text>
+<text x="275" y="242.0" class="t t-b t-mono" text-anchor="end">B</text>
+<rect x="287" y="221" width="32" height="32" rx="4" class="caja"/>
+<text x="303.0" y="242.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="323" y="221" width="32" height="32" rx="4" class="caja"/>
+<text x="339.0" y="242.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="359" y="221" width="32" height="32" rx="4" class="caja"/>
+<text x="375.0" y="242.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="395" y="221" width="32" height="32" rx="4" class="caja"/>
+<text x="411.0" y="242.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="431" y="221" width="32" height="32" rx="4" class="caja"/>
+<text x="447.0" y="242.0" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="245" y="284" class="t t-s t-m">Unos arriba de la diagonal;</text>
+<text x="245" y="302" class="t t-s t-m">la diagonal, toda en cero.</text>
+<rect x="495" y="15" width="390" height="300" rx="12" class="caja"/>
+<text x="510" y="40" class="t t-xs t-b k-red">DÍGRAFO</text>
+<path d="M544 230Q569.0 230.0 594 230" class="ln s-red" marker-end="url(#c6d1-r)" style="stroke-width:1.5"/>
+<path d="M536 216Q610.0 144.0 684 216" class="ln s-red" marker-end="url(#c6d1-r)" style="stroke-width:1.5"/>
+<path d="M536 216Q650.0 92.0 764 216" class="ln s-red" marker-end="url(#c6d1-r)" style="stroke-width:1.5"/>
+<path d="M536 216Q690.0 40.0 844 216" class="ln s-red" marker-end="url(#c6d1-r)" style="stroke-width:1.5"/>
+<path d="M624 230Q649.0 230.0 674 230" class="ln s-red" marker-end="url(#c6d1-r)" style="stroke-width:1.5"/>
+<path d="M616 216Q690.0 144.0 764 216" class="ln s-red" marker-end="url(#c6d1-r)" style="stroke-width:1.5"/>
+<path d="M616 216Q730.0 92.0 844 216" class="ln s-red" marker-end="url(#c6d1-r)" style="stroke-width:1.5"/>
+<path d="M704 230Q729.0 230.0 754 230" class="ln s-red" marker-end="url(#c6d1-r)" style="stroke-width:1.5"/>
+<path d="M696 216Q770.0 144.0 844 216" class="ln s-red" marker-end="url(#c6d1-r)" style="stroke-width:1.5"/>
+<path d="M784 230Q809.0 230.0 834 230" class="ln s-red" marker-end="url(#c6d1-r)" style="stroke-width:1.5"/>
+<circle cx="530" cy="230" r="16" class="c-red"/><text x="530" y="235" class="t t-b k-red" text-anchor="middle">P</text>
+<circle cx="610" cy="230" r="16" class="c-red"/><text x="610" y="235" class="t t-b k-red" text-anchor="middle">C</text>
+<circle cx="690" cy="230" r="16" class="c-red"/><text x="690" y="235" class="t t-b k-red" text-anchor="middle">M</text>
+<circle cx="770" cy="230" r="16" class="c-red"/><text x="770" y="235" class="t t-b k-red" text-anchor="middle">R</text>
+<circle cx="850" cy="230" r="16" class="c-red"/><text x="850" y="235" class="t t-b k-red" text-anchor="middle">B</text>
+<text x="510" y="284" class="t t-s t-m">Una flecha de cada estación a cada estación</text>
+<text x="510" y="302" class="t t-s t-m">posterior: 4 + 3 + 2 + 1 = 10 flechas.</text>
+</svg></div><figcaption><b>Una relación, tres vistas.</b> La relación «va antes que» en la Línea 1 (Puerto, Centro, Mirador, San Rafael, Bellavista). A la izquierda, sus 10 pares. Al centro, su matriz de <span class="math">5\times5</span>: unos arriba de la diagonal, porque cada estación va antes que todas las que le siguen. A la derecha, el dígrafo: las cinco estaciones en fila con una flecha de cada una a cada estación posterior. Las tres vistas guardan exactamente la misma información.</figcaption></figure><div class="prose"><p>Cuántas relaciones hay es una pregunta de conteo del capítulo 2. Sobre un conjunto de <span class="math">n</span> elementos hay <span class="math">n^2</span> pares posibles, y una relación es elegir cuáles entran: hay <span class="math">2^{n^2}</span> relaciones. Sobre los ocho barrios son <span class="math">2^{64}</span>, más de <span class="math">1{,}8\times10^{19}</span>. Casi todas son caóticas. Las interesantes cumplen alguna de las propiedades de la sección siguiente.</p></div></section>
+<section><h2>Reflexiva, simétrica, antisimétrica y transitiva</h2><div class="enunciado enunciado-definicion" id="rel-propiedades"><p class="enunciado-t"><b>Definición 6.2</b> <span class="nombre">(propiedades de una relación)</span></p><p>Sea <span class="math">R</span> una relación sobre <span class="math">A</span>. Decimos que <span class="math">R</span> es</p><ul><li><b>reflexiva</b> (<i>reflexive</i>) si <span class="math">a\,R\,a</span> para todo <span class="math">a\in A</span>;</li><li><b>irreflexiva</b> (<i>irreflexive</i>) si <span class="math">a\,R\,a</span> no se cumple para ningún <span class="math">a</span>;</li><li><b>simétrica</b> (<i>symmetric</i>) si <span class="math">a\,R\,b</span> implica <span class="math">b\,R\,a</span>;</li><li><b>antisimétrica</b> (<i>antisymmetric</i>) si <span class="math">a\,R\,b</span> y <span class="math">b\,R\,a</span> implican <span class="math">a=b</span>;</li><li><b>transitiva</b> (<i>transitive</i>) si <span class="math">a\,R\,b</span> y <span class="math">b\,R\,c</span> implican <span class="math">a\,R\,c</span>.</li></ul></div><div class="prose"><p>Cada propiedad tiene una cara en la matriz y otra en el dígrafo, y conviene aprenderlas juntas:</p><div class="tbl"><table><thead><tr><th>Propiedad</th><th>En la matriz</th><th>En el dígrafo</th></tr></thead><tbody><tr><td>reflexiva</td><td>diagonal llena de unos</td><td>lazo en cada punto</td></tr><tr><td>irreflexiva</td><td>diagonal llena de ceros</td><td>ningún lazo</td></tr><tr><td>simétrica</td><td><span class="math">M_R</span> es igual a su traspuesta</td><td>cada flecha tiene su flecha de vuelta</td></tr><tr><td>antisimétrica</td><td>fuera de la diagonal, nunca dos unos simétricos</td><td>nunca hay ida y vuelta entre puntos distintos</td></tr><tr><td>transitiva</td><td>si <span class="math">M_{ab}=M_{bc}=1</span>, entonces <span class="math">M_{ac}=1</span></td><td>todo camino de dos flechas tiene su atajo directo</td></tr></tbody></table></div></div><figure class="fig fig-esquema" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 280" style="min-width:700px" role="img" aria-label="Cuatro recuadros con las propiedades dibujadas: reflexiva, tres puntos con su lazo; simétrica, dos puntos con flechas de ida y de vuelta; antisimétrica, flechas en un solo sentido y una ida y vuelta tachada; transitiva, el camino de a a b y de b a c con el atajo punteado de a a c">
+<defs><marker id="c6d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="" style="fill:var(--c-red)"/></marker><marker id="c6d2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="" style="fill:var(--c-apl)"/></marker></defs>
+<rect x="15" y="15" width="205" height="250" rx="12" class="caja"/>
+<text x="29" y="40" class="t t-xs t-b k-red">REFLEXIVA</text>
+<text x="117" y="248" class="t t-s t-m" text-anchor="middle">diagonal llena de unos</text>
+<rect x="235" y="15" width="205" height="250" rx="12" class="caja"/>
+<text x="249" y="40" class="t t-xs t-b k-red">SIMÉTRICA</text>
+<text x="337" y="248" class="t t-s t-m" text-anchor="middle">M igual a su traspuesta</text>
+<rect x="455" y="15" width="205" height="250" rx="12" class="caja"/>
+<text x="469" y="40" class="t t-xs t-b k-red">ANTISIMÉTRICA</text>
+<text x="557" y="248" class="t t-s t-m" text-anchor="middle">nunca ida y vuelta</text>
+<rect x="675" y="15" width="205" height="250" rx="12" class="caja"/>
+<text x="689" y="40" class="t t-xs t-b k-red">TRANSITIVA</text>
+<text x="777" y="248" class="t t-s t-m" text-anchor="middle">todo a→b→c tiene a→c</text>
+<circle cx="75" cy="176" r="11" class="ln s-red" style="stroke-width:1.6"/>
+<circle cx="75" cy="150" r="15" class="caja" style="stroke:var(--ink)"/><text x="75" y="155" class="t t-b" text-anchor="middle">a</text>
+<circle cx="160" cy="176" r="11" class="ln s-red" style="stroke-width:1.6"/>
+<circle cx="160" cy="150" r="15" class="caja" style="stroke:var(--ink)"/><text x="160" y="155" class="t t-b" text-anchor="middle">b</text>
+<circle cx="117" cy="64" r="11" class="ln s-red" style="stroke-width:1.6"/>
+<circle cx="117" cy="90" r="15" class="caja" style="stroke:var(--ink)"/><text x="117" y="95" class="t t-b" text-anchor="middle">c</text>
+<path d="M299 122Q337 90 375 122" class="ln s-red" style="stroke-width:1.6" marker-end="url(#c6d2-a)"/>
+<path d="M376 138Q337 170 300 138" class="ln s-red" style="stroke-width:1.6" marker-end="url(#c6d2-a)"/>
+<circle cx="285" cy="130" r="15" class="caja" style="stroke:var(--ink)"/><text x="285" y="135" class="t t-b" text-anchor="middle">a</text><circle cx="390" cy="130" r="15" class="caja" style="stroke:var(--ink)"/><text x="390" y="135" class="t t-b" text-anchor="middle">b</text>
+<text x="337" y="205" class="t t-s" text-anchor="middle">si a→b, también b→a</text>
+<path d="M516 100L598 100" class="ln s-red" style="stroke-width:1.6" marker-end="url(#c6d2-a)"/>
+<path d="M508 113L548 162" class="ln s-red" style="stroke-width:1.6" marker-end="url(#c6d2-a)"/>
+<path d="M566 162Q605 155 613 116" class="ln s-apl" style="stroke-width:1.6" marker-end="url(#c6d2-w)"/>
+<path d="M606 114Q573 150 561 159" class="ln s-apl" style="stroke-width:1.6" marker-end="url(#c6d2-w)"/>
+<text x="620" y="157" class="t t-b k-apl" style="font-size:20px">✗</text>
+<circle cx="500" cy="100" r="15" class="caja" style="stroke:var(--ink)"/><text x="500" y="105" class="t t-b" text-anchor="middle">a</text><circle cx="615" cy="100" r="15" class="caja" style="stroke:var(--ink)"/><text x="615" y="105" class="t t-b" text-anchor="middle">b</text><circle cx="557" cy="175" r="15" class="caja" style="stroke:var(--ink)"/><text x="557" y="180" class="t t-b" text-anchor="middle">c</text>
+<text x="557" y="225" class="t t-s k-apl" text-anchor="middle">b⇄c no se permite</text>
+<path d="M728 157L769 98" class="ln s-red" style="stroke-width:1.6" marker-end="url(#c6d2-a)"/>
+<path d="M785 98L827 157" class="ln s-red" style="stroke-width:1.6" marker-end="url(#c6d2-a)"/>
+<path d="M736 170L818 170" class="ln s-apl ln-d" style="stroke-width:1.8" marker-end="url(#c6d2-w)"/>
+<circle cx="720" cy="170" r="15" class="caja" style="stroke:var(--ink)"/><text x="720" y="175" class="t t-b" text-anchor="middle">a</text><circle cx="777" cy="85" r="15" class="caja" style="stroke:var(--ink)"/><text x="777" y="90" class="t t-b" text-anchor="middle">b</text><circle cx="835" cy="170" r="15" class="caja" style="stroke:var(--ink)"/><text x="835" y="175" class="t t-b" text-anchor="middle">c</text>
+<text x="777" y="210" class="t t-s k-apl" text-anchor="middle">el atajo a→c</text>
+</svg></div><figcaption><b>Las propiedades como dibujos.</b> Cuatro recuadros. Reflexiva: tres puntos, cada uno con su lazo. Simétrica: dos puntos con flechas de ida y de vuelta. Antisimétrica: flechas en un solo sentido entre puntos distintos, y una ida y vuelta tachada. Transitiva: un camino <span class="math">a\to b\to c</span> y la flecha directa <span class="math">a\to c</span> que lo completa (punteada). Debajo de cada uno, la condición en la matriz.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="rel-ej-ciudad"><p class="enunciado-t"><b>Ejemplo 6.3</b> <span class="nombre">(las relaciones de la ciudad)</span></p><ul><li><span class="math">\mathsf{Av}</span> es irreflexiva (ninguna avenida sale y vuelve al mismo barrio) y simétrica. No es transitiva: <span class="math">C\,\mathsf{Av}\,P</span> y <span class="math">P\,\mathsf{Av}\,B</span>, pero no hay avenida directa de Centro a Bellavista. Tampoco es antisimétrica.</li><li>«Va antes que» en la Línea 1 es irreflexiva, antisimétrica y transitiva.</li><li>«<span class="math">x</span> e <span class="math">y</span> tienen el mismo número de avenidas» es reflexiva, simétrica y transitiva. Esta combinación es la de la sección siguiente.</li><li>La relación vacía es simétrica, antisimétrica y transitiva (no hay pares que pongan a prueba esas propiedades), pero no es reflexiva si <span class="math">A\neq\varnothing</span>.</li></ul></div><div class="prose"><p>Simétrica y antisimétrica no son opuestas: la relación de igualdad <span class="math">\{(a,a):a\in A\}</span> cumple las dos, y la relación <span class="math">\{(1,2),(2,1),(1,3)\}</span> no cumple ninguna. Contar cuántas relaciones tienen cada propiedad ayuda a ver cuánto restringe cada una.</p></div><div class="enunciado enunciado-proposicion" id="rel-contar"><p class="enunciado-t"><b>Proposición 6.4</b> <span class="nombre">(cuántas relaciones tienen cada propiedad)</span></p><p>Sobre un conjunto de <span class="math">n</span> elementos hay</p><div class="math-display">2^{\,n^2-n}\ \text{reflexivas},\qquad 2^{\,n(n+1)/2}\ \text{simétricas},\qquad 2^{\,n}\,3^{\,n(n-1)/2}\ \text{antisimétricas}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rel-contar">Proposición 6.4</a></summary><p>Separemos los <span class="math">n^2</span> pares en los <span class="math">n</span> pares de la diagonal, <span class="math">(a,a)</span>, y las <span class="math">\binom n2=n(n-1)/2</span> parejas <span class="math">\{(a,b),(b,a)\}</span> con <span class="math">a\neq b</span>.</p><p><i>Reflexivas.</i> Los <span class="math">n</span> pares de la diagonal están obligados; cada uno de los otros <span class="math">n^2-n</span> pares entra o no. Por la regla del producto, <span class="math">2^{n^2-n}</span>.</p><p><i>Simétricas.</i> Cada par de la diagonal entra o no: <span class="math">2^n</span>. En cada pareja <span class="math">\{(a,b),(b,a)\}</span>, la simetría obliga a que entren los dos o ninguno: 2 opciones por pareja, <span class="math">2^{n(n-1)/2}</span> en total. El producto es <span class="math">2^{n+n(n-1)/2}=2^{n(n+1)/2}</span>.</p><p><i>Antisimétricas.</i> La diagonal es libre: <span class="math">2^n</span>. En cada pareja con <span class="math">a\neq b</span> está prohibido que entren los dos, así que quedan 3 opciones: ninguno, solo <span class="math">(a,b)</span> o solo <span class="math">(b,a)</span>. El total es <span class="math">2^n\cdot3^{n(n-1)/2}</span>. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para la transitividad no hay fórmula cerrada conocida: el número de relaciones transitivas sobre <span class="math">n</span> elementos se ha calculado por computadora solo para <span class="math">n</span> pequeño, y el problema sigue abierto.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La matriz de una relación</h3></div><p class="hint">Toca las casillas de la matriz para agregar o quitar pares. El dígrafo se redibuja y, a la derecha, cada propiedad dice si se cumple; si falla, muestra el par que la rompe. Empieza con los ejemplos (la Línea 1, la divisibilidad, el orden ≤) y trata de construir una relación simétrica y antisimétrica a la vez, o una transitiva que no sea reflexiva.</p><style>
+[id="06-lab-1"] .c6l1-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:640px){[id="06-lab-1"] .c6l1-dos{grid-template-columns:minmax(0,1fr)}}
+[id="06-lab-1"] .c6l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:6px 0}
+[id="06-lab-1"] table.c6l1-m{width:auto;border-collapse:collapse;font:600 .9rem var(--f-mono);margin:0 auto}
+[id="06-lab-1"] table.c6l1-m th{padding:4px 6px;color:var(--muted);font:700 .8rem var(--f-mono)}
+[id="06-lab-1"] table.c6l1-m td{padding:0}
+[id="06-lab-1"] table.c6l1-m button{width:36px;height:36px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:700 .95rem var(--f-mono);cursor:pointer;border-radius:4px;margin:1px}
+[id="06-lab-1"] table.c6l1-m button[aria-pressed="true"]{background:var(--c-red-s);color:var(--c-red);border-color:var(--c-red)}
+[id="06-lab-1"] table.c6l1-m button.diag{outline:1px dashed var(--muted);outline-offset:-4px}
+[id="06-lab-1"] table.c6l1-m button.mal{box-shadow:0 0 0 3px var(--warm) inset}
+[id="06-lab-1"] svg{width:100%;height:auto;display:block}
+[id="06-lab-1"] ul.c6l1-p{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:.9rem}
+[id="06-lab-1"] ul.c6l1-p li{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--card)}
+[id="06-lab-1"] ul.c6l1-p li b.si{color:var(--good)} [id="06-lab-1"] ul.c6l1-p li b.no{color:var(--warm)}
+[id="06-lab-1"] ul.c6l1-p li span{color:var(--muted);font-size:.82rem;display:block}
+</style>
+<div class="opciones"><label>Ejemplo<select id="c6l1-ej">
+  <optgroup label="Estaciones de la Línea 1">
+    <option value="e-antes">Va antes que</option>
+    <option value="e-sig">Es la estación siguiente</option>
+    <option value="e-vec">Son vecinas o la misma</option>
+    <option value="e-vacia">Vacía</option>
+  </optgroup>
+  <optgroup label="Números del 1 al 6">
+    <option value="n-div">a divide a b</option>
+    <option value="n-le">a ≤ b</option>
+    <option value="n-mod">Mismo resto al dividir por 3</option>
+    <option value="n-igual">Igualdad</option>
+  </optgroup>
+</select></label></div>
+<div class="c6l1-dos">
+  <div>
+    <span class="c6l1-rot">Matriz: toca una casilla (fila a, columna b)</span>
+    <div style="overflow-x:auto"><table class="c6l1-m" id="c6l1-m"></table></div>
+    <span class="c6l1-rot" style="margin-top:10px">Dígrafo</span>
+    <svg id="c6l1-g" viewBox="0 0 320 300" role="img" aria-label="Dígrafo de la relación"></svg>
+  </div>
+  <div>
+    <span class="c6l1-rot">Propiedades</span>
+    <ul class="c6l1-p" id="c6l1-p" aria-live="polite"></ul>
+  </div>
+</div>
+<div class="readout texto" id="c6l1-out" aria-live="polite"></div></div></section>
+<section><h2>Relaciones de equivalencia y particiones: los barrios de la ciudad</h2><div class="prose"><p>Cada domicilio de Ciudad Ejemplo está en un barrio, y en uno solo. La relación «el domicilio <span class="math">x</span> está en el mismo barrio que el domicilio <span class="math">y</span>» es reflexiva (todo domicilio está en su propio barrio), simétrica y transitiva. Agrupa los domicilios en ocho bloques que no se tocan y cubren la ciudad entera: Centro, Puerto, Mirador, La Vega, El Prado, San Rafael, Los Cedros y Bellavista. Ese es el patrón general.</p></div><div class="enunciado enunciado-definicion" id="rel-def-equiv"><p class="enunciado-t"><b>Definición 6.5</b> <span class="nombre">(relación de equivalencia)</span></p><p>Una <b>relación de equivalencia</b> (<i>equivalence relation</i>) sobre <span class="math">A</span> es una relación reflexiva, simétrica y transitiva. Se suele escribir <span class="math">a\sim b</span>. La <b>clase de equivalencia</b> (<i>equivalence class</i>) de <span class="math">a</span> es</p><div class="math-display">[a]=\{x\in A: x\sim a\},</div><p>y el conjunto de todas las clases es el <b>conjunto cociente</b> (<i>quotient set</i>) <span class="math">A/{\sim}</span>.</p></div><div class="enunciado enunciado-definicion" id="rel-def-particion"><p class="enunciado-t"><b>Definición 6.6</b> <span class="nombre">(partición)</span></p><p>Una <b>partición</b> (<i>partition</i>) de <span class="math">A</span> es una familia de subconjuntos de <span class="math">A</span>, llamados <b>bloques</b>, que no son vacíos, son disjuntos dos a dos y cuya unión es <span class="math">A</span>.</p></div><figure class="fig fig-mapa" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:720px" role="img" aria-label="Mapa de Ciudad Ejemplo dividido en ocho zonas de colores, una por barrio, con los domicilios como puntitos del color de su zona y las 14 avenidas con su largo encima. A la derecha, el conjunto cociente: los ocho barrios como ocho clases">
+<polygon points="15.0,15.0 246.9,15.0 204.7,167.1 15.0,205.0" class="c-red" style="stroke-width:1.5;opacity:.75"/>
+<polygon points="246.9,15.0 427.2,15.0 439.8,75.6 366.2,232.5 248.3,232.5 204.7,167.1" class="c-enl" style="stroke-width:1.5;opacity:.75"/>
+<polygon points="427.2,15.0 655.0,15.0 655.0,282.9 439.8,75.6" class="c-enl" style="stroke-width:1.5;opacity:.75"/>
+<polygon points="655.0,282.9 655.0,293.8 411.2,322.5 366.2,232.5 439.8,75.6" class="c-red" style="stroke-width:1.5;opacity:.75"/>
+<polygon points="15.0,371.6 15.0,205.0 204.7,167.1 248.3,232.5 217.8,315.7" class="c-apl" style="stroke-width:1.5;opacity:.75"/>
+<polygon points="345.0,455.0 331.8,455.0 217.8,315.7 248.3,232.5 366.2,232.5 411.2,322.5" class="c-fis" style="stroke-width:1.5;opacity:.75"/>
+<polygon points="331.8,455.0 15.0,455.0 15.0,371.6 217.8,315.7" class="c-tra" style="stroke-width:1.5;opacity:.75"/>
+<polygon points="655.0,293.8 655.0,455.0 345.0,455.0 411.3,322.5" class="c-apl" style="stroke-width:1.5;opacity:.75"/>
+<circle cx="225.8" cy="88.4" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="428.6" cy="55.4" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="357.2" cy="178.6" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="61.0" cy="238.1" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="48.2" cy="207.1" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="68.3" cy="63.1" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="288.2" cy="372.3" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="101.8" cy="118.8" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="414.0" cy="423.0" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="382.8" cy="191.6" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="630.3" cy="44.6" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="557.3" cy="146.6" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="114.4" cy="74.5" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="216.3" cy="367.8" r="2.6" style="fill:var(--c-tra)"/>
+<circle cx="137.1" cy="269.3" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="421.1" cy="181.4" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="364.6" cy="51.4" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="62.0" cy="111.5" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="446.8" cy="204.6" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="219.8" cy="270.9" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="306.0" cy="150.9" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="517.5" cy="318.6" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="176.3" cy="266.3" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="350.6" cy="392.6" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="477.3" cy="145.9" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="632.7" cy="74.6" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="284.2" cy="343.0" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="119.2" cy="230.4" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="49.3" cy="305.7" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="499.0" cy="265.7" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="567.8" cy="156.8" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="456.1" cy="274.6" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="384.5" cy="216.6" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="545.8" cy="421.8" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="318.9" cy="303.9" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="62.6" cy="319.6" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="426.2" cy="442.1" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="534.6" cy="144.5" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="264.2" cy="305.8" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="39.0" cy="218.9" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="129.2" cy="74.2" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="61.6" cy="347.7" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="105.2" cy="129.0" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="267.4" cy="391.0" r="2.6" style="fill:var(--c-tra)"/>
+<circle cx="75.0" cy="213.7" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="365.7" cy="396.0" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="533.0" cy="387.9" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="197.6" cy="199.4" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="247.4" cy="396.4" r="2.6" style="fill:var(--c-tra)"/>
+<circle cx="618.8" cy="88.4" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="134.3" cy="122.4" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="169.7" cy="228.7" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="390.3" cy="135.4" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="27.5" cy="201.0" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="253.9" cy="262.9" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="615.9" cy="315.0" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="344.6" cy="284.4" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="444.2" cy="47.7" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="582.7" cy="352.6" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="567.2" cy="360.1" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="268.3" cy="192.6" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="89.2" cy="291.4" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="63.6" cy="53.3" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="154.4" cy="93.2" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="235.8" cy="47.1" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="25.1" cy="88.5" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="87.9" cy="177.7" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="40.8" cy="392.2" r="2.6" style="fill:var(--c-tra)"/>
+<circle cx="405.7" cy="87.4" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="181.4" cy="170.9" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="250.8" cy="76.6" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="551.3" cy="442.1" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="313.9" cy="228.2" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="78.2" cy="67.9" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="237.4" cy="136.2" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="538.9" cy="92.8" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="39.3" cy="424.4" r="2.6" style="fill:var(--c-tra)"/>
+<circle cx="352.5" cy="86.6" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="361.8" cy="36.4" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="352.4" cy="436.0" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="560.3" cy="317.4" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="186.9" cy="179.0" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="128.6" cy="349.2" r="2.6" style="fill:var(--c-tra)"/>
+<circle cx="355.2" cy="352.2" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="229.4" cy="118.7" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="528.1" cy="438.7" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="553.6" cy="363.6" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="532.4" cy="335.7" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="165.6" cy="242.4" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="245.4" cy="37.2" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="42.3" cy="142.4" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="185.7" cy="315.9" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="618.0" cy="212.8" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="606.0" cy="440.0" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="617.1" cy="178.1" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="161.7" cy="120.3" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="147.0" cy="110.8" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="411.9" cy="403.1" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="546.1" cy="226.4" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="429.8" cy="360.9" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="77.6" cy="302.4" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="589.1" cy="353.6" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="490.1" cy="225.8" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="135.7" cy="356.4" r="2.6" style="fill:var(--c-tra)"/>
+<circle cx="231.2" cy="361.3" r="2.6" style="fill:var(--c-tra)"/>
+<circle cx="627.4" cy="191.3" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="273.9" cy="422.7" r="2.6" style="fill:var(--c-tra)"/>
+<circle cx="474.4" cy="96.4" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="103.8" cy="88.5" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="586.0" cy="363.7" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="115.6" cy="372.1" r="2.6" style="fill:var(--c-tra)"/>
+<circle cx="632.8" cy="301.1" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="242.3" cy="255.4" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="106.2" cy="31.0" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="627.0" cy="297.9" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="351.5" cy="417.1" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="294.0" cy="391.1" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="537.2" cy="113.6" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="181.1" cy="148.0" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="174.1" cy="271.3" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="185.8" cy="201.0" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="106.3" cy="407.2" r="2.6" style="fill:var(--c-tra)"/>
+<circle cx="244.3" cy="217.4" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="386.7" cy="404.8" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="285.8" cy="410.4" r="2.6" style="fill:var(--c-tra)"/>
+<circle cx="336.0" cy="248.4" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="349.6" cy="32.9" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="297.9" cy="101.9" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="27.4" cy="360.7" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="131.9" cy="223.9" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="474.6" cy="258.7" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="227.1" cy="242.7" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="369.4" cy="354.4" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="90.8" cy="260.3" r="2.6" style="fill:var(--c-apl)"/>
+<circle cx="179.1" cy="141.3" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="503.8" cy="238.2" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="373.3" cy="344.2" r="2.6" style="fill:var(--c-fis)"/>
+<circle cx="590.7" cy="211.2" r="2.6" style="fill:var(--c-enl)"/>
+<circle cx="404.8" cy="237.3" r="2.6" style="fill:var(--c-red)"/>
+<circle cx="342.5" cy="315.9" r="2.6" style="fill:var(--c-fis)"/>
+<path d="M155 255L125 105" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="130.0" y="170.0" width="20" height="18" rx="4" class="caja"/><text x="140.0" y="184.0" class="t t-s t-b" text-anchor="middle">3</text>
+<path d="M155 255L305 155" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="220.0" y="195.0" width="20" height="18" rx="4" class="caja"/><text x="230.0" y="209.0" class="t t-s t-b" text-anchor="middle">2</text>
+<path d="M155 255L305 310" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="220.0" y="272.5" width="20" height="18" rx="4" class="caja"/><text x="230.0" y="286.5" class="t t-s t-b" text-anchor="middle">4</text>
+<path d="M155 255L195 400" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="165.0" y="317.5" width="20" height="18" rx="4" class="caja"/><text x="175.0" y="331.5" class="t t-s t-b" text-anchor="middle">5</text>
+<path d="M125 105L305 155" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="205.0" y="120.0" width="20" height="18" rx="4" class="caja"/><text x="215.0" y="134.0" class="t t-s t-b" text-anchor="middle">4</text>
+<path d="M125 105L595 95" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="350.0" y="90.0" width="20" height="18" rx="4" class="caja"/><text x="360.0" y="104.0" class="t t-s t-b" text-anchor="middle">6</text>
+<path d="M305 155L305 310" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="295.0" y="222.5" width="20" height="18" rx="4" class="caja"/><text x="305.0" y="236.5" class="t t-s t-b" text-anchor="middle">3</text>
+<path d="M305 310L195 400" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="240.0" y="345.0" width="20" height="18" rx="4" class="caja"/><text x="250.0" y="359.0" class="t t-s t-b" text-anchor="middle">2</text>
+<path d="M305 310L465 230" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="375.0" y="260.0" width="20" height="18" rx="4" class="caja"/><text x="385.0" y="274.0" class="t t-s t-b" text-anchor="middle">4</text>
+<path d="M195 400L485 400" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="330.0" y="390.0" width="20" height="18" rx="4" class="caja"/><text x="340.0" y="404.0" class="t t-s t-b" text-anchor="middle">3</text>
+<path d="M465 230L485 400" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="465.0" y="305.0" width="20" height="18" rx="4" class="caja"/><text x="475.0" y="319.0" class="t t-s t-b" text-anchor="middle">5</text>
+<path d="M465 230L595 95" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="520.0" y="152.5" width="20" height="18" rx="4" class="caja"/><text x="530.0" y="166.5" class="t t-s t-b" text-anchor="middle">2</text>
+<path d="M485 400L595 95" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="530.0" y="237.5" width="20" height="18" rx="4" class="caja"/><text x="540.0" y="251.5" class="t t-s t-b" text-anchor="middle">6</text>
+<path d="M305 155L465 230" class="ln" style="stroke:var(--ink);stroke-width:2;opacity:.55"/>
+<rect x="375.0" y="182.5" width="20" height="18" rx="4" class="caja"/><text x="385.0" y="196.5" class="t t-s t-b" text-anchor="middle">7</text>
+<circle cx="125" cy="105" r="17" class="c-red" style="stroke-width:2.5"/><text x="125" y="110" class="t t-b k-red" text-anchor="middle">P</text>
+<circle cx="305" cy="155" r="17" class="c-enl" style="stroke-width:2.5"/><text x="305" y="160" class="t t-b k-enl" text-anchor="middle">M</text>
+<circle cx="595" cy="95" r="17" class="c-enl" style="stroke-width:2.5"/><text x="595" y="100" class="t t-b k-enl" text-anchor="middle">B</text>
+<circle cx="465" cy="230" r="17" class="c-red" style="stroke-width:2.5"/><text x="465" y="235" class="t t-b k-red" text-anchor="middle">R</text>
+<circle cx="155" cy="255" r="17" class="c-apl" style="stroke-width:2.5"/><text x="155" y="260" class="t t-b k-apl" text-anchor="middle">C</text>
+<circle cx="305" cy="310" r="17" class="c-fis" style="stroke-width:2.5"/><text x="305" y="315" class="t t-b k-fis" text-anchor="middle">V</text>
+<circle cx="195" cy="400" r="17" class="c-tra" style="stroke-width:2.5"/><text x="195" y="405" class="t t-b k-tra" text-anchor="middle">D</text>
+<circle cx="485" cy="400" r="17" class="c-apl" style="stroke-width:2.5"/><text x="485" y="405" class="t t-b k-apl" text-anchor="middle">E</text>
+<rect x="15" y="15" width="640" height="440" rx="10" class="ln" style="fill:none"/>
+<text x="675" y="40" class="t t-xs t-b t-m">EL CONJUNTO COCIENTE</text>
+<text x="675" y="58" class="t t-s t-m">8 clases de «mismo barrio»</text>
+<rect x="675" y="78" width="205" height="34" rx="8" class="c-apl"/>
+<text x="690" y="100" class="t t-b k-apl">[C]</text><text x="725" y="100" class="t">Centro</text>
+<rect x="675" y="122" width="205" height="34" rx="8" class="c-red"/>
+<text x="690" y="144" class="t t-b k-red">[P]</text><text x="725" y="144" class="t">Puerto</text>
+<rect x="675" y="166" width="205" height="34" rx="8" class="c-enl"/>
+<text x="690" y="188" class="t t-b k-enl">[M]</text><text x="725" y="188" class="t">Mirador</text>
+<rect x="675" y="210" width="205" height="34" rx="8" class="c-fis"/>
+<text x="690" y="232" class="t t-b k-fis">[V]</text><text x="725" y="232" class="t">La Vega</text>
+<rect x="675" y="254" width="205" height="34" rx="8" class="c-tra"/>
+<text x="690" y="276" class="t t-b k-tra">[D]</text><text x="725" y="276" class="t">El Prado</text>
+<rect x="675" y="298" width="205" height="34" rx="8" class="c-red"/>
+<text x="690" y="320" class="t t-b k-red">[R]</text><text x="725" y="320" class="t">San Rafael</text>
+<rect x="675" y="342" width="205" height="34" rx="8" class="c-apl"/>
+<text x="690" y="364" class="t t-b k-apl">[E]</text><text x="725" y="364" class="t">Los Cedros</text>
+<rect x="675" y="386" width="205" height="34" rx="8" class="c-enl"/>
+<text x="690" y="408" class="t t-b k-enl">[B]</text><text x="725" y="408" class="t">Bellavista</text>
+</svg></div><figcaption><b>Los barrios como clases.</b> El mapa de Ciudad Ejemplo dividido en ocho zonas de colores, una por barrio, con los domicilios como puntitos. Cada domicilio cae en una sola zona: la relación «mismo barrio» parte la ciudad en ocho clases. Encima, las 14 avenidas con su largo, que unen los barrios. A la derecha, el conjunto cociente: los ocho bloques, cada uno representado por su nombre.</figcaption></figure><div class="prose"><p>El teorema central del capítulo dice que equivalencias y particiones son lo mismo.</p></div><div class="enunciado enunciado-lema" id="rel-clases"><p class="enunciado-t"><b>Lema 6.7</b> <span class="nombre">(propiedades de las clases)</span></p><p>Sea <span class="math">\sim</span> una equivalencia sobre <span class="math">A</span>. Para todos <span class="math">a,b\in A</span>:</p><ol class="steps"><li><span><span class="math">a\in[a]</span>;</span></li><li><span><span class="math">a\sim b</span> si y solo si <span class="math">[a]=[b]</span>;</span></li><li><span>si <span class="math">a\not\sim b</span>, entonces <span class="math">[a]\cap[b]=\varnothing</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rel-clases">Lema 6.7</a></summary><p>(1) Por reflexividad, <span class="math">a\sim a</span>.</p><p>(2) Supongamos <span class="math">a\sim b</span> y sea <span class="math">x\in[a]</span>, es decir, <span class="math">x\sim a</span>. Por transitividad, <span class="math">x\sim b</span>, así que <span class="math">x\in[b]</span>. Esto prueba <span class="math">[a]\subseteq[b]</span>. Por simetría <span class="math">b\sim a</span>, y el mismo argumento da <span class="math">[b]\subseteq[a]</span>. Recíprocamente, si <span class="math">[a]=[b]</span>, como <span class="math">a\in[a]</span> por (1), <span class="math">a\in[b]</span>, es decir, <span class="math">a\sim b</span>.</p><p>(3) Si existiera <span class="math">x\in[a]\cap[b]</span>, tendríamos <span class="math">x\sim a</span> y <span class="math">x\sim b</span>. Por simetría <span class="math">a\sim x</span> y, por transitividad, <span class="math">a\sim b</span>, contra la hipótesis. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="rel-equiv-particion"><p class="enunciado-t"><b>Teorema 6.8</b> <span class="nombre">(equivalencias y particiones)</span></p><p>Sea <span class="math">A</span> un conjunto.</p><ol class="steps"><li><span>Si <span class="math">\sim</span> es una equivalencia sobre <span class="math">A</span>, sus clases forman una partición de <span class="math">A</span>.</span></li><li><span>Si <span class="math">\mathcal P</span> es una partición de <span class="math">A</span>, la relación «<span class="math">a</span> y <span class="math">b</span> están en el mismo bloque de <span class="math">\mathcal P</span>» es una equivalencia cuyas clases son los bloques de <span class="math">\mathcal P</span>.</span></li><li><span>Las dos construcciones son inversas una de la otra: hay una biyección entre las equivalencias sobre <span class="math">A</span> y las particiones de <span class="math">A</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rel-equiv-particion">Teorema 6.8</a></summary><p>(1) Las clases no son vacías, porque <span class="math">a\in[a]</span>. Cubren <span class="math">A</span>, porque cada <span class="math">a</span> está en su clase. Dos clases son iguales o disjuntas: si <span class="math">[a]\cap[b]\neq\varnothing</span>, por el <a class="ref" href="#rel-clases">Lema 6.7</a> (3) es <span class="math">a\sim b</span>, y por (2) <span class="math">[a]=[b]</span>.</p><p>(2) Llamemos <span class="math">a\equiv b</span> a «están en el mismo bloque». Como los bloques cubren <span class="math">A</span>, cada <span class="math">a</span> está en algún bloque, y <span class="math">a\equiv a</span>. La simetría es evidente. Si <span class="math">a\equiv b</span> y <span class="math">b\equiv c</span>, el bloque de <span class="math">a</span> y el de <span class="math">c</span> contienen a <span class="math">b</span>; como los bloques son disjuntos, es el mismo bloque, y <span class="math">a\equiv c</span>. La clase de <span class="math">a</span> es el único bloque que lo contiene.</p><p>(3) Partiendo de <span class="math">\sim</span>, pasando a sus clases y volviendo con (2), se obtiene «<span class="math">a</span> y <span class="math">b</span> están en la misma clase», que por el <a class="ref" href="#rel-clases">Lema 6.7</a> (2) es exactamente <span class="math">a\sim b</span>. Partiendo de <span class="math">\mathcal P</span>, la equivalencia de (2) tiene por clases los bloques de <span class="math">\mathcal P</span>. Las dos composiciones son la identidad. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:700px" role="img" aria-label="Dos matrices de ocho por ocho de la relación mismo número de avenidas. A la izquierda, con los barrios en el orden C, P, M, V, D, R, E, B, los unos aparecen salpicados. A la derecha, con los barrios ordenados por clase, los unos forman dos cuadrados llenos sobre la diagonal: los barrios de grado 4 y los de grado 3">
+<text x="40" y="30" class="t t-xs t-b t-m">ORDEN C, P, M, V, D, R, E, B: LOS UNOS SALPICADOS</text>
+<text x="76.0" y="54" class="t t-b t-mono" text-anchor="middle">C</text>
+<text x="108.0" y="54" class="t t-b t-mono" text-anchor="middle">P</text>
+<text x="140.0" y="54" class="t t-b t-mono" text-anchor="middle">M</text>
+<text x="172.0" y="54" class="t t-b t-mono" text-anchor="middle">V</text>
+<text x="204.0" y="54" class="t t-b t-mono" text-anchor="middle">D</text>
+<text x="236.0" y="54" class="t t-b t-mono" text-anchor="middle">R</text>
+<text x="268.0" y="54" class="t t-b t-mono" text-anchor="middle">E</text>
+<text x="300.0" y="54" class="t t-b t-mono" text-anchor="middle">B</text>
+<text x="52" y="83.0" class="t t-b t-mono" text-anchor="end">C</text>
+<rect x="61" y="63" width="30" height="30" rx="3" class="c-tra"/>
+<text x="76.0" y="83.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="93" y="63" width="30" height="30" rx="3" class="caja"/>
+<text x="108.0" y="83.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="125" y="63" width="30" height="30" rx="3" class="c-tra"/>
+<text x="140.0" y="83.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="157" y="63" width="30" height="30" rx="3" class="c-tra"/>
+<text x="172.0" y="83.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="189" y="63" width="30" height="30" rx="3" class="caja"/>
+<text x="204.0" y="83.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="221" y="63" width="30" height="30" rx="3" class="c-tra"/>
+<text x="236.0" y="83.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="253" y="63" width="30" height="30" rx="3" class="caja"/>
+<text x="268.0" y="83.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="285" y="63" width="30" height="30" rx="3" class="caja"/>
+<text x="300.0" y="83.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="52" y="115.0" class="t t-b t-mono" text-anchor="end">P</text>
+<rect x="61" y="95" width="30" height="30" rx="3" class="caja"/>
+<text x="76.0" y="115.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="93" y="95" width="30" height="30" rx="3" class="c-enl"/>
+<text x="108.0" y="115.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="125" y="95" width="30" height="30" rx="3" class="caja"/>
+<text x="140.0" y="115.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="157" y="95" width="30" height="30" rx="3" class="caja"/>
+<text x="172.0" y="115.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="189" y="95" width="30" height="30" rx="3" class="c-enl"/>
+<text x="204.0" y="115.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="221" y="95" width="30" height="30" rx="3" class="caja"/>
+<text x="236.0" y="115.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="253" y="95" width="30" height="30" rx="3" class="c-enl"/>
+<text x="268.0" y="115.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="285" y="95" width="30" height="30" rx="3" class="c-enl"/>
+<text x="300.0" y="115.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<text x="52" y="147.0" class="t t-b t-mono" text-anchor="end">M</text>
+<rect x="61" y="127" width="30" height="30" rx="3" class="c-tra"/>
+<text x="76.0" y="147.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="93" y="127" width="30" height="30" rx="3" class="caja"/>
+<text x="108.0" y="147.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="125" y="127" width="30" height="30" rx="3" class="c-tra"/>
+<text x="140.0" y="147.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="157" y="127" width="30" height="30" rx="3" class="c-tra"/>
+<text x="172.0" y="147.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="189" y="127" width="30" height="30" rx="3" class="caja"/>
+<text x="204.0" y="147.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="221" y="127" width="30" height="30" rx="3" class="c-tra"/>
+<text x="236.0" y="147.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="253" y="127" width="30" height="30" rx="3" class="caja"/>
+<text x="268.0" y="147.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="285" y="127" width="30" height="30" rx="3" class="caja"/>
+<text x="300.0" y="147.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="52" y="179.0" class="t t-b t-mono" text-anchor="end">V</text>
+<rect x="61" y="159" width="30" height="30" rx="3" class="c-tra"/>
+<text x="76.0" y="179.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="93" y="159" width="30" height="30" rx="3" class="caja"/>
+<text x="108.0" y="179.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="125" y="159" width="30" height="30" rx="3" class="c-tra"/>
+<text x="140.0" y="179.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="157" y="159" width="30" height="30" rx="3" class="c-tra"/>
+<text x="172.0" y="179.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="189" y="159" width="30" height="30" rx="3" class="caja"/>
+<text x="204.0" y="179.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="221" y="159" width="30" height="30" rx="3" class="c-tra"/>
+<text x="236.0" y="179.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="253" y="159" width="30" height="30" rx="3" class="caja"/>
+<text x="268.0" y="179.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="285" y="159" width="30" height="30" rx="3" class="caja"/>
+<text x="300.0" y="179.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="52" y="211.0" class="t t-b t-mono" text-anchor="end">D</text>
+<rect x="61" y="191" width="30" height="30" rx="3" class="caja"/>
+<text x="76.0" y="211.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="93" y="191" width="30" height="30" rx="3" class="c-enl"/>
+<text x="108.0" y="211.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="125" y="191" width="30" height="30" rx="3" class="caja"/>
+<text x="140.0" y="211.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="157" y="191" width="30" height="30" rx="3" class="caja"/>
+<text x="172.0" y="211.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="189" y="191" width="30" height="30" rx="3" class="c-enl"/>
+<text x="204.0" y="211.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="221" y="191" width="30" height="30" rx="3" class="caja"/>
+<text x="236.0" y="211.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="253" y="191" width="30" height="30" rx="3" class="c-enl"/>
+<text x="268.0" y="211.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="285" y="191" width="30" height="30" rx="3" class="c-enl"/>
+<text x="300.0" y="211.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<text x="52" y="243.0" class="t t-b t-mono" text-anchor="end">R</text>
+<rect x="61" y="223" width="30" height="30" rx="3" class="c-tra"/>
+<text x="76.0" y="243.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="93" y="223" width="30" height="30" rx="3" class="caja"/>
+<text x="108.0" y="243.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="125" y="223" width="30" height="30" rx="3" class="c-tra"/>
+<text x="140.0" y="243.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="157" y="223" width="30" height="30" rx="3" class="c-tra"/>
+<text x="172.0" y="243.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="189" y="223" width="30" height="30" rx="3" class="caja"/>
+<text x="204.0" y="243.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="221" y="223" width="30" height="30" rx="3" class="c-tra"/>
+<text x="236.0" y="243.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="253" y="223" width="30" height="30" rx="3" class="caja"/>
+<text x="268.0" y="243.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="285" y="223" width="30" height="30" rx="3" class="caja"/>
+<text x="300.0" y="243.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="52" y="275.0" class="t t-b t-mono" text-anchor="end">E</text>
+<rect x="61" y="255" width="30" height="30" rx="3" class="caja"/>
+<text x="76.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="93" y="255" width="30" height="30" rx="3" class="c-enl"/>
+<text x="108.0" y="275.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="125" y="255" width="30" height="30" rx="3" class="caja"/>
+<text x="140.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="157" y="255" width="30" height="30" rx="3" class="caja"/>
+<text x="172.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="189" y="255" width="30" height="30" rx="3" class="c-enl"/>
+<text x="204.0" y="275.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="221" y="255" width="30" height="30" rx="3" class="caja"/>
+<text x="236.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="253" y="255" width="30" height="30" rx="3" class="c-enl"/>
+<text x="268.0" y="275.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="285" y="255" width="30" height="30" rx="3" class="c-enl"/>
+<text x="300.0" y="275.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<text x="52" y="307.0" class="t t-b t-mono" text-anchor="end">B</text>
+<rect x="61" y="287" width="30" height="30" rx="3" class="caja"/>
+<text x="76.0" y="307.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="93" y="287" width="30" height="30" rx="3" class="c-enl"/>
+<text x="108.0" y="307.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="125" y="287" width="30" height="30" rx="3" class="caja"/>
+<text x="140.0" y="307.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="157" y="287" width="30" height="30" rx="3" class="caja"/>
+<text x="172.0" y="307.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="189" y="287" width="30" height="30" rx="3" class="c-enl"/>
+<text x="204.0" y="307.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="221" y="287" width="30" height="30" rx="3" class="caja"/>
+<text x="236.0" y="307.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="253" y="287" width="30" height="30" rx="3" class="c-enl"/>
+<text x="268.0" y="307.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="285" y="287" width="30" height="30" rx="3" class="c-enl"/>
+<text x="300.0" y="307.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<text x="480" y="30" class="t t-xs t-b t-m">ORDENADOS POR CLASE: DOS BLOQUES</text>
+<text x="516.0" y="54" class="t t-b t-mono" text-anchor="middle">C</text>
+<text x="548.0" y="54" class="t t-b t-mono" text-anchor="middle">M</text>
+<text x="580.0" y="54" class="t t-b t-mono" text-anchor="middle">V</text>
+<text x="612.0" y="54" class="t t-b t-mono" text-anchor="middle">R</text>
+<text x="644.0" y="54" class="t t-b t-mono" text-anchor="middle">P</text>
+<text x="676.0" y="54" class="t t-b t-mono" text-anchor="middle">D</text>
+<text x="708.0" y="54" class="t t-b t-mono" text-anchor="middle">E</text>
+<text x="740.0" y="54" class="t t-b t-mono" text-anchor="middle">B</text>
+<text x="492" y="83.0" class="t t-b t-mono" text-anchor="end">C</text>
+<rect x="501" y="63" width="30" height="30" rx="3" class="c-tra"/>
+<text x="516.0" y="83.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="533" y="63" width="30" height="30" rx="3" class="c-tra"/>
+<text x="548.0" y="83.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="565" y="63" width="30" height="30" rx="3" class="c-tra"/>
+<text x="580.0" y="83.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="597" y="63" width="30" height="30" rx="3" class="c-tra"/>
+<text x="612.0" y="83.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="629" y="63" width="30" height="30" rx="3" class="caja"/>
+<text x="644.0" y="83.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="661" y="63" width="30" height="30" rx="3" class="caja"/>
+<text x="676.0" y="83.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="693" y="63" width="30" height="30" rx="3" class="caja"/>
+<text x="708.0" y="83.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="725" y="63" width="30" height="30" rx="3" class="caja"/>
+<text x="740.0" y="83.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="492" y="115.0" class="t t-b t-mono" text-anchor="end">M</text>
+<rect x="501" y="95" width="30" height="30" rx="3" class="c-tra"/>
+<text x="516.0" y="115.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="533" y="95" width="30" height="30" rx="3" class="c-tra"/>
+<text x="548.0" y="115.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="565" y="95" width="30" height="30" rx="3" class="c-tra"/>
+<text x="580.0" y="115.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="597" y="95" width="30" height="30" rx="3" class="c-tra"/>
+<text x="612.0" y="115.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="629" y="95" width="30" height="30" rx="3" class="caja"/>
+<text x="644.0" y="115.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="661" y="95" width="30" height="30" rx="3" class="caja"/>
+<text x="676.0" y="115.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="693" y="95" width="30" height="30" rx="3" class="caja"/>
+<text x="708.0" y="115.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="725" y="95" width="30" height="30" rx="3" class="caja"/>
+<text x="740.0" y="115.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="492" y="147.0" class="t t-b t-mono" text-anchor="end">V</text>
+<rect x="501" y="127" width="30" height="30" rx="3" class="c-tra"/>
+<text x="516.0" y="147.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="533" y="127" width="30" height="30" rx="3" class="c-tra"/>
+<text x="548.0" y="147.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="565" y="127" width="30" height="30" rx="3" class="c-tra"/>
+<text x="580.0" y="147.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="597" y="127" width="30" height="30" rx="3" class="c-tra"/>
+<text x="612.0" y="147.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="629" y="127" width="30" height="30" rx="3" class="caja"/>
+<text x="644.0" y="147.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="661" y="127" width="30" height="30" rx="3" class="caja"/>
+<text x="676.0" y="147.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="693" y="127" width="30" height="30" rx="3" class="caja"/>
+<text x="708.0" y="147.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="725" y="127" width="30" height="30" rx="3" class="caja"/>
+<text x="740.0" y="147.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="492" y="179.0" class="t t-b t-mono" text-anchor="end">R</text>
+<rect x="501" y="159" width="30" height="30" rx="3" class="c-tra"/>
+<text x="516.0" y="179.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="533" y="159" width="30" height="30" rx="3" class="c-tra"/>
+<text x="548.0" y="179.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="565" y="159" width="30" height="30" rx="3" class="c-tra"/>
+<text x="580.0" y="179.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="597" y="159" width="30" height="30" rx="3" class="c-tra"/>
+<text x="612.0" y="179.0" class="t t-s t-mono k-tra" text-anchor="middle">1</text>
+<rect x="629" y="159" width="30" height="30" rx="3" class="caja"/>
+<text x="644.0" y="179.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="661" y="159" width="30" height="30" rx="3" class="caja"/>
+<text x="676.0" y="179.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="693" y="159" width="30" height="30" rx="3" class="caja"/>
+<text x="708.0" y="179.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="725" y="159" width="30" height="30" rx="3" class="caja"/>
+<text x="740.0" y="179.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="492" y="211.0" class="t t-b t-mono" text-anchor="end">P</text>
+<rect x="501" y="191" width="30" height="30" rx="3" class="caja"/>
+<text x="516.0" y="211.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="533" y="191" width="30" height="30" rx="3" class="caja"/>
+<text x="548.0" y="211.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="565" y="191" width="30" height="30" rx="3" class="caja"/>
+<text x="580.0" y="211.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="597" y="191" width="30" height="30" rx="3" class="caja"/>
+<text x="612.0" y="211.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="629" y="191" width="30" height="30" rx="3" class="c-enl"/>
+<text x="644.0" y="211.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="661" y="191" width="30" height="30" rx="3" class="c-enl"/>
+<text x="676.0" y="211.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="693" y="191" width="30" height="30" rx="3" class="c-enl"/>
+<text x="708.0" y="211.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="725" y="191" width="30" height="30" rx="3" class="c-enl"/>
+<text x="740.0" y="211.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<text x="492" y="243.0" class="t t-b t-mono" text-anchor="end">D</text>
+<rect x="501" y="223" width="30" height="30" rx="3" class="caja"/>
+<text x="516.0" y="243.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="533" y="223" width="30" height="30" rx="3" class="caja"/>
+<text x="548.0" y="243.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="565" y="223" width="30" height="30" rx="3" class="caja"/>
+<text x="580.0" y="243.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="597" y="223" width="30" height="30" rx="3" class="caja"/>
+<text x="612.0" y="243.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="629" y="223" width="30" height="30" rx="3" class="c-enl"/>
+<text x="644.0" y="243.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="661" y="223" width="30" height="30" rx="3" class="c-enl"/>
+<text x="676.0" y="243.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="693" y="223" width="30" height="30" rx="3" class="c-enl"/>
+<text x="708.0" y="243.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="725" y="223" width="30" height="30" rx="3" class="c-enl"/>
+<text x="740.0" y="243.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<text x="492" y="275.0" class="t t-b t-mono" text-anchor="end">E</text>
+<rect x="501" y="255" width="30" height="30" rx="3" class="caja"/>
+<text x="516.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="533" y="255" width="30" height="30" rx="3" class="caja"/>
+<text x="548.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="565" y="255" width="30" height="30" rx="3" class="caja"/>
+<text x="580.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="597" y="255" width="30" height="30" rx="3" class="caja"/>
+<text x="612.0" y="275.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="629" y="255" width="30" height="30" rx="3" class="c-enl"/>
+<text x="644.0" y="275.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="661" y="255" width="30" height="30" rx="3" class="c-enl"/>
+<text x="676.0" y="275.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="693" y="255" width="30" height="30" rx="3" class="c-enl"/>
+<text x="708.0" y="275.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="725" y="255" width="30" height="30" rx="3" class="c-enl"/>
+<text x="740.0" y="275.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<text x="492" y="307.0" class="t t-b t-mono" text-anchor="end">B</text>
+<rect x="501" y="287" width="30" height="30" rx="3" class="caja"/>
+<text x="516.0" y="307.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="533" y="287" width="30" height="30" rx="3" class="caja"/>
+<text x="548.0" y="307.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="565" y="287" width="30" height="30" rx="3" class="caja"/>
+<text x="580.0" y="307.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="597" y="287" width="30" height="30" rx="3" class="caja"/>
+<text x="612.0" y="307.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="629" y="287" width="30" height="30" rx="3" class="c-enl"/>
+<text x="644.0" y="307.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="661" y="287" width="30" height="30" rx="3" class="c-enl"/>
+<text x="676.0" y="307.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="693" y="287" width="30" height="30" rx="3" class="c-enl"/>
+<text x="708.0" y="307.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="725" y="287" width="30" height="30" rx="3" class="c-enl"/>
+<text x="740.0" y="307.0" class="t t-s t-mono k-enl" text-anchor="middle">1</text>
+<rect x="500" y="62" width="128" height="128" rx="4" class="ln s-tra" style="fill:none;stroke-width:2.5"/>
+<rect x="628" y="190" width="128" height="128" rx="4" class="ln s-enl" style="fill:none;stroke-width:2.5"/>
+<text x="500" y="345" class="t t-s k-tra t-b">grado 4: Centro, Mirador, La Vega, San Rafael</text>
+<text x="500" y="363" class="t t-s k-enl t-b">grado 3: Puerto, El Prado, Los Cedros, Bellavista</text>
+<text x="60" y="345" class="t t-s t-m">Misma relación, «mismo número de avenidas»;</text>
+<text x="60" y="363" class="t t-s t-m">solo cambia el orden de filas y columnas.</text>
+</svg></div><figcaption><b>Una partición es una matriz en bloques.</b> A la izquierda, la matriz de <span class="math">8\times8</span> de la relación «mismo número de avenidas» con los barrios en el orden C, P, M, V, D, R, E, B: los unos aparecen salpicados. A la derecha, la misma matriz con los barrios reordenados por clase, C, M, V, R (grado 4) y P, D, E, B (grado 3): los unos forman dos cuadrados llenos sobre la diagonal. Toda equivalencia, bien ordenada, se ve así.</figcaption></figure><div class="prose"><p>Algunos ejemplos que vuelven en otros capítulos:</p><ul><li><b>Mismo grado.</b> Sobre los barrios, «tienen el mismo número de avenidas» tiene dos clases: <span class="math">\{C,M,V,R\}</span>, con 4 avenidas cada uno, y <span class="math">\{P,D,E,B\}</span>, con 3.</li><li><b>Misma primera letra.</b> Sobre las <span class="math">17.576.000</span> placas de tres letras y tres dígitos, «empiezan con la misma letra» tiene 26 clases, cada una con <span class="math">26^2\cdot10^3=676.000</span> placas.</li><li><b>Mismo resto.</b> Sobre los enteros, <span class="math">a\equiv b \pmod n</span> si <span class="math">n</span> divide a <span class="math">a-b</span>. Tiene <span class="math">n</span> clases, los restos <span class="math">0,1,\dots,n-1</span>, y es la base de la aritmética modular del capítulo 13.</li><li><b>Núcleo de una función.</b> Si <span class="math">f:A\to B</span> es una función, «<span class="math">f(a)=f(b)</span>» es una equivalencia, llamada <b>núcleo</b> (<i>kernel</i>) de <span class="math">f</span>. Toda equivalencia es de este tipo: basta tomar <span class="math">f(a)=[a]</span>. Las tres anteriores son los núcleos de «barrio de», «grado de», «primera letra de» y «resto al dividir por <span class="math">n</span>».</li></ul><p>No toda relación que parece «estar cerca» es de equivalencia. «Estar a menos de 1 km» es reflexiva y simétrica, pero no transitiva: una cadena de casas separadas por 900 metros recorre la ciudad entera. Esas relaciones, reflexivas y simétricas pero no transitivas, se llaman de <b>tolerancia</b> y son la razón por la que agrupar datos parecidos (<i>clustering</i>) es difícil.</p><p>¿Cuántas equivalencias hay sobre un conjunto de <span class="math">n</span> elementos? Por el <a class="ref" href="#rel-equiv-particion">Teorema 6.8</a>, tantas como particiones: el <b>número de Bell</b> <span class="math">B_n</span>. Los primeros son <span class="math">1,1,2,5,15,52,203,877,4.140</span>. Hay <span class="math">B_8=4.140</span> formas de agrupar los ocho barrios en distritos, y si se fija el número <span class="math">k</span> de distritos, la cuenta es el número de Stirling de segunda especie del capítulo 3. En el capítulo 5 apareció su función generadora exponencial, <span class="math">e^{e^x-1}</span>.</p><p>En los programas, una partición que crece se guarda con una estructura de datos llamada <b>unión y búsqueda</b> (<i>union-find</i> o <i>disjoint-set</i>): cada clase es un árbol cuya raíz es su representante, «buscar» sube hasta la raíz y «unir» cuelga una raíz de otra. Con dos mejoras clásicas, cada operación cuesta en la práctica un tiempo casi constante. Es la estructura que usa el algoritmo de Kruskal para el árbol generador mínimo; su análisis está en <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos</a>.</p></div><div class="lab" id="06-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La equivalencia que generan las avenidas cortas</h3></div><p class="hint">Mueve el largo máximo de las avenidas que se pueden usar. Las avenidas permitidas se dibujan gruesas; la relación «se puede ir de <span class="math">x</span> a <span class="math">y</span> por avenidas permitidas» es la equivalencia generada, y sus clases se pintan de colores en el mapa. Abajo, la matriz con los barrios ordenados por clase muestra los bloques. También puedes tocar una avenida para quitarla o ponerla a mano.</p><style>
+[id="06-lab-3"] svg{width:100%;height:auto;display:block}
+[id="06-lab-3"] .c6l3-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:10px 0 6px}
+[id="06-lab-3"] .c6l3-av{cursor:pointer}
+[id="06-lab-3"] .c6l3-av:focus{outline:none}
+[id="06-lab-3"] .c6l3-av:focus path.hit{stroke:var(--accent);stroke-opacity:.35}
+[id="06-lab-3"] table.c6l3-m{width:auto;border-collapse:collapse;font:600 .82rem var(--f-mono);margin:0 auto}
+[id="06-lab-3"] table.c6l3-m th{padding:2px 4px;font:700 .78rem var(--f-mono)}
+[id="06-lab-3"] table.c6l3-m td{width:26px;height:26px;text-align:center;border:1px solid var(--line);color:var(--muted)}
+[id="06-lab-3"] .c6l3-cl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+[id="06-lab-3"] .c6l3-cl span{border-radius:8px;padding:3px 8px;font:600 .82rem var(--f-display);border:1.5px solid}
+</style>
+<div class="ctls"><div class="ctl"><label for="c6l3-u">Largo máximo de las avenidas permitidas (km)</label><input type="range" id="c6l3-u" min="0" max="7" step="1" value="3"><output id="c6l3-uv">3</output></div></div>
+<p class="hint" style="margin:4px 0 0">Toca una avenida para forzarla (permitida o prohibida) sin importar su largo. Mover el deslizador borra esos cambios.</p>
+<svg id="c6l3-map" viewBox="0 0 640 440" role="img" aria-label="Mapa de los ocho barrios con las avenidas permitidas y las clases de equivalencia coloreadas"></svg>
+<span class="c6l3-rot">Las clases (bloques de la partición)</span>
+<div class="c6l3-cl" id="c6l3-cl" aria-live="polite"></div>
+<span class="c6l3-rot">Matriz de la equivalencia, con los barrios ordenados por clase</span>
+<div style="overflow-x:auto"><table class="c6l3-m" id="c6l3-m"></table></div>
+<div class="readout texto" id="c6l3-out" aria-live="polite"></div></div></section>
+<section><h2>Clausuras reflexiva, simétrica y transitiva</h2><div class="prose"><p><span class="math">\mathsf{Av}</span> no es transitiva: hay avenida de Centro a Puerto y de Puerto a Bellavista, pero no de Centro a Bellavista. Si lo que interesa es «se puede ir de <span class="math">x</span> a <span class="math">y</span>», hay que agregar los pares que faltan, y ninguno más. Esa es la idea de clausura.</p></div><div class="enunciado enunciado-definicion" id="rel-def-clausura"><p class="enunciado-t"><b>Definición 6.9</b> <span class="nombre">(clausura)</span></p><p>Sea <span class="math">\mathsf P</span> una propiedad de relaciones (reflexiva, simétrica o transitiva). La <b>clausura</b> (<i>closure</i>) de <span class="math">R</span> respecto de <span class="math">\mathsf P</span> es la menor relación que contiene a <span class="math">R</span> y tiene la propiedad <span class="math">\mathsf P</span>: si <span class="math">S\supseteq R</span> tiene <span class="math">\mathsf P</span>, entonces <span class="math">S</span> contiene a la clausura.</p></div><div class="prose"><p>Que exista «la menor» no es obvio. Para estas tres propiedades se debe a que se conservan al intersecar: la intersección de todas las relaciones transitivas que contienen a <span class="math">R</span> es transitiva (si <span class="math">(a,b)</span> y <span class="math">(b,c)</span> están en todas, <span class="math">(a,c)</span> también) y está contenida en cada una. Lo mismo pasa con reflexiva y simétrica. Además, cada clausura tiene una fórmula.</p></div><div class="enunciado enunciado-teorema" id="rel-formulas-clausura"><p class="enunciado-t"><b>Teorema 6.10</b> <span class="nombre">(fórmulas de las clausuras)</span></p><p>Sea <span class="math">R</span> una relación sobre <span class="math">A</span> y <span class="math">\Delta=\{(a,a):a\in A\}</span>. Las clausuras reflexiva <span class="math">r(R)</span>, simétrica <span class="math">s(R)</span> y transitiva <span class="math">t(R)</span> son</p><div class="math-display">r(R)=R\cup\Delta,\qquad s(R)=R\cup R^{-1},\qquad t(R)=\bigcup_{k\ge1}R^k,</div><p>donde <span class="math">R^1=R</span> y <span class="math">R^{k+1}=R^k\circ R</span> (la composición se define en la sección siguiente): <span class="math">a\,R^k\,b</span> significa que hay un camino de <span class="math">k</span> flechas de <span class="math">a</span> a <span class="math">b</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rel-formulas-clausura">Teorema 6.10</a></summary><p>Para <span class="math">r</span>: <span class="math">R\cup\Delta</span> contiene a <span class="math">R</span> y es reflexiva, y toda relación reflexiva que contiene a <span class="math">R</span> contiene a <span class="math">\Delta</span> y a <span class="math">R</span>. Para <span class="math">s</span> es igual: <span class="math">R\cup R^{-1}</span> es simétrica, y una relación simétrica que contiene a <span class="math">R</span> contiene también los pares invertidos.</p><p>Para <span class="math">t</span>, sea <span class="math">T=\bigcup_kR^k</span>. Contiene a <span class="math">R=R^1</span>. Es transitiva: si <span class="math">a\,T\,b</span> y <span class="math">b\,T\,c</span>, hay un camino de <span class="math">j</span> flechas de <span class="math">a</span> a <span class="math">b</span> y otro de <span class="math">k</span> flechas de <span class="math">b</span> a <span class="math">c</span>; juntos forman uno de <span class="math">j+k</span> flechas de <span class="math">a</span> a <span class="math">c</span>, así que <span class="math">a\,R^{j+k}\,c</span> y <span class="math">a\,T\,c</span>. Por último, si <span class="math">S\supseteq R</span> es transitiva, por inducción sobre <span class="math">k</span> contiene a cada <span class="math">R^k</span>: el caso <span class="math">k=1</span> es la hipótesis, y si <span class="math">a\,R^k\,b</span> y <span class="math">b\,R\,c</span>, entonces <span class="math">a\,S\,b</span> (hipótesis inductiva) y <span class="math">b\,S\,c</span>, y por transitividad <span class="math">a\,S\,c</span>. Así <span class="math">T\subseteq S</span>. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="rel-n-pasos"><p class="enunciado-t"><b>Corolario 6.11</b> <span class="nombre">(basta con n pasos)</span></p><p>Si <span class="math">A</span> tiene <span class="math">n</span> elementos, <span class="math">t(R)=R\cup R^2\cup\cdots\cup R^n</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rel-n-pasos">Corolario 6.11</a></summary><p>Sea <span class="math">a=x_0\,R\,x_1\,R\cdots R\,x_k=b</span> un camino de largo mínimo entre los que van de <span class="math">a</span> a <span class="math">b</span>, y supongamos <span class="math">k&gt;n</span>. Las posiciones <span class="math">0,1,\dots,k-1</span> son <span class="math">k\ge n+1</span> y solo hay <span class="math">n</span> elementos, así que por el principio del palomar (capítulo 3) hay <span class="math">i&lt;j\le k-1</span> con <span class="math">x_i=x_j</span>. Quitando el tramo entre <span class="math">x_i</span> y <span class="math">x_j</span> queda un camino de <span class="math">a</span> a <span class="math">b</span> con <span class="math">k-(j-i)\ge1</span> flechas, más corto, contra la minimalidad. Así todo par de <span class="math">t(R)</span> se alcanza con a lo más <span class="math">n</span> flechas. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En la Línea 1, la relación «<span class="math">y</span> es la estación siguiente a <span class="math">x</span>» tiene cuatro pares: <span class="math">(P,C),(C,M),(M,R),(R,B)</span>. Su clausura transitiva es «va antes que», con 10. Su clausura simétrica es «son estaciones vecinas». Y la clausura transitiva de la simétrica, con la reflexiva, es la relación total: todas las estaciones están en la misma línea.</p><p>Para obtener la <b>equivalencia generada</b> por <span class="math">R</span>, la menor equivalencia que contiene a <span class="math">R</span>, hay que aplicar las tres clausuras, y el orden importa: la respuesta correcta es <span class="math">t(s(r(R)))</span>. Al revés puede fallar. Con <span class="math">R=\{(1,2),(3,2)\}</span>, la clausura transitiva no agrega nada (no hay caminos de dos flechas), y la simétrica de eso es <span class="math">\{(1,2),(2,1),(3,2),(2,3)\}</span>, que no es transitiva: <span class="math">1\to2\to3</span> sin <span class="math">1\to3</span>. En cambio, si primero se simetriza, la clausura transitiva sí agrega <span class="math">(1,3)</span>. La clausura simétrica no estropea la reflexividad y la transitiva no estropea ni la reflexividad ni la simetría, pero la simétrica sí puede estropear la transitividad.</p></div><div class="lab" id="06-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Clausuras en orden</h3></div><p class="hint">Elige una relación inicial y aplica las clausuras con los botones r, s y t, en el orden que quieras. La matriz marca en color los pares que agregó cada paso y el historial muestra la secuencia. Prueba con el ejemplo <span class="math">\{(1,2),(3,2)\}</span>: compara t después de s con s después de t, y mira cuál de los dos órdenes termina en una equivalencia.</p><style>
+[id="06-lab-4"] .c6l4-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:640px){[id="06-lab-4"] .c6l4-dos{grid-template-columns:minmax(0,1fr)}}
+[id="06-lab-4"] .c6l4-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:6px 0}
+[id="06-lab-4"] table.c6l4-m{width:auto;border-collapse:collapse;font:600 .9rem var(--f-mono);margin:0 auto}
+[id="06-lab-4"] table.c6l4-m th{padding:3px 6px;color:var(--muted);font:700 .8rem var(--f-mono)}
+[id="06-lab-4"] table.c6l4-m td{width:34px;height:34px;text-align:center;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+[id="06-lab-4"] table.c6l4-m td.o{color:var(--c-red);background:var(--c-red-s)}
+[id="06-lab-4"] table.c6l4-m td.a{color:var(--warm);background:var(--warm-soft)}
+[id="06-lab-4"] table.c6l4-m td.u{color:var(--card);background:var(--accent);font-weight:800}
+[id="06-lab-4"] .c6l4-hist{font:700 1rem var(--f-mono);padding:6px 0;overflow-x:auto;white-space:nowrap}
+[id="06-lab-4"] ul.c6l4-p{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:.9rem}
+[id="06-lab-4"] ul.c6l4-p li{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--card)}
+[id="06-lab-4"] ul.c6l4-p b.si{color:var(--good)} [id="06-lab-4"] ul.c6l4-p b.no{color:var(--warm)}
+</style>
+<div class="opciones"><label>Relación inicial<select id="c6l4-ej">
+  <option value="v">{(1,2), (3,2)}</option>
+  <option value="c">Un ciclo 1→2→3→1 y el 4 suelto</option>
+  <option value="l">Una línea 1→2→3→4</option>
+  <option value="x">Vacía (arma la tuya tocando la matriz)</option>
+</select></label></div>
+<div class="btns" role="group" aria-label="Clausuras"><button type="button" class="primary" data-c="r">r: reflexiva</button><button type="button" class="primary" data-c="s">s: simétrica</button><button type="button" class="primary" data-c="t">t: transitiva</button><button type="button" id="c6l4-des">Deshacer</button><button type="button" id="c6l4-rei">Volver a la inicial</button></div>
+<div class="c6l4-hist" id="c6l4-hist" aria-live="polite"></div>
+<div class="c6l4-dos">
+  <div><span class="c6l4-rot">Matriz (toca para cambiar la relación inicial)</span><table class="c6l4-m" id="c6l4-m"></table></div>
+  <div><span class="c6l4-rot">¿Qué cumple ahora?</span><ul class="c6l4-p" id="c6l4-p"></ul></div>
+</div>
+<div class="readout texto" id="c6l4-out" aria-live="polite"></div></div></section>
+<section><h2>Composición de relaciones y la clausura transitiva de Warshall</h2><div class="enunciado enunciado-definicion" id="rel-def-composicion"><p class="enunciado-t"><b>Definición 6.12</b> <span class="nombre">(composición)</span></p><p>Si <span class="math">R\subseteq A\times B</span> y <span class="math">S\subseteq B\times C</span>, su <b>composición</b> (<i>composition</i>) es</p><div class="math-display">S\circ R=\{(a,c)\in A\times C:\ \text{existe } b\in B \text{ con } a\,R\,b \text{ y } b\,S\,c\}.</div></div><div class="prose"><p>Se escribe <span class="math">S\circ R</span>, con <span class="math">R</span> a la derecha, como la composición de funciones: primero se da un paso por <span class="math">R</span> y después uno por <span class="math">S</span>. Si <span class="math">R</span> es «hay avenida» y <span class="math">S</span> también, <span class="math">S\circ R=\mathsf{Av}^2</span> es «se llega con exactamente dos avenidas»; desde Puerto se llega así a siete barrios, incluido el propio Puerto (ida y vuelta).</p><p>En matrices, la composición es un producto en el que la suma se cambia por «o» y el producto por «y». El <b>producto booleano</b> (<i>Boolean product</i>) es</p><div class="math-display">(M_R\odot M_S)_{ac}=\bigvee_{b}\big((M_R)_{ab}\wedge(M_S)_{bc}\big),</div><p>y vale <span class="math">M_{S\circ R}=M_R\odot M_S</span>: hay un 1 en <span class="math">(a,c)</span> si y solo si algún <span class="math">b</span> hace de puente. Por inducción, <span class="math">M_{R^k}</span> es la potencia booleana <span class="math">k</span>-ésima de <span class="math">M_R</span>, y por el <a class="ref" href="#rel-n-pasos">Corolario 6.11</a> la clausura transitiva es <span class="math">M_R\vee M_R^{\odot2}\vee\cdots\vee M_R^{\odot n}</span>. Calcularla así cuesta <span class="math">n</span> productos de <span class="math">n^3</span> operaciones, unas <span class="math">n^4</span> en total. Stephen Warshall publicó en 1962 un algoritmo que lo hace en <span class="math">n^3</span>, y Bernard Roy había llegado a lo mismo en 1959.</p><p>La idea de Warshall es no ordenar los caminos por su largo sino por <b>qué puntos se permite pisar en el medio</b>. Numeremos los elementos <span class="math">1,\dots,n</span>.</p></div><div class="enunciado enunciado-definicion" id="rel-def-warshall"><p class="enunciado-t"><b>Definición 6.13</b> <span class="nombre">(algoritmo de Warshall)</span></p><p>Sea <span class="math">W_0=M_R</span>. Para <span class="math">k=1,\dots,n</span>:</p><div class="math-display">W_k[i][j]=W_{k-1}[i][j]\ \vee\ \big(W_{k-1}[i][k]\wedge W_{k-1}[k][j]\big).</div><p>El resultado es <span class="math">W_n</span>.</p></div><figure class="fig fig-flujo" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:700px" role="img" aria-label="A la izquierda, el diagrama de flujo del algoritmo de Warshall: tres ciclos anidados, k por fuera e i y j por dentro, con la pregunta de si i llega a k y k llega a j; si sí, se escribe un 1 en la casilla i, j. A la derecha, el invariante: después de la etapa k, un 1 en i, j dice que hay un camino de i a j con intermedios entre 1 y k, y la etapa k agrega los caminos que pasan por k">
+<defs><marker id="c6d5-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="40" y="50" width="230" height="36" rx="8" class="caja"/>
+<text x="155.0" y="73.0" class="t t-mono" text-anchor="middle" style="font-size:12px">W ← matriz de R</text>
+<rect x="40" y="110" width="230" height="36" rx="8" class="c-tra"/>
+<text x="155.0" y="133.0" class="t t-mono" text-anchor="middle" style="font-size:12px">para k = 1, …, n</text>
+<rect x="40" y="170" width="230" height="36" rx="8" class="c-red"/>
+<text x="155.0" y="193.0" class="t t-mono" text-anchor="middle" style="font-size:12px">para cada fila i y columna j</text>
+<rect x="40" y="236" width="230" height="50" rx="18" class="c-fis"/>
+<text x="155.0" y="266.0" class="t t-mono" text-anchor="middle" style="font-size:12px">¿W[i][k] = 1 y W[k][j] = 1?</text>
+<rect x="40" y="316" width="230" height="36" rx="8" class="c-enl"/>
+<text x="155.0" y="339.0" class="t t-mono" text-anchor="middle" style="font-size:12px">W[i][j] ← 1</text>
+<rect x="40" y="380" width="230" height="36" rx="8" class="caja"/>
+<text x="155.0" y="403.0" class="t t-mono" text-anchor="middle" style="font-size:12px">devolver W = t(R)</text>
+<path d="M155 86V108" class="ln" marker-end="url(#c6d5-f)"/>
+<path d="M155 146V168" class="ln" marker-end="url(#c6d5-f)"/>
+<path d="M155 206V234" class="ln" marker-end="url(#c6d5-f)"/>
+<path d="M155 286V314" class="ln" marker-end="url(#c6d5-f)"/>
+<text x="162" y="306" class="t t-s k-enl t-b">sí</text>
+<path d="M270 261H300V188H272" class="ln" marker-end="url(#c6d5-f)"/><text x="306" y="232" class="t t-s t-m">no: siguiente (i, j)</text>
+<path d="M270 334H330V128H272" class="ln" marker-end="url(#c6d5-f)"/><text x="336" y="160" class="t t-s t-m">al terminar i, j:</text><text x="336" y="176" class="t t-s t-m">siguiente k</text>
+<path d="M40 128H20V398H38" class="ln" marker-end="url(#c6d5-f)"/><text x="24" y="420" class="t t-s t-m">al terminar k</text>
+<text x="40" y="30" class="t t-xs t-b t-m">EL ALGORITMO: n³ PREGUNTAS</text>
+<text x="480" y="30" class="t t-xs t-b t-m">EL INVARIANTE DESPUÉS DE LA ETAPA k</text>
+<rect x="480" y="50" width="400" height="120" rx="10" class="c-tra" style="opacity:.6"/>
+<text x="494" y="72" class="t t-s k-tra t-b">intermedios permitidos: 1, 2, …, k</text>
+<path d="M510 130L590 95" class="ln s-red" style="stroke-width:2"/>
+<path d="M590 95L680 140" class="ln s-red" style="stroke-width:2"/>
+<path d="M680 140L770 100" class="ln s-red" style="stroke-width:2"/>
+<path d="M770 100L850 130" class="ln s-red" style="stroke-width:2"/>
+<circle cx="510" cy="130" r="14" class="caja" style="stroke:var(--ink)"/><text x="510" y="135" class="t t-b" text-anchor="middle">i</text>
+<circle cx="590" cy="95" r="14" class="c-tra" style="stroke:var(--ink)"/><text x="590" y="100" class="t t-b" text-anchor="middle">2</text>
+<circle cx="680" cy="140" r="14" class="c-tra" style="stroke:var(--ink)"/><text x="680" y="145" class="t t-b" text-anchor="middle">k</text>
+<circle cx="770" cy="100" r="14" class="c-tra" style="stroke:var(--ink)"/><text x="770" y="105" class="t t-b" text-anchor="middle">1</text>
+<circle cx="850" cy="130" r="14" class="caja" style="stroke:var(--ink)"/><text x="850" y="135" class="t t-b" text-anchor="middle">j</text>
+<text x="480" y="200" class="t t-s">W[i][j] = 1 si y solo si hay un camino de i a j</text>
+<text x="480" y="218" class="t t-s">cuyos puntos intermedios están todos entre 1 y k.</text>
+<rect x="480" y="250" width="400" height="120" rx="10" class="caja"/>
+<text x="494" y="272" class="t t-s t-b">la etapa k agrega los caminos que pasan por k</text>
+<path d="M534 327L666 303" class="ln s-red" style="stroke-width:2"/><path d="M694 303L826 327" class="ln s-red" style="stroke-width:2"/>
+<path d="M534 336Q680 372 826 336" class="ln ln-d s-apl" style="stroke-width:2" marker-end="url(#c6d5-f)"/>
+<circle cx="520" cy="330" r="14" class="caja" style="stroke:var(--ink)"/><text x="520" y="335" class="t t-b" text-anchor="middle">i</text>
+<circle cx="680" cy="300" r="14" class="c-tra" style="stroke:var(--ink)"/><text x="680" y="305" class="t t-b" text-anchor="middle">k</text>
+<circle cx="840" cy="330" r="14" class="caja" style="stroke:var(--ink)"/><text x="840" y="335" class="t t-b" text-anchor="middle">j</text>
+<text x="600" y="296" class="t t-s t-m" text-anchor="middle">W[i][k]</text><text x="760" y="296" class="t t-s t-m" text-anchor="middle">W[k][j]</text>
+<text x="680" y="392" class="t t-s k-apl t-b" text-anchor="middle">nuevo: W[i][j] ← 1</text>
+</svg></div><figcaption><b>El algoritmo de Warshall.</b> A la izquierda, el diagrama de flujo: tres ciclos anidados, <span class="math">k</span> por fuera y <span class="math">i</span>, <span class="math">j</span> por dentro, y una sola pregunta: «¿<span class="math">i</span> llega a <span class="math">k</span> y <span class="math">k</span> llega a <span class="math">j</span>?». Si la respuesta es sí, se escribe un 1 en <span class="math">(i,j)</span>. A la derecha, el invariante dibujado: después de la etapa <span class="math">k</span>, un 1 en <span class="math">(i,j)</span> dice que hay un camino de <span class="math">i</span> a <span class="math">j</span> cuyos puntos intermedios están todos entre los <span class="math">k</span> primeros (la franja sombreada). La etapa <span class="math">k</span> solo agrega los caminos que pasan por <span class="math">k</span>.</figcaption></figure><div class="enunciado enunciado-teorema" id="rel-warshall"><p class="enunciado-t"><b>Teorema 6.14</b> <span class="nombre">(corrección de Warshall)</span></p><p>Para cada <span class="math">k</span>, <span class="math">W_k[i][j]=1</span> si y solo si hay un camino de <span class="math">i</span> a <span class="math">j</span>, de al menos una flecha, cuyos puntos intermedios (todos salvo el primero y el último) están en <span class="math">\{1,\dots,k\}</span>. En particular, <span class="math">W_n=M_{t(R)}</span>, y el algoritmo hace <span class="math">n^3</span> pasos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#rel-warshall">Teorema 6.14</a></summary><p>Por inducción sobre <span class="math">k</span>. Con <span class="math">k=0</span>, un camino sin puntos intermedios es una sola flecha, así que la afirmación dice <span class="math">W_0=M_R</span>, que es la definición.</p><p>Supongamos que vale para <span class="math">k-1</span>. Si <span class="math">W_k[i][j]=1</span>, o bien <span class="math">W_{k-1}[i][j]=1</span> y por hipótesis hay un camino con intermedios en <span class="math">\{1,\dots,k-1\}</span>, o bien hay un camino de <span class="math">i</span> a <span class="math">k</span> y uno de <span class="math">k</span> a <span class="math">j</span>, ambos con intermedios en <span class="math">\{1,\dots,k-1\}</span>; pegados forman un camino de <span class="math">i</span> a <span class="math">j</span> cuyos intermedios están en <span class="math">\{1,\dots,k\}</span>.</p><p>Recíprocamente, sea <span class="math">\gamma</span> un camino de <span class="math">i</span> a <span class="math">j</span> con intermedios en <span class="math">\{1,\dots,k\}</span>, y supongamos que es de largo mínimo. Si <span class="math">k</span> no es intermedio de <span class="math">\gamma</span>, la hipótesis da <span class="math">W_{k-1}[i][j]=1</span>. Si lo es, aparece una sola vez como intermedio (si apareciera dos, quitando el tramo entre las dos apariciones quedaría un camino más corto). Entonces <span class="math">\gamma</span> se parte en un tramo de <span class="math">i</span> a <span class="math">k</span> y otro de <span class="math">k</span> a <span class="math">j</span>, con intermedios en <span class="math">\{1,\dots,k-1\}</span>, y la hipótesis da <span class="math">W_{k-1}[i][k]=W_{k-1}[k][j]=1</span>. En los dos casos <span class="math">W_k[i][j]=1</span>.</p><p>Con <span class="math">k=n</span> todos los puntos están permitidos, así que <span class="math">W_n[i][j]=1</span> si y solo si hay algún camino de <span class="math">i</span> a <span class="math">j</span>, que por el <a class="ref" href="#rel-formulas-clausura">Teorema 6.10</a> es <span class="math">i\,t(R)\,j</span>. Cada etapa revisa <span class="math">n^2</span> casillas y hay <span class="math">n</span> etapas. <span class="math">\square</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="rel-ej-warshall"><p class="enunciado-t"><b>Ejemplo 6.15</b> <span class="nombre">(una noche de obras)</span></p><p>Supongamos que una noche, por obras, cinco avenidas quedan habilitadas en un solo sentido: <span class="math">P\to C</span>, <span class="math">C\to M</span>, <span class="math">M\to P</span>, <span class="math">M\to R</span> y <span class="math">R\to B</span>. ¿Desde dónde se puede llegar adónde? Con los barrios en el orden <span class="math">P,C,M,R,B</span>:</p><ul><li>Etapa <span class="math">P</span>: el único camino nuevo que pasa por Puerto es <span class="math">M\to P\to C</span>; se agrega <span class="math">(M,C)</span>.</li><li>Etapa <span class="math">C</span>: pasando por Centro se agregan <span class="math">(P,M)</span> y <span class="math">(M,M)</span>, la vuelta <span class="math">M\to P\to C\to M</span>.</li><li>Etapa <span class="math">M</span>: se agregan <span class="math">(P,P)</span>, <span class="math">(P,R)</span>, <span class="math">(C,P)</span>, <span class="math">(C,C)</span> y <span class="math">(C,R)</span>.</li><li>Etapa <span class="math">R</span>: se agregan <span class="math">(P,B)</span>, <span class="math">(C,B)</span> y <span class="math">(M,B)</span>.</li><li>Etapa <span class="math">B</span>: Bellavista no tiene salidas, no agrega nada.</li></ul><p>Quedan 16 pares: Puerto, Centro y Mirador llegan a todos los barrios, incluido el propio; San Rafael solo llega a Bellavista; y desde Bellavista no se sale.</p></div><div class="prose"><p>Robert Floyd publicó ese mismo año, en 1962, la variante que guarda distancias en lugar de ceros y unos, y calcula los caminos más cortos entre todos los pares; ese algoritmo, como el resto de los caminos mínimos, está en <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos</a>. En la práctica las filas de <span class="math">W</span> se guardan como cadenas de bits, y una etapa hace «o» de filas enteras de un golpe: el costo baja a <span class="math">n^3/w</span> operaciones, con <span class="math">w=64</span> bits por palabra de máquina.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Clausura transitiva paso a paso</h3></div><p class="hint">Elige una relación y avanza las etapas de Warshall. En cada etapa <span class="math">k</span> se resaltan la fila y la columna de <span class="math">k</span>: un 1 nuevo aparece en <span class="math">(i,j)</span> cuando hay un 1 en <span class="math">(i,k)</span> y otro en <span class="math">(k,j)</span>. En el dígrafo, las flechas nuevas aparecen punteadas. Al final, la matriz es la de alcanzabilidad.</p><style>
+[id="06-lab-2"] .c6l2-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:640px){[id="06-lab-2"] .c6l2-dos{grid-template-columns:minmax(0,1fr)}}
+[id="06-lab-2"] .c6l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:6px 0}
+[id="06-lab-2"] table.c6l2-m{width:auto;border-collapse:collapse;font:600 .9rem var(--f-mono);margin:0 auto}
+[id="06-lab-2"] table.c6l2-m th{padding:3px 5px;color:var(--muted);font:700 .8rem var(--f-mono)}
+[id="06-lab-2"] table.c6l2-m th.k{color:var(--c-tra)}
+[id="06-lab-2"] table.c6l2-m td{width:32px;height:32px;text-align:center;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+[id="06-lab-2"] table.c6l2-m td.uno{color:var(--c-red);background:var(--c-red-s)}
+[id="06-lab-2"] table.c6l2-m td.kk{box-shadow:0 0 0 2px var(--c-tra) inset}
+[id="06-lab-2"] table.c6l2-m td.antes{color:var(--warm);background:var(--warm-soft)}
+[id="06-lab-2"] table.c6l2-m td.nuevo{color:var(--card);background:var(--accent);font-weight:800}
+[id="06-lab-2"] table.c6l2-m td.ed{cursor:pointer}
+[id="06-lab-2"] svg{width:100%;height:auto;display:block}
+[id="06-lab-2"] .c6l2-ley{font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+[id="06-lab-2"] .c6l2-ley i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+</style>
+<div class="opciones"><label>Relación<select id="c6l2-ej">
+  <option value="obras">Una noche de obras (sentidos únicos)</option>
+  <option value="linea">Estación siguiente en la Línea 1</option>
+  <option value="ej">Ejercicio: 1→2, 2→3, 3→4, 4→2</option>
+  <option value="av">Avenidas de la ciudad (8 barrios)</option>
+</select></label></div>
+<div class="btns"><button type="button" class="primary" id="c6l2-paso">Siguiente etapa</button><button type="button" id="c6l2-todo">Todas las etapas</button><button type="button" id="c6l2-rei">Reiniciar</button></div>
+<div class="c6l2-dos" style="margin-top:8px">
+  <div><span class="c6l2-rot" id="c6l2-tit">Matriz W₀</span><div style="overflow-x:auto"><table class="c6l2-m" id="c6l2-m"></table></div>
+    <div class="c6l2-ley"><span><i style="background:var(--c-red-s);border:1px solid var(--c-red)"></i>original</span><span><i style="background:var(--warm-soft);border:1px solid var(--warm)"></i>agregado antes</span><span><i style="background:var(--accent)"></i>nuevo en esta etapa</span><span><i style="box-shadow:0 0 0 2px var(--c-tra) inset"></i>fila y columna k</span></div></div>
+  <div><span class="c6l2-rot">Dígrafo (punteadas: flechas agregadas)</span><svg id="c6l2-g" viewBox="0 0 320 300" role="img" aria-label="Dígrafo con las flechas originales y las agregadas"></svg></div>
+</div>
+<div class="readout texto" id="c6l2-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Relaciones como conjuntos de pares en Python</h3></div><p>Vas a escribir las relaciones de la ciudad como conjuntos de tuplas, revisar sus propiedades, calcular las clases de la equivalencia que generan las avenidas cortas y correr Warshall sobre la noche de obras. No necesitas instalar nada. Entra a la carpeta <code>discretas</code> y activa el entorno (si no la tienes, créala como en la primera práctica del capítulo 5).</p><ol class="steps"><li><span>Guarda este programa como <code>relaciones.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Relaciones sobre los barrios de Ciudad Ejemplo: propiedades, clases de equivalencia y Warshall.</span>
+<span class="ln"></span>
+<span class="ln">Una relación es un conjunto de pares. Sin bibliotecas. Uso: python relaciones.py</span>
+<span class="ln">"""</span>
+<span class="ln">BARRIOS = "CPMVDREB"          # Centro, Puerto, Mirador, La Vega, El Prado, San Rafael, Los Cedros, Bellavista</span>
+<span class="ln">AVENIDAS = {("C", "P"): 3, ("C", "M"): 2, ("C", "V"): 4, ("C", "D"): 5, ("P", "M"): 4, ("P", "B"): 6,</span>
+<span class="ln">            ("M", "V"): 3, ("V", "D"): 2, ("V", "R"): 4, ("D", "E"): 3, ("R", "E"): 5, ("R", "B"): 2,</span>
+<span class="ln">            ("E", "B"): 6, ("M", "R"): 7}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def simetrica(pares):</span>
+<span class="ln">    return pares | {(b, a) for (a, b) in pares}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def propiedades(R, A):</span>
+<span class="ln">    return {</span>
+<span class="ln">        "reflexiva": all((a, a) in R for a in A),</span>
+<span class="ln">        "simétrica": all((b, a) in R for (a, b) in R),</span>
+<span class="ln">        "antisimétrica": all(a == b or (b, a) not in R for (a, b) in R),</span>
+<span class="ln">        "transitiva": all((a, d) in R for (a, b) in R for (c, d) in R if b == c),</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def warshall(R, A):</span>
+<span class="ln">    """Clausura transitiva: en la etapa k se permiten caminos que pasan por los k primeros elementos."""</span>
+<span class="ln">    W = set(R)</span>
+<span class="ln">    for k in A:</span>
+<span class="ln">        W |= {(i, j) for (i, k2) in W if k2 == k for (k3, j) in W if k3 == k}</span>
+<span class="ln">    return W</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def clases(R, A):</span>
+<span class="ln">    """Clases de la equivalencia generada por R (clausura reflexiva, simétrica y transitiva)."""</span>
+<span class="ln">    E = warshall(simetrica(R) | {(a, a) for a in A}, A)</span>
+<span class="ln">    vistas, salida = set(), []</span>
+<span class="ln">    for a in A:</span>
+<span class="ln">        if a not in vistas:</span>
+<span class="ln">            clase = sorted(b for b in A if (a, b) in E)</span>
+<span class="ln">            vistas |= set(clase)</span>
+<span class="ln">            salida.append("".join(clase))</span>
+<span class="ln">    return salida</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 1. «Hay una avenida directa entre x e y»</span>
+<span class="ln">avenida = simetrica(set(AVENIDAS))</span>
+<span class="ln">print("Pares de la relación avenida:", len(avenida))</span>
+<span class="ln">print("Propiedades:", propiedades(avenida, BARRIOS))</span>
+<span class="ln"></span>
+<span class="ln"># 2. «x e y tienen el mismo número de avenidas»: una equivalencia</span>
+<span class="ln">grado = {b: sum(1 for (x, y) in avenida if x == b) for b in BARRIOS}</span>
+<span class="ln">mismo_grado = {(a, b) for a in BARRIOS for b in BARRIOS if grado[a] == grado[b]}</span>
+<span class="ln">print("Grados:", grado)</span>
+<span class="ln">print("Propiedades de mismo grado:", propiedades(mismo_grado, BARRIOS))</span>
+<span class="ln">print("Clases por grado:", clases(mismo_grado, BARRIOS))</span>
+<span class="ln"></span>
+<span class="ln"># 3. «Se puede ir de x a y por avenidas de a lo más u km»: la equivalencia generada</span>
+<span class="ln">for u in range(1, 8):</span>
+<span class="ln">    cortas = {par for par, km in AVENIDAS.items() if km &lt;= u}</span>
+<span class="ln">    print(f"Avenidas de a lo más {u} km -&gt; clases:", clases(cortas, BARRIOS))</span>
+<span class="ln"></span>
+<span class="ln"># 4. Warshall en una noche de obras con avenidas de un solo sentido</span>
+<span class="ln">ESTACIONES = "PCMRB"</span>
+<span class="ln">sentido = {("P", "C"), ("C", "M"), ("M", "P"), ("M", "R"), ("R", "B")}</span>
+<span class="ln">cierre = warshall(sentido, ESTACIONES)</span>
+<span class="ln">print("Clausura transitiva:", len(cierre), "pares")</span>
+<span class="ln">for a in ESTACIONES:</span>
+<span class="ln">    print(" ", a, "-&gt;", "".join(b for b in ESTACIONES if (a, b) in cierre) or "(ninguno)")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 67 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python relaciones.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 relaciones.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Cambia la propiedad transitiva por una versión que imprima el primer trío <span class="math">(a,b,c)</span> que la rompe en la relación avenida.</span></li></ol><p><b>Qué observar:</b> la relación avenida tiene 28 pares y solo es simétrica. «Mismo grado» cumple reflexiva, simétrica y transitiva, y sus clases son <code>CMRV</code> y <code>BDEP</code>. Con avenidas de a lo más 2 km quedan cinco clases (<code>CM</code>, <code>P</code>, <code>DV</code>, <code>BR</code>, <code>E</code>); con 3 km, dos (<code>CDEMPV</code> y <code>BR</code>); desde 4 km, una sola: toda la ciudad. En la noche de obras la clausura tiene 16 pares, como en el <a class="ref" href="#rel-ej-warshall">Ejemplo 6.15</a>. Fíjate en que <code>warshall</code> usa los barrios como los <span class="math">k</span> del algoritmo, en el orden en que aparecen.</p></div></section>
+<section><h2>Relaciones n-arias: el puente hacia las bases de datos relacionales</h2><div class="prose"><p>Una avenida tiene dos extremos y un largo. Para guardar las tres cosas juntas hace falta una relación con tres lugares.</p></div><div class="enunciado enunciado-definicion" id="rel-def-naria"><p class="enunciado-t"><b>Definición 6.16</b> <span class="nombre">(relación n-aria)</span></p><p>Una <b>relación <span class="math">n</span>-aria</b> (<i>n-ary relation</i>) sobre los conjuntos <span class="math">A_1,\dots,A_n</span> es un subconjunto de <span class="math">A_1\times\cdots\times A_n</span>. Sus elementos son <b>tuplas</b> (<i>tuples</i>) <span class="math">(a_1,\dots,a_n)</span>.</p></div><div class="prose"><p>La relación <span class="math">\mathsf{Avenida}\subseteq\mathcal B\times\mathcal B\times\mathbb N</span> tiene 14 tuplas, de <span class="math">(C,P,3)</span> a <span class="math">(M,R,7)</span>. Si se la escribe como tabla, con una fila por tupla y una columna por lugar, es exactamente una tabla de una base de datos. En 1970, Edgar F. Codd, investigador de IBM, propuso en el artículo «A Relational Model of Data for Large Shared Data Banks» organizar los datos así, como relaciones matemáticas, y consultarlos con operaciones sobre conjuntos. De ese artículo vienen las bases de datos <b>relacionales</b> (<i>relational databases</i>) y el lenguaje SQL, en las que hoy corren desde los bancos hasta los teléfonos: PostgreSQL, MySQL, SQL Server, Oracle o SQLite.</p><p>Las operaciones básicas del <b>álgebra relacional</b> (<i>relational algebra</i>) son operaciones de este capítulo:</p><ul><li><b>Selección</b> <span class="math">\sigma</span>: quedarse con las tuplas que cumplen una condición, como <span class="math">\sigma_{\text{km}\le3}(\mathsf{Avenida})</span>, las seis avenidas cortas.</li><li><b>Proyección</b> <span class="math">\pi</span>: quedarse con algunas columnas. <span class="math">\pi_{\text{origen},\text{destino}}(\mathsf{Avenida})</span> es la relación binaria de las avenidas en un sentido.</li><li><b>Unión</b> y <b>diferencia</b>, las de conjuntos. La clausura simétrica es la unión de una relación con su inversa.</li><li><b>Junta</b> (<i>join</i>) <span class="math">\bowtie</span>: combinar dos tablas por una columna común. La composición <span class="math">S\circ R</span> es una junta de <span class="math">R</span> y <span class="math">S</span> por la columna del medio, seguida de una proyección que la olvida.</li></ul></div><figure class="fig fig-esquema" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 410" style="min-width:720px" role="img" aria-label="Arriba, la tabla avenida con columnas origen, destino y km, que es una relación ternaria, y la consulta SQL de la junta. Abajo, la tabla tramo unida consigo misma por la columna del medio: las filas de la izquierda con destino Centro se emparejan con las de la derecha con origen Centro, y al proyectar quedan los pares a dos tramos de distancia desde Puerto">
+<defs><marker id="c6d6-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="30" y="42" class="t t-b t-mono">avenida</text>
+<rect x="30" y="50" width="190" height="26" rx="4" class="c-red"/>
+<text x="38" y="68" class="t t-s t-b k-red t-mono">origen</text>
+<text x="108" y="68" class="t t-s t-b k-red t-mono">destino</text>
+<text x="183" y="68" class="t t-s t-b k-red t-mono">km</text>
+<rect x="30" y="76" width="190" height="24" class="caja"/>
+<text x="38" y="92" class="t t-s t-mono">C</text>
+<text x="108" y="92" class="t t-s t-mono">P</text>
+<text x="183" y="92" class="t t-s t-mono">3</text>
+<rect x="30" y="100" width="190" height="24" class="caja"/>
+<text x="38" y="116" class="t t-s t-mono">C</text>
+<text x="108" y="116" class="t t-s t-mono">M</text>
+<text x="183" y="116" class="t t-s t-mono">2</text>
+<rect x="30" y="124" width="190" height="24" class="caja"/>
+<text x="38" y="140" class="t t-s t-mono">C</text>
+<text x="108" y="140" class="t t-s t-mono">V</text>
+<text x="183" y="140" class="t t-s t-mono">4</text>
+<rect x="30" y="148" width="190" height="24" class="caja"/>
+<text x="38" y="164" class="t t-s t-mono">P</text>
+<text x="108" y="164" class="t t-s t-mono">B</text>
+<text x="183" y="164" class="t t-s t-mono">6</text>
+<rect x="30" y="172" width="190" height="24" class="caja"/>
+<text x="38" y="188" class="t t-s t-mono">…</text>
+<text x="108" y="188" class="t t-s t-mono">…</text>
+<text x="183" y="188" class="t t-s t-mono">…</text>
+<text x="250" y="80" class="t t-s">Cada fila es una tupla de</text>
+<text x="250" y="98" class="t t-s">la relación ternaria</text>
+<text x="250" y="116" class="t t-s t-mono">Avenida ⊆ B × B × ℕ.</text>
+<text x="250" y="140" class="t t-s t-m">14 filas, una por avenida.</text>
+<text x="480" y="42" class="t t-xs t-b t-m">LA CONSULTA</text>
+<rect x="480" y="52" width="400" height="104" rx="8" class="c-tra" style="opacity:.8"/>
+<text x="494" y="76" class="t t-s t-mono">SELECT DISTINCT t1.origen, t2.destino</text>
+<text x="494" y="98" class="t t-s t-mono">FROM tramo t1 JOIN tramo t2</text>
+<text x="494" y="120" class="t t-s t-mono">  ON t1.destino = t2.origen</text>
+<text x="494" y="142" class="t t-s t-mono">WHERE t1.origen = 'P';</text>
+<text x="30" y="222" class="t t-b t-mono">tramo t1</text>
+<rect x="30" y="230" width="145" height="26" rx="4" class="c-red"/>
+<text x="38" y="248" class="t t-s t-b k-red t-mono">origen</text>
+<text x="108" y="248" class="t t-s t-b k-red t-mono">destino</text>
+<rect x="30" y="256" width="145" height="24" class="c-apl"/>
+<text x="38" y="272" class="t t-s t-mono">P</text>
+<text x="108" y="272" class="t t-s t-mono">C</text>
+<rect x="30" y="280" width="145" height="24" class="caja"/>
+<text x="38" y="296" class="t t-s t-mono">P</text>
+<text x="108" y="296" class="t t-s t-mono">M</text>
+<rect x="30" y="304" width="145" height="24" class="caja"/>
+<text x="38" y="320" class="t t-s t-mono">P</text>
+<text x="108" y="320" class="t t-s t-mono">B</text>
+<text x="330" y="222" class="t t-b t-mono">tramo t2</text>
+<rect x="330" y="230" width="145" height="26" rx="4" class="c-red"/>
+<text x="338" y="248" class="t t-s t-b k-red t-mono">origen</text>
+<text x="408" y="248" class="t t-s t-b k-red t-mono">destino</text>
+<rect x="330" y="256" width="145" height="24" class="c-apl"/>
+<text x="338" y="272" class="t t-s t-mono">C</text>
+<text x="408" y="272" class="t t-s t-mono">P</text>
+<rect x="330" y="280" width="145" height="24" class="c-apl"/>
+<text x="338" y="296" class="t t-s t-mono">C</text>
+<text x="408" y="296" class="t t-s t-mono">M</text>
+<rect x="330" y="304" width="145" height="24" class="c-apl"/>
+<text x="338" y="320" class="t t-s t-mono">C</text>
+<text x="408" y="320" class="t t-s t-mono">V</text>
+<rect x="330" y="328" width="145" height="24" class="c-apl"/>
+<text x="338" y="344" class="t t-s t-mono">C</text>
+<text x="408" y="344" class="t t-s t-mono">D</text>
+<path d="M180 268C250 268 260 268 326 268" class="ln s-apl" style="stroke-width:2" marker-end="url(#c6d6-f)"/>
+<text x="190" y="300" class="t t-s k-apl t-b">destino = origen</text>
+<text x="190" y="316" class="t t-s k-apl">(la columna del medio)</text>
+<text x="650" y="222" class="t t-b t-mono">t2 ∘ t1, desde P</text>
+<rect x="650" y="230" width="160" height="26" rx="4" class="c-red"/>
+<text x="658" y="248" class="t t-s t-b k-red t-mono">origen</text>
+<text x="728" y="248" class="t t-s t-b k-red t-mono">destino</text>
+<rect x="650" y="256" width="160" height="24" class="caja"/>
+<text x="658" y="272" class="t t-s t-mono">P</text>
+<text x="728" y="272" class="t t-s t-mono">P</text>
+<rect x="650" y="280" width="160" height="24" class="caja"/>
+<text x="658" y="296" class="t t-s t-mono">P</text>
+<text x="728" y="296" class="t t-s t-mono">M</text>
+<rect x="650" y="304" width="160" height="24" class="caja"/>
+<text x="658" y="320" class="t t-s t-mono">P</text>
+<text x="728" y="320" class="t t-s t-mono">V</text>
+<rect x="650" y="328" width="160" height="24" class="caja"/>
+<text x="658" y="344" class="t t-s t-mono">P</text>
+<text x="728" y="344" class="t t-s t-mono">D</text>
+<path d="M482 300H646" class="ln" marker-end="url(#c6d6-f)"/><text x="490" y="292" class="t t-s t-m">proyectar y olvidar C</text>
+<text x="30" y="395" class="t t-s t-m">Pasando por Centro. Con M y B en el medio salen más pares: en total, 7 destinos a dos tramos de Puerto.</text>
+</svg></div><figcaption><b>Una tabla es una relación; una junta es una composición.</b> Arriba, la tabla <code>avenida(origen, destino, km)</code> con algunas filas, y al lado la misma información como pares con un largo. Abajo, la junta de <code>tramo</code> consigo misma por la columna del medio: cada fila de la izquierda con destino Centro se empareja con cada fila de la derecha con origen Centro, y al proyectar quedan los pares a dos tramos de distancia. A la derecha, la consulta SQL que lo hace.</figcaption></figure><div class="prose"><p>Un último detalle conecta con las clausuras. El álgebra relacional de Codd no puede calcular la clausura transitiva de una tabla, porque cada consulta da un número fijo de pasos de composición. Por eso el estándar SQL:1999 agregó las consultas recursivas con <code>WITH RECURSIVE</code>, que repiten una composición hasta que no aparecen filas nuevas: es la clausura transitiva calculada por la base de datos. El diseño de esquemas, las claves, la normalización y la ejecución de consultas están en <a href="https://aaramirez.github.io/bases-de-datos/temario.html" target="_blank" rel="noopener">Bases de datos</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Las avenidas como tabla en SQLite</h3></div><p>Vas a cargar los barrios y las avenidas en una base de datos SQLite en memoria, que viene incluida con Python, y a escribir una selección con junta, una composición y una clausura transitiva con <code>WITH RECURSIVE</code>. Entra a <code>discretas</code> y activa el entorno.</p><ol class="steps"><li><span>Guarda este programa como <code>ciudad_sql.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Relaciones como tablas: las avenidas de Ciudad Ejemplo en SQLite, con una consulta recursiva.</span>
+<span class="ln"></span>
+<span class="ln">sqlite3 viene con Python: no hay que instalar nada. Uso: python ciudad_sql.py</span>
+<span class="ln">"""</span>
+<span class="ln">import sqlite3</span>
+<span class="ln"></span>
+<span class="ln">AVENIDAS = [("C", "P", 3), ("C", "M", 2), ("C", "V", 4), ("C", "D", 5), ("P", "M", 4), ("P", "B", 6),</span>
+<span class="ln">            ("M", "V", 3), ("V", "D", 2), ("V", "R", 4), ("D", "E", 3), ("R", "E", 5), ("R", "B", 2),</span>
+<span class="ln">            ("E", "B", 6), ("M", "R", 7)]</span>
+<span class="ln">BARRIOS = [("C", "Centro"), ("P", "Puerto"), ("M", "Mirador"), ("V", "La Vega"), ("D", "El Prado"),</span>
+<span class="ln">           ("R", "San Rafael"), ("E", "Los Cedros"), ("B", "Bellavista")]</span>
+<span class="ln"></span>
+<span class="ln">db = sqlite3.connect(":memory:")                      # una base de datos en memoria</span>
+<span class="ln">db.execute("CREATE TABLE barrio (codigo TEXT PRIMARY KEY, nombre TEXT)")</span>
+<span class="ln">db.execute("CREATE TABLE avenida (origen TEXT, destino TEXT, km INTEGER)")</span>
+<span class="ln">db.executemany("INSERT INTO barrio VALUES (?, ?)", BARRIOS)</span>
+<span class="ln">db.executemany("INSERT INTO avenida VALUES (?, ?, ?)", AVENIDAS)</span>
+<span class="ln">db.execute("CREATE VIEW tramo AS SELECT origen, destino, km FROM avenida "</span>
+<span class="ln">           "UNION SELECT destino, origen, km FROM avenida")          # la clausura simétrica</span>
+<span class="ln"></span>
+<span class="ln"># Selección y proyección: las avenidas cortas, con los nombres (un join con la tabla barrio)</span>
+<span class="ln">print("Avenidas de a lo más 3 km:")</span>
+<span class="ln">for fila in db.execute("""SELECT a.nombre, b.nombre, t.km FROM avenida t</span>
+<span class="ln">                          JOIN barrio a ON a.codigo = t.origen JOIN barrio b ON b.codigo = t.destino</span>
+<span class="ln">                          WHERE t.km &lt;= 3 ORDER BY t.km"""):</span>
+<span class="ln">    print("  ", fila)</span>
+<span class="ln"></span>
+<span class="ln"># Composición: barrios a dos avenidas de Puerto (tramo ∘ tramo, un join de la vista consigo misma)</span>
+<span class="ln">dos = db.execute("""SELECT DISTINCT t2.destino FROM tramo t1 JOIN tramo t2 ON t1.destino = t2.origen</span>
+<span class="ln">                    WHERE t1.origen = 'P' ORDER BY 1""").fetchall()</span>
+<span class="ln">print("A exactamente dos avenidas de Puerto:", [d for (d,) in dos])</span>
+<span class="ln"></span>
+<span class="ln"># Clausura transitiva con WITH RECURSIVE: adónde se llega desde Puerto con avenidas de a lo más 3 km</span>
+<span class="ln">alcanzables = db.execute("""</span>
+<span class="ln">    WITH RECURSIVE llega(barrio) AS (</span>
+<span class="ln">        SELECT 'P'</span>
+<span class="ln">        UNION</span>
+<span class="ln">        SELECT t.destino FROM tramo t JOIN llega l ON t.origen = l.barrio WHERE t.km &lt;= 3</span>
+<span class="ln">    )</span>
+<span class="ln">    SELECT nombre FROM barrio WHERE codigo IN (SELECT barrio FROM llega) ORDER BY nombre""").fetchall()</span>
+<span class="ln">print("Desde Puerto, por avenidas de a lo más 3 km:", [n for (n,) in alcanzables])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 41 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python ciudad_sql.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 ciudad_sql.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Cambia <code>t.km &lt;= 3</code> por <code>t.km &lt;= 2</code> en la consulta recursiva y compara con las clases de la práctica anterior.</span></li></ol><p><b>Qué observar:</b> la selección devuelve las seis avenidas de a lo más 3 km, ordenadas por largo. La composición da siete barrios (C, D, E, M, P, R, V): todos menos Bellavista, que es vecino directo de Puerto pero no está a dos tramos, y con Puerto incluido, por la ida y vuelta. La consulta recursiva devuelve la clase de Puerto en la equivalencia generada por las avenidas cortas: Centro, El Prado, La Vega, Los Cedros, Mirador y Puerto, los mismos seis de la práctica anterior. La palabra <code>UNION</code> (y no <code>UNION ALL</code>) es la que descarta las filas repetidas y hace que la recursión termine.</p></div><div class="ml"><b>En la práctica</b><p><b>Las relaciones en los sistemas de una ciudad.</b> El catastro de una ciudad real guarda cada predio con su barrio: es la relación «mismo barrio», y cuando se redibuja un límite, se cambia una partición. Los sistemas de información geográfica, como PostGIS sobre PostgreSQL o QGIS, calculan con relaciones espaciales («está dentro de», «toca a», «cruza a») que tienen exactamente las propiedades de este capítulo: «está dentro de» es reflexiva, antisimétrica y transitiva, y «toca a» es simétrica pero no transitiva. El modelo de esas relaciones está estandarizado (el modelo DE-9IM del Open Geospatial Consortium), y las consultas que responden «¿qué barrios atraviesa esta línea de metro?» son juntas espaciales entre dos tablas.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="rel-ej-1"><p class="enunciado-t"><b>Ejercicio 6.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sobre <span class="math">\{1,2,3,4\}</span>, decide qué propiedades tiene la relación <span class="math">R</span> formada por los cuatro pares de la diagonal, <span class="math">(1,1)</span> a <span class="math">(4,4)</span>, más <span class="math">(1,2)</span>, <span class="math">(2,1)</span> y <span class="math">(3,4)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Revisa la diagonal, los pares invertidos y los caminos de dos flechas.</p></details><details class="solucion"><summary>Solución</summary><p>Reflexiva (toda la diagonal). No simétrica: <span class="math">(3,4)</span> sin <span class="math">(4,3)</span>. No antisimétrica: <span class="math">(1,2)</span> y <span class="math">(2,1)</span>. Transitiva: los caminos de dos flechas son <span class="math">1\to2\to1</span>, <span class="math">2\to1\to2</span> y los que pasan por lazos, y todos tienen su atajo.</p></details><div class="ejercicio" id="rel-ej-2"><p class="enunciado-t"><b>Ejercicio 6.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuántas relaciones simétricas y reflexivas hay sobre un conjunto de <span class="math">n</span> elementos?</p></div><details class="pista"><summary>Pista</summary><p>La diagonal está obligada y cada pareja <span class="math">\{(a,b),(b,a)\}</span> entra completa o no entra.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">2^{n(n-1)/2}</span>. Para <span class="math">n=3</span> son 8.</p></details><div class="ejercicio" id="rel-ej-3"><p class="enunciado-t"><b>Ejercicio 6.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sobre las placas de Ciudad Ejemplo, sea <span class="math">x\sim y</span> si <span class="math">x</span> e <span class="math">y</span> tienen los mismos tres dígitos. Demuestra que es una equivalencia, di cuántas clases tiene y cuántas placas hay en cada una.</p></div><details class="pista"><summary>Pista</summary><p>Es el núcleo de la función «parte numérica de la placa».</p></details><details class="solucion"><summary>Solución</summary><p>Es el núcleo de <span class="math">f(\text{placa})=</span> sus tres dígitos, así que es una equivalencia. Hay <span class="math">10^3=1.000</span> clases, una por cada parte numérica, con <span class="math">26^3=17.576</span> placas cada una.</p></details><div class="ejercicio" id="rel-ej-4"><p class="enunciado-t"><b>Ejercicio 6.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">R</span> es simétrica, también lo es <span class="math">t(R)</span>. Concluye que <span class="math">t(s(r(R)))</span> es una equivalencia.</p></div><details class="pista"><summary>Pista</summary><p>Un camino de <span class="math">a</span> a <span class="math">b</span> en una relación simétrica, recorrido al revés, es un camino de <span class="math">b</span> a <span class="math">a</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">a\,t(R)\,b</span>, hay un camino <span class="math">a=x_0\,R\,x_1\,R\cdots R\,x_k=b</span>. Por simetría <span class="math">x_{i+1}\,R\,x_i</span>, y el camino al revés da <span class="math">b\,t(R)\,a</span>. Para la conclusión: <span class="math">r(R)</span> es reflexiva; <span class="math">s</span> y <span class="math">t</span> solo agregan pares, así que conservan la reflexividad; <span class="math">s(r(R))</span> es simétrica y, por lo anterior, <span class="math">t</span> la conserva; y <span class="math">t</span> da transitividad.</p></details><div class="ejercicio" id="rel-ej-5"><p class="enunciado-t"><b>Ejercicio 6.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula a mano la clausura transitiva de <span class="math">R=\{(1,2),(2,3),(3,4),(4,2)\}</span> con Warshall, mostrando qué pares agrega cada etapa.</p></div><details class="pista"><summary>Pista</summary><p>El 1 no tiene flechas de llegada, así que la etapa 1 no agrega nada.</p></details><details class="solucion"><summary>Solución</summary><p>Etapa 1: nada. Etapa 2: <span class="math">(1,3)</span> y <span class="math">(4,3)</span>. Etapa 3: <span class="math">(1,4)</span>, <span class="math">(2,4)</span> y <span class="math">(4,4)</span>. Etapa 4: <span class="math">(2,2)</span>, <span class="math">(3,2)</span> y <span class="math">(3,3)</span>. El 1 llega a <span class="math">2,3,4</span>, y cada uno de <span class="math">2,3,4</span> llega a <span class="math">2,3,4</span>: 12 pares.</p></details><div class="ejercicio" id="rel-ej-6"><p class="enunciado-t"><b>Ejercicio 6.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que el número de relaciones antisimétricas y reflexivas sobre un conjunto de <span class="math">n</span> elementos es <span class="math">3^{n(n-1)/2}</span>, y úsalo para mostrar que, cuando <span class="math">n</span> crece, la fracción de relaciones antisimétricas entre todas tiende a 0.</p></div><details class="pista"><summary>Pista</summary><p>Compara <span class="math">2^n3^{n(n-1)/2}</span> con <span class="math">2^{n^2}=2^n\cdot4^{n(n-1)/2}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La diagonal está obligada y cada pareja tiene 3 opciones: <span class="math">3^{n(n-1)/2}</span>. La fracción de antisimétricas es <span class="math">\frac{2^n3^{n(n-1)/2}}{2^n4^{n(n-1)/2}}=(3/4)^{n(n-1)/2}\to0</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Buscar contraejemplos</h3></div><div class="code-copia"><pre><code>Para cada una de las 16 combinaciones de reflexiva, simétrica, antisimétrica y transitiva (sí o no), dame una relación sobre $\{1,2,3\}$ que tenga exactamente esas propiedades, o explícame por qué no existe. Muéstramelas como matrices y déjame verificar una antes de seguir.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi demostración</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que las clases de una equivalencia forman una partición. Dime qué propiedad de la relación usé en cada paso y si me faltó demostrar que las clases no son vacías o que cubren el conjunto.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una relación es un conjunto de pares, y se puede ver como matriz o como dígrafo; sus propiedades (reflexiva, simétrica, antisimétrica, transitiva) son condiciones sobre la diagonal, sobre la traspuesta y sobre los caminos de dos flechas. Las relaciones reflexivas, simétricas y transitivas, las de equivalencia, son exactamente las que parten un conjunto en clases: los barrios de la ciudad son las clases de «mismo barrio», y cada clase se puede representar por un elemento. Cuando a una relación le faltan pares, la clausura agrega los mínimos necesarios, y la transitiva se calcula con Warshall en <span class="math">n^3</span> pasos. Las relaciones con más lugares son las tablas de las bases de datos, y la composición es su junta. Lo que se lleva el capítulo: <b>una relación de equivalencia y una partición son la misma cosa vista de dos lados</b>.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cómo se ve en la matriz que una relación es simétrica?</summary><p>La matriz es igual a su traspuesta: el 1 de la casilla <span class="math">(a,b)</span> está también en <span class="math">(b,a)</span>.</p></details><details><summary>¿Por qué «hay una avenida directa» no es transitiva?</summary><p>Porque hay avenida de Centro a Puerto y de Puerto a Bellavista, pero no de Centro a Bellavista.</p></details><details><summary>¿Cuántas clases tiene «mismo número de avenidas» sobre los barrios?</summary><p>Dos: {Centro, Mirador, La Vega, San Rafael}, con 4 avenidas, y {Puerto, El Prado, Los Cedros, Bellavista}, con 3.</p></details><details><summary>¿Cuántas equivalencias hay sobre un conjunto de 4 elementos?</summary><p>Tantas como particiones: el número de Bell <span class="math">B_4=15</span>.</p></details><details><summary>¿Qué agrega la etapa <span class="math">k</span> de Warshall?</summary><p>Los pares <span class="math">(i,j)</span> que todavía no estaban y para los que hay un camino de <span class="math">i</span> a <span class="math">k</span> y otro de <span class="math">k</span> a <span class="math">j</span>, es decir, los caminos que pasan por <span class="math">k</span>.</p></details><details><summary>¿Por qué se aplica la clausura simétrica antes que la transitiva para obtener una equivalencia?</summary><p>Porque la simétrica puede romper la transitividad, mientras que la transitiva conserva la simetría.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cuántas relaciones transitivas hay sobre un conjunto de 4 elementos y hasta qué <span class="math">n</span> se conoce ese número?<small>Pista: busca «number of transitive relations OEIS A006905».</small></li><li>¿Qué es la función inversa de Ackermann y por qué aparece en el costo de la estructura de unión y búsqueda?<small>Pista: busca «union find inverse Ackermann Tarjan 1975».</small></li><li>¿Qué son las formas normales de Codd y qué problema de las tablas resuelve la tercera forma normal?<small>Pista: busca «third normal form functional dependency».</small></li><li>¿Cómo demostraron Aho y Ullman que ninguna consulta del álgebra relacional calcula la clausura transitiva de cualquier tabla?<small>Pista: busca «Aho Ullman 1979 universality of data retrieval languages».</small></li><li>¿Qué es Datalog y qué relación tiene con las consultas recursivas de SQL?<small>Pista: busca «Datalog recursion transitive closure».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf" target="_blank" rel="noopener">A Relational Model of Data for Large Shared Data Banks <small>el artículo de Codd (1970), en PDF, en inglés</small></a><a class="vid" href="https://www.sqlite.org/lang_with.html" target="_blank" rel="noopener">SQLite: WITH RECURSIVE <small>la documentación de las consultas recursivas de SQLite, con ejemplos de clausuras, en inglés</small></a><a class="vid" href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/" target="_blank" rel="noopener">Mathematics for Computer Science <small>el curso del MIT de Lehman, Leighton y Meyer, con un capítulo de relaciones y órdenes, en inglés</small></a><a class="vid" href="https://oeis.org/A000110" target="_blank" rel="noopener">OEIS, A000110 <small>los números de Bell en la enciclopedia de sucesiones, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="06-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const U={e:['P','C','M','R','B'],n:['1','2','3','4','5','6']};
+  let et=[],M=[],marcados=[];
+  function preset(v){
+    const [u,k]=v.split('-');et=U[u];const n=et.length;M=Array.from({length:n},()=>Array(n).fill(0));
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const a=i+1,b=j+1;let x=0;
+      if(k==='antes')x=i<j;else if(k==='sig')x=j===i+1;else if(k==='vec')x=Math.abs(i-j)<=1;
+      else if(k==='div')x=b%a===0;else if(k==='le')x=a<=b;else if(k==='mod')x=a%3===b%3;else if(k==='igual')x=i===j;
+      M[i][j]=x?1:0;}
+    pintar();}
+  function prop(){
+    const n=et.length,par=(i,j)=>'('+et[i]+', '+et[j]+')';const r={};
+    let f=null;for(let i=0;i<n&&!f;i++)if(!M[i][i])f={t:'falta '+par(i,i),c:[[i,i]]};r.refl=f;
+    f=null;for(let i=0;i<n&&!f;i++)if(M[i][i])f={t:'está '+par(i,i),c:[[i,i]]};r.irr=f;
+    f=null;for(let i=0;i<n&&!f;i++)for(let j=0;j<n&&!f;j++)if(M[i][j]&&!M[j][i])f={t:par(i,j)+' está y '+par(j,i)+' no',c:[[i,j],[j,i]]};r.sim=f;
+    f=null;for(let i=0;i<n&&!f;i++)for(let j=0;j<n&&!f;j++)if(i!==j&&M[i][j]&&M[j][i])f={t:'están '+par(i,j)+' y '+par(j,i),c:[[i,j],[j,i]]};r.anti=f;
+    f=null;for(let i=0;i<n&&!f;i++)for(let j=0;j<n&&!f;j++)if(M[i][j])for(let k=0;k<n&&!f;k++)if(M[j][k]&&!M[i][k])f={t:par(i,j)+' y '+par(j,k)+' están, pero '+par(i,k)+' no',c:[[i,j],[j,k],[i,k]]};r.tra=f;
+    return r;}
+  function flecha(x1,y1,x2,y2,rad,curv,col,w){
+    const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+    const cx=mx+nx*curv,cy=my+ny*curv;
+    const a1=Math.atan2(cy-y1,cx-x1),a2=Math.atan2(y2-cy,x2-cx);
+    const sx=x1+Math.cos(a1)*rad,sy=y1+Math.sin(a1)*rad,ex=x2-Math.cos(a2)*(rad+2),ey=y2-Math.sin(a2)*(rad+2);
+    const h=8,p1=[ex-Math.cos(a2-0.45)*h,ey-Math.sin(a2-0.45)*h],p2=[ex-Math.cos(a2+0.45)*h,ey-Math.sin(a2+0.45)*h];
+    return `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" style="fill:none;stroke:${col};stroke-width:${w}"/><polygon points="${ex.toFixed(1)},${ey.toFixed(1)} ${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}" style="fill:${col}"/>`;}
+  function grafo(){
+    const n=et.length,cx=160,cy=150,R=105,rad=17;const P=et.map((_,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;return [cx+R*Math.cos(a),cy+R*Math.sin(a),a];});
+    const mal=new Set(marcados.map(([i,j])=>i+','+j));let h='';
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(!M[i][j])continue;const col=mal.has(i+','+j)?'var(--warm)':'var(--c-red)',w=mal.has(i+','+j)?2.6:1.6;
+      if(i===j){const [x,y,a]=P[i],lx=x+Math.cos(a)*(rad+9),ly=y+Math.sin(a)*(rad+9);h+=`<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="10" style="fill:none;stroke:${col};stroke-width:${w}"/>`;}
+      else h+=flecha(P[i][0],P[i][1],P[j][0],P[j][1],rad,M[j][i]?14:0,col,w);}
+    // pares que faltan (marcados y ausentes): punteados
+    for(const [i,j] of marcados)if(!M[i][j]&&i!==j){const [x1,y1]=P[i],[x2,y2]=P[j];h+=`<path d="M${x1} ${y1}L${x2} ${y2}" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:5 4;opacity:.8"/>`;}
+    for(let i=0;i<n;i++)h+=`<circle cx="${P[i][0].toFixed(1)}" cy="${P[i][1].toFixed(1)}" r="${rad}" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/><text x="${P[i][0].toFixed(1)}" y="${(P[i][1]+5).toFixed(1)}" text-anchor="middle" style="fill:var(--ink);font:700 14px var(--f-mono)">${et[i]}</text>`;
+    q('#c6l1-g').innerHTML=h;}
+  function pintar(){
+    const n=et.length,r=prop();
+    const filas=[['refl','Reflexiva'],['irr','Irreflexiva'],['sim','Simétrica'],['anti','Antisimétrica'],['tra','Transitiva']];
+    const ul=q('#c6l1-p');ul.innerHTML='';
+    filas.forEach(([k,nom])=>{const li=document.createElement('li');li.innerHTML=r[k]?`<b class="no">✗ ${nom}</b><span>${r[k].t}</span>`:`<b class="si">✓ ${nom}</b>`;
+      if(r[k]){li.tabIndex=0;li.style.cursor='pointer';li.title='Marcar el contraejemplo';li.addEventListener('click',()=>{marcados=r[k].c;tabla();grafo();});}
+      ul.appendChild(li);});
+    const eq=!r.refl&&!r.sim&&!r.tra,po=!r.refl&&!r.anti&&!r.tra;
+    const li=document.createElement('li');li.innerHTML=`<b class="${eq?'si':'no'}">${eq?'✓':'✗'} Equivalencia</b><span>reflexiva, simétrica y transitiva</span>`;ul.appendChild(li);
+    const li2=document.createElement('li');li2.innerHTML=`<b class="${po?'si':'no'}">${po?'✓':'✗'} Orden parcial</b><span>reflexiva, antisimétrica y transitiva (capítulo 7)</span>`;ul.appendChild(li2);
+    marcados=[];
+    tabla();grafo();
+    let cnt=0;M.forEach(f=>f.forEach(v=>cnt+=v));
+    let t=`La relación tiene <b>${cnt}</b> de los ${n*n} pares posibles. `;
+    if(eq){const vis=new Set(),cl=[];for(let i=0;i<n;i++)if(!vis.has(i)){const c=[];for(let j=0;j<n;j++)if(M[i][j]){c.push(et[j]);vis.add(j);}cl.push('{'+c.join(', ')+'}');}t+=`Es una equivalencia, y sus clases son ${cl.join(', ')}.`;}
+    else if(po)t+='Es un orden parcial: el tema del capítulo 7.';
+    else t+='Toca una propiedad que falla para marcar el contraejemplo en naranja.';
+    q('#c6l1-out').innerHTML='<div>'+t+'</div>';}
+  function tabla(){
+    const n=et.length,mal=new Set(marcados.map(([i,j])=>i+','+j));
+    let h='<tr><th></th>'+et.map(e=>`<th>${e}</th>`).join('')+'</tr>';
+    for(let i=0;i<n;i++){h+=`<tr><th>${et[i]}</th>`;for(let j=0;j<n;j++)h+=`<td><button type="button" data-i="${i}" data-j="${j}" aria-pressed="${M[i][j]?'true':'false'}" aria-label="par ${et[i]}, ${et[j]}" class="${i===j?'diag':''}${mal.has(i+','+j)?' mal':''}">${M[i][j]}</button></td>`;h+='</tr>';}
+    const t=q('#c6l1-m');t.innerHTML=h;
+    t.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,j=+b.dataset.j;M[i][j]=1-M[i][j];pintar();}));}
+  q('#c6l1-ej').addEventListener('change',e=>preset(e.target.value));
+  preset('e-antes');
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="06-lab-3"]');
+  const q=s=>raiz.querySelector(s);
+  const NOM={C:'Centro',P:'Puerto',M:'Mirador',V:'La Vega',D:'El Prado',R:'San Rafael',E:'Los Cedros',B:'Bellavista'};
+  const POS={P:[110,90],M:[290,140],B:[580,80],R:[450,215],C:[140,240],V:[290,295],D:[180,385],E:[470,385]};
+  const ORD=['C','P','M','V','D','R','E','B'];
+  const AV=[['C','P',3],['C','M',2],['C','V',4],['C','D',5],['P','M',4],['P','B',6],['M','V',3],['V','D',2],['V','R',4],['D','E',3],['R','E',5],['R','B',2],['E','B',6],['M','R',7]];
+  const COL=['--c-red','--c-enl','--c-fis','--c-tra','--c-apl','--d-casa','--d-sis','--d-inet'];
+  const u=q('#c6l3-u'),uv=q('#c6l3-uv');let forz={};
+  const permitida=(a,i)=>forz[i]!==undefined?forz[i]:a[2]<=+u.value;
+  function clases(){const p={};ORD.forEach(b=>p[b]=b);const f=x=>p[x]===x?x:(p[x]=f(p[x]));
+    AV.forEach((a,i)=>{if(permitida(a,i))p[f(a[0])]=f(a[1]);});
+    const g={};ORD.forEach(b=>{const r=f(b);(g[r]=g[r]||[]).push(b);});return Object.values(g);}
+  function pintar(){
+    uv.textContent=u.value;const cl=clases();const col={};cl.forEach((c,i)=>c.forEach(b=>col[b]=COL[i%COL.length]));
+    let h='';
+    AV.forEach((a,i)=>{const [x1,y1]=POS[a[0]],[x2,y2]=POS[a[1]];const ok=permitida(a,i);const c=ok?`var(${col[a[0]]})`:'var(--muted)';
+      const mx=(x1+x2)/2,my=(y1+y2)/2;
+      h+=`<g class="c6l3-av" data-i="${i}" tabindex="0" role="button" aria-label="Avenida ${NOM[a[0]]}–${NOM[a[1]]}, ${a[2]} km, ${ok?'permitida':'prohibida'}">`+
+        `<path class="hit" d="M${x1} ${y1}L${x2} ${y2}" style="stroke:transparent;stroke-width:22"/>`+
+        `<path d="M${x1} ${y1}L${x2} ${y2}" style="stroke:${c};stroke-width:${ok?6:1.6};${ok?'':'stroke-dasharray:6 5;'}stroke-linecap:round"/>`+
+        `<rect x="${mx-17}" y="${my-12}" width="34" height="22" rx="6" style="fill:var(--card);stroke:${ok?c:'var(--line)'}"/>`+
+        `<text x="${mx}" y="${my+4}" text-anchor="middle" style="fill:${ok?'var(--ink)':'var(--muted)'};font:700 13px var(--f-mono)">${a[2]}</text>`+
+        (forz[i]!==undefined?`<text x="${mx+20}" y="${my-10}" style="fill:var(--warm);font:700 13px var(--f-display)">✎</text>`:'')+`</g>`;});
+    ORD.forEach(b=>{const [x,y]=POS[b];h+=`<circle cx="${x}" cy="${y}" r="24" style="fill:var(${col[b]}-s);stroke:var(${col[b]});stroke-width:3"/><text x="${x}" y="${y+6}" text-anchor="middle" style="fill:var(${col[b]});font:800 17px var(--f-display)">${b}</text><text x="${x}" y="${y+40}" text-anchor="middle" style="fill:var(--muted);font:600 12px var(--f-display)">${NOM[b]}</text>`;});
+    const svg=q('#c6l3-map');svg.innerHTML=h;
+    svg.querySelectorAll('.c6l3-av').forEach(g=>{const f=()=>{const i=+g.dataset.i;forz[i]=!permitida(AV[i],i);pintar();const n=q('.c6l3-av[data-i="'+i+'"]');if(n)n.focus();};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});
+    const cdiv=q('#c6l3-cl');cdiv.innerHTML=cl.map(c=>`<span style="border-color:var(${col[c[0]]});background:var(${col[c[0]]}-s);color:var(--ink)">{${c.map(b=>NOM[b]).join(', ')}}</span>`).join('');
+    const orden=cl.flat();let m='<tr><th></th>'+orden.map(b=>`<th style="color:var(${col[b]})">${b}</th>`).join('')+'</tr>';
+    orden.forEach(a=>{m+=`<tr><th style="color:var(${col[a]})">${a}</th>`+orden.map(b=>col[a]===col[b]&&cl.find(c=>c.includes(a)).includes(b)?`<td style="background:var(${col[a]}-s);color:var(${col[a]})">1</td>`:'<td>0</td>').join('')+'</tr>';});
+    q('#c6l3-m').innerHTML=m;
+    const nperm=AV.filter((a,i)=>permitida(a,i)).length;
+    let t=`Con ${nperm} avenidas permitidas, la equivalencia «se puede ir por avenidas permitidas» tiene <b>${cl.length}</b> ${cl.length===1?'clase':'clases'}. `;
+    if(cl.length===1)t+='Toda la ciudad queda conectada.';else t+=`Para unir dos clases hace falta permitir una avenida entre ellas.`;
+    if(Object.keys(forz).length===0){if(+u.value===4)t+=' Con 4 km basta para conectar todo: es el largo de la avenida más larga del árbol generador mínimo de 19 km (capítulo 10).';
+      if(+u.value===3)t+=' Con 3 km, San Rafael y Bellavista quedan aislados del resto: su única salida corta es la avenida entre ellos.';}
+    q('#c6l3-out').innerHTML='<div>'+t+'</div>';
+  }
+  u.addEventListener('input',()=>{forz={};pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="06-lab-4"]');
+  const q=s=>raiz.querySelector(s);
+  const n=4;let R0,pila;
+  const vacia=()=>Array.from({length:n},()=>Array(n).fill(0));
+  const copia=M=>M.map(f=>f.slice());
+  function inicial(v){const M=vacia();const P={v:[[1,2],[3,2]],c:[[1,2],[2,3],[3,1]],l:[[1,2],[2,3],[3,4]],x:[]}[v];P.forEach(([a,b])=>M[a-1][b-1]=1);return M;}
+  function cl(M,c){const W=copia(M);
+    if(c==='r')for(let i=0;i<n;i++)W[i][i]=1;
+    if(c==='s')for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(M[i][j])W[j][i]=1;
+    if(c==='t')for(let k=0;k<n;k++)for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(W[i][k]&&W[k][j])W[i][j]=1;
+    return W;}
+  function props(M){let r=true,s=true,t=true;for(let i=0;i<n;i++){if(!M[i][i])r=false;for(let j=0;j<n;j++){if(M[i][j]&&!M[j][i])s=false;for(let k=0;k<n;k++)if(M[i][j]&&M[j][k]&&!M[i][k])t=false;}}return {r,s,t};}
+  function pintar(){
+    const top=pila[pila.length-1],prev=pila.length>1?pila[pila.length-2].M:null;
+    q('#c6l4-hist').textContent='R'+pila.slice(1).map(x=>' → '+x.c).join('')+(pila.length>1?'   (se lee '+pila.slice(1).map(x=>x.c).reverse().join('(')+'(R'+')'.repeat(pila.length-1)+')':'');
+    let h='<tr><th></th>'+[1,2,3,4].map(j=>`<th>${j}</th>`).join('')+'</tr>';
+    for(let i=0;i<n;i++){h+=`<tr><th>${i+1}</th>`;for(let j=0;j<n;j++){const v=top.M[i][j];let c='';if(v)c=R0[i][j]?'o':(prev&&!prev[i][j])?'u':'a';
+      h+=`<td class="${c}" data-i="${i}" data-j="${j}" tabindex="0" role="button" aria-label="par ${i+1}, ${j+1}">${v}</td>`;}h+='</tr>';}
+    const t=q('#c6l4-m');t.innerHTML=h;
+    t.querySelectorAll('td').forEach(td=>{const f=()=>{const i=+td.dataset.i,j=+td.dataset.j;R0[i][j]=1-R0[i][j];pila=[{M:copia(R0)}];pintar();};
+      td.addEventListener('click',f);td.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});
+    const p=props(top.M);
+    q('#c6l4-p').innerHTML=[['r','Reflexiva'],['s','Simétrica'],['t','Transitiva']].map(([k,nom])=>`<li><b class="${p[k]?'si':'no'}">${p[k]?'✓':'✗'} ${nom}</b></li>`).join('')+
+      `<li><b class="${p.r&&p.s&&p.t?'si':'no'}">${p.r&&p.s&&p.t?'✓':'✗'} Equivalencia</b></li>`;
+    let cnt=0;top.M.forEach(f=>f.forEach(v=>cnt+=v));
+    let txt=`${cnt} pares. `;
+    if(pila.length>1){let add=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(top.M[i][j]&&!prev[i][j])add++;txt+=`El último paso (${top.c}) agregó ${add} ${add===1?'par':'pares'} (con fondo lleno). `;
+      const pp=props(prev);if(pp.t&&!p.t)txt+='<b>Ojo:</b> antes era transitiva y este paso rompió la transitividad. ';
+      if(top.c==='t'&&pila.length>2&&pila[pila.length-2].c==='t')txt+='Aplicar t dos veces no cambia nada: una clausura ya cumple su propiedad. ';}
+    if(p.r&&p.s&&p.t){const vis=new Set(),cls=[];for(let i=0;i<n;i++)if(!vis.has(i)){const c=[];for(let j=0;j<n;j++)if(top.M[i][j]){c.push(j+1);vis.add(j);}cls.push('{'+c.join(', ')+'}');}txt+=`Es una equivalencia con clases ${cls.join(', ')}.`;}
+    else txt+='Todavía no es una equivalencia.';
+    q('#c6l4-out').innerHTML='<div>'+txt+'</div>';
+  }
+  function cargar(){R0=inicial(q('#c6l4-ej').value);pila=[{M:copia(R0)}];pintar();}
+  raiz.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const top=pila[pila.length-1];pila.push({M:cl(top.M,b.dataset.c),c:b.dataset.c});pintar();}));
+  q('#c6l4-des').addEventListener('click',()=>{if(pila.length>1){pila.pop();pintar();}});
+  q('#c6l4-rei').addEventListener('click',()=>{pila=[{M:copia(R0)}];pintar();});
+  q('#c6l4-ej').addEventListener('change',cargar);
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="06-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  const SUB=n=>String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
+  const DATOS={
+    obras:{et:['P','C','M','R','B'],ar:[['P','C'],['C','M'],['M','P'],['M','R'],['R','B']]},
+    linea:{et:['P','C','M','R','B'],ar:[['P','C'],['C','M'],['M','R'],['R','B']]},
+    ej:{et:['1','2','3','4'],ar:[['1','2'],['2','3'],['3','4'],['4','2']]},
+    av:{et:['C','P','M','V','D','R','E','B'],ar:[['C','P'],['C','M'],['C','V'],['C','D'],['P','M'],['P','B'],['M','V'],['V','D'],['V','R'],['D','E'],['R','E'],['R','B'],['E','B'],['M','R']],sim:true}
+  };
+  let et,O,W,k,nuevos,etapa;
+  function cargar(){const d=DATOS[q('#c6l2-ej').value];et=d.et;const n=et.length;O=Array.from({length:n},()=>Array(n).fill(0));
+    d.ar.forEach(([a,b])=>{O[et.indexOf(a)][et.indexOf(b)]=1;if(d.sim)O[et.indexOf(b)][et.indexOf(a)]=1;});
+    W=O.map(f=>f.slice());k=0;nuevos=[];etapa=Array.from({length:n},()=>Array(n).fill(-1));pintar();}
+  function paso(){const n=et.length;if(k>=n)return;nuevos=[];
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(!W[i][j]&&W[i][k]&&W[k][j])nuevos.push([i,j]);
+    nuevos.forEach(([i,j])=>{W[i][j]=1;etapa[i][j]=k;});k++;pintar();}
+  function flecha(x1,y1,x2,y2,rad,curv,col,w,dash){
+    const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,cx=mx+nx*curv,cy=my+ny*curv;
+    const a1=Math.atan2(cy-y1,cx-x1),a2=Math.atan2(y2-cy,x2-cx),sx=x1+Math.cos(a1)*rad,sy=y1+Math.sin(a1)*rad,ex=x2-Math.cos(a2)*(rad+2),ey=y2-Math.sin(a2)*(rad+2);
+    const h=8,p1=[ex-Math.cos(a2-0.45)*h,ey-Math.sin(a2-0.45)*h],p2=[ex-Math.cos(a2+0.45)*h,ey-Math.sin(a2+0.45)*h];
+    return `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" style="fill:none;stroke:${col};stroke-width:${w}${dash?';stroke-dasharray:5 4':''}"/><polygon points="${ex.toFixed(1)},${ey.toFixed(1)} ${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}" style="fill:${col}"/>`;}
+  function pintar(){
+    const n=et.length,kk=k-1,nv=new Set(nuevos.map(([i,j])=>i+','+j));
+    q('#c6l2-tit').textContent='Matriz W'+SUB(k)+(k?' (intermedios permitidos: '+et.slice(0,k).join(', ')+')':' = la relación original');
+    let h='<tr><th></th>'+et.map((e,j)=>`<th class="${j===kk?'k':''}">${e}</th>`).join('')+'</tr>';
+    for(let i=0;i<n;i++){h+=`<tr><th class="${i===kk?'k':''}">${et[i]}</th>`;
+      for(let j=0;j<n;j++){let c=W[i][j]?(O[i][j]?'uno':nv.has(i+','+j)?'nuevo':'antes'):'';if(kk>=0&&(i===kk||j===kk))c+=' kk';if(k===0)c+=' ed';
+        h+=`<td class="${c}" data-i="${i}" data-j="${j}"${k===0?' tabindex="0" role="button" aria-label="cambiar el par '+et[i]+', '+et[j]+'"':''}>${W[i][j]}</td>`;}
+      h+='</tr>';}
+    const t=q('#c6l2-m');t.innerHTML=h;
+    if(k===0)t.querySelectorAll('td.ed').forEach(td=>{const f=()=>{const i=+td.dataset.i,j=+td.dataset.j;O[i][j]=1-O[i][j];W=O.map(r=>r.slice());pintar();};td.addEventListener('click',f);td.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});
+    // grafo
+    const cx=160,cy=150,R=110,rad=16,P=et.map((_,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;return [cx+R*Math.cos(a),cy+R*Math.sin(a),a];});
+    let g='';
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(!W[i][j])continue;const orig=O[i][j],nuevo=nv.has(i+','+j);const col=orig?'var(--c-red)':nuevo?'var(--accent)':'var(--warm)';const w=nuevo?2.4:1.5;
+      if(i===j){const [x,y,a]=P[i];g+=`<circle cx="${(x+Math.cos(a)*(rad+9)).toFixed(1)}" cy="${(y+Math.sin(a)*(rad+9)).toFixed(1)}" r="10" style="fill:none;stroke:${col};stroke-width:${w}${orig?'':';stroke-dasharray:4 3'}"/>`;}
+      else g+=flecha(P[i][0],P[i][1],P[j][0],P[j][1],rad,W[j][i]?13:0,col,w,!orig);}
+    for(let i=0;i<n;i++)g+=`<circle cx="${P[i][0].toFixed(1)}" cy="${P[i][1].toFixed(1)}" r="${rad}" style="fill:${i===kk?'var(--c-tra-s)':'var(--card)'};stroke:${i===kk?'var(--c-tra)':'var(--ink)'};stroke-width:${i===kk?2.5:1.5}"/><text x="${P[i][0].toFixed(1)}" y="${(P[i][1]+5).toFixed(1)}" text-anchor="middle" style="fill:var(--ink);font:700 13px var(--f-mono)">${et[i]}</text>`;
+    q('#c6l2-g').innerHTML=g;
+    let tot=0,ori=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++){tot+=W[i][j];ori+=O[i][j];}
+    let txt;
+    if(k===0)txt=`La relación tiene ${ori} pares. Antes de empezar puedes tocar casillas para cambiarla. En la etapa 1 se permitirá pasar por <b>${et[0]}</b>.`;
+    else{const lst=nuevos.slice(0,8).map(([i,j])=>`(${et[i]}, ${et[j]}) porque ${et[i]}→${et[kk]} y ${et[kk]}→${et[j]}`);
+      txt=`Etapa ${k} de ${n}, k = <b>${et[kk]}</b>: ${nuevos.length?`se agregan ${nuevos.length} pares: ${lst.join('; ')}${nuevos.length>8?'; …':''}.`:`no se agrega nada: ningún camino nuevo pasa por ${et[kk]}.`} `;
+      txt+=k===n?`Terminó: la clausura transitiva tiene <b>${tot}</b> pares (la relación original tenía ${ori}). Cada etapa revisó ${n*n} casillas: ${n**3} pasos en total.`:`Van ${tot} pares.`;}
+    q('#c6l2-out').innerHTML='<div>'+txt+'</div>';
+  }
+  q('#c6l2-ej').addEventListener('change',cargar);
+  q('#c6l2-paso').addEventListener('click',paso);
+  q('#c6l2-todo').addEventListener('click',()=>{while(k<et.length)paso();});
+  q('#c6l2-rei').addEventListener('click',()=>{W=O.map(f=>f.slice());k=0;nuevos=[];pintar();});
+  cargar();
+})();
+</script>
+</body>
+</html>
