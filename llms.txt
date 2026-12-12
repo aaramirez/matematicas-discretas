@@ -1,0 +1,40 @@
+# Matemáticas discretas
+
+> La matemática de lo que se cuenta y se conecta: inducción, combinatoria, recurrencias y funciones generadoras, relaciones y órdenes, teoría de grafos, teoría de números y probabilidad discreta, sobre la red de una ciudad.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/matematicas-discretas/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/matematicas-discretas/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/matematicas-discretas/temario.md)
+
+## Parte 1 · Contar y demostrar
+
+- [01. Inducción y recursión](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.md)
+- [02. Conteo](https://aaramirez.github.io/matematicas-discretas/02-conteo.md)
+- [03. Palomar e inclusión-exclusión](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.md)
+
+## Parte 2 · Recurrencias
+
+- [04. Recurrencias](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.md)
+- [05. Funciones generadoras](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.md)
+
+## Parte 3 · Relaciones y órdenes
+
+- [06. Relaciones](https://aaramirez.github.io/matematicas-discretas/06-relaciones.md)
+- [07. Órdenes parciales](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.md)
+
+## Parte 4 · Grafos
+
+- [08. Grafos](https://aaramirez.github.io/matematicas-discretas/08-grafos.md)
+- [09. Caminos y circuitos](https://aaramirez.github.io/matematicas-discretas/09-caminos-y-circuitos.md)
+- [10. Árboles](https://aaramirez.github.io/matematicas-discretas/10-arboles.md)
+- [11. Coloración y planaridad](https://aaramirez.github.io/matematicas-discretas/11-coloracion-y-planaridad.md)
+
+## Parte 5 · Números y azar
+
+- [12. Teoría de números](https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.md)
+- [13. Congruencias](https://aaramirez.github.io/matematicas-discretas/13-congruencias.md)
+- [14. Probabilidad discreta](https://aaramirez.github.io/matematicas-discretas/14-probabilidad-discreta.md)
