@@ -84,7 +84,7 @@ $$
 
 *Simétricas.* Cada par de la diagonal entra o no: $2^n$. En cada pareja $\{(a,b),(b,a)\}$, la simetría obliga a que entren los dos o ninguno: 2 opciones por pareja, $2^{n(n-1)/2}$ en total. El producto es $2^{n+n(n-1)/2}=2^{n(n+1)/2}$.
 
-*Antisimétricas.* La diagonal es libre: $2^n$. En cada pareja con $a\neq b$ está prohibido que entren los dos, así que quedan 3 opciones: ninguno, solo $(a,b)$ o solo $(b,a)$. El total es $2^n\cdot3^{n(n-1)/2}$. $\square$
+*Antisimétricas.* La diagonal es libre: $2^n$. En cada pareja con $a\neq b$ está prohibido que entren los dos, así que quedan 3 opciones: ninguno, solo $(a,b)$ o solo $(b,a)$. El total es $2^n\cdot3^{n(n-1)/2}$.
 
 ∎
 
@@ -124,7 +124,7 @@ El teorema central del capítulo dice que equivalencias y particiones son lo mis
 
 (2) Supongamos $a\sim b$ y sea $x\in[a]$, es decir, $x\sim a$. Por transitividad, $x\sim b$, así que $x\in[b]$. Esto prueba $[a]\subseteq[b]$. Por simetría $b\sim a$, y el mismo argumento da $[b]\subseteq[a]$. Recíprocamente, si $[a]=[b]$, como $a\in[a]$ por (1), $a\in[b]$, es decir, $a\sim b$.
 
-(3) Si existiera $x\in[a]\cap[b]$, tendríamos $x\sim a$ y $x\sim b$. Por simetría $a\sim x$ y, por transitividad, $a\sim b$, contra la hipótesis. $\square$
+(3) Si existiera $x\in[a]\cap[b]$, tendríamos $x\sim a$ y $x\sim b$. Por simetría $a\sim x$ y, por transitividad, $a\sim b$, contra la hipótesis.
 
 ∎
 
@@ -138,7 +138,7 @@ El teorema central del capítulo dice que equivalencias y particiones son lo mis
 
 (2) Llamemos $a\equiv b$ a «están en el mismo bloque». Como los bloques cubren $A$, cada $a$ está en algún bloque, y $a\equiv a$. La simetría es evidente. Si $a\equiv b$ y $b\equiv c$, el bloque de $a$ y el de $c$ contienen a $b$; como los bloques son disjuntos, es el mismo bloque, y $a\equiv c$. La clase de $a$ es el único bloque que lo contiene.
 
-(3) Partiendo de $\sim$, pasando a sus clases y volviendo con (2), se obtiene «$a$ y $b$ están en la misma clase», que por el [Lema 6.7](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-clases) (2) es exactamente $a\sim b$. Partiendo de $\mathcal P$, la equivalencia de (2) tiene por clases los bloques de $\mathcal P$. Las dos composiciones son la identidad. $\square$
+(3) Partiendo de $\sim$, pasando a sus clases y volviendo con (2), se obtiene «$a$ y $b$ están en la misma clase», que por el [Lema 6.7](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-clases) (2) es exactamente $a\sim b$. Partiendo de $\mathcal P$, la equivalencia de (2) tiene por clases los bloques de $\mathcal P$. Las dos composiciones son la identidad.
 
 ∎
 
@@ -183,13 +183,13 @@ donde $R^1=R$ y $R^{k+1}=R^k\circ R$ (la composición se define en la sección s
 
 **Demostración · [Teorema 6.10](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-formulas-clausura).** Para $r$: $R\cup\Delta$ contiene a $R$ y es reflexiva, y toda relación reflexiva que contiene a $R$ contiene a $\Delta$ y a $R$. Para $s$ es igual: $R\cup R^{-1}$ es simétrica, y una relación simétrica que contiene a $R$ contiene también los pares invertidos.
 
-Para $t$, sea $T=\bigcup_kR^k$. Contiene a $R=R^1$. Es transitiva: si $a\,T\,b$ y $b\,T\,c$, hay un camino de $j$ flechas de $a$ a $b$ y otro de $k$ flechas de $b$ a $c$; juntos forman uno de $j+k$ flechas de $a$ a $c$, así que $a\,R^{j+k}\,c$ y $a\,T\,c$. Por último, si $S\supseteq R$ es transitiva, por inducción sobre $k$ contiene a cada $R^k$: el caso $k=1$ es la hipótesis, y si $a\,R^k\,b$ y $b\,R\,c$, entonces $a\,S\,b$ (hipótesis inductiva) y $b\,S\,c$, y por transitividad $a\,S\,c$. Así $T\subseteq S$. $\square$
+Para $t$, sea $T=\bigcup_kR^k$. Contiene a $R=R^1$. Es transitiva: si $a\,T\,b$ y $b\,T\,c$, hay un camino de $j$ flechas de $a$ a $b$ y otro de $k$ flechas de $b$ a $c$; juntos forman uno de $j+k$ flechas de $a$ a $c$, así que $a\,R^{j+k}\,c$ y $a\,T\,c$. Por último, si $S\supseteq R$ es transitiva, por inducción sobre $k$ contiene a cada $R^k$: el caso $k=1$ es la hipótesis, y si $a\,R^k\,b$ y $b\,R\,c$, entonces $a\,S\,b$ (hipótesis inductiva) y $b\,S\,c$, y por transitividad $a\,S\,c$. Así $T\subseteq S$.
 
 ∎
 
 **Corolario 6.11** (basta con n pasos). Si $A$ tiene $n$ elementos, $t(R)=R\cup R^2\cup\cdots\cup R^n$.
 
-**Demostración · [Corolario 6.11](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-n-pasos).** Sea $a=x_0\,R\,x_1\,R\cdots R\,x_k=b$ un camino de largo mínimo entre los que van de $a$ a $b$, y supongamos $k>n$. Las posiciones $0,1,\dots,k-1$ son $k\ge n+1$ y solo hay $n$ elementos, así que por el principio del palomar (capítulo 3) hay $i<j\le k-1$ con $x_i=x_j$. Quitando el tramo entre $x_i$ y $x_j$ queda un camino de $a$ a $b$ con $k-(j-i)\ge1$ flechas, más corto, contra la minimalidad. Así todo par de $t(R)$ se alcanza con a lo más $n$ flechas. $\square$
+**Demostración · [Corolario 6.11](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-n-pasos).** Sea $a=x_0\,R\,x_1\,R\cdots R\,x_k=b$ un camino de largo mínimo entre los que van de $a$ a $b$, y supongamos $k>n$. Las posiciones $0,1,\dots,k-1$ son $k\ge n+1$ y solo hay $n$ elementos, así que por el principio del palomar (capítulo 3) hay $i<j\le k-1$ con $x_i=x_j$. Quitando el tramo entre $x_i$ y $x_j$ queda un camino de $a$ a $b$ con $k-(j-i)\ge1$ flechas, más corto, contra la minimalidad. Así todo par de $t(R)$ se alcanza con a lo más $n$ flechas.
 
 ∎
 
@@ -241,7 +241,7 @@ Supongamos que vale para $k-1$. Si $W_k[i][j]=1$, o bien $W_{k-1}[i][j]=1$ y por
 
 Recíprocamente, sea $\gamma$ un camino de $i$ a $j$ con intermedios en $\{1,\dots,k\}$, y supongamos que es de largo mínimo. Si $k$ no es intermedio de $\gamma$, la hipótesis da $W_{k-1}[i][j]=1$. Si lo es, aparece una sola vez como intermedio (si apareciera dos, quitando el tramo entre las dos apariciones quedaría un camino más corto). Entonces $\gamma$ se parte en un tramo de $i$ a $k$ y otro de $k$ a $j$, con intermedios en $\{1,\dots,k-1\}$, y la hipótesis da $W_{k-1}[i][k]=W_{k-1}[k][j]=1$. En los dos casos $W_k[i][j]=1$.
 
-Con $k=n$ todos los puntos están permitidos, así que $W_n[i][j]=1$ si y solo si hay algún camino de $i$ a $j$, que por el [Teorema 6.10](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-formulas-clausura) es $i\,t(R)\,j$. Cada etapa revisa $n^2$ casillas y hay $n$ etapas. $\square$
+Con $k=n$ todos los puntos están permitidos, así que $W_n[i][j]=1$ si y solo si hay algún camino de $i$ a $j$, que por el [Teorema 6.10](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-formulas-clausura) es $i\,t(R)\,j$. Cada etapa revisa $n^2$ casillas y hay $n$ etapas.
 
 ∎
 

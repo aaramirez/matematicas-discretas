@@ -77,7 +77,7 @@ $$
 b_n=-\frac{1}{a_0}\sum_{k=1}^{n}a_kb_{n-k},
 $$
 
-que está bien definido. Por inducción fuerte (capítulo 1) quedan determinados todos los $b_n$, y la serie $B$ así construida cumple $AB=1$. $\square$
+que está bien definido. Por inducción fuerte (capítulo 1) quedan determinados todos los $b_n$, y la serie $B$ así construida cumple $AB=1$.
 
 ∎
 
@@ -107,7 +107,7 @@ $$
 \frac{1}{(1-x)^k}=\sum_{n\ge0}\binom{n+k-1}{k-1}x^n .\tag{5.3}
 $$
 
-**Demostración · [Teorema 5.5](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-potencia-negativa).** $1/(1-x)^k$ es el producto de $k$ copias de $1+x+x^2+\cdots$. Al multiplicarlas, cada término $x^n$ del resultado sale de elegir $x^{e_1}$ en la primera copia, $x^{e_2}$ en la segunda, y así, con $e_1+e_2+\cdots+e_k=n$ y cada $e_i\ge0$. Como todos los coeficientes valen 1, el coeficiente de $x^n$ es el número de soluciones de esa ecuación en naturales. Por estrellas y barras (capítulo 2), son $n$ estrellas y $k-1$ barras en una fila de $n+k-1$ lugares: $\binom{n+k-1}{k-1}$. $\square$
+**Demostración · [Teorema 5.5](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-potencia-negativa).** $1/(1-x)^k$ es el producto de $k$ copias de $1+x+x^2+\cdots$. Al multiplicarlas, cada término $x^n$ del resultado sale de elegir $x^{e_1}$ en la primera copia, $x^{e_2}$ en la segunda, y así, con $e_1+e_2+\cdots+e_k=n$ y cada $e_i\ge0$. Como todos los coeficientes valen 1, el coeficiente de $x^n$ es el número de soluciones de esa ecuación en naturales. Por estrellas y barras (capítulo 2), son $n$ estrellas y $k-1$ barras en una fila de $n+k-1$ lugares: $\binom{n+k-1}{k-1}$.
 
 ∎
 
@@ -145,7 +145,7 @@ con $P$ un polinomio de grado menor que $d$.
 
 Si la recurrencia vale para $n\ge d$, esos coeficientes son $0$ desde $n=d$ en adelante, así que $Q(x)A(x)=P(x)$ es un polinomio de grado menor que $d$. Como $Q$ tiene término constante $1$, es invertible ([Proposición 5.3](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-inversa)) y $A=P/Q$.
 
-Recíprocamente, si $A=P/Q$ con $\deg P<d$, entonces $QA=P$ y el coeficiente de $x^n$ de $QA$ es $0$ para $n\ge d$: esa es la recurrencia. $\square$
+Recíprocamente, si $A=P/Q$ con $\deg P<d$, entonces $QA=P$ y el coeficiente de $x^n$ de $QA$ es $0$ para $n\ge d$: esa es la recurrencia.
 
 ∎
 
@@ -169,7 +169,7 @@ $$
 \frac{1}{1-\varphi x}-\frac{1}{1-\psi x}=\frac{(1-\psi x)-(1-\varphi x)}{(1-\varphi x)(1-\psi x)}=\frac{\sqrt5\,x}{1-x-x^2}.
 $$
 
-Luego $F(x)=\dfrac{1}{\sqrt5}\Big(\dfrac{1}{1-\varphi x}-\dfrac{1}{1-\psi x}\Big)$, y por [(5.2)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-geom) el coeficiente de $x^n$ es $(\varphi^n-\psi^n)/\sqrt5$. $\square$
+Luego $F(x)=\dfrac{1}{\sqrt5}\Big(\dfrac{1}{1-\varphi x}-\dfrac{1}{1-\psi x}\Big)$, y por [(5.2)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-geom) el coeficiente de $x^n$ es $(\varphi^n-\psi^n)/\sqrt5$.
 
 ∎
 
@@ -254,7 +254,7 @@ Las funciones generadoras brillan cuando un objeto se arma eligiendo piezas inde
 
 **Proposición 5.9** (regla del producto). Supongamos que hay $a_k$ objetos de tipo $\mathcal A$ de peso $k$ y $b_j$ objetos de tipo $\mathcal B$ de peso $j$. El número de pares $(\alpha,\beta)$, con $\alpha$ de tipo $\mathcal A$, $\beta$ de tipo $\mathcal B$ y peso total $n$, es $[x^n]\,A(x)B(x)$.
 
-**Demostración · [Proposición 5.9](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-regla-producto).** Los pares de peso total $n$ se reparten según el peso $k$ de su primera componente, con $0\le k\le n$. Para cada $k$ hay $a_k$ elecciones de $\alpha$ y $b_{n-k}$ de $\beta$, así que por las reglas de la suma y del producto (capítulo 2) son $\sum_{k=0}^na_kb_{n-k}$ pares. Por [(5.1)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-producto), eso es $[x^n]A(x)B(x)$. $\square$
+**Demostración · [Proposición 5.9](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-regla-producto).** Los pares de peso total $n$ se reparten según el peso $k$ de su primera componente, con $0\le k\le n$. Para cada $k$ hay $a_k$ elecciones de $\alpha$ y $b_{n-k}$ de $\beta$, así que por las reglas de la suma y del producto (capítulo 2) son $\sum_{k=0}^na_kb_{n-k}$ pares. Por [(5.1)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-producto), eso es $[x^n]A(x)B(x)$.
 
 ∎
 
@@ -324,7 +324,7 @@ $$
 \prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}=\frac{(1-x^2)(1-x^4)(1-x^6)\cdots}{(1-x)(1-x^2)(1-x^3)(1-x^4)\cdots}=\prod_{k\ge1}\frac{1}{1-x^{2k-1}} .
 $$
 
-Todo factor de exponente par de arriba se cancela con el de abajo y quedan los impares. Para que la cancelación sea legítima basta mirar un coeficiente fijo $x^n$: solo intervienen los factores con $k\le n$, que son finitos, y en un producto finito la cancelación es álgebra de fracciones. Las dos funciones generadoras son iguales y tienen los mismos coeficientes. $\square$
+Todo factor de exponente par de arriba se cancela con el de abajo y quedan los impares. Para que la cancelación sea legítima basta mirar un coeficiente fijo $x^n$: solo intervienen los factores con $k\le n$, que son finitos, y en un producto finito la cancelación es álgebra de fracciones. Las dos funciones generadoras son iguales y tienen los mismos coeficientes.
 
 ∎
 
@@ -418,7 +418,7 @@ $$
 
 **Demostración · [Lema 5.12](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-catalan-rec).** Sea $w$ una cadena balanceada con $n+1$ pares. Empieza con un `(`. Sea `)` el paréntesis que lo cierra: el primer lugar donde la cuenta «abiertos menos cerrados» vuelve a 0. Entonces $w=(\,u\,)\,v$, donde $u$ está balanceada (entre esos dos paréntesis la cuenta nunca baja de 1) y $v$ también. Si $u$ tiene $k$ pares, $v$ tiene $n-k$.
 
-Al revés, dadas $u$ con $k$ pares y $v$ con $n-k$, la cadena $(\,u\,)\,v$ está balanceada y tiene $n+1$ pares, y la descomposición de arriba la devuelve a $(u,v)$. Es una biyección entre las cadenas de $n+1$ pares y los pares $(u,v)$ con $k=0,\dots,n$, y por las reglas de la suma y del producto hay $\sum_kC_kC_{n-k}$. $\square$
+Al revés, dadas $u$ con $k$ pares y $v$ con $n-k$, la cadena $(\,u\,)\,v$ está balanceada y tiene $n+1$ pares, y la descomposición de arriba la devuelve a $(u,v)$. Es una biyección entre las cadenas de $n+1$ pares y los pares $(u,v)$ con $k=0,\dots,n$, y por las reglas de la suma y del producto hay $\sum_kC_kC_{n-k}$.
 
 ∎
 
@@ -458,7 +458,7 @@ $$
 g(x)=\sum_{n\ge1}\frac1n\binom{2n-2}{n-1}x^{n-1}=\sum_{m\ge0}\frac{1}{m+1}\binom{2m}{m}x^m .
 $$
 
-Esta serie converge para $|x|<\tfrac14$ y $g$ cumple $x\,g^2-g+1=0$, porque es una raíz de esa ecuación de segundo grado. Dos series convergentes que coinciden como funciones tienen los mismos coeficientes, así que la serie de $g$ también cumple [(5.4)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-catalan) como serie formal. Por la unicidad, es $C(x)$, y su coeficiente $m$ es $\frac{1}{m+1}\binom{2m}{m}$. $\square$
+Esta serie converge para $|x|<\tfrac14$ y $g$ cumple $x\,g^2-g+1=0$, porque es una raíz de esa ecuación de segundo grado. Dos series convergentes que coinciden como funciones tienen los mismos coeficientes, así que la serie de $g$ también cumple [(5.4)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-catalan) como serie formal. Por la unicidad, es $C(x)$, y su coeficiente $m$ es $\frac{1}{m+1}\binom{2m}{m}$.
 
 ∎
 
@@ -497,7 +497,7 @@ $$
 \hat A(x)\,\hat B(x)=\sum_{n\ge0}\Big(\sum_{k=0}^{n}\binom nk a_kb_{n-k}\Big)\frac{x^n}{n!}.
 $$
 
-**Demostración · [Proposición 5.15](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-producto-exp).** Por [(5.1)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-producto), el coeficiente de $x^n$ en el producto es $\sum_k\frac{a_k}{k!}\frac{b_{n-k}}{(n-k)!}$. Multiplicando y dividiendo por $n!$ queda $\frac1{n!}\sum_k\frac{n!}{k!\,(n-k)!}a_kb_{n-k}=\frac1{n!}\sum_k\binom nka_kb_{n-k}$. $\square$
+**Demostración · [Proposición 5.15](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-producto-exp).** Por [(5.1)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-producto), el coeficiente de $x^n$ en el producto es $\sum_k\frac{a_k}{k!}\frac{b_{n-k}}{(n-k)!}$. Multiplicando y dividiendo por $n!$ queda $\frac1{n!}\sum_k\frac{n!}{k!\,(n-k)!}a_kb_{n-k}=\frac1{n!}\sum_k\binom nka_kb_{n-k}$.
 
 ∎
 

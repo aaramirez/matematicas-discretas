@@ -51,7 +51,7 @@ La idea es buscar soluciones de la forma más simple que se pueda: una potencia,
 
 **Lema 4.3** (las soluciones forman un espacio vectorial). Si $(u_n)$ y $(v_n)$ cumplen una recurrencia lineal homogénea, también la cumple $(\alpha u_n + \beta v_n)$ para todos $\alpha, \beta$.
 
-**Demostración · [Lema 4.3](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-lineal).** $\alpha u_n + \beta v_n = \alpha \sum_i c_i u_{n-i} + \beta \sum_i c_i v_{n-i} = \sum_i c_i (\alpha u_{n-i} + \beta v_{n-i})$. $\blacksquare$
+**Demostración · [Lema 4.3](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-lineal).** $\alpha u_n + \beta v_n = \alpha \sum_i c_i u_{n-i} + \beta \sum_i c_i v_{n-i} = \sum_i c_i (\alpha u_{n-i} + \beta v_{n-i})$.
 
 ∎
 
@@ -69,7 +69,7 @@ $$
 \alpha + \beta = a_0, \qquad \alpha r_1 + \beta r_2 = a_1.
 $$
 
-El determinante del sistema es $r_2 - r_1 \ne 0$, así que tiene una única solución: $\alpha = (a_1 - a_0 r_2)/(r_1 - r_2)$ y $\beta = (a_0 r_1 - a_1)/(r_1 - r_2)$. Con esas constantes, $b_n = \alpha r_1^n + \beta r_2^n$ es una solución que coincide con $(a_n)$ en $n = 0$ y $n = 1$. Por inducción fuerte, coinciden en todo $n$: si coinciden en $n-1$ y en $n-2$, la recurrencia da el mismo valor para $a_n$ y para $b_n$. $\blacksquare$
+El determinante del sistema es $r_2 - r_1 \ne 0$, así que tiene una única solución: $\alpha = (a_1 - a_0 r_2)/(r_1 - r_2)$ y $\beta = (a_0 r_1 - a_1)/(r_1 - r_2)$. Con esas constantes, $b_n = \alpha r_1^n + \beta r_2^n$ es una solución que coincide con $(a_n)$ en $n = 0$ y $n = 1$. Por inducción fuerte, coinciden en todo $n$: si coinciden en $n-1$ y en $n-2$, la recurrencia da el mismo valor para $a_n$ y para $b_n$.
 
 ∎
 
@@ -103,7 +103,7 @@ $$
 c_1 (n-1) r^{n-1} + c_2 (n-2) r^{n-2} = 2(n-1) r^n - (n-2) r^n = n r^n.
 $$
 
-Por el lema, toda $(\alpha + \beta n) r^n$ es solución. Para ajustar $a_0$ y $a_1$ hay que resolver $\alpha = a_0$ y $(\alpha + \beta) r = a_1$, que tiene solución única porque $r \ne 0$; y, como en el teorema anterior, dos soluciones que coinciden en $n = 0, 1$ coinciden siempre. $\blacksquare$
+Por el lema, toda $(\alpha + \beta n) r^n$ es solución. Para ajustar $a_0$ y $a_1$ hay que resolver $\alpha = a_0$ y $(\alpha + \beta) r = a_1$, que tiene solución única porque $r \ne 0$; y, como en el teorema anterior, dos soluciones que coinciden en $n = 0, 1$ coinciden siempre.
 
 ∎
 
@@ -117,7 +117,7 @@ $$
 a_n = \rho^n\big(\alpha \cos n\theta + \beta \sin n\theta\big), \qquad \alpha, \beta \in \mathbb{R}.
 $$
 
-**Demostración · [Teorema 4.8](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-complejas).** $z_n = (\rho e^{i\theta})^n$ es una solución compleja. Como los coeficientes $c_1, c_2$ son reales, la parte real y la parte imaginaria de una solución compleja también son soluciones (se separa la igualdad $z_n = c_1 z_{n-1} + c_2 z_{n-2}$ en sus partes real e imaginaria). Así que $\rho^n \cos n\theta$ y $\rho^n \sin n\theta$ son soluciones, y por el lema también sus combinaciones. Para ajustar las condiciones iniciales hay que resolver $\alpha = a_0$ y $\rho(\alpha\cos\theta + \beta\sin\theta) = a_1$, posible porque $\sin\theta \ne 0$; y la unicidad es la de siempre. $\blacksquare$
+**Demostración · [Teorema 4.8](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-complejas).** $z_n = (\rho e^{i\theta})^n$ es una solución compleja. Como los coeficientes $c_1, c_2$ son reales, la parte real y la parte imaginaria de una solución compleja también son soluciones (se separa la igualdad $z_n = c_1 z_{n-1} + c_2 z_{n-2}$ en sus partes real e imaginaria). Así que $\rho^n \cos n\theta$ y $\rho^n \sin n\theta$ son soluciones, y por el lema también sus combinaciones. Para ajustar las condiciones iniciales hay que resolver $\alpha = a_0$ y $\rho(\alpha\cos\theta + \beta\sin\theta) = a_1$, posible porque $\sin\theta \ne 0$; y la unicidad es la de siempre.
 
 ∎
 
@@ -133,7 +133,7 @@ La recurrencia de Hanói, $H_n = 2H_{n-1} + 1$, tiene un término, el $+1$, que 
 
 **Teorema 4.9** (solución general de una recurrencia no homogénea). Sea $a_n = c_1 a_{n-1} + \dots + c_k a_{n-k} + F(n)$ y sea $(p_n)$ una solución cualquiera, llamada **solución particular** (*particular solution*). Entonces toda solución es de la forma $a_n = p_n + h_n$, donde $(h_n)$ es una solución de la parte homogénea.
 
-**Demostración · [Teorema 4.9](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-no-homogenea).** Si $(a_n)$ es una solución, la diferencia $h_n = a_n - p_n$ cumple $h_n = \sum_i c_i a_{n-i} + F(n) - \sum_i c_i p_{n-i} - F(n) = \sum_i c_i h_{n-i}$: es solución de la homogénea. Recíprocamente, si $(h_n)$ es solución de la homogénea, $p_n + h_n$ cumple la recurrencia completa, por la misma cuenta al revés. $\blacksquare$
+**Demostración · [Teorema 4.9](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-no-homogenea).** Si $(a_n)$ es una solución, la diferencia $h_n = a_n - p_n$ cumple $h_n = \sum_i c_i a_{n-i} + F(n) - \sum_i c_i p_{n-i} - F(n) = \sum_i c_i h_{n-i}$: es solución de la homogénea. Recíprocamente, si $(h_n)$ es solución de la homogénea, $p_n + h_n$ cumple la recurrencia completa, por la misma cuenta al revés.
 
 ∎
 
@@ -212,7 +212,7 @@ Buscar una placa en una lista ordenada de un millón, mirando la del medio y des
 
 **Lema 4.14** (intercambio de bases). Para $a, b > 0$, $b \ne 1$ y $n > 0$: $a^{\log_b n} = n^{\log_b a}$.
 
-**Demostración · [Lema 4.14](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-potencias).** Los dos lados son positivos y sus logaritmos en base $b$ son iguales: $\log_b n \cdot \log_b a$ en ambos casos. $\blacksquare$
+**Demostración · [Lema 4.14](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-potencias).** Los dos lados son positivos y sus logaritmos en base $b$ son iguales: $\log_b n \cdot \log_b a$ en ambos casos.
 
 ∎
 
@@ -242,7 +242,7 @@ El primer término es el trabajo de las $n^{\log_b a}$ hojas del árbol; el segu
 
 **Caso $a = b^d$, es decir, $r = 1$.** La suma vale $k = \log_b n$ y $\log_b a = d$, así que $T(n) = t_0 n^d + c\,n^d \log_b n = \Theta(n^d \log n)$.
 
-**Caso $a > b^d$, es decir, $r > 1$.** La suma vale $\frac{r^k - 1}{r - 1} < \frac{r^k}{r-1}$, y $r^k = a^k / b^{dk} = n^{\log_b a}/n^d$. El segundo término es entonces menor que $\frac{c}{r-1}n^{\log_b a}$, y el primero es $t_0 n^{\log_b a}$. En total, $t_0 n^{\log_b a} \le T(n) \le \big(t_0 + \frac{c}{r-1}\big) n^{\log_b a}$: $T(n) = \Theta(n^{\log_b a})$. $\blacksquare$
+**Caso $a > b^d$, es decir, $r > 1$.** La suma vale $\frac{r^k - 1}{r - 1} < \frac{r^k}{r-1}$, y $r^k = a^k / b^{dk} = n^{\log_b a}/n^d$. El segundo término es entonces menor que $\frac{c}{r-1}n^{\log_b a}$, y el primero es $t_0 n^{\log_b a}$. En total, $t_0 n^{\log_b a} \le T(n) \le \big(t_0 + \frac{c}{r-1}\big) n^{\log_b a}$: $T(n) = \Theta(n^{\log_b a})$.
 
 ∎
 

@@ -66,7 +66,7 @@ La idea: entre $a$ y $b$ se van intercalando elementos mientras se pueda; como $
 
 **Demostración · [Teorema 7.4](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-hasse).** Si hay una cadena de cubrimientos de $a$ a $b$, cada paso es $c_i\prec c_{i+1}$ y, por transitividad, $a\prec b$.
 
-Recíprocamente, supongamos $a\prec b$ y tomemos una cadena $a=c_0\prec c_1\prec\cdots\prec c_k=b$ de largo $k$ máximo. Existe, porque los $c_i$ son distintos (si $c_i=c_j$ con $i<j$, la transitividad daría $c_i\prec c_i$) y por eso $k<|P|$: los largos posibles están acotados. Si algún paso $c_i\prec c_{i+1}$ no fuera un cubrimiento, habría $d$ con $c_i\prec d\prec c_{i+1}$, y metiendo $d$ obtendríamos una cadena de largo $k+1$, contra la maximalidad. Así que todos los pasos son cubrimientos. $\square$
+Recíprocamente, supongamos $a\prec b$ y tomemos una cadena $a=c_0\prec c_1\prec\cdots\prec c_k=b$ de largo $k$ máximo. Existe, porque los $c_i$ son distintos (si $c_i=c_j$ con $i<j$, la transitividad daría $c_i\prec c_i$) y por eso $k<|P|$: los largos posibles están acotados. Si algún paso $c_i\prec c_{i+1}$ no fuera un cubrimiento, habría $d$ con $c_i\prec d\prec c_{i+1}$, y metiendo $d$ obtendríamos una cadena de largo $k+1$, contra la maximalidad. Así que todos los pasos son cubrimientos.
 
 ∎
 
@@ -99,7 +99,7 @@ Un máximo es maximal, pero no al revés. En las obras, Es, Av y Ma son minimale
 
 **Proposición 7.6** (todo orden finito tiene minimales). Todo orden parcial finito y no vacío tiene al menos un elemento minimal y uno maximal.
 
-**Demostración · [Proposición 7.6](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-minimal-existe).** Tomemos cualquier $a_0\in P$. Si no es minimal, hay $a_1\prec a_0$; si $a_1$ no es minimal, hay $a_2\prec a_1$, y así. Los $a_i$ son distintos entre sí, porque $a_j\prec a_i$ para $j>i$ y un orden estricto es irreflexivo y transitivo. Como $P$ es finito, la sucesión se detiene en algún $a_k$, que es minimal. Para el maximal se hace lo mismo subiendo. $\square$
+**Demostración · [Proposición 7.6](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-minimal-existe).** Tomemos cualquier $a_0\in P$. Si no es minimal, hay $a_1\prec a_0$; si $a_1$ no es minimal, hay $a_2\prec a_1$, y así. Los $a_i$ son distintos entre sí, porque $a_j\prec a_i$ para $j>i$ y un orden estricto es irreflexivo y transitivo. Como $P$ es finito, la sucesión se detiene en algún $a_k$, que es minimal. Para el maximal se hace lo mismo subiendo.
 
 ∎
 
@@ -121,7 +121,7 @@ La cuadrilla de la avenida trabaja en una obra a la vez. Necesita una lista: una
 
 **Teorema 7.8** (todo orden finito tiene una extensión lineal). Todo orden parcial finito tiene al menos una extensión lineal.
 
-**Demostración · [Teorema 7.8](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-extension).** Por inducción sobre $n=|P|$. Si $n=0$, la lista vacía sirve. Si $n\ge1$, por [Proposición 7.6](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-minimal-existe) hay un elemento minimal $m$. El conjunto $P\setminus\{m\}$, con el orden restringido, es un orden parcial con $n-1$ elementos, y por hipótesis inductiva tiene una extensión lineal $x_1,\dots,x_{n-1}$. La lista $m,x_1,\dots,x_{n-1}$ es una extensión lineal de $P$: entre dos elementos de $P\setminus\{m\}$ respeta el orden por hipótesis, y si $a\preceq m$, entonces $a=m$ por ser $m$ minimal, así que nadie debería ir antes que $m$. $\square$
+**Demostración · [Teorema 7.8](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-extension).** Por inducción sobre $n=|P|$. Si $n=0$, la lista vacía sirve. Si $n\ge1$, por [Proposición 7.6](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-minimal-existe) hay un elemento minimal $m$. El conjunto $P\setminus\{m\}$, con el orden restringido, es un orden parcial con $n-1$ elementos, y por hipótesis inductiva tiene una extensión lineal $x_1,\dots,x_{n-1}$. La lista $m,x_1,\dots,x_{n-1}$ es una extensión lineal de $P$: entre dos elementos de $P\setminus\{m\}$ respeta el orden por hipótesis, y si $a\preceq m$, entonces $a=m$ por ser $m$ minimal, así que nadie debería ir antes que $m$.
 
 ∎
 
@@ -271,7 +271,7 @@ En las obras, $\{\mathrm{Av},\mathrm{Ci},\mathrm{Ex},\mathrm{Ag},\mathrm{Re},\ma
 
 **Demostración · [Teorema 7.10](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-mirsky).** Sea $h$ la altura. Como una cadena de $h$ elementos toca cada anticadena a lo más una vez, hacen falta al menos $h$ anticadenas.
 
-Para ver que alcanzan $h$, a cada $x$ le asignamos $\ell(x)$, el tamaño de la cadena más larga que termina en $x$; es un número entre 1 y $h$. Si $x\prec y$, toda cadena que termina en $x$ se alarga con $y$, así que $\ell(y)>\ell(x)$. Por eso los elementos con el mismo $\ell$ son incomparables entre sí, y los conjuntos $A_j=\{x:\ell(x)=j\}$, para $j=1,\dots,h$, son $h$ anticadenas que parten $P$. $\square$
+Para ver que alcanzan $h$, a cada $x$ le asignamos $\ell(x)$, el tamaño de la cadena más larga que termina en $x$; es un número entre 1 y $h$. Si $x\prec y$, toda cadena que termina en $x$ se alarga con $y$, así que $\ell(y)>\ell(x)$. Por eso los elementos con el mismo $\ell$ son incomparables entre sí, y los conjuntos $A_j=\{x:\ell(x)=j\}$, para $j=1,\dots,h$, son $h$ anticadenas que parten $P$.
 
 ∎
 
@@ -289,7 +289,7 @@ Sea $a$ un elemento maximal de $P$ (existe por [Proposición 7.6](https://aarami
 
 *Caso 1: $A\cup\{a\}$ es una anticadena.* Entonces $P$ tiene ancho $k+1$ y las cadenas $C_1,\dots,C_k,\{a\}$ lo parten en $k+1$.
 
-*Caso 2: $a$ es comparable con algún $x_i$.* Como $a$ es maximal, $x_i\prec a$. Sea $K=\{a\}\cup\{z\in C_i: z\preceq x_i\}$, una cadena. En $P\setminus K$ no hay anticadenas de tamaño $k$: una así sería una anticadena de tamaño $k$ de $P'$, tocaría a $C_i$ en un elemento $\preceq x_i$, que está en $K$. Así $P\setminus K$ tiene ancho a lo más $k-1$ y, por hipótesis inductiva, se parte en $k-1$ cadenas. Con $K$ son $k$ cadenas, y el ancho de $P$ es $k$ porque $A$ es una anticadena de tamaño $k$ y $a$ no la agranda. $\square$
+*Caso 2: $a$ es comparable con algún $x_i$.* Como $a$ es maximal, $x_i\prec a$. Sea $K=\{a\}\cup\{z\in C_i: z\preceq x_i\}$, una cadena. En $P\setminus K$ no hay anticadenas de tamaño $k$: una así sería una anticadena de tamaño $k$ de $P'$, tocaría a $C_i$ en un elemento $\preceq x_i$, que está en $K$. Así $P\setminus K$ tiene ancho a lo más $k-1$ y, por hipótesis inductiva, se parte en $k-1$ cadenas. Con $K$ son $k$ cadenas, y el ancho de $P$ es $k$ porque $A$ es una anticadena de tamaño $k$ y $a$ no la agranda.
 
 ∎
 
@@ -325,7 +325,7 @@ El modelo es $\{0,1\}$ con $\vee$ = «o», $\wedge$ = «y» y $a'$ = «no $a$»,
 
 Si $n=p_1p_2\cdots p_k$ con primos distintos, el complemento de $d$ es $n/d$: no comparten primos, así que $\gcd(d,n/d)=1$, y juntos tienen todos, así que $\operatorname{lcm}(d,n/d)=n$.
 
-Si $p^2\mid n$ para algún primo $p$, el divisor $p$ no tiene complemento. Si $d'$ lo fuera, $\operatorname{lcm}(p,d')=n$ obliga a que $d'$ tenga el exponente de $p$ que tiene $n$, que es al menos 2; entonces $p\mid d'$ y $\gcd(p,d')=p\neq1$. $\square$
+Si $p^2\mid n$ para algún primo $p$, el divisor $p$ no tiene complemento. Si $d'$ lo fuera, $\operatorname{lcm}(p,d')=n$ obliga a que $d'$ tenga el exponente de $p$ que tiene $n$, que es al menos 2; entonces $p\mid d'$ y $\gcd(p,d')=p\neq1$.
 
 ∎
 

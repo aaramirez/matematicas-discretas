@@ -346,7 +346,7 @@ $$
 C = \{\, n \in \mathbb{N} : n \ge n_0 \text{ y } P(n) \text{ es falso} \,\}
 $$
 
-no es vacío y, por el buen orden, tiene un mínimo $m$. Como $P(n_0)$ es verdadero, $m \ne n_0$, así que $m > n_0$ y $k = m - 1$ cumple $k \ge n_0$. Como $k < m$ y $m$ es el mínimo de $C$, $k \notin C$: $P(k)$ es verdadero. Por el paso inductivo, $P(k+1) = P(m)$ es verdadero, lo que contradice $m \in C$. Luego $C$ es vacío y $P(n)$ vale para todo $n \ge n_0$. $\blacksquare$
+no es vacío y, por el buen orden, tiene un mínimo $m$. Como $P(n_0)$ es verdadero, $m \ne n_0$, así que $m > n_0$ y $k = m - 1$ cumple $k \ge n_0$. Como $k < m$ y $m$ es el mínimo de $C$, $k \notin C$: $P(k)$ es verdadero. Por el paso inductivo, $P(k+1) = P(m)$ es verdadero, lo que contradice $m \in C$. Luego $C$ es vacío y $P(n)$ vale para todo $n \ge n_0$.
 
 ∎
 
@@ -362,7 +362,7 @@ $$
 \sum_{i=1}^{k+1} i = \Big(\sum_{i=1}^{k} i\Big) + (k+1) = \frac{k(k+1)}{2} + (k+1) = \frac{(k+1)(k+2)}{2},
 $$
 
-que es $P(k+1)$. Por el principio de inducción, $P(n)$ vale para todo $n \ge 1$. $\blacksquare$
+que es $P(k+1)$. Por el principio de inducción, $P(n)$ vale para todo $n \ge 1$.
 
 ∎
 
@@ -451,13 +451,13 @@ entonces $P(n)$ vale para todo $n \ge n_0$.
 
 En la **inducción fuerte** o completa (*strong induction*) la hipótesis inductiva supone **todos** los casos anteriores, no solo el último. No hay un paso base aparte: para $k = n_0$ la conjunción de la izquierda es vacía (no hay casos anteriores), así que la hipótesis exige demostrar $P(n_0)$ sin ayuda. En la práctica, los primeros casos se demuestran a mano y los demás con la hipótesis. La idea de la demostración es que la inducción fuerte es la común aplicada a un predicado más grande: «vale todo hasta $n$».
 
-**Demostración · [Teorema 1.5](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-fuerte).** Sea $Q(n)$ el predicado «$P(m)$ vale para todo $m$ con $n_0 \le m \le n$». Demostramos $Q(n)$ para todo $n \ge n_0$ por inducción común. **Base**: con $k = n_0$, la hipótesis del teorema es vacía, así que $P(n_0)$ vale, y eso es $Q(n_0)$. **Paso**: si vale $Q(k)$, entonces valen $P(n_0), \dots, P(k)$; por la hipótesis del teorema aplicada a $k+1$, vale $P(k+1)$, y con eso $Q(k+1)$. Como $Q(n)$ implica $P(n)$, terminamos. $\blacksquare$
+**Demostración · [Teorema 1.5](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-fuerte).** Sea $Q(n)$ el predicado «$P(m)$ vale para todo $m$ con $n_0 \le m \le n$». Demostramos $Q(n)$ para todo $n \ge n_0$ por inducción común. **Base**: con $k = n_0$, la hipótesis del teorema es vacía, así que $P(n_0)$ vale, y eso es $Q(n_0)$. **Paso**: si vale $Q(k)$, entonces valen $P(n_0), \dots, P(k)$; por la hipótesis del teorema aplicada a $k+1$, vale $P(k+1)$, y con eso $Q(k+1)$. Como $Q(n)$ implica $P(n)$, terminamos.
 
 ∎
 
 **Proposición 1.6** (recargas con fichas de 3 y de 5). Todo monto $n \ge 8$ se puede pagar con fichas de 3 y de 5.
 
-**Demostración · [Proposición 1.6](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-fichas).** Por inducción fuerte con $n_0 = 8$. Si $n \in \{8, 9, 10\}$: $8 = 3 + 5$, $9 = 3+3+3$ y $10 = 5+5$. Si $n \ge 11$: entonces $8 \le n - 3 < n$ y, por la hipótesis inductiva, $n - 3$ se paga con fichas de 3 y de 5; agregando una ficha de 3 se paga $n$. $\blacksquare$
+**Demostración · [Proposición 1.6](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-fichas).** Por inducción fuerte con $n_0 = 8$. Si $n \in \{8, 9, 10\}$: $8 = 3 + 5$, $9 = 3+3+3$ y $10 = 5+5$. Si $n \ge 11$: entonces $8 \le n - 3 < n$ y, por la hipótesis inductiva, $n - 3$ se paga con fichas de 3 y de 5; agregando una ficha de 3 se paga $n$.
 
 ∎
 
@@ -489,7 +489,7 @@ Si un conjunto se construye con reglas, sus propiedades se demuestran siguiendo 
 
 **Proposición 1.10** (longitud de una concatenación). Para todas las cadenas $u, v \in \Sigma^*$, $|u \cdot v| = |u| + |v|$.
 
-**Demostración · [Proposición 1.10](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-longitud).** Fijamos $u$ y hacemos inducción estructural sobre $v$. **Base**, $v = \varepsilon$: $|u \cdot \varepsilon| = |u| = |u| + 0 = |u| + |\varepsilon|$. **Regla**, $v = wa$, suponiendo $|u \cdot w| = |u| + |w|$: $|u \cdot (wa)| = |(u \cdot w)a| = |u \cdot w| + 1 = |u| + |w| + 1 = |u| + |wa|$. Cada igualdad usa una definición o la hipótesis. $\blacksquare$
+**Demostración · [Proposición 1.10](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-longitud).** Fijamos $u$ y hacemos inducción estructural sobre $v$. **Base**, $v = \varepsilon$: $|u \cdot \varepsilon| = |u| = |u| + 0 = |u| + |\varepsilon|$. **Regla**, $v = wa$, suponiendo $|u \cdot w| = |u| + |w|$: $|u \cdot (wa)| = |(u \cdot w)a| = |u \cdot w| + 1 = |u| + |w| + 1 = |u| + |wa|$. Cada igualdad usa una definición o la hipótesis.
 
 ∎
 
@@ -504,7 +504,7 @@ En un árbol así, cada vértice tiene cero hijos (es una **hoja**, *leaf*) o ex
 **Demostración · [Teorema 1.12](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-hojas).** Por inducción estructural. **Base**: un solo vértice es una hoja y no hay internos: $h = 1 = 0 + 1$. **Regla**: si $T$ tiene raíz nueva con subárboles $T_1$ y $T_2$, que cumplen $h(T_j) = i(T_j) + 1$, entonces las hojas de $T$ son las de $T_1$ más las de $T_2$, y los internos son los de $T_1$, los de $T_2$ y la raíz:
 
 $$
-h(T) = h(T_1) + h(T_2) = i(T_1) + 1 + i(T_2) + 1 = \big(i(T_1) + i(T_2) + 1\big) + 1 = i(T) + 1. \quad\blacksquare
+h(T) = h(T_1) + h(T_2) = i(T_1) + 1 + i(T_2) + 1 = \big(i(T_1) + i(T_2) + 1\big) + 1 = i(T) + 1.
 $$
 
 ∎
@@ -559,7 +559,7 @@ $$
 M_n \ge 2M_{n-1} + 1 \ge 2(2^{n-1} - 1) + 1 = 2^n - 1.
 $$
 
-Las dos cotas dan $M_n = 2^n - 1$. $\blacksquare$
+Las dos cotas dan $M_n = 2^n - 1$.
 
 ∎
 
@@ -736,7 +736,7 @@ $$
 |A_1 \times A_2 \times \dots \times A_k| = |A_1| \cdot |A_2| \cdots |A_k|.
 $$
 
-**Demostración · [Teorema 2.1](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-producto).** Primero, $|A \times B| = |A| \cdot |B|$ por inducción sobre $|A|$. Si $|A| = 0$, $A \times B$ es vacío. Si $A = A' \cup \{a\}$ con $a \notin A'$, entonces $A \times B$ es la unión disjunta de $A' \times B$ y $\{a\} \times B$; el segundo tiene $|B|$ elementos (uno por cada $b$), y por hipótesis el primero tiene $|A'| \cdot |B|$. En total, $(|A'| + 1)|B| = |A| \cdot |B|$. Para $k$ conjuntos, por inducción sobre $k$, usando que $A_1 \times \dots \times A_k$ se identifica con $(A_1 \times \dots \times A_{k-1}) \times A_k$. $\blacksquare$
+**Demostración · [Teorema 2.1](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-producto).** Primero, $|A \times B| = |A| \cdot |B|$ por inducción sobre $|A|$. Si $|A| = 0$, $A \times B$ es vacío. Si $A = A' \cup \{a\}$ con $a \notin A'$, entonces $A \times B$ es la unión disjunta de $A' \times B$ y $\{a\} \times B$; el segundo tiene $|B|$ elementos (uno por cada $b$), y por hipótesis el primero tiene $|A'| \cdot |B|$. En total, $(|A'| + 1)|B| = |A| \cdot |B|$. Para $k$ conjuntos, por inducción sobre $k$, usando que $A_1 \times \dots \times A_k$ se identifica con $(A_1 \times \dots \times A_{k-1}) \times A_k$.
 
 ∎
 
@@ -764,7 +764,7 @@ La tercera regla sirve cuando se cuenta de más, pero de una manera controlada. 
 
 **Teorema 2.3** (regla del cociente). Si $f : A \to B$ es sobreyectiva y cada $b \in B$ es imagen de exactamente $d$ elementos de $A$, entonces $|B| = |A| / d$.
 
-**Demostración · [Teorema 2.3](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-cociente).** Los conjuntos $f^{-1}(b) = \{a \in A : f(a) = b\}$, para $b \in B$, son disjuntos dos a dos y su unión es $A$. Por la regla de la suma, $|A| = \sum_{b \in B} |f^{-1}(b)| = \sum_{b \in B} d = d \cdot |B|$. $\blacksquare$
+**Demostración · [Teorema 2.3](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-cociente).** Los conjuntos $f^{-1}(b) = \{a \in A : f(a) = b\}$, para $b \in B$, son disjuntos dos a dos y su unión es $A$. Por la regla de la suma, $|A| = \sum_{b \in B} |f^{-1}(b)| = \sum_{b \in B} d = d \cdot |B|$.
 
 ∎
 
@@ -786,7 +786,7 @@ $$
 
 $k$-permutaciones, para $0 \le k \le n$.
 
-**Demostración · [Proposición 2.6](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-perm).** Por la regla del producto en su forma flexible: el primer lugar tiene $n$ opciones; elegido el primero, el segundo tiene $n - 1$, sea cual sea el primero; …; el lugar $k$ tiene $n - k + 1$. El producto es $n(n-1)\cdots(n-k+1)$, y multiplicando y dividiendo por $(n-k)!$ queda $n!/(n-k)!$. Con $k = n$ se obtiene $n!$, porque $0! = 1$. $\blacksquare$
+**Demostración · [Proposición 2.6](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-perm).** Por la regla del producto en su forma flexible: el primer lugar tiene $n$ opciones; elegido el primero, el segundo tiene $n - 1$, sea cual sea el primero; …; el lugar $k$ tiene $n - k + 1$. El producto es $n(n-1)\cdots(n-k+1)$, y multiplicando y dividiendo por $(n-k)!$ queda $n!/(n-k)!$. Con $k = n$ se obtiene $n!$, porque $0! = 1$.
 
 ∎
 
@@ -800,7 +800,7 @@ $$
 \binom{n}{n_1, n_2, \dots, n_r} = \frac{n!}{n_1!\, n_2! \cdots n_r!}.
 $$
 
-**Demostración · [Proposición 2.7](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-multiconjunto).** Etiquetamos los objetos repetidos para hacerlos distintos ($L_1, L_2, A_1, A_2$, …): hay $n!$ órdenes de los objetos etiquetados. La función que borra las etiquetas manda cada orden etiquetado a uno sin etiquetas, y cada orden sin etiquetas viene de exactamente $n_1! \cdots n_r!$ etiquetados (las maneras de reordenar las etiquetas dentro de cada tipo). Por la regla del cociente, hay $n!/(n_1! \cdots n_r!)$. $\blacksquare$
+**Demostración · [Proposición 2.7](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-multiconjunto).** Etiquetamos los objetos repetidos para hacerlos distintos ($L_1, L_2, A_1, A_2$, …): hay $n!$ órdenes de los objetos etiquetados. La función que borra las etiquetas manda cada orden etiquetado a uno sin etiquetas, y cada orden sin etiquetas viene de exactamente $n_1! \cdots n_r!$ etiquetados (las maneras de reordenar las etiquetas dentro de cada tipo). Por la regla del cociente, hay $n!/(n_1! \cdots n_r!)$.
 
 ∎
 
@@ -818,7 +818,7 @@ $$
 \binom{n}{k} = \frac{n!}{k!\,(n-k)!}.\tag{2.1}
 $$
 
-**Demostración · [Teorema 2.9](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-comb).** Sea $A$ el conjunto de las $k$-permutaciones de un conjunto de $n$ elementos y $B$ el de sus subconjuntos de $k$ elementos. La función que manda cada lista ordenada al conjunto de sus elementos es sobreyectiva, y cada subconjunto es la imagen de exactamente $k!$ listas, sus órdenes posibles. Por la regla del cociente, $\binom{n}{k} = P(n,k)/k! = n!/(k!(n-k)!)$. $\blacksquare$
+**Demostración · [Teorema 2.9](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-comb).** Sea $A$ el conjunto de las $k$-permutaciones de un conjunto de $n$ elementos y $B$ el de sus subconjuntos de $k$ elementos. La función que manda cada lista ordenada al conjunto de sus elementos es sobreyectiva, y cada subconjunto es la imagen de exactamente $k!$ listas, sus órdenes posibles. Por la regla del cociente, $\binom{n}{k} = P(n,k)/k! = n!/(k!(n-k)!)$.
 
 ∎
 
@@ -858,7 +858,7 @@ $$
 \binom{n + k - 1}{k - 1}.
 $$
 
-**Demostración · [Teorema 2.10](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-estrellas).** A cada solución le asignamos la palabra de $n + k - 1$ símbolos formada por $x_1$ estrellas, una barra, $x_2$ estrellas, una barra, …, una barra y $x_k$ estrellas: tiene $n$ estrellas y $k - 1$ barras. Recíprocamente, cada palabra con $n$ estrellas y $k - 1$ barras define una solución: $x_i$ es el número de estrellas entre la barra $i-1$ y la barra $i$ (con barras imaginarias al principio y al final). Las dos asignaciones son inversas, así que es una **biyección** (*bijection*). Una palabra así queda determinada por las $k - 1$ posiciones de las barras entre las $n + k - 1$, y hay $\binom{n+k-1}{k-1}$ maneras de elegirlas. $\blacksquare$
+**Demostración · [Teorema 2.10](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-estrellas).** A cada solución le asignamos la palabra de $n + k - 1$ símbolos formada por $x_1$ estrellas, una barra, $x_2$ estrellas, una barra, …, una barra y $x_k$ estrellas: tiene $n$ estrellas y $k - 1$ barras. Recíprocamente, cada palabra con $n$ estrellas y $k - 1$ barras define una solución: $x_i$ es el número de estrellas entre la barra $i-1$ y la barra $i$ (con barras imaginarias al principio y al final). Las dos asignaciones son inversas, así que es una **biyección** (*bijection*). Una palabra así queda determinada por las $k - 1$ posiciones de las barras entre las $n + k - 1$, y hay $\binom{n+k-1}{k-1}$ maneras de elegirlas.
 
 ∎
 
@@ -874,7 +874,7 @@ Si se escriben los coeficientes binomiales en filas, $\binom{0}{0}$ arriba, lueg
 
 **Teorema 2.11** (identidad de Pascal). Para $n \ge 1$ y todo entero $k$, $\displaystyle \binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$.
 
-**Demostración · [Teorema 2.11](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-pascal).** Contamos de dos maneras los subconjuntos de $k$ elementos de $\{1, \dots, n\}$. Por definición, son $\binom{n}{k}$. Por otro lado, se separan en dos clases disjuntas: los que contienen a $n$, que se forman eligiendo los otros $k - 1$ elementos entre $\{1, \dots, n-1\}$, y son $\binom{n-1}{k-1}$; y los que no contienen a $n$, que son subconjuntos de $k$ elementos de $\{1, \dots, n-1\}$, y son $\binom{n-1}{k}$. Por la regla de la suma, las dos cuentas coinciden. $\blacksquare$
+**Demostración · [Teorema 2.11](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-pascal).** Contamos de dos maneras los subconjuntos de $k$ elementos de $\{1, \dots, n\}$. Por definición, son $\binom{n}{k}$. Por otro lado, se separan en dos clases disjuntas: los que contienen a $n$, que se forman eligiendo los otros $k - 1$ elementos entre $\{1, \dots, n-1\}$, y son $\binom{n-1}{k-1}$; y los que no contienen a $n$, que son subconjuntos de $k$ elementos de $\{1, \dots, n-1\}$, y son $\binom{n-1}{k}$. Por la regla de la suma, las dos cuentas coinciden.
 
 ∎
 
@@ -886,7 +886,7 @@ $$
 (x + y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k.\tag{2.2}
 $$
 
-**Demostración · [Teorema 2.12](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-binomio).** Al desarrollar el producto $(x+y)(x+y)\cdots(x+y)$ de $n$ factores se elige, en cada factor, $x$ o $y$, y se multiplican las elecciones: hay $2^n$ productos. Un producto vale $x^{n-k}y^k$ exactamente cuando se eligió $y$ en $k$ factores, y hay $\binom{n}{k}$ maneras de elegir esos $k$ factores entre los $n$. Agrupando los términos iguales queda [(2.2)](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#eq:c2-binomio). $\blacksquare$
+**Demostración · [Teorema 2.12](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-binomio).** Al desarrollar el producto $(x+y)(x+y)\cdots(x+y)$ de $n$ factores se elige, en cada factor, $x$ o $y$, y se multiplican las elecciones: hay $2^n$ productos. Un producto vale $x^{n-k}y^k$ exactamente cuando se eligió $y$ en $k$ factores, y hay $\binom{n}{k}$ maneras de elegir esos $k$ factores entre los $n$. Agrupando los términos iguales queda [(2.2)](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#eq:c2-binomio).
 
 ∎
 
@@ -902,7 +902,7 @@ $$
 (1+x)^n = \prod_{i=1}^{s} (1+x)^{2^{j_i}} \equiv \prod_{i=1}^{s} \big(1 + x^{2^{j_i}}\big).
 $$
 
-Al desarrollar el último producto, cada término es $x^k$ con $k$ igual a la suma de una parte de las potencias $2^{j_i}$, y cada $k$ así aparece una sola vez (la escritura binaria es única). Comparando con $(1+x)^n = \sum_k \binom{n}{k} x^k$, el coeficiente $\binom{n}{k}$ es impar exactamente cuando los unos de $k$ están entre los de $n$, y hay $2^s$ subconjuntos de las $s$ potencias. $\blacksquare$
+Al desarrollar el último producto, cada término es $x^k$ con $k$ igual a la suma de una parte de las potencias $2^{j_i}$, y cada $k$ así aparece una sola vez (la escritura binaria es única). Comparando con $(1+x)^n = \sum_k \binom{n}{k} x^k$, el coeficiente $\binom{n}{k}$ es impar exactamente cuando los unos de $k$ están entre los de $n$, y hay $2^s$ subconjuntos de las $s$ potencias.
 
 ∎
 
@@ -918,7 +918,7 @@ La demostración de la identidad de Pascal no hizo ninguna cuenta: contó un mis
 
 **Proposición 2.14** (comité con presidente). Para $1 \le k \le n$, $\displaystyle k\binom{n}{k} = n\binom{n-1}{k-1}$.
 
-**Demostración · [Proposición 2.14](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-presidente).** Contamos las maneras de formar, entre $n$ vecinos, un comité de $k$ personas con una de ellas como presidente. Primera manera: se elige el comité, $\binom{n}{k}$, y dentro de él al presidente, $k$. Segunda manera: se elige primero al presidente, $n$, y después a los otros $k - 1$ miembros entre los $n - 1$ restantes, $\binom{n-1}{k-1}$. $\blacksquare$
+**Demostración · [Proposición 2.14](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-presidente).** Contamos las maneras de formar, entre $n$ vecinos, un comité de $k$ personas con una de ellas como presidente. Primera manera: se elige el comité, $\binom{n}{k}$, y dentro de él al presidente, $k$. Segunda manera: se elige primero al presidente, $n$, y después a los otros $k - 1$ miembros entre los $n - 1$ restantes, $\binom{n-1}{k-1}$.
 
 ∎
 
@@ -928,7 +928,7 @@ $$
 \binom{m+n}{k} = \sum_{j=0}^{k} \binom{m}{j}\binom{n}{k-j}.
 $$
 
-**Demostración · [Teorema 2.15](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-vandermonde).** Una comisión de $k$ personas se elige entre $m$ vecinos del Centro y $n$ de Puerto. Contada de una vez, son $\binom{m+n}{k}$. Clasificada según cuántos miembros son del Centro, digamos $j$, la comisión se arma eligiendo $j$ del Centro y $k - j$ de Puerto, de $\binom{m}{j}\binom{n}{k-j}$ maneras. Las clases para $j = 0, \dots, k$ son disjuntas y cubren todas las comisiones; por la regla de la suma, la cuenta total es la suma. $\blacksquare$
+**Demostración · [Teorema 2.15](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-vandermonde).** Una comisión de $k$ personas se elige entre $m$ vecinos del Centro y $n$ de Puerto. Contada de una vez, son $\binom{m+n}{k}$. Clasificada según cuántos miembros son del Centro, digamos $j$, la comisión se arma eligiendo $j$ del Centro y $k - j$ de Puerto, de $\binom{m}{j}\binom{n}{k-j}$ maneras. Las clases para $j = 0, \dots, k$ son disjuntas y cubren todas las comisiones; por la regla de la suma, la cuenta total es la suma.
 
 ∎
 
@@ -1116,7 +1116,7 @@ La empresa de transporte de Ciudad Ejemplo asigna 9 buses de reserva a los 8 bar
 
 **Teorema 3.1** (principio del palomar). Si $n + 1$ objetos se reparten en $n$ cajas, alguna caja contiene al menos dos objetos. Dicho con funciones: si $A$ y $B$ son finitos y $|A| > |B|$, ninguna función $f : A \to B$ es **inyectiva** (*injective*): existen $a \ne a'$ con $f(a) = f(a')$.
 
-**Demostración · [Teorema 3.1](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-palomar).** Si cada una de las $n$ cajas contuviera a lo sumo un objeto, por la regla de la suma habría a lo sumo $n$ objetos, y hay $n + 1$. $\blacksquare$
+**Demostración · [Teorema 3.1](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-palomar).** Si cada una de las $n$ cajas contuviera a lo sumo un objeto, por la regla de la suma habría a lo sumo $n$ objetos, y hay $n + 1$.
 
 ∎
 
@@ -1124,7 +1124,7 @@ Se lo llama **principio del palomar** (*pigeonhole principle*) o principio de la
 
 **Teorema 3.2** (palomar generalizado). Si $N$ objetos se reparten en $k$ cajas, alguna caja contiene al menos $\lceil N/k \rceil$ objetos.
 
-**Demostración · [Teorema 3.2](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-palomar-gen).** Si todas las cajas tuvieran a lo sumo $\lceil N/k \rceil - 1$ objetos, como $\lceil N/k \rceil - 1 < N/k$, el total sería menor que $k \cdot N/k = N$. $\blacksquare$
+**Demostración · [Teorema 3.2](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-palomar-gen).** Si todas las cajas tuvieran a lo sumo $\lceil N/k \rceil - 1$ objetos, como $\lceil N/k \rceil - 1 < N/k$, el total sería menor que $k \cdot N/k = N$.
 
 ∎
 
@@ -1144,7 +1144,7 @@ Una **subsucesión** (*subsequence*) de $a_1, \dots, a_m$ es una sucesión $a_{j
 
 La idea de la demostración es poner a cada término una etiqueta con dos números y mostrar que no hay dos etiquetas iguales; si no hubiera subsucesiones largas, habría más términos que etiquetas posibles.
 
-**Demostración · [Teorema 3.4](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-erdos-szekeres).** Sea $a_1, \dots, a_{n^2+1}$ la sucesión. Para cada $k$, sea $i_k$ el largo de la subsucesión creciente más larga que **termina** en $a_k$, y $d_k$ el de la decreciente más larga que termina en $a_k$. Afirmamos que si $j < k$, entonces $(i_j, d_j) \ne (i_k, d_k)$. En efecto, como los números son distintos, o bien $a_j < a_k$, y entonces la creciente más larga que termina en $a_j$ se alarga con $a_k$, así que $i_k \ge i_j + 1$; o bien $a_j > a_k$, y entonces $d_k \ge d_j + 1$. Supongamos ahora que no hay subsucesiones monótonas de largo $n + 1$. Entonces $1 \le i_k, d_k \le n$ para todo $k$, y hay solo $n^2$ pares posibles para $n^2 + 1$ términos. Por el principio del palomar, dos términos tendrían la misma etiqueta, lo que es imposible. $\blacksquare$
+**Demostración · [Teorema 3.4](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-erdos-szekeres).** Sea $a_1, \dots, a_{n^2+1}$ la sucesión. Para cada $k$, sea $i_k$ el largo de la subsucesión creciente más larga que **termina** en $a_k$, y $d_k$ el de la decreciente más larga que termina en $a_k$. Afirmamos que si $j < k$, entonces $(i_j, d_j) \ne (i_k, d_k)$. En efecto, como los números son distintos, o bien $a_j < a_k$, y entonces la creciente más larga que termina en $a_j$ se alarga con $a_k$, así que $i_k \ge i_j + 1$; o bien $a_j > a_k$, y entonces $d_k \ge d_j + 1$. Supongamos ahora que no hay subsucesiones monótonas de largo $n + 1$. Entonces $1 \le i_k, d_k \le n$ para todo $k$, y hay solo $n^2$ pares posibles para $n^2 + 1$ términos. Por el principio del palomar, dos términos tendrían la misma etiqueta, lo que es imposible.
 
 ∎
 
@@ -1228,7 +1228,7 @@ python3 palomar.py
 
 **Teorema 3.6** (inclusión-exclusión para dos conjuntos). Para conjuntos finitos $A$ y $B$, $|A \cup B| = |A| + |B| - |A \cap B|$.
 
-**Demostración · [Teorema 3.6](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-ie2).** $A \cup B$ es la unión disjunta de $A$ y $B \setminus A$, y $B$ es la unión disjunta de $B \setminus A$ y $A \cap B$. Por la regla de la suma, $|A \cup B| = |A| + |B \setminus A| = |A| + |B| - |A \cap B|$. $\blacksquare$
+**Demostración · [Teorema 3.6](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-ie2).** $A \cup B$ es la unión disjunta de $A$ y $B \setminus A$, y $B$ es la unión disjunta de $B \setminus A$ y $A \cap B$. Por la regla de la suma, $|A \cup B| = |A| + |B \setminus A| = |A| + |B| - |A \cap B|$.
 
 ∎
 
@@ -1262,7 +1262,7 @@ $$
 \sum_{j=1}^{t} (-1)^{j+1}\binom{t}{j} = 1 - \sum_{j=0}^{t} (-1)^{j}\binom{t}{j} = 1 - (1 - 1)^t = 1
 $$
 
-vez, por el teorema del binomio. Un elemento que no está en la unión no aparece en ningún término. Así que el lado derecho cuenta cada elemento de la unión exactamente una vez. $\blacksquare$
+vez, por el teorema del binomio. Un elemento que no está en la unión no aparece en ningún término. Así que el lado derecho cuenta cada elemento de la unión exactamente una vez.
 
 ∎
 
@@ -1291,7 +1291,7 @@ $$
 **Demostración · [Teorema 3.10](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-desarreglos).** Sea $A_i$ el conjunto de las permutaciones que dejan fijo a $i$. Los desarreglos son las permutaciones que no están en ninguna $A_i$, así que $D_n = n! - |A_1 \cup \dots \cup A_n|$. Una permutación que fija los $j$ elementos de un conjunto $S$ queda libre en los otros $n - j$: $|\bigcap_{i \in S} A_i| = (n - j)!$. Hay $\binom{n}{j}$ conjuntos $S$ de tamaño $j$, y por [Teorema 3.8](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-ie)
 
 $$
-D_n = n! - \sum_{j=1}^{n} (-1)^{j+1}\binom{n}{j}(n-j)! = \sum_{j=0}^{n} (-1)^j \frac{n!}{j!\,(n-j)!}(n-j)! = n!\sum_{j=0}^{n} \frac{(-1)^j}{j!}. \quad\blacksquare
+D_n = n! - \sum_{j=1}^{n} (-1)^{j+1}\binom{n}{j}(n-j)! = \sum_{j=0}^{n} (-1)^j \frac{n!}{j!\,(n-j)!}(n-j)! = n!\sum_{j=0}^{n} \frac{(-1)^j}{j!}.
 $$
 
 ∎
@@ -1300,7 +1300,7 @@ La suma es el comienzo de la serie de $e^{-1} = \sum_{j \ge 0} (-1)^j / j!$, as�
 
 **Proposición 3.11** (recurrencia de los desarreglos). Para $n \ge 2$, $D_n = (n-1)\,(D_{n-1} + D_{n-2})$.
 
-**Demostración · [Proposición 3.11](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-desarreglos-rec).** En un desarreglo, el conductor $n$ se lleva la gorra de otro, digamos $k$: hay $n - 1$ opciones para $k$, y por simetría cada una da el mismo número de desarreglos. Fijado $k$, hay dos casos. Si $k$ se lleva la gorra de $n$, los dos intercambiaron gorras y los otros $n - 2$ forman un desarreglo: $D_{n-2}$ maneras. Si $k$ no se lleva la gorra de $n$, quitamos al conductor $n$ y su gorra, y la gorra de $n$ pasa a hacer el papel de la gorra prohibida de $k$: lo que queda es un reparto de $n - 1$ gorras entre $n - 1$ conductores donde nadie, $k$ incluido, se lleva «la suya», un desarreglo de $n - 1$: $D_{n-1}$ maneras. $\blacksquare$
+**Demostración · [Proposición 3.11](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-desarreglos-rec).** En un desarreglo, el conductor $n$ se lleva la gorra de otro, digamos $k$: hay $n - 1$ opciones para $k$, y por simetría cada una da el mismo número de desarreglos. Fijado $k$, hay dos casos. Si $k$ se lleva la gorra de $n$, los dos intercambiaron gorras y los otros $n - 2$ forman un desarreglo: $D_{n-2}$ maneras. Si $k$ no se lleva la gorra de $n$, quitamos al conductor $n$ y su gorra, y la gorra de $n$ pasa a hacer el papel de la gorra prohibida de $k$: lo que queda es un reparto de $n - 1$ gorras entre $n - 1$ conductores donde nadie, $k$ incluido, se lleva «la suya», un desarreglo de $n - 1$: $D_{n-1}$ maneras.
 
 ∎
 
@@ -1318,7 +1318,7 @@ $$
 \operatorname{Sob}(k, n) = \sum_{i=0}^{n} (-1)^i \binom{n}{i} (n - i)^k.
 $$
 
-**Demostración · [Teorema 3.12](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-sobre).** Hay $n^k$ funciones en total. Sea $A_j$ el conjunto de las funciones que no usan el elemento $j$ del codominio; las sobreyectivas son las que no están en ninguna $A_j$. Una función que evita los $i$ elementos de un conjunto $S$ toma valores en los $n - i$ restantes: hay $(n-i)^k$. Por la inclusión-exclusión, $\operatorname{Sob}(k, n) = n^k - \sum_{i \ge 1} (-1)^{i+1}\binom{n}{i}(n-i)^k$, que es la fórmula. $\blacksquare$
+**Demostración · [Teorema 3.12](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-sobre).** Hay $n^k$ funciones en total. Sea $A_j$ el conjunto de las funciones que no usan el elemento $j$ del codominio; las sobreyectivas son las que no están en ninguna $A_j$. Una función que evita los $i$ elementos de un conjunto $S$ toma valores en los $n - i$ restantes: hay $(n-i)^k$. Por la inclusión-exclusión, $\operatorname{Sob}(k, n) = n^k - \sum_{i \ge 1} (-1)^{i+1}\binom{n}{i}(n-i)^k$, que es la fórmula.
 
 ∎
 
@@ -1330,7 +1330,7 @@ Así, $S(5, 3) = 25$ y $S(4, 2) = 7$: los 4 barrios del sur (V, D, R, E) se pued
 
 **Proposición 3.14** (recurrencia de Stirling). Para $k, n \ge 1$, $S(k, n) = S(k-1, n-1) + n\,S(k-1, n)$, con $S(0,0) = 1$ y $S(k, 0) = S(0, n) = 0$ si $k, n \ge 1$.
 
-**Demostración · [Proposición 3.14](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-stirling-rec).** Fijamos el elemento $k$ de un conjunto de $k$ elementos. En una partición en $n$ bloques, o bien $k$ está solo en su bloque, y los otros $k - 1$ forman una partición en $n - 1$ bloques, $S(k-1, n-1)$ maneras; o bien $k$ comparte bloque, y quitándolo queda una partición de $k - 1$ elementos en $n$ bloques a la que $k$ se agrega en uno de los $n$ bloques, $n\,S(k-1, n)$ maneras. $\blacksquare$
+**Demostración · [Proposición 3.14](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-stirling-rec).** Fijamos el elemento $k$ de un conjunto de $k$ elementos. En una partición en $n$ bloques, o bien $k$ está solo en su bloque, y los otros $k - 1$ forman una partición en $n - 1$ bloques, $S(k-1, n-1)$ maneras; o bien $k$ comparte bloque, y quitándolo queda una partición de $k - 1$ elementos en $n$ bloques a la que $k$ se agrega en uno de los $n$ bloques, $n\,S(k-1, n)$ maneras.
 
 ∎
 
@@ -1348,7 +1348,7 @@ La idea de la demostración es aplicar el palomar a las 5 aristas de un vértice
 
 **Demostración · [Teorema 3.15](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-ramsey33).** Sea $v$ un vértice de $K_6$. De $v$ salen 5 aristas, pintadas con 2 colores; por el palomar generalizado, al menos $\lceil 5/2 \rceil = 3$ tienen el mismo color, digamos rojo, y van a los vértices $a, b, c$. Si alguna de las aristas $ab$, $ac$, $bc$ es roja, por ejemplo $ab$, entonces $v, a, b$ es un triángulo rojo. Si ninguna es roja, las tres son azules y $a, b, c$ es un triángulo azul.
 
-Para $K_5$: se ubican los 5 vértices como los de un pentágono, se pintan de rojo los 5 lados y de azul las 5 diagonales. Los lados rojos forman un ciclo de largo 5, que no tiene triángulos; las diagonales azules forman otro ciclo de largo 5 (la estrella), que tampoco. $\blacksquare$
+Para $K_5$: se ubican los 5 vértices como los de un pentágono, se pintan de rojo los 5 lados y de azul las 5 diagonales. Los lados rojos forman un ciclo de largo 5, que no tiene triángulos; las diagonales azules forman otro ciclo de largo 5 (la estrella), que tampoco.
 
 ∎
 
@@ -1368,7 +1368,7 @@ El teorema dice $R(3,3) = 6$. Que $R(s,t)$ exista para todos $s$ y $t$ es el **t
 
 **Teorema 3.17** (cota de Erdős-Szekeres para Ramsey). Para $s, t \ge 2$, $R(s, t) \le R(s-1, t) + R(s, t-1)$, con $R(s, 2) = s$ y $R(2, t) = t$. En consecuencia, $R(s, t) \le \binom{s + t - 2}{s - 1}$.
 
-**Demostración · [Teorema 3.17](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-ramsey).** $R(s, 2) = s$: en $K_s$, o todas las aristas son rojas, o hay una azul, que ya es un $K_2$ azul; y $K_{s-1}$ todo rojo no tiene ninguno de los dos. Igual para $R(2, t)$. Para la desigualdad, sea $N = R(s-1, t) + R(s, t-1)$, y tomemos una 2-coloración de $K_N$ y un vértice $v$. Sus $N - 1$ vecinos se dividen en los rojos, $X$, y los azules, $Y$, con $|X| + |Y| = N - 1$. Por el palomar, $|X| \ge R(s-1, t)$ o $|Y| \ge R(s, t-1)$ (si no, $|X| + |Y| \le N - 2$). En el primer caso, dentro de $X$ hay un $K_{s-1}$ rojo, que con $v$ forma un $K_s$ rojo, o un $K_t$ azul. El segundo caso es simétrico. La cota con el binomial sale por inducción sobre $s + t$: con la identidad de Pascal, $\binom{s+t-3}{s-2} + \binom{s+t-3}{s-1} = \binom{s+t-2}{s-1}$. $\blacksquare$
+**Demostración · [Teorema 3.17](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-ramsey).** $R(s, 2) = s$: en $K_s$, o todas las aristas son rojas, o hay una azul, que ya es un $K_2$ azul; y $K_{s-1}$ todo rojo no tiene ninguno de los dos. Igual para $R(2, t)$. Para la desigualdad, sea $N = R(s-1, t) + R(s, t-1)$, y tomemos una 2-coloración de $K_N$ y un vértice $v$. Sus $N - 1$ vecinos se dividen en los rojos, $X$, y los azules, $Y$, con $|X| + |Y| = N - 1$. Por el palomar, $|X| \ge R(s-1, t)$ o $|Y| \ge R(s, t-1)$ (si no, $|X| + |Y| \le N - 2$). En el primer caso, dentro de $X$ hay un $K_{s-1}$ rojo, que con $v$ forma un $K_s$ rojo, o un $K_t$ azul. El segundo caso es simétrico. La cota con el binomial sale por inducción sobre $s + t$: con la identidad de Pascal, $\binom{s+t-3}{s-2} + \binom{s+t-3}{s-1} = \binom{s+t-2}{s-1}$.
 
 ∎
 
@@ -1510,7 +1510,7 @@ La idea es buscar soluciones de la forma más simple que se pueda: una potencia,
 
 **Lema 4.3** (las soluciones forman un espacio vectorial). Si $(u_n)$ y $(v_n)$ cumplen una recurrencia lineal homogénea, también la cumple $(\alpha u_n + \beta v_n)$ para todos $\alpha, \beta$.
 
-**Demostración · [Lema 4.3](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-lineal).** $\alpha u_n + \beta v_n = \alpha \sum_i c_i u_{n-i} + \beta \sum_i c_i v_{n-i} = \sum_i c_i (\alpha u_{n-i} + \beta v_{n-i})$. $\blacksquare$
+**Demostración · [Lema 4.3](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-lineal).** $\alpha u_n + \beta v_n = \alpha \sum_i c_i u_{n-i} + \beta \sum_i c_i v_{n-i} = \sum_i c_i (\alpha u_{n-i} + \beta v_{n-i})$.
 
 ∎
 
@@ -1528,7 +1528,7 @@ $$
 \alpha + \beta = a_0, \qquad \alpha r_1 + \beta r_2 = a_1.
 $$
 
-El determinante del sistema es $r_2 - r_1 \ne 0$, así que tiene una única solución: $\alpha = (a_1 - a_0 r_2)/(r_1 - r_2)$ y $\beta = (a_0 r_1 - a_1)/(r_1 - r_2)$. Con esas constantes, $b_n = \alpha r_1^n + \beta r_2^n$ es una solución que coincide con $(a_n)$ en $n = 0$ y $n = 1$. Por inducción fuerte, coinciden en todo $n$: si coinciden en $n-1$ y en $n-2$, la recurrencia da el mismo valor para $a_n$ y para $b_n$. $\blacksquare$
+El determinante del sistema es $r_2 - r_1 \ne 0$, así que tiene una única solución: $\alpha = (a_1 - a_0 r_2)/(r_1 - r_2)$ y $\beta = (a_0 r_1 - a_1)/(r_1 - r_2)$. Con esas constantes, $b_n = \alpha r_1^n + \beta r_2^n$ es una solución que coincide con $(a_n)$ en $n = 0$ y $n = 1$. Por inducción fuerte, coinciden en todo $n$: si coinciden en $n-1$ y en $n-2$, la recurrencia da el mismo valor para $a_n$ y para $b_n$.
 
 ∎
 
@@ -1562,7 +1562,7 @@ $$
 c_1 (n-1) r^{n-1} + c_2 (n-2) r^{n-2} = 2(n-1) r^n - (n-2) r^n = n r^n.
 $$
 
-Por el lema, toda $(\alpha + \beta n) r^n$ es solución. Para ajustar $a_0$ y $a_1$ hay que resolver $\alpha = a_0$ y $(\alpha + \beta) r = a_1$, que tiene solución única porque $r \ne 0$; y, como en el teorema anterior, dos soluciones que coinciden en $n = 0, 1$ coinciden siempre. $\blacksquare$
+Por el lema, toda $(\alpha + \beta n) r^n$ es solución. Para ajustar $a_0$ y $a_1$ hay que resolver $\alpha = a_0$ y $(\alpha + \beta) r = a_1$, que tiene solución única porque $r \ne 0$; y, como en el teorema anterior, dos soluciones que coinciden en $n = 0, 1$ coinciden siempre.
 
 ∎
 
@@ -1576,7 +1576,7 @@ $$
 a_n = \rho^n\big(\alpha \cos n\theta + \beta \sin n\theta\big), \qquad \alpha, \beta \in \mathbb{R}.
 $$
 
-**Demostración · [Teorema 4.8](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-complejas).** $z_n = (\rho e^{i\theta})^n$ es una solución compleja. Como los coeficientes $c_1, c_2$ son reales, la parte real y la parte imaginaria de una solución compleja también son soluciones (se separa la igualdad $z_n = c_1 z_{n-1} + c_2 z_{n-2}$ en sus partes real e imaginaria). Así que $\rho^n \cos n\theta$ y $\rho^n \sin n\theta$ son soluciones, y por el lema también sus combinaciones. Para ajustar las condiciones iniciales hay que resolver $\alpha = a_0$ y $\rho(\alpha\cos\theta + \beta\sin\theta) = a_1$, posible porque $\sin\theta \ne 0$; y la unicidad es la de siempre. $\blacksquare$
+**Demostración · [Teorema 4.8](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-complejas).** $z_n = (\rho e^{i\theta})^n$ es una solución compleja. Como los coeficientes $c_1, c_2$ son reales, la parte real y la parte imaginaria de una solución compleja también son soluciones (se separa la igualdad $z_n = c_1 z_{n-1} + c_2 z_{n-2}$ en sus partes real e imaginaria). Así que $\rho^n \cos n\theta$ y $\rho^n \sin n\theta$ son soluciones, y por el lema también sus combinaciones. Para ajustar las condiciones iniciales hay que resolver $\alpha = a_0$ y $\rho(\alpha\cos\theta + \beta\sin\theta) = a_1$, posible porque $\sin\theta \ne 0$; y la unicidad es la de siempre.
 
 ∎
 
@@ -1592,7 +1592,7 @@ La recurrencia de Hanói, $H_n = 2H_{n-1} + 1$, tiene un término, el $+1$, que 
 
 **Teorema 4.9** (solución general de una recurrencia no homogénea). Sea $a_n = c_1 a_{n-1} + \dots + c_k a_{n-k} + F(n)$ y sea $(p_n)$ una solución cualquiera, llamada **solución particular** (*particular solution*). Entonces toda solución es de la forma $a_n = p_n + h_n$, donde $(h_n)$ es una solución de la parte homogénea.
 
-**Demostración · [Teorema 4.9](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-no-homogenea).** Si $(a_n)$ es una solución, la diferencia $h_n = a_n - p_n$ cumple $h_n = \sum_i c_i a_{n-i} + F(n) - \sum_i c_i p_{n-i} - F(n) = \sum_i c_i h_{n-i}$: es solución de la homogénea. Recíprocamente, si $(h_n)$ es solución de la homogénea, $p_n + h_n$ cumple la recurrencia completa, por la misma cuenta al revés. $\blacksquare$
+**Demostración · [Teorema 4.9](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-no-homogenea).** Si $(a_n)$ es una solución, la diferencia $h_n = a_n - p_n$ cumple $h_n = \sum_i c_i a_{n-i} + F(n) - \sum_i c_i p_{n-i} - F(n) = \sum_i c_i h_{n-i}$: es solución de la homogénea. Recíprocamente, si $(h_n)$ es solución de la homogénea, $p_n + h_n$ cumple la recurrencia completa, por la misma cuenta al revés.
 
 ∎
 
@@ -1671,7 +1671,7 @@ Buscar una placa en una lista ordenada de un millón, mirando la del medio y des
 
 **Lema 4.14** (intercambio de bases). Para $a, b > 0$, $b \ne 1$ y $n > 0$: $a^{\log_b n} = n^{\log_b a}$.
 
-**Demostración · [Lema 4.14](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-potencias).** Los dos lados son positivos y sus logaritmos en base $b$ son iguales: $\log_b n \cdot \log_b a$ en ambos casos. $\blacksquare$
+**Demostración · [Lema 4.14](https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html#c4-potencias).** Los dos lados son positivos y sus logaritmos en base $b$ son iguales: $\log_b n \cdot \log_b a$ en ambos casos.
 
 ∎
 
@@ -1701,7 +1701,7 @@ El primer término es el trabajo de las $n^{\log_b a}$ hojas del árbol; el segu
 
 **Caso $a = b^d$, es decir, $r = 1$.** La suma vale $k = \log_b n$ y $\log_b a = d$, así que $T(n) = t_0 n^d + c\,n^d \log_b n = \Theta(n^d \log n)$.
 
-**Caso $a > b^d$, es decir, $r > 1$.** La suma vale $\frac{r^k - 1}{r - 1} < \frac{r^k}{r-1}$, y $r^k = a^k / b^{dk} = n^{\log_b a}/n^d$. El segundo término es entonces menor que $\frac{c}{r-1}n^{\log_b a}$, y el primero es $t_0 n^{\log_b a}$. En total, $t_0 n^{\log_b a} \le T(n) \le \big(t_0 + \frac{c}{r-1}\big) n^{\log_b a}$: $T(n) = \Theta(n^{\log_b a})$. $\blacksquare$
+**Caso $a > b^d$, es decir, $r > 1$.** La suma vale $\frac{r^k - 1}{r - 1} < \frac{r^k}{r-1}$, y $r^k = a^k / b^{dk} = n^{\log_b a}/n^d$. El segundo término es entonces menor que $\frac{c}{r-1}n^{\log_b a}$, y el primero es $t_0 n^{\log_b a}$. En total, $t_0 n^{\log_b a} \le T(n) \le \big(t_0 + \frac{c}{r-1}\big) n^{\log_b a}$: $T(n) = \Theta(n^{\log_b a})$.
 
 ∎
 
@@ -1937,7 +1937,7 @@ $$
 b_n=-\frac{1}{a_0}\sum_{k=1}^{n}a_kb_{n-k},
 $$
 
-que está bien definido. Por inducción fuerte (capítulo 1) quedan determinados todos los $b_n$, y la serie $B$ así construida cumple $AB=1$. $\square$
+que está bien definido. Por inducción fuerte (capítulo 1) quedan determinados todos los $b_n$, y la serie $B$ así construida cumple $AB=1$.
 
 ∎
 
@@ -1967,7 +1967,7 @@ $$
 \frac{1}{(1-x)^k}=\sum_{n\ge0}\binom{n+k-1}{k-1}x^n .\tag{5.3}
 $$
 
-**Demostración · [Teorema 5.5](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-potencia-negativa).** $1/(1-x)^k$ es el producto de $k$ copias de $1+x+x^2+\cdots$. Al multiplicarlas, cada término $x^n$ del resultado sale de elegir $x^{e_1}$ en la primera copia, $x^{e_2}$ en la segunda, y así, con $e_1+e_2+\cdots+e_k=n$ y cada $e_i\ge0$. Como todos los coeficientes valen 1, el coeficiente de $x^n$ es el número de soluciones de esa ecuación en naturales. Por estrellas y barras (capítulo 2), son $n$ estrellas y $k-1$ barras en una fila de $n+k-1$ lugares: $\binom{n+k-1}{k-1}$. $\square$
+**Demostración · [Teorema 5.5](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-potencia-negativa).** $1/(1-x)^k$ es el producto de $k$ copias de $1+x+x^2+\cdots$. Al multiplicarlas, cada término $x^n$ del resultado sale de elegir $x^{e_1}$ en la primera copia, $x^{e_2}$ en la segunda, y así, con $e_1+e_2+\cdots+e_k=n$ y cada $e_i\ge0$. Como todos los coeficientes valen 1, el coeficiente de $x^n$ es el número de soluciones de esa ecuación en naturales. Por estrellas y barras (capítulo 2), son $n$ estrellas y $k-1$ barras en una fila de $n+k-1$ lugares: $\binom{n+k-1}{k-1}$.
 
 ∎
 
@@ -2005,7 +2005,7 @@ con $P$ un polinomio de grado menor que $d$.
 
 Si la recurrencia vale para $n\ge d$, esos coeficientes son $0$ desde $n=d$ en adelante, así que $Q(x)A(x)=P(x)$ es un polinomio de grado menor que $d$. Como $Q$ tiene término constante $1$, es invertible ([Proposición 5.3](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-inversa)) y $A=P/Q$.
 
-Recíprocamente, si $A=P/Q$ con $\deg P<d$, entonces $QA=P$ y el coeficiente de $x^n$ de $QA$ es $0$ para $n\ge d$: esa es la recurrencia. $\square$
+Recíprocamente, si $A=P/Q$ con $\deg P<d$, entonces $QA=P$ y el coeficiente de $x^n$ de $QA$ es $0$ para $n\ge d$: esa es la recurrencia.
 
 ∎
 
@@ -2029,7 +2029,7 @@ $$
 \frac{1}{1-\varphi x}-\frac{1}{1-\psi x}=\frac{(1-\psi x)-(1-\varphi x)}{(1-\varphi x)(1-\psi x)}=\frac{\sqrt5\,x}{1-x-x^2}.
 $$
 
-Luego $F(x)=\dfrac{1}{\sqrt5}\Big(\dfrac{1}{1-\varphi x}-\dfrac{1}{1-\psi x}\Big)$, y por [(5.2)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-geom) el coeficiente de $x^n$ es $(\varphi^n-\psi^n)/\sqrt5$. $\square$
+Luego $F(x)=\dfrac{1}{\sqrt5}\Big(\dfrac{1}{1-\varphi x}-\dfrac{1}{1-\psi x}\Big)$, y por [(5.2)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-geom) el coeficiente de $x^n$ es $(\varphi^n-\psi^n)/\sqrt5$.
 
 ∎
 
@@ -2114,7 +2114,7 @@ Las funciones generadoras brillan cuando un objeto se arma eligiendo piezas inde
 
 **Proposición 5.9** (regla del producto). Supongamos que hay $a_k$ objetos de tipo $\mathcal A$ de peso $k$ y $b_j$ objetos de tipo $\mathcal B$ de peso $j$. El número de pares $(\alpha,\beta)$, con $\alpha$ de tipo $\mathcal A$, $\beta$ de tipo $\mathcal B$ y peso total $n$, es $[x^n]\,A(x)B(x)$.
 
-**Demostración · [Proposición 5.9](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-regla-producto).** Los pares de peso total $n$ se reparten según el peso $k$ de su primera componente, con $0\le k\le n$. Para cada $k$ hay $a_k$ elecciones de $\alpha$ y $b_{n-k}$ de $\beta$, así que por las reglas de la suma y del producto (capítulo 2) son $\sum_{k=0}^na_kb_{n-k}$ pares. Por [(5.1)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-producto), eso es $[x^n]A(x)B(x)$. $\square$
+**Demostración · [Proposición 5.9](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-regla-producto).** Los pares de peso total $n$ se reparten según el peso $k$ de su primera componente, con $0\le k\le n$. Para cada $k$ hay $a_k$ elecciones de $\alpha$ y $b_{n-k}$ de $\beta$, así que por las reglas de la suma y del producto (capítulo 2) son $\sum_{k=0}^na_kb_{n-k}$ pares. Por [(5.1)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-producto), eso es $[x^n]A(x)B(x)$.
 
 ∎
 
@@ -2184,7 +2184,7 @@ $$
 \prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}=\frac{(1-x^2)(1-x^4)(1-x^6)\cdots}{(1-x)(1-x^2)(1-x^3)(1-x^4)\cdots}=\prod_{k\ge1}\frac{1}{1-x^{2k-1}} .
 $$
 
-Todo factor de exponente par de arriba se cancela con el de abajo y quedan los impares. Para que la cancelación sea legítima basta mirar un coeficiente fijo $x^n$: solo intervienen los factores con $k\le n$, que son finitos, y en un producto finito la cancelación es álgebra de fracciones. Las dos funciones generadoras son iguales y tienen los mismos coeficientes. $\square$
+Todo factor de exponente par de arriba se cancela con el de abajo y quedan los impares. Para que la cancelación sea legítima basta mirar un coeficiente fijo $x^n$: solo intervienen los factores con $k\le n$, que son finitos, y en un producto finito la cancelación es álgebra de fracciones. Las dos funciones generadoras son iguales y tienen los mismos coeficientes.
 
 ∎
 
@@ -2278,7 +2278,7 @@ $$
 
 **Demostración · [Lema 5.12](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-catalan-rec).** Sea $w$ una cadena balanceada con $n+1$ pares. Empieza con un `(`. Sea `)` el paréntesis que lo cierra: el primer lugar donde la cuenta «abiertos menos cerrados» vuelve a 0. Entonces $w=(\,u\,)\,v$, donde $u$ está balanceada (entre esos dos paréntesis la cuenta nunca baja de 1) y $v$ también. Si $u$ tiene $k$ pares, $v$ tiene $n-k$.
 
-Al revés, dadas $u$ con $k$ pares y $v$ con $n-k$, la cadena $(\,u\,)\,v$ está balanceada y tiene $n+1$ pares, y la descomposición de arriba la devuelve a $(u,v)$. Es una biyección entre las cadenas de $n+1$ pares y los pares $(u,v)$ con $k=0,\dots,n$, y por las reglas de la suma y del producto hay $\sum_kC_kC_{n-k}$. $\square$
+Al revés, dadas $u$ con $k$ pares y $v$ con $n-k$, la cadena $(\,u\,)\,v$ está balanceada y tiene $n+1$ pares, y la descomposición de arriba la devuelve a $(u,v)$. Es una biyección entre las cadenas de $n+1$ pares y los pares $(u,v)$ con $k=0,\dots,n$, y por las reglas de la suma y del producto hay $\sum_kC_kC_{n-k}$.
 
 ∎
 
@@ -2318,7 +2318,7 @@ $$
 g(x)=\sum_{n\ge1}\frac1n\binom{2n-2}{n-1}x^{n-1}=\sum_{m\ge0}\frac{1}{m+1}\binom{2m}{m}x^m .
 $$
 
-Esta serie converge para $|x|<\tfrac14$ y $g$ cumple $x\,g^2-g+1=0$, porque es una raíz de esa ecuación de segundo grado. Dos series convergentes que coinciden como funciones tienen los mismos coeficientes, así que la serie de $g$ también cumple [(5.4)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-catalan) como serie formal. Por la unicidad, es $C(x)$, y su coeficiente $m$ es $\frac{1}{m+1}\binom{2m}{m}$. $\square$
+Esta serie converge para $|x|<\tfrac14$ y $g$ cumple $x\,g^2-g+1=0$, porque es una raíz de esa ecuación de segundo grado. Dos series convergentes que coinciden como funciones tienen los mismos coeficientes, así que la serie de $g$ también cumple [(5.4)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-catalan) como serie formal. Por la unicidad, es $C(x)$, y su coeficiente $m$ es $\frac{1}{m+1}\binom{2m}{m}$.
 
 ∎
 
@@ -2357,7 +2357,7 @@ $$
 \hat A(x)\,\hat B(x)=\sum_{n\ge0}\Big(\sum_{k=0}^{n}\binom nk a_kb_{n-k}\Big)\frac{x^n}{n!}.
 $$
 
-**Demostración · [Proposición 5.15](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-producto-exp).** Por [(5.1)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-producto), el coeficiente de $x^n$ en el producto es $\sum_k\frac{a_k}{k!}\frac{b_{n-k}}{(n-k)!}$. Multiplicando y dividiendo por $n!$ queda $\frac1{n!}\sum_k\frac{n!}{k!\,(n-k)!}a_kb_{n-k}=\frac1{n!}\sum_k\binom nka_kb_{n-k}$. $\square$
+**Demostración · [Proposición 5.15](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#fg-producto-exp).** Por [(5.1)](https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html#eq:fg-producto), el coeficiente de $x^n$ en el producto es $\sum_k\frac{a_k}{k!}\frac{b_{n-k}}{(n-k)!}$. Multiplicando y dividiendo por $n!$ queda $\frac1{n!}\sum_k\frac{n!}{k!\,(n-k)!}a_kb_{n-k}=\frac1{n!}\sum_k\binom nka_kb_{n-k}$.
 
 ∎
 
@@ -2575,7 +2575,7 @@ $$
 
 *Simétricas.* Cada par de la diagonal entra o no: $2^n$. En cada pareja $\{(a,b),(b,a)\}$, la simetría obliga a que entren los dos o ninguno: 2 opciones por pareja, $2^{n(n-1)/2}$ en total. El producto es $2^{n+n(n-1)/2}=2^{n(n+1)/2}$.
 
-*Antisimétricas.* La diagonal es libre: $2^n$. En cada pareja con $a\neq b$ está prohibido que entren los dos, así que quedan 3 opciones: ninguno, solo $(a,b)$ o solo $(b,a)$. El total es $2^n\cdot3^{n(n-1)/2}$. $\square$
+*Antisimétricas.* La diagonal es libre: $2^n$. En cada pareja con $a\neq b$ está prohibido que entren los dos, así que quedan 3 opciones: ninguno, solo $(a,b)$ o solo $(b,a)$. El total es $2^n\cdot3^{n(n-1)/2}$.
 
 ∎
 
@@ -2615,7 +2615,7 @@ El teorema central del capítulo dice que equivalencias y particiones son lo mis
 
 (2) Supongamos $a\sim b$ y sea $x\in[a]$, es decir, $x\sim a$. Por transitividad, $x\sim b$, así que $x\in[b]$. Esto prueba $[a]\subseteq[b]$. Por simetría $b\sim a$, y el mismo argumento da $[b]\subseteq[a]$. Recíprocamente, si $[a]=[b]$, como $a\in[a]$ por (1), $a\in[b]$, es decir, $a\sim b$.
 
-(3) Si existiera $x\in[a]\cap[b]$, tendríamos $x\sim a$ y $x\sim b$. Por simetría $a\sim x$ y, por transitividad, $a\sim b$, contra la hipótesis. $\square$
+(3) Si existiera $x\in[a]\cap[b]$, tendríamos $x\sim a$ y $x\sim b$. Por simetría $a\sim x$ y, por transitividad, $a\sim b$, contra la hipótesis.
 
 ∎
 
@@ -2629,7 +2629,7 @@ El teorema central del capítulo dice que equivalencias y particiones son lo mis
 
 (2) Llamemos $a\equiv b$ a «están en el mismo bloque». Como los bloques cubren $A$, cada $a$ está en algún bloque, y $a\equiv a$. La simetría es evidente. Si $a\equiv b$ y $b\equiv c$, el bloque de $a$ y el de $c$ contienen a $b$; como los bloques son disjuntos, es el mismo bloque, y $a\equiv c$. La clase de $a$ es el único bloque que lo contiene.
 
-(3) Partiendo de $\sim$, pasando a sus clases y volviendo con (2), se obtiene «$a$ y $b$ están en la misma clase», que por el [Lema 6.7](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-clases) (2) es exactamente $a\sim b$. Partiendo de $\mathcal P$, la equivalencia de (2) tiene por clases los bloques de $\mathcal P$. Las dos composiciones son la identidad. $\square$
+(3) Partiendo de $\sim$, pasando a sus clases y volviendo con (2), se obtiene «$a$ y $b$ están en la misma clase», que por el [Lema 6.7](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-clases) (2) es exactamente $a\sim b$. Partiendo de $\mathcal P$, la equivalencia de (2) tiene por clases los bloques de $\mathcal P$. Las dos composiciones son la identidad.
 
 ∎
 
@@ -2674,13 +2674,13 @@ donde $R^1=R$ y $R^{k+1}=R^k\circ R$ (la composición se define en la sección s
 
 **Demostración · [Teorema 6.10](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-formulas-clausura).** Para $r$: $R\cup\Delta$ contiene a $R$ y es reflexiva, y toda relación reflexiva que contiene a $R$ contiene a $\Delta$ y a $R$. Para $s$ es igual: $R\cup R^{-1}$ es simétrica, y una relación simétrica que contiene a $R$ contiene también los pares invertidos.
 
-Para $t$, sea $T=\bigcup_kR^k$. Contiene a $R=R^1$. Es transitiva: si $a\,T\,b$ y $b\,T\,c$, hay un camino de $j$ flechas de $a$ a $b$ y otro de $k$ flechas de $b$ a $c$; juntos forman uno de $j+k$ flechas de $a$ a $c$, así que $a\,R^{j+k}\,c$ y $a\,T\,c$. Por último, si $S\supseteq R$ es transitiva, por inducción sobre $k$ contiene a cada $R^k$: el caso $k=1$ es la hipótesis, y si $a\,R^k\,b$ y $b\,R\,c$, entonces $a\,S\,b$ (hipótesis inductiva) y $b\,S\,c$, y por transitividad $a\,S\,c$. Así $T\subseteq S$. $\square$
+Para $t$, sea $T=\bigcup_kR^k$. Contiene a $R=R^1$. Es transitiva: si $a\,T\,b$ y $b\,T\,c$, hay un camino de $j$ flechas de $a$ a $b$ y otro de $k$ flechas de $b$ a $c$; juntos forman uno de $j+k$ flechas de $a$ a $c$, así que $a\,R^{j+k}\,c$ y $a\,T\,c$. Por último, si $S\supseteq R$ es transitiva, por inducción sobre $k$ contiene a cada $R^k$: el caso $k=1$ es la hipótesis, y si $a\,R^k\,b$ y $b\,R\,c$, entonces $a\,S\,b$ (hipótesis inductiva) y $b\,S\,c$, y por transitividad $a\,S\,c$. Así $T\subseteq S$.
 
 ∎
 
 **Corolario 6.11** (basta con n pasos). Si $A$ tiene $n$ elementos, $t(R)=R\cup R^2\cup\cdots\cup R^n$.
 
-**Demostración · [Corolario 6.11](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-n-pasos).** Sea $a=x_0\,R\,x_1\,R\cdots R\,x_k=b$ un camino de largo mínimo entre los que van de $a$ a $b$, y supongamos $k>n$. Las posiciones $0,1,\dots,k-1$ son $k\ge n+1$ y solo hay $n$ elementos, así que por el principio del palomar (capítulo 3) hay $i<j\le k-1$ con $x_i=x_j$. Quitando el tramo entre $x_i$ y $x_j$ queda un camino de $a$ a $b$ con $k-(j-i)\ge1$ flechas, más corto, contra la minimalidad. Así todo par de $t(R)$ se alcanza con a lo más $n$ flechas. $\square$
+**Demostración · [Corolario 6.11](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-n-pasos).** Sea $a=x_0\,R\,x_1\,R\cdots R\,x_k=b$ un camino de largo mínimo entre los que van de $a$ a $b$, y supongamos $k>n$. Las posiciones $0,1,\dots,k-1$ son $k\ge n+1$ y solo hay $n$ elementos, así que por el principio del palomar (capítulo 3) hay $i<j\le k-1$ con $x_i=x_j$. Quitando el tramo entre $x_i$ y $x_j$ queda un camino de $a$ a $b$ con $k-(j-i)\ge1$ flechas, más corto, contra la minimalidad. Así todo par de $t(R)$ se alcanza con a lo más $n$ flechas.
 
 ∎
 
@@ -2732,7 +2732,7 @@ Supongamos que vale para $k-1$. Si $W_k[i][j]=1$, o bien $W_{k-1}[i][j]=1$ y por
 
 Recíprocamente, sea $\gamma$ un camino de $i$ a $j$ con intermedios en $\{1,\dots,k\}$, y supongamos que es de largo mínimo. Si $k$ no es intermedio de $\gamma$, la hipótesis da $W_{k-1}[i][j]=1$. Si lo es, aparece una sola vez como intermedio (si apareciera dos, quitando el tramo entre las dos apariciones quedaría un camino más corto). Entonces $\gamma$ se parte en un tramo de $i$ a $k$ y otro de $k$ a $j$, con intermedios en $\{1,\dots,k-1\}$, y la hipótesis da $W_{k-1}[i][k]=W_{k-1}[k][j]=1$. En los dos casos $W_k[i][j]=1$.
 
-Con $k=n$ todos los puntos están permitidos, así que $W_n[i][j]=1$ si y solo si hay algún camino de $i$ a $j$, que por el [Teorema 6.10](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-formulas-clausura) es $i\,t(R)\,j$. Cada etapa revisa $n^2$ casillas y hay $n$ etapas. $\square$
+Con $k=n$ todos los puntos están permitidos, así que $W_n[i][j]=1$ si y solo si hay algún camino de $i$ a $j$, que por el [Teorema 6.10](https://aaramirez.github.io/matematicas-discretas/06-relaciones.html#rel-formulas-clausura) es $i\,t(R)\,j$. Cada etapa revisa $n^2$ casillas y hay $n$ etapas.
 
 ∎
 
@@ -3084,7 +3084,7 @@ La idea: entre $a$ y $b$ se van intercalando elementos mientras se pueda; como $
 
 **Demostración · [Teorema 7.4](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-hasse).** Si hay una cadena de cubrimientos de $a$ a $b$, cada paso es $c_i\prec c_{i+1}$ y, por transitividad, $a\prec b$.
 
-Recíprocamente, supongamos $a\prec b$ y tomemos una cadena $a=c_0\prec c_1\prec\cdots\prec c_k=b$ de largo $k$ máximo. Existe, porque los $c_i$ son distintos (si $c_i=c_j$ con $i<j$, la transitividad daría $c_i\prec c_i$) y por eso $k<|P|$: los largos posibles están acotados. Si algún paso $c_i\prec c_{i+1}$ no fuera un cubrimiento, habría $d$ con $c_i\prec d\prec c_{i+1}$, y metiendo $d$ obtendríamos una cadena de largo $k+1$, contra la maximalidad. Así que todos los pasos son cubrimientos. $\square$
+Recíprocamente, supongamos $a\prec b$ y tomemos una cadena $a=c_0\prec c_1\prec\cdots\prec c_k=b$ de largo $k$ máximo. Existe, porque los $c_i$ son distintos (si $c_i=c_j$ con $i<j$, la transitividad daría $c_i\prec c_i$) y por eso $k<|P|$: los largos posibles están acotados. Si algún paso $c_i\prec c_{i+1}$ no fuera un cubrimiento, habría $d$ con $c_i\prec d\prec c_{i+1}$, y metiendo $d$ obtendríamos una cadena de largo $k+1$, contra la maximalidad. Así que todos los pasos son cubrimientos.
 
 ∎
 
@@ -3117,7 +3117,7 @@ Un máximo es maximal, pero no al revés. En las obras, Es, Av y Ma son minimale
 
 **Proposición 7.6** (todo orden finito tiene minimales). Todo orden parcial finito y no vacío tiene al menos un elemento minimal y uno maximal.
 
-**Demostración · [Proposición 7.6](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-minimal-existe).** Tomemos cualquier $a_0\in P$. Si no es minimal, hay $a_1\prec a_0$; si $a_1$ no es minimal, hay $a_2\prec a_1$, y así. Los $a_i$ son distintos entre sí, porque $a_j\prec a_i$ para $j>i$ y un orden estricto es irreflexivo y transitivo. Como $P$ es finito, la sucesión se detiene en algún $a_k$, que es minimal. Para el maximal se hace lo mismo subiendo. $\square$
+**Demostración · [Proposición 7.6](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-minimal-existe).** Tomemos cualquier $a_0\in P$. Si no es minimal, hay $a_1\prec a_0$; si $a_1$ no es minimal, hay $a_2\prec a_1$, y así. Los $a_i$ son distintos entre sí, porque $a_j\prec a_i$ para $j>i$ y un orden estricto es irreflexivo y transitivo. Como $P$ es finito, la sucesión se detiene en algún $a_k$, que es minimal. Para el maximal se hace lo mismo subiendo.
 
 ∎
 
@@ -3139,7 +3139,7 @@ La cuadrilla de la avenida trabaja en una obra a la vez. Necesita una lista: una
 
 **Teorema 7.8** (todo orden finito tiene una extensión lineal). Todo orden parcial finito tiene al menos una extensión lineal.
 
-**Demostración · [Teorema 7.8](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-extension).** Por inducción sobre $n=|P|$. Si $n=0$, la lista vacía sirve. Si $n\ge1$, por [Proposición 7.6](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-minimal-existe) hay un elemento minimal $m$. El conjunto $P\setminus\{m\}$, con el orden restringido, es un orden parcial con $n-1$ elementos, y por hipótesis inductiva tiene una extensión lineal $x_1,\dots,x_{n-1}$. La lista $m,x_1,\dots,x_{n-1}$ es una extensión lineal de $P$: entre dos elementos de $P\setminus\{m\}$ respeta el orden por hipótesis, y si $a\preceq m$, entonces $a=m$ por ser $m$ minimal, así que nadie debería ir antes que $m$. $\square$
+**Demostración · [Teorema 7.8](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-extension).** Por inducción sobre $n=|P|$. Si $n=0$, la lista vacía sirve. Si $n\ge1$, por [Proposición 7.6](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-minimal-existe) hay un elemento minimal $m$. El conjunto $P\setminus\{m\}$, con el orden restringido, es un orden parcial con $n-1$ elementos, y por hipótesis inductiva tiene una extensión lineal $x_1,\dots,x_{n-1}$. La lista $m,x_1,\dots,x_{n-1}$ es una extensión lineal de $P$: entre dos elementos de $P\setminus\{m\}$ respeta el orden por hipótesis, y si $a\preceq m$, entonces $a=m$ por ser $m$ minimal, así que nadie debería ir antes que $m$.
 
 ∎
 
@@ -3289,7 +3289,7 @@ En las obras, $\{\mathrm{Av},\mathrm{Ci},\mathrm{Ex},\mathrm{Ag},\mathrm{Re},\ma
 
 **Demostración · [Teorema 7.10](https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html#ord-mirsky).** Sea $h$ la altura. Como una cadena de $h$ elementos toca cada anticadena a lo más una vez, hacen falta al menos $h$ anticadenas.
 
-Para ver que alcanzan $h$, a cada $x$ le asignamos $\ell(x)$, el tamaño de la cadena más larga que termina en $x$; es un número entre 1 y $h$. Si $x\prec y$, toda cadena que termina en $x$ se alarga con $y$, así que $\ell(y)>\ell(x)$. Por eso los elementos con el mismo $\ell$ son incomparables entre sí, y los conjuntos $A_j=\{x:\ell(x)=j\}$, para $j=1,\dots,h$, son $h$ anticadenas que parten $P$. $\square$
+Para ver que alcanzan $h$, a cada $x$ le asignamos $\ell(x)$, el tamaño de la cadena más larga que termina en $x$; es un número entre 1 y $h$. Si $x\prec y$, toda cadena que termina en $x$ se alarga con $y$, así que $\ell(y)>\ell(x)$. Por eso los elementos con el mismo $\ell$ son incomparables entre sí, y los conjuntos $A_j=\{x:\ell(x)=j\}$, para $j=1,\dots,h$, son $h$ anticadenas que parten $P$.
 
 ∎
 
@@ -3307,7 +3307,7 @@ Sea $a$ un elemento maximal de $P$ (existe por [Proposición 7.6](https://aarami
 
 *Caso 1: $A\cup\{a\}$ es una anticadena.* Entonces $P$ tiene ancho $k+1$ y las cadenas $C_1,\dots,C_k,\{a\}$ lo parten en $k+1$.
 
-*Caso 2: $a$ es comparable con algún $x_i$.* Como $a$ es maximal, $x_i\prec a$. Sea $K=\{a\}\cup\{z\in C_i: z\preceq x_i\}$, una cadena. En $P\setminus K$ no hay anticadenas de tamaño $k$: una así sería una anticadena de tamaño $k$ de $P'$, tocaría a $C_i$ en un elemento $\preceq x_i$, que está en $K$. Así $P\setminus K$ tiene ancho a lo más $k-1$ y, por hipótesis inductiva, se parte en $k-1$ cadenas. Con $K$ son $k$ cadenas, y el ancho de $P$ es $k$ porque $A$ es una anticadena de tamaño $k$ y $a$ no la agranda. $\square$
+*Caso 2: $a$ es comparable con algún $x_i$.* Como $a$ es maximal, $x_i\prec a$. Sea $K=\{a\}\cup\{z\in C_i: z\preceq x_i\}$, una cadena. En $P\setminus K$ no hay anticadenas de tamaño $k$: una así sería una anticadena de tamaño $k$ de $P'$, tocaría a $C_i$ en un elemento $\preceq x_i$, que está en $K$. Así $P\setminus K$ tiene ancho a lo más $k-1$ y, por hipótesis inductiva, se parte en $k-1$ cadenas. Con $K$ son $k$ cadenas, y el ancho de $P$ es $k$ porque $A$ es una anticadena de tamaño $k$ y $a$ no la agranda.
 
 ∎
 
@@ -3343,7 +3343,7 @@ El modelo es $\{0,1\}$ con $\vee$ = «o», $\wedge$ = «y» y $a'$ = «no $a$»,
 
 Si $n=p_1p_2\cdots p_k$ con primos distintos, el complemento de $d$ es $n/d$: no comparten primos, así que $\gcd(d,n/d)=1$, y juntos tienen todos, así que $\operatorname{lcm}(d,n/d)=n$.
 
-Si $p^2\mid n$ para algún primo $p$, el divisor $p$ no tiene complemento. Si $d'$ lo fuera, $\operatorname{lcm}(p,d')=n$ obliga a que $d'$ tenga el exponente de $p$ que tiene $n$, que es al menos 2; entonces $p\mid d'$ y $\gcd(p,d')=p\neq1$. $\square$
+Si $p^2\mid n$ para algún primo $p$, el divisor $p$ no tiene complemento. Si $d'$ lo fuera, $\operatorname{lcm}(p,d')=n$ obliga a que $d'$ tenga el exponente de $p$ que tiene $n$, que es al menos 2; entonces $p\mid d'$ y $\gcd(p,d')=p\neq1$.
 
 ∎
 

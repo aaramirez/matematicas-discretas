@@ -58,7 +58,7 @@ $$
 C = \{\, n \in \mathbb{N} : n \ge n_0 \text{ y } P(n) \text{ es falso} \,\}
 $$
 
-no es vacío y, por el buen orden, tiene un mínimo $m$. Como $P(n_0)$ es verdadero, $m \ne n_0$, así que $m > n_0$ y $k = m - 1$ cumple $k \ge n_0$. Como $k < m$ y $m$ es el mínimo de $C$, $k \notin C$: $P(k)$ es verdadero. Por el paso inductivo, $P(k+1) = P(m)$ es verdadero, lo que contradice $m \in C$. Luego $C$ es vacío y $P(n)$ vale para todo $n \ge n_0$. $\blacksquare$
+no es vacío y, por el buen orden, tiene un mínimo $m$. Como $P(n_0)$ es verdadero, $m \ne n_0$, así que $m > n_0$ y $k = m - 1$ cumple $k \ge n_0$. Como $k < m$ y $m$ es el mínimo de $C$, $k \notin C$: $P(k)$ es verdadero. Por el paso inductivo, $P(k+1) = P(m)$ es verdadero, lo que contradice $m \in C$. Luego $C$ es vacío y $P(n)$ vale para todo $n \ge n_0$.
 
 ∎
 
@@ -74,7 +74,7 @@ $$
 \sum_{i=1}^{k+1} i = \Big(\sum_{i=1}^{k} i\Big) + (k+1) = \frac{k(k+1)}{2} + (k+1) = \frac{(k+1)(k+2)}{2},
 $$
 
-que es $P(k+1)$. Por el principio de inducción, $P(n)$ vale para todo $n \ge 1$. $\blacksquare$
+que es $P(k+1)$. Por el principio de inducción, $P(n)$ vale para todo $n \ge 1$.
 
 ∎
 
@@ -163,13 +163,13 @@ entonces $P(n)$ vale para todo $n \ge n_0$.
 
 En la **inducción fuerte** o completa (*strong induction*) la hipótesis inductiva supone **todos** los casos anteriores, no solo el último. No hay un paso base aparte: para $k = n_0$ la conjunción de la izquierda es vacía (no hay casos anteriores), así que la hipótesis exige demostrar $P(n_0)$ sin ayuda. En la práctica, los primeros casos se demuestran a mano y los demás con la hipótesis. La idea de la demostración es que la inducción fuerte es la común aplicada a un predicado más grande: «vale todo hasta $n$».
 
-**Demostración · [Teorema 1.5](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-fuerte).** Sea $Q(n)$ el predicado «$P(m)$ vale para todo $m$ con $n_0 \le m \le n$». Demostramos $Q(n)$ para todo $n \ge n_0$ por inducción común. **Base**: con $k = n_0$, la hipótesis del teorema es vacía, así que $P(n_0)$ vale, y eso es $Q(n_0)$. **Paso**: si vale $Q(k)$, entonces valen $P(n_0), \dots, P(k)$; por la hipótesis del teorema aplicada a $k+1$, vale $P(k+1)$, y con eso $Q(k+1)$. Como $Q(n)$ implica $P(n)$, terminamos. $\blacksquare$
+**Demostración · [Teorema 1.5](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-fuerte).** Sea $Q(n)$ el predicado «$P(m)$ vale para todo $m$ con $n_0 \le m \le n$». Demostramos $Q(n)$ para todo $n \ge n_0$ por inducción común. **Base**: con $k = n_0$, la hipótesis del teorema es vacía, así que $P(n_0)$ vale, y eso es $Q(n_0)$. **Paso**: si vale $Q(k)$, entonces valen $P(n_0), \dots, P(k)$; por la hipótesis del teorema aplicada a $k+1$, vale $P(k+1)$, y con eso $Q(k+1)$. Como $Q(n)$ implica $P(n)$, terminamos.
 
 ∎
 
 **Proposición 1.6** (recargas con fichas de 3 y de 5). Todo monto $n \ge 8$ se puede pagar con fichas de 3 y de 5.
 
-**Demostración · [Proposición 1.6](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-fichas).** Por inducción fuerte con $n_0 = 8$. Si $n \in \{8, 9, 10\}$: $8 = 3 + 5$, $9 = 3+3+3$ y $10 = 5+5$. Si $n \ge 11$: entonces $8 \le n - 3 < n$ y, por la hipótesis inductiva, $n - 3$ se paga con fichas de 3 y de 5; agregando una ficha de 3 se paga $n$. $\blacksquare$
+**Demostración · [Proposición 1.6](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-fichas).** Por inducción fuerte con $n_0 = 8$. Si $n \in \{8, 9, 10\}$: $8 = 3 + 5$, $9 = 3+3+3$ y $10 = 5+5$. Si $n \ge 11$: entonces $8 \le n - 3 < n$ y, por la hipótesis inductiva, $n - 3$ se paga con fichas de 3 y de 5; agregando una ficha de 3 se paga $n$.
 
 ∎
 
@@ -201,7 +201,7 @@ Si un conjunto se construye con reglas, sus propiedades se demuestran siguiendo 
 
 **Proposición 1.10** (longitud de una concatenación). Para todas las cadenas $u, v \in \Sigma^*$, $|u \cdot v| = |u| + |v|$.
 
-**Demostración · [Proposición 1.10](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-longitud).** Fijamos $u$ y hacemos inducción estructural sobre $v$. **Base**, $v = \varepsilon$: $|u \cdot \varepsilon| = |u| = |u| + 0 = |u| + |\varepsilon|$. **Regla**, $v = wa$, suponiendo $|u \cdot w| = |u| + |w|$: $|u \cdot (wa)| = |(u \cdot w)a| = |u \cdot w| + 1 = |u| + |w| + 1 = |u| + |wa|$. Cada igualdad usa una definición o la hipótesis. $\blacksquare$
+**Demostración · [Proposición 1.10](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-longitud).** Fijamos $u$ y hacemos inducción estructural sobre $v$. **Base**, $v = \varepsilon$: $|u \cdot \varepsilon| = |u| = |u| + 0 = |u| + |\varepsilon|$. **Regla**, $v = wa$, suponiendo $|u \cdot w| = |u| + |w|$: $|u \cdot (wa)| = |(u \cdot w)a| = |u \cdot w| + 1 = |u| + |w| + 1 = |u| + |wa|$. Cada igualdad usa una definición o la hipótesis.
 
 ∎
 
@@ -216,7 +216,7 @@ En un árbol así, cada vértice tiene cero hijos (es una **hoja**, *leaf*) o ex
 **Demostración · [Teorema 1.12](https://aaramirez.github.io/matematicas-discretas/01-induccion-y-recursion.html#c1-hojas).** Por inducción estructural. **Base**: un solo vértice es una hoja y no hay internos: $h = 1 = 0 + 1$. **Regla**: si $T$ tiene raíz nueva con subárboles $T_1$ y $T_2$, que cumplen $h(T_j) = i(T_j) + 1$, entonces las hojas de $T$ son las de $T_1$ más las de $T_2$, y los internos son los de $T_1$, los de $T_2$ y la raíz:
 
 $$
-h(T) = h(T_1) + h(T_2) = i(T_1) + 1 + i(T_2) + 1 = \big(i(T_1) + i(T_2) + 1\big) + 1 = i(T) + 1. \quad\blacksquare
+h(T) = h(T_1) + h(T_2) = i(T_1) + 1 + i(T_2) + 1 = \big(i(T_1) + i(T_2) + 1\big) + 1 = i(T) + 1.
 $$
 
 ∎
@@ -271,7 +271,7 @@ $$
 M_n \ge 2M_{n-1} + 1 \ge 2(2^{n-1} - 1) + 1 = 2^n - 1.
 $$
 
-Las dos cotas dan $M_n = 2^n - 1$. $\blacksquare$
+Las dos cotas dan $M_n = 2^n - 1$.
 
 ∎
 

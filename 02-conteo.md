@@ -29,7 +29,7 @@ $$
 |A_1 \times A_2 \times \dots \times A_k| = |A_1| \cdot |A_2| \cdots |A_k|.
 $$
 
-**Demostración · [Teorema 2.1](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-producto).** Primero, $|A \times B| = |A| \cdot |B|$ por inducción sobre $|A|$. Si $|A| = 0$, $A \times B$ es vacío. Si $A = A' \cup \{a\}$ con $a \notin A'$, entonces $A \times B$ es la unión disjunta de $A' \times B$ y $\{a\} \times B$; el segundo tiene $|B|$ elementos (uno por cada $b$), y por hipótesis el primero tiene $|A'| \cdot |B|$. En total, $(|A'| + 1)|B| = |A| \cdot |B|$. Para $k$ conjuntos, por inducción sobre $k$, usando que $A_1 \times \dots \times A_k$ se identifica con $(A_1 \times \dots \times A_{k-1}) \times A_k$. $\blacksquare$
+**Demostración · [Teorema 2.1](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-producto).** Primero, $|A \times B| = |A| \cdot |B|$ por inducción sobre $|A|$. Si $|A| = 0$, $A \times B$ es vacío. Si $A = A' \cup \{a\}$ con $a \notin A'$, entonces $A \times B$ es la unión disjunta de $A' \times B$ y $\{a\} \times B$; el segundo tiene $|B|$ elementos (uno por cada $b$), y por hipótesis el primero tiene $|A'| \cdot |B|$. En total, $(|A'| + 1)|B| = |A| \cdot |B|$. Para $k$ conjuntos, por inducción sobre $k$, usando que $A_1 \times \dots \times A_k$ se identifica con $(A_1 \times \dots \times A_{k-1}) \times A_k$.
 
 ∎
 
@@ -57,7 +57,7 @@ La tercera regla sirve cuando se cuenta de más, pero de una manera controlada. 
 
 **Teorema 2.3** (regla del cociente). Si $f : A \to B$ es sobreyectiva y cada $b \in B$ es imagen de exactamente $d$ elementos de $A$, entonces $|B| = |A| / d$.
 
-**Demostración · [Teorema 2.3](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-cociente).** Los conjuntos $f^{-1}(b) = \{a \in A : f(a) = b\}$, para $b \in B$, son disjuntos dos a dos y su unión es $A$. Por la regla de la suma, $|A| = \sum_{b \in B} |f^{-1}(b)| = \sum_{b \in B} d = d \cdot |B|$. $\blacksquare$
+**Demostración · [Teorema 2.3](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-cociente).** Los conjuntos $f^{-1}(b) = \{a \in A : f(a) = b\}$, para $b \in B$, son disjuntos dos a dos y su unión es $A$. Por la regla de la suma, $|A| = \sum_{b \in B} |f^{-1}(b)| = \sum_{b \in B} d = d \cdot |B|$.
 
 ∎
 
@@ -79,7 +79,7 @@ $$
 
 $k$-permutaciones, para $0 \le k \le n$.
 
-**Demostración · [Proposición 2.6](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-perm).** Por la regla del producto en su forma flexible: el primer lugar tiene $n$ opciones; elegido el primero, el segundo tiene $n - 1$, sea cual sea el primero; …; el lugar $k$ tiene $n - k + 1$. El producto es $n(n-1)\cdots(n-k+1)$, y multiplicando y dividiendo por $(n-k)!$ queda $n!/(n-k)!$. Con $k = n$ se obtiene $n!$, porque $0! = 1$. $\blacksquare$
+**Demostración · [Proposición 2.6](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-perm).** Por la regla del producto en su forma flexible: el primer lugar tiene $n$ opciones; elegido el primero, el segundo tiene $n - 1$, sea cual sea el primero; …; el lugar $k$ tiene $n - k + 1$. El producto es $n(n-1)\cdots(n-k+1)$, y multiplicando y dividiendo por $(n-k)!$ queda $n!/(n-k)!$. Con $k = n$ se obtiene $n!$, porque $0! = 1$.
 
 ∎
 
@@ -93,7 +93,7 @@ $$
 \binom{n}{n_1, n_2, \dots, n_r} = \frac{n!}{n_1!\, n_2! \cdots n_r!}.
 $$
 
-**Demostración · [Proposición 2.7](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-multiconjunto).** Etiquetamos los objetos repetidos para hacerlos distintos ($L_1, L_2, A_1, A_2$, …): hay $n!$ órdenes de los objetos etiquetados. La función que borra las etiquetas manda cada orden etiquetado a uno sin etiquetas, y cada orden sin etiquetas viene de exactamente $n_1! \cdots n_r!$ etiquetados (las maneras de reordenar las etiquetas dentro de cada tipo). Por la regla del cociente, hay $n!/(n_1! \cdots n_r!)$. $\blacksquare$
+**Demostración · [Proposición 2.7](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-multiconjunto).** Etiquetamos los objetos repetidos para hacerlos distintos ($L_1, L_2, A_1, A_2$, …): hay $n!$ órdenes de los objetos etiquetados. La función que borra las etiquetas manda cada orden etiquetado a uno sin etiquetas, y cada orden sin etiquetas viene de exactamente $n_1! \cdots n_r!$ etiquetados (las maneras de reordenar las etiquetas dentro de cada tipo). Por la regla del cociente, hay $n!/(n_1! \cdots n_r!)$.
 
 ∎
 
@@ -111,7 +111,7 @@ $$
 \binom{n}{k} = \frac{n!}{k!\,(n-k)!}.\tag{2.1}
 $$
 
-**Demostración · [Teorema 2.9](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-comb).** Sea $A$ el conjunto de las $k$-permutaciones de un conjunto de $n$ elementos y $B$ el de sus subconjuntos de $k$ elementos. La función que manda cada lista ordenada al conjunto de sus elementos es sobreyectiva, y cada subconjunto es la imagen de exactamente $k!$ listas, sus órdenes posibles. Por la regla del cociente, $\binom{n}{k} = P(n,k)/k! = n!/(k!(n-k)!)$. $\blacksquare$
+**Demostración · [Teorema 2.9](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-comb).** Sea $A$ el conjunto de las $k$-permutaciones de un conjunto de $n$ elementos y $B$ el de sus subconjuntos de $k$ elementos. La función que manda cada lista ordenada al conjunto de sus elementos es sobreyectiva, y cada subconjunto es la imagen de exactamente $k!$ listas, sus órdenes posibles. Por la regla del cociente, $\binom{n}{k} = P(n,k)/k! = n!/(k!(n-k)!)$.
 
 ∎
 
@@ -151,7 +151,7 @@ $$
 \binom{n + k - 1}{k - 1}.
 $$
 
-**Demostración · [Teorema 2.10](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-estrellas).** A cada solución le asignamos la palabra de $n + k - 1$ símbolos formada por $x_1$ estrellas, una barra, $x_2$ estrellas, una barra, …, una barra y $x_k$ estrellas: tiene $n$ estrellas y $k - 1$ barras. Recíprocamente, cada palabra con $n$ estrellas y $k - 1$ barras define una solución: $x_i$ es el número de estrellas entre la barra $i-1$ y la barra $i$ (con barras imaginarias al principio y al final). Las dos asignaciones son inversas, así que es una **biyección** (*bijection*). Una palabra así queda determinada por las $k - 1$ posiciones de las barras entre las $n + k - 1$, y hay $\binom{n+k-1}{k-1}$ maneras de elegirlas. $\blacksquare$
+**Demostración · [Teorema 2.10](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-estrellas).** A cada solución le asignamos la palabra de $n + k - 1$ símbolos formada por $x_1$ estrellas, una barra, $x_2$ estrellas, una barra, …, una barra y $x_k$ estrellas: tiene $n$ estrellas y $k - 1$ barras. Recíprocamente, cada palabra con $n$ estrellas y $k - 1$ barras define una solución: $x_i$ es el número de estrellas entre la barra $i-1$ y la barra $i$ (con barras imaginarias al principio y al final). Las dos asignaciones son inversas, así que es una **biyección** (*bijection*). Una palabra así queda determinada por las $k - 1$ posiciones de las barras entre las $n + k - 1$, y hay $\binom{n+k-1}{k-1}$ maneras de elegirlas.
 
 ∎
 
@@ -167,7 +167,7 @@ Si se escriben los coeficientes binomiales en filas, $\binom{0}{0}$ arriba, lueg
 
 **Teorema 2.11** (identidad de Pascal). Para $n \ge 1$ y todo entero $k$, $\displaystyle \binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$.
 
-**Demostración · [Teorema 2.11](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-pascal).** Contamos de dos maneras los subconjuntos de $k$ elementos de $\{1, \dots, n\}$. Por definición, son $\binom{n}{k}$. Por otro lado, se separan en dos clases disjuntas: los que contienen a $n$, que se forman eligiendo los otros $k - 1$ elementos entre $\{1, \dots, n-1\}$, y son $\binom{n-1}{k-1}$; y los que no contienen a $n$, que son subconjuntos de $k$ elementos de $\{1, \dots, n-1\}$, y son $\binom{n-1}{k}$. Por la regla de la suma, las dos cuentas coinciden. $\blacksquare$
+**Demostración · [Teorema 2.11](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-pascal).** Contamos de dos maneras los subconjuntos de $k$ elementos de $\{1, \dots, n\}$. Por definición, son $\binom{n}{k}$. Por otro lado, se separan en dos clases disjuntas: los que contienen a $n$, que se forman eligiendo los otros $k - 1$ elementos entre $\{1, \dots, n-1\}$, y son $\binom{n-1}{k-1}$; y los que no contienen a $n$, que son subconjuntos de $k$ elementos de $\{1, \dots, n-1\}$, y son $\binom{n-1}{k}$. Por la regla de la suma, las dos cuentas coinciden.
 
 ∎
 
@@ -179,7 +179,7 @@ $$
 (x + y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k.\tag{2.2}
 $$
 
-**Demostración · [Teorema 2.12](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-binomio).** Al desarrollar el producto $(x+y)(x+y)\cdots(x+y)$ de $n$ factores se elige, en cada factor, $x$ o $y$, y se multiplican las elecciones: hay $2^n$ productos. Un producto vale $x^{n-k}y^k$ exactamente cuando se eligió $y$ en $k$ factores, y hay $\binom{n}{k}$ maneras de elegir esos $k$ factores entre los $n$. Agrupando los términos iguales queda [(2.2)](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#eq:c2-binomio). $\blacksquare$
+**Demostración · [Teorema 2.12](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-binomio).** Al desarrollar el producto $(x+y)(x+y)\cdots(x+y)$ de $n$ factores se elige, en cada factor, $x$ o $y$, y se multiplican las elecciones: hay $2^n$ productos. Un producto vale $x^{n-k}y^k$ exactamente cuando se eligió $y$ en $k$ factores, y hay $\binom{n}{k}$ maneras de elegir esos $k$ factores entre los $n$. Agrupando los términos iguales queda [(2.2)](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#eq:c2-binomio).
 
 ∎
 
@@ -195,7 +195,7 @@ $$
 (1+x)^n = \prod_{i=1}^{s} (1+x)^{2^{j_i}} \equiv \prod_{i=1}^{s} \big(1 + x^{2^{j_i}}\big).
 $$
 
-Al desarrollar el último producto, cada término es $x^k$ con $k$ igual a la suma de una parte de las potencias $2^{j_i}$, y cada $k$ así aparece una sola vez (la escritura binaria es única). Comparando con $(1+x)^n = \sum_k \binom{n}{k} x^k$, el coeficiente $\binom{n}{k}$ es impar exactamente cuando los unos de $k$ están entre los de $n$, y hay $2^s$ subconjuntos de las $s$ potencias. $\blacksquare$
+Al desarrollar el último producto, cada término es $x^k$ con $k$ igual a la suma de una parte de las potencias $2^{j_i}$, y cada $k$ así aparece una sola vez (la escritura binaria es única). Comparando con $(1+x)^n = \sum_k \binom{n}{k} x^k$, el coeficiente $\binom{n}{k}$ es impar exactamente cuando los unos de $k$ están entre los de $n$, y hay $2^s$ subconjuntos de las $s$ potencias.
 
 ∎
 
@@ -211,7 +211,7 @@ La demostración de la identidad de Pascal no hizo ninguna cuenta: contó un mis
 
 **Proposición 2.14** (comité con presidente). Para $1 \le k \le n$, $\displaystyle k\binom{n}{k} = n\binom{n-1}{k-1}$.
 
-**Demostración · [Proposición 2.14](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-presidente).** Contamos las maneras de formar, entre $n$ vecinos, un comité de $k$ personas con una de ellas como presidente. Primera manera: se elige el comité, $\binom{n}{k}$, y dentro de él al presidente, $k$. Segunda manera: se elige primero al presidente, $n$, y después a los otros $k - 1$ miembros entre los $n - 1$ restantes, $\binom{n-1}{k-1}$. $\blacksquare$
+**Demostración · [Proposición 2.14](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-presidente).** Contamos las maneras de formar, entre $n$ vecinos, un comité de $k$ personas con una de ellas como presidente. Primera manera: se elige el comité, $\binom{n}{k}$, y dentro de él al presidente, $k$. Segunda manera: se elige primero al presidente, $n$, y después a los otros $k - 1$ miembros entre los $n - 1$ restantes, $\binom{n-1}{k-1}$.
 
 ∎
 
@@ -221,7 +221,7 @@ $$
 \binom{m+n}{k} = \sum_{j=0}^{k} \binom{m}{j}\binom{n}{k-j}.
 $$
 
-**Demostración · [Teorema 2.15](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-vandermonde).** Una comisión de $k$ personas se elige entre $m$ vecinos del Centro y $n$ de Puerto. Contada de una vez, son $\binom{m+n}{k}$. Clasificada según cuántos miembros son del Centro, digamos $j$, la comisión se arma eligiendo $j$ del Centro y $k - j$ de Puerto, de $\binom{m}{j}\binom{n}{k-j}$ maneras. Las clases para $j = 0, \dots, k$ son disjuntas y cubren todas las comisiones; por la regla de la suma, la cuenta total es la suma. $\blacksquare$
+**Demostración · [Teorema 2.15](https://aaramirez.github.io/matematicas-discretas/02-conteo.html#c2-vandermonde).** Una comisión de $k$ personas se elige entre $m$ vecinos del Centro y $n$ de Puerto. Contada de una vez, son $\binom{m+n}{k}$. Clasificada según cuántos miembros son del Centro, digamos $j$, la comisión se arma eligiendo $j$ del Centro y $k - j$ de Puerto, de $\binom{m}{j}\binom{n}{k-j}$ maneras. Las clases para $j = 0, \dots, k$ son disjuntas y cubren todas las comisiones; por la regla de la suma, la cuenta total es la suma.
 
 ∎
 

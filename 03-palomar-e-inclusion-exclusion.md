@@ -23,7 +23,7 @@ La empresa de transporte de Ciudad Ejemplo asigna 9 buses de reserva a los 8 bar
 
 **Teorema 3.1** (principio del palomar). Si $n + 1$ objetos se reparten en $n$ cajas, alguna caja contiene al menos dos objetos. Dicho con funciones: si $A$ y $B$ son finitos y $|A| > |B|$, ninguna función $f : A \to B$ es **inyectiva** (*injective*): existen $a \ne a'$ con $f(a) = f(a')$.
 
-**Demostración · [Teorema 3.1](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-palomar).** Si cada una de las $n$ cajas contuviera a lo sumo un objeto, por la regla de la suma habría a lo sumo $n$ objetos, y hay $n + 1$. $\blacksquare$
+**Demostración · [Teorema 3.1](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-palomar).** Si cada una de las $n$ cajas contuviera a lo sumo un objeto, por la regla de la suma habría a lo sumo $n$ objetos, y hay $n + 1$.
 
 ∎
 
@@ -31,7 +31,7 @@ Se lo llama **principio del palomar** (*pigeonhole principle*) o principio de la
 
 **Teorema 3.2** (palomar generalizado). Si $N$ objetos se reparten en $k$ cajas, alguna caja contiene al menos $\lceil N/k \rceil$ objetos.
 
-**Demostración · [Teorema 3.2](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-palomar-gen).** Si todas las cajas tuvieran a lo sumo $\lceil N/k \rceil - 1$ objetos, como $\lceil N/k \rceil - 1 < N/k$, el total sería menor que $k \cdot N/k = N$. $\blacksquare$
+**Demostración · [Teorema 3.2](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-palomar-gen).** Si todas las cajas tuvieran a lo sumo $\lceil N/k \rceil - 1$ objetos, como $\lceil N/k \rceil - 1 < N/k$, el total sería menor que $k \cdot N/k = N$.
 
 ∎
 
@@ -51,7 +51,7 @@ Una **subsucesión** (*subsequence*) de $a_1, \dots, a_m$ es una sucesión $a_{j
 
 La idea de la demostración es poner a cada término una etiqueta con dos números y mostrar que no hay dos etiquetas iguales; si no hubiera subsucesiones largas, habría más términos que etiquetas posibles.
 
-**Demostración · [Teorema 3.4](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-erdos-szekeres).** Sea $a_1, \dots, a_{n^2+1}$ la sucesión. Para cada $k$, sea $i_k$ el largo de la subsucesión creciente más larga que **termina** en $a_k$, y $d_k$ el de la decreciente más larga que termina en $a_k$. Afirmamos que si $j < k$, entonces $(i_j, d_j) \ne (i_k, d_k)$. En efecto, como los números son distintos, o bien $a_j < a_k$, y entonces la creciente más larga que termina en $a_j$ se alarga con $a_k$, así que $i_k \ge i_j + 1$; o bien $a_j > a_k$, y entonces $d_k \ge d_j + 1$. Supongamos ahora que no hay subsucesiones monótonas de largo $n + 1$. Entonces $1 \le i_k, d_k \le n$ para todo $k$, y hay solo $n^2$ pares posibles para $n^2 + 1$ términos. Por el principio del palomar, dos términos tendrían la misma etiqueta, lo que es imposible. $\blacksquare$
+**Demostración · [Teorema 3.4](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-erdos-szekeres).** Sea $a_1, \dots, a_{n^2+1}$ la sucesión. Para cada $k$, sea $i_k$ el largo de la subsucesión creciente más larga que **termina** en $a_k$, y $d_k$ el de la decreciente más larga que termina en $a_k$. Afirmamos que si $j < k$, entonces $(i_j, d_j) \ne (i_k, d_k)$. En efecto, como los números son distintos, o bien $a_j < a_k$, y entonces la creciente más larga que termina en $a_j$ se alarga con $a_k$, así que $i_k \ge i_j + 1$; o bien $a_j > a_k$, y entonces $d_k \ge d_j + 1$. Supongamos ahora que no hay subsucesiones monótonas de largo $n + 1$. Entonces $1 \le i_k, d_k \le n$ para todo $k$, y hay solo $n^2$ pares posibles para $n^2 + 1$ términos. Por el principio del palomar, dos términos tendrían la misma etiqueta, lo que es imposible.
 
 ∎
 
@@ -135,7 +135,7 @@ python3 palomar.py
 
 **Teorema 3.6** (inclusión-exclusión para dos conjuntos). Para conjuntos finitos $A$ y $B$, $|A \cup B| = |A| + |B| - |A \cap B|$.
 
-**Demostración · [Teorema 3.6](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-ie2).** $A \cup B$ es la unión disjunta de $A$ y $B \setminus A$, y $B$ es la unión disjunta de $B \setminus A$ y $A \cap B$. Por la regla de la suma, $|A \cup B| = |A| + |B \setminus A| = |A| + |B| - |A \cap B|$. $\blacksquare$
+**Demostración · [Teorema 3.6](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-ie2).** $A \cup B$ es la unión disjunta de $A$ y $B \setminus A$, y $B$ es la unión disjunta de $B \setminus A$ y $A \cap B$. Por la regla de la suma, $|A \cup B| = |A| + |B \setminus A| = |A| + |B| - |A \cap B|$.
 
 ∎
 
@@ -169,7 +169,7 @@ $$
 \sum_{j=1}^{t} (-1)^{j+1}\binom{t}{j} = 1 - \sum_{j=0}^{t} (-1)^{j}\binom{t}{j} = 1 - (1 - 1)^t = 1
 $$
 
-vez, por el teorema del binomio. Un elemento que no está en la unión no aparece en ningún término. Así que el lado derecho cuenta cada elemento de la unión exactamente una vez. $\blacksquare$
+vez, por el teorema del binomio. Un elemento que no está en la unión no aparece en ningún término. Así que el lado derecho cuenta cada elemento de la unión exactamente una vez.
 
 ∎
 
@@ -198,7 +198,7 @@ $$
 **Demostración · [Teorema 3.10](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-desarreglos).** Sea $A_i$ el conjunto de las permutaciones que dejan fijo a $i$. Los desarreglos son las permutaciones que no están en ninguna $A_i$, así que $D_n = n! - |A_1 \cup \dots \cup A_n|$. Una permutación que fija los $j$ elementos de un conjunto $S$ queda libre en los otros $n - j$: $|\bigcap_{i \in S} A_i| = (n - j)!$. Hay $\binom{n}{j}$ conjuntos $S$ de tamaño $j$, y por [Teorema 3.8](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-ie)
 
 $$
-D_n = n! - \sum_{j=1}^{n} (-1)^{j+1}\binom{n}{j}(n-j)! = \sum_{j=0}^{n} (-1)^j \frac{n!}{j!\,(n-j)!}(n-j)! = n!\sum_{j=0}^{n} \frac{(-1)^j}{j!}. \quad\blacksquare
+D_n = n! - \sum_{j=1}^{n} (-1)^{j+1}\binom{n}{j}(n-j)! = \sum_{j=0}^{n} (-1)^j \frac{n!}{j!\,(n-j)!}(n-j)! = n!\sum_{j=0}^{n} \frac{(-1)^j}{j!}.
 $$
 
 ∎
@@ -207,7 +207,7 @@ La suma es el comienzo de la serie de $e^{-1} = \sum_{j \ge 0} (-1)^j / j!$, as�
 
 **Proposición 3.11** (recurrencia de los desarreglos). Para $n \ge 2$, $D_n = (n-1)\,(D_{n-1} + D_{n-2})$.
 
-**Demostración · [Proposición 3.11](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-desarreglos-rec).** En un desarreglo, el conductor $n$ se lleva la gorra de otro, digamos $k$: hay $n - 1$ opciones para $k$, y por simetría cada una da el mismo número de desarreglos. Fijado $k$, hay dos casos. Si $k$ se lleva la gorra de $n$, los dos intercambiaron gorras y los otros $n - 2$ forman un desarreglo: $D_{n-2}$ maneras. Si $k$ no se lleva la gorra de $n$, quitamos al conductor $n$ y su gorra, y la gorra de $n$ pasa a hacer el papel de la gorra prohibida de $k$: lo que queda es un reparto de $n - 1$ gorras entre $n - 1$ conductores donde nadie, $k$ incluido, se lleva «la suya», un desarreglo de $n - 1$: $D_{n-1}$ maneras. $\blacksquare$
+**Demostración · [Proposición 3.11](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-desarreglos-rec).** En un desarreglo, el conductor $n$ se lleva la gorra de otro, digamos $k$: hay $n - 1$ opciones para $k$, y por simetría cada una da el mismo número de desarreglos. Fijado $k$, hay dos casos. Si $k$ se lleva la gorra de $n$, los dos intercambiaron gorras y los otros $n - 2$ forman un desarreglo: $D_{n-2}$ maneras. Si $k$ no se lleva la gorra de $n$, quitamos al conductor $n$ y su gorra, y la gorra de $n$ pasa a hacer el papel de la gorra prohibida de $k$: lo que queda es un reparto de $n - 1$ gorras entre $n - 1$ conductores donde nadie, $k$ incluido, se lleva «la suya», un desarreglo de $n - 1$: $D_{n-1}$ maneras.
 
 ∎
 
@@ -225,7 +225,7 @@ $$
 \operatorname{Sob}(k, n) = \sum_{i=0}^{n} (-1)^i \binom{n}{i} (n - i)^k.
 $$
 
-**Demostración · [Teorema 3.12](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-sobre).** Hay $n^k$ funciones en total. Sea $A_j$ el conjunto de las funciones que no usan el elemento $j$ del codominio; las sobreyectivas son las que no están en ninguna $A_j$. Una función que evita los $i$ elementos de un conjunto $S$ toma valores en los $n - i$ restantes: hay $(n-i)^k$. Por la inclusión-exclusión, $\operatorname{Sob}(k, n) = n^k - \sum_{i \ge 1} (-1)^{i+1}\binom{n}{i}(n-i)^k$, que es la fórmula. $\blacksquare$
+**Demostración · [Teorema 3.12](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-sobre).** Hay $n^k$ funciones en total. Sea $A_j$ el conjunto de las funciones que no usan el elemento $j$ del codominio; las sobreyectivas son las que no están en ninguna $A_j$. Una función que evita los $i$ elementos de un conjunto $S$ toma valores en los $n - i$ restantes: hay $(n-i)^k$. Por la inclusión-exclusión, $\operatorname{Sob}(k, n) = n^k - \sum_{i \ge 1} (-1)^{i+1}\binom{n}{i}(n-i)^k$, que es la fórmula.
 
 ∎
 
@@ -237,7 +237,7 @@ Así, $S(5, 3) = 25$ y $S(4, 2) = 7$: los 4 barrios del sur (V, D, R, E) se pued
 
 **Proposición 3.14** (recurrencia de Stirling). Para $k, n \ge 1$, $S(k, n) = S(k-1, n-1) + n\,S(k-1, n)$, con $S(0,0) = 1$ y $S(k, 0) = S(0, n) = 0$ si $k, n \ge 1$.
 
-**Demostración · [Proposición 3.14](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-stirling-rec).** Fijamos el elemento $k$ de un conjunto de $k$ elementos. En una partición en $n$ bloques, o bien $k$ está solo en su bloque, y los otros $k - 1$ forman una partición en $n - 1$ bloques, $S(k-1, n-1)$ maneras; o bien $k$ comparte bloque, y quitándolo queda una partición de $k - 1$ elementos en $n$ bloques a la que $k$ se agrega en uno de los $n$ bloques, $n\,S(k-1, n)$ maneras. $\blacksquare$
+**Demostración · [Proposición 3.14](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-stirling-rec).** Fijamos el elemento $k$ de un conjunto de $k$ elementos. En una partición en $n$ bloques, o bien $k$ está solo en su bloque, y los otros $k - 1$ forman una partición en $n - 1$ bloques, $S(k-1, n-1)$ maneras; o bien $k$ comparte bloque, y quitándolo queda una partición de $k - 1$ elementos en $n$ bloques a la que $k$ se agrega en uno de los $n$ bloques, $n\,S(k-1, n)$ maneras.
 
 ∎
 
@@ -255,7 +255,7 @@ La idea de la demostración es aplicar el palomar a las 5 aristas de un vértice
 
 **Demostración · [Teorema 3.15](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-ramsey33).** Sea $v$ un vértice de $K_6$. De $v$ salen 5 aristas, pintadas con 2 colores; por el palomar generalizado, al menos $\lceil 5/2 \rceil = 3$ tienen el mismo color, digamos rojo, y van a los vértices $a, b, c$. Si alguna de las aristas $ab$, $ac$, $bc$ es roja, por ejemplo $ab$, entonces $v, a, b$ es un triángulo rojo. Si ninguna es roja, las tres son azules y $a, b, c$ es un triángulo azul.
 
-Para $K_5$: se ubican los 5 vértices como los de un pentágono, se pintan de rojo los 5 lados y de azul las 5 diagonales. Los lados rojos forman un ciclo de largo 5, que no tiene triángulos; las diagonales azules forman otro ciclo de largo 5 (la estrella), que tampoco. $\blacksquare$
+Para $K_5$: se ubican los 5 vértices como los de un pentágono, se pintan de rojo los 5 lados y de azul las 5 diagonales. Los lados rojos forman un ciclo de largo 5, que no tiene triángulos; las diagonales azules forman otro ciclo de largo 5 (la estrella), que tampoco.
 
 ∎
 
@@ -275,7 +275,7 @@ El teorema dice $R(3,3) = 6$. Que $R(s,t)$ exista para todos $s$ y $t$ es el **t
 
 **Teorema 3.17** (cota de Erdős-Szekeres para Ramsey). Para $s, t \ge 2$, $R(s, t) \le R(s-1, t) + R(s, t-1)$, con $R(s, 2) = s$ y $R(2, t) = t$. En consecuencia, $R(s, t) \le \binom{s + t - 2}{s - 1}$.
 
-**Demostración · [Teorema 3.17](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-ramsey).** $R(s, 2) = s$: en $K_s$, o todas las aristas son rojas, o hay una azul, que ya es un $K_2$ azul; y $K_{s-1}$ todo rojo no tiene ninguno de los dos. Igual para $R(2, t)$. Para la desigualdad, sea $N = R(s-1, t) + R(s, t-1)$, y tomemos una 2-coloración de $K_N$ y un vértice $v$. Sus $N - 1$ vecinos se dividen en los rojos, $X$, y los azules, $Y$, con $|X| + |Y| = N - 1$. Por el palomar, $|X| \ge R(s-1, t)$ o $|Y| \ge R(s, t-1)$ (si no, $|X| + |Y| \le N - 2$). En el primer caso, dentro de $X$ hay un $K_{s-1}$ rojo, que con $v$ forma un $K_s$ rojo, o un $K_t$ azul. El segundo caso es simétrico. La cota con el binomial sale por inducción sobre $s + t$: con la identidad de Pascal, $\binom{s+t-3}{s-2} + \binom{s+t-3}{s-1} = \binom{s+t-2}{s-1}$. $\blacksquare$
+**Demostración · [Teorema 3.17](https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html#c3-ramsey).** $R(s, 2) = s$: en $K_s$, o todas las aristas son rojas, o hay una azul, que ya es un $K_2$ azul; y $K_{s-1}$ todo rojo no tiene ninguno de los dos. Igual para $R(2, t)$. Para la desigualdad, sea $N = R(s-1, t) + R(s, t-1)$, y tomemos una 2-coloración de $K_N$ y un vértice $v$. Sus $N - 1$ vecinos se dividen en los rojos, $X$, y los azules, $Y$, con $|X| + |Y| = N - 1$. Por el palomar, $|X| \ge R(s-1, t)$ o $|Y| \ge R(s, t-1)$ (si no, $|X| + |Y| \le N - 2$). En el primer caso, dentro de $X$ hay un $K_{s-1}$ rojo, que con $v$ forma un $K_s$ rojo, o un $K_t$ azul. El segundo caso es simétrico. La cota con el binomial sale por inducción sobre $s + t$: con la identidad de Pascal, $\binom{s+t-3}{s-2} + \binom{s+t-3}{s-1} = \binom{s+t-2}{s-1}$.
 
 ∎
 
